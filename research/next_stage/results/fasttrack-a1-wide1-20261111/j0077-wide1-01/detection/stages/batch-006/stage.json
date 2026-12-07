@@ -1,0 +1,699 @@
+{
+  "phase": "batch-006",
+  "status": "COMPLETE",
+  "selected": [
+    {
+      "method_id": "entity-2fda58fcb7db775b7ec3242e",
+      "name": "com.xxl.job.admin.core.alarm.impl.EmailJobAlarm.doAlarm",
+      "signature": "doAlarm(XxlJobInfo,XxlJobLog)",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+      "start_line": 35,
+      "end_line": 84,
+      "calls": [
+        "MimeMessageHelper",
+        "asList",
+        "createMimeMessage",
+        "error",
+        "format",
+        "getAdminConfig",
+        "getAlarmEmail",
+        "getEmailUserName",
+        "getHandleCode",
+        "getHandleMsg",
+        "getId",
+        "getJobDesc",
+        "getJobGroup",
+        "getMailSender",
+        "getString",
+        "getTitle",
+        "getTriggerCode",
+        "getTriggerMsg",
+        "getXxlJobGroupDao",
+        "length",
+        "load",
+        "loadEmailJobAlarmTemplate",
+        "send",
+        "setFrom"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 4,
+        "CWE-94": 1
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-2fda58fcb7db775b7ec3242e",
+      "selection_group": "CWE-79",
+      "selection_rank": 15,
+      "declaration": {
+        "method_id": "entity-2fda58fcb7db775b7ec3242e",
+        "entity_id": "entity-2fda58fcb7db775b7ec3242e",
+        "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+        "type": "com.xxl.job.admin.core.alarm.impl.EmailJobAlarm",
+        "name": "com.xxl.job.admin.core.alarm.impl.EmailJobAlarm.doAlarm",
+        "signature": "doAlarm(XxlJobInfo,XxlJobLog)",
+        "start_line": 35,
+        "end_line": 84
+      }
+    },
+    {
+      "method_id": "entity-702e6294287956f0dc444b31",
+      "name": "com.xxl.job.core.log.XxlJobFileAppender.readLines",
+      "signature": "readLines(File)",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      "start_line": 199,
+      "end_line": 223,
+      "calls": [
+        "BufferedReader",
+        "FileInputStream",
+        "InputStreamReader",
+        "StringBuilder",
+        "append",
+        "close",
+        "error",
+        "getMessage",
+        "readLine",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 5,
+        "CWE-78": 1,
+        "CWE-79": 4,
+        "CWE-94": 1
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-291a667817546b0a13a6dc7c",
+      "selection_group": "CWE-79",
+      "selection_rank": 17,
+      "declaration": {
+        "method_id": "entity-291a667817546b0a13a6dc7c",
+        "entity_id": "entity-291a667817546b0a13a6dc7c",
+        "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+        "type": "com.xxl.job.core.log.XxlJobFileAppender",
+        "name": "com.xxl.job.core.log.XxlJobFileAppender.readLines",
+        "signature": "readLines(File)",
+        "start_line": 199,
+        "end_line": 223
+      }
+    },
+    {
+      "method_id": "entity-4f704fc8aa2645413fbdea10",
+      "name": "com.xxl.job.admin.core.cron.CronExpression.getExpressionSetSummary",
+      "signature": "getExpressionSetSummary(java.util.Set<Integer>)",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/cron/CronExpression.java",
+      "start_line": 901,
+      "end_line": 925,
+      "calls": [
+        "StringBuilder",
+        "append",
+        "contains",
+        "hasNext",
+        "iterator",
+        "next",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 3,
+        "CWE-94": 1
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-4f704fc8aa2645413fbdea10",
+      "selection_group": "CWE-79",
+      "selection_rank": 21,
+      "declaration": {
+        "method_id": "entity-4f704fc8aa2645413fbdea10",
+        "entity_id": "entity-4f704fc8aa2645413fbdea10",
+        "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/cron/CronExpression.java",
+        "type": "com.xxl.job.admin.core.cron.CronExpression",
+        "name": "com.xxl.job.admin.core.cron.CronExpression.getExpressionSetSummary",
+        "signature": "getExpressionSetSummary(java.util.Set<Integer>)",
+        "start_line": 901,
+        "end_line": 925
+      }
+    },
+    {
+      "method_id": "entity-7a79e957fb0ac990f282bee0",
+      "name": "com.xxl.job.core.util.FileUtil.writeFileContent",
+      "signature": "writeFileContent(File,byte[])",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+      "start_line": 51,
+      "end_line": 76,
+      "calls": [
+        "FileOutputStream",
+        "close",
+        "error",
+        "exists",
+        "flush",
+        "getMessage",
+        "getParentFile",
+        "mkdirs",
+        "write"
+      ],
+      "scores": {
+        "CWE-22": 4,
+        "CWE-78": 0,
+        "CWE-79": 3,
+        "CWE-94": 0
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-7a79e957fb0ac990f282bee0",
+      "selection_group": "CWE-22",
+      "selection_rank": 22,
+      "declaration": {
+        "method_id": "entity-7a79e957fb0ac990f282bee0",
+        "entity_id": "entity-7a79e957fb0ac990f282bee0",
+        "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+        "type": "com.xxl.job.core.util.FileUtil",
+        "name": "com.xxl.job.core.util.FileUtil.writeFileContent",
+        "signature": "writeFileContent(File,byte[])",
+        "start_line": 51,
+        "end_line": 76
+      }
+    }
+  ],
+  "detail": null,
+  "resources_total": {
+    "physical_requests": 115,
+    "reported_tokens": 2143226,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "resources_phase": {
+    "physical_requests": 16,
+    "reported_tokens": 326293,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "tool_calls_total": 202,
+  "tools_phase": 31,
+  "elapsed_seconds": 4031.6351103650013,
+  "pending_queue": [],
+  "proposals": [
+    {
+      "phase": "batch-006",
+      "draft": {
+        "cwe": "CWE-79",
+        "title": "Unencoded job data reaches an HTML email body",
+        "input_reason": "Job log trigger text and job description are inserted into the alarm content/template without visible HTML encoding. Under caller or persistence assumptions, either value may contain HTML markup or script-bearing attributes.",
+        "effect_reason": "The resulting content is passed to `helper.setText(content, true)`, where the `true` argument selects HTML mail content. An HTML-capable mail client or downstream HTML renderer may interpret attacker-controlled markup.",
+        "guard_analysis": "The alarm path requires a non-empty alarm-email configuration. Trigger text is included only when `jobLog.getTriggerCode() != ReturnT.SUCCESS_CODE`, and handle text has a similar failure condition, but neither branch performs encoding. No visible guard restricts `info.getJobDesc()` or the log message values.",
+        "conditions": [
+          "An attacker or lower-trust workflow can influence `jobLog.getTriggerMsg()` or `info.getJobDesc()` before this method executes.",
+          "The values are not HTML-encoded by persistence, model binding, or an upstream layer.",
+          "The recipient mail client or downstream consumer renders the message as HTML and does not neutralize the supplied markup."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show callers, request binding, authorization, or provenance for the job description and log messages.",
+          "The supplied evidence does not show whether these values were encoded before reaching `doAlarm`.",
+          "Impact depends on the behavior of the mail client or other consumer of the HTML message; this is not shown as a browser HTTP response."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 44,
+            "expression": "jobLog.getTriggerMsg()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 57,
+            "expression": "info.getJobDesc(),",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 54,
+            "expression": "MessageFormat.format(loadEmailJobAlarmTemplate(),",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 71,
+            "expression": "helper.setText(content, true);",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 100,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-006",
+      "draft": {
+        "cwe": "CWE-79",
+        "title": "Job description may be interpolated into an HTML email without output encoding",
+        "input_reason": "The job description is read from job data at `info.getJobDesc()` and passed into the alarm email content construction. Other job-log fields, including `jobLog.getTriggerMsg()` and `jobLog.getHandleMsg()`, are also concatenated into the same HTML content on conditional branches.",
+        "effect_reason": "The constructed content is supplied to `helper.setText(content, true)`, where the `true` argument enables HTML email mode. No HTML encoding is visible before the content is sent, so attacker-controlled markup could be interpreted by a recipient mail client or HTML-capable mail viewer.",
+        "guard_analysis": "The outer condition only checks that an alarm email address exists and is nonblank. The trigger and handle conditions decide whether those fields are included, but do not encode or sanitize their values. No guard constraining HTML metacharacters is visible in the supplied source.",
+        "conditions": [
+          "An attacker can control or influence `info.getJobDesc()` or one of the conditionally included job-log message fields.",
+          "The supplied values are not already HTML-encoded before reaching `doAlarm`.",
+          "A recipient or mail viewer renders the sent message as HTML.",
+          "The email alarm path is reached for the affected job."
+        ],
+        "uncertainties": [
+          "The caller, request binding, authorization checks, and persistence path for job description and job-log messages are not supplied.",
+          "It is not shown whether upstream validation or encoding occurs before these getters return.",
+          "Recipient mail-client behavior and any downstream mail-safety filtering are not supplied."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 57,
+            "expression": "info.getJobDesc()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 39,
+            "expression": "info.getAlarmEmail()!=null && info.getAlarmEmail().trim().length()>0",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 54,
+            "expression": "MessageFormat.format(loadEmailJobAlarmTemplate(),",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 58,
+            "expression": "alarmContent",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 71,
+            "expression": "helper.setText(content, true)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 101,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-006",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Caller-supplied file object may reach an unconstrained file read",
+        "input_reason": "The focused method accepts a File parameter, and the supplied evidence does not establish that the referenced path is fixed, authorized, or confined to a log directory before use.",
+        "effect_reason": "The method constructs a FileInputStream from logFile and returns the complete file contents, creating a potential arbitrary-file-read effect if an upstream caller can influence the File path.",
+        "guard_analysis": "No path normalization, canonical containment check, authorization check, or log-root validation is visible in the focused method. The only visible handling is IOException logging and returning null; it does not constrain the path.",
+        "conditions": [
+          "A caller or framework binding can influence the path represented by logFile.",
+          "The File object is not already restricted to an authorized log root before this method is called.",
+          "The returned contents are exposed to the influencing caller or another unauthorized consumer."
+        ],
+        "uncertainties": [
+          "No caller or path-construction code is supplied, so control of logFile is unconfirmed.",
+          "The evidence does not show whether another layer performs canonicalization, containment, or authorization checks.",
+          "The downstream recipient of the returned text is not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+            "method_id": "entity-702e6294287956f0dc444b31",
+            "line": 199,
+            "expression": "File logFile",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+            "method_id": "entity-702e6294287956f0dc444b31",
+            "line": 202,
+            "expression": "new FileInputStream(logFile)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 103,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-006",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Caller-supplied File may reach an unconstrained file read",
+        "input_reason": "The method accepts a File parameter, and that parameter is directly used as the input to FileInputStream. If the caller can influence the File path, this creates a plausible path traversal or arbitrary-file-read flow.",
+        "effect_reason": "FileInputStream opens the supplied path and the method reads the complete file contents into a returned String. The supplied source shows no path-root, canonical containment, or authorization check before the read.",
+        "guard_analysis": "The only visible conditional checks whether the BufferedReader is non-null after construction; it does not constrain logFile. No path validation or containment guard is present in the supplied method.",
+        "conditions": [
+          "A caller or framework binding can influence logFile or the path used to construct it.",
+          "The supplied FileInputStream resolves the caller-influenced path without an upstream containment or authorization guard.",
+          "The returned contents are exposed to a caller or other security-relevant consumer."
+        ],
+        "uncertainties": [
+          "No caller or request binding for logFile is supplied, so external control of the path is unconfirmed.",
+          "No path-construction, canonicalization, symlink, authorization, or log-root enforcement code is supplied.",
+          "The downstream consumer of the returned String is not shown; arbitrary file read is therefore a source-based hypothesis rather than a confirmed externally observable vulnerability."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+            "method_id": "entity-702e6294287956f0dc444b31",
+            "line": 199,
+            "expression": "File logFile",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+            "method_id": "entity-702e6294287956f0dc444b31",
+            "line": 202,
+            "expression": "logFile",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+            "method_id": "entity-702e6294287956f0dc444b31",
+            "line": 202,
+            "expression": "new FileInputStream(logFile)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 104,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-006",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Context-derived log path reaches unconstrained file creation and append",
+        "input_reason": "The value returned by XxlJobFileAppender.contextHolder.get() is passed as logFileName to appendLog. If an attacker can influence that context value, an absolute path or traversal path can be accepted because the method only rejects null or blank strings.",
+        "effect_reason": "The supplied path is used directly to construct a File, create a missing file, and open it for append with FileOutputStream. This can create or modify files outside an intended log directory if no external confinement exists.",
+        "guard_analysis": "logDetail only checks that the context value is non-null and non-blank. appendLog repeats the blank check, but no canonicalization, root containment, allowed-directory check, or authorization guard is visible before createNewFile or FileOutputStream.",
+        "conditions": [
+          "An attacker or lower-trust caller can influence the value stored in contextHolder.",
+          "The context value is not normalized and confined by an unseen caller, setter, or deployment-specific path policy.",
+          "The process has write permission to a targeted filesystem location."
+        ],
+        "uncertainties": [
+          "The setter and all callers of contextHolder are not supplied, so attacker control of the path is unconfirmed.",
+          "No implementation or configuration for the intended log root is shown; an external confinement mechanism could reduce or eliminate the impact.",
+          "The evidence does not establish whether the context value is request-derived, job-derived, or restricted to server-generated paths."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-b75b8c14b98dc0f9f60cff1b",
+            "method_id": "entity-d3a306560bb6250a76be5520",
+            "line": 41,
+            "expression": "XxlJobFileAppender.contextHolder.get()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-b75b8c14b98dc0f9f60cff1b",
+            "method_id": "entity-d3a306560bb6250a76be5520",
+            "line": 42,
+            "expression": "logFileName!=null && logFileName.trim().length()>0",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-b75b8c14b98dc0f9f60cff1b",
+            "method_id": "entity-d3a306560bb6250a76be5520",
+            "line": 43,
+            "expression": "XxlJobFileAppender.appendLog(logFileName, formatAppendLog)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-a2012c4a73bebd681ae2dd6c",
+            "method_id": "entity-27b51a93471f2de2d06641e2",
+            "line": 100,
+            "expression": "File logFile = new File(logFileName)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-a2012c4a73bebd681ae2dd6c",
+            "method_id": "entity-27b51a93471f2de2d06641e2",
+            "line": 102,
+            "expression": "if (!logFile.exists())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-a2012c4a73bebd681ae2dd6c",
+            "method_id": "entity-27b51a93471f2de2d06641e2",
+            "line": 120,
+            "expression": "fos = new FileOutputStream(logFile, true)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 105,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-006",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Context-derived log path reaches unconstrained file creation and append",
+        "input_reason": "The log path is obtained from the shared context holder and passed through logDetail to appendLog; under the plausible caller assumption that this context value can be influenced by configuration, request-derived state, or another less-trusted component, it is a path input.",
+        "effect_reason": "appendLog constructs a File directly from the supplied path, creates it when absent, and opens it for append. No path canonicalization, root containment check, or authorization check is visible before filesystem effects.",
+        "guard_analysis": "The only visible guard checks whether logFileName is null or blank. It does not restrict absolute paths, parent traversal, symbolic links, or the resolved path. The logDetail branch only selects file logging when the value is nonblank.",
+        "conditions": [
+          "An attacker or less-trusted caller can influence the value stored in XxlJobFileAppender.contextHolder.",
+          "The process has filesystem permissions for a path selected by that value.",
+          "No omitted caller, setter, configuration binding, or filesystem policy constrains the path to the intended log directory."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show where contextHolder is set or whether its value is attacker-controlled.",
+          "The intended log-root policy and any external filesystem confinement are not shown.",
+          "The evidence does not establish whether arbitrary existing files can be overwritten or only files writable by the process."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-b75b8c14b98dc0f9f60cff1b",
+            "method_id": "entity-d3a306560bb6250a76be5520",
+            "line": 41,
+            "expression": "String logFileName = XxlJobFileAppender.contextHolder.get();",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-b75b8c14b98dc0f9f60cff1b",
+            "method_id": "entity-d3a306560bb6250a76be5520",
+            "line": 43,
+            "expression": "XxlJobFileAppender.appendLog(logFileName, formatAppendLog);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-a2012c4a73bebd681ae2dd6c",
+            "method_id": "entity-27b51a93471f2de2d06641e2",
+            "line": 97,
+            "expression": "if (logFileName==null || logFileName.trim().length()==0)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-a2012c4a73bebd681ae2dd6c",
+            "method_id": "entity-27b51a93471f2de2d06641e2",
+            "line": 100,
+            "expression": "File logFile = new File(logFileName);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-a2012c4a73bebd681ae2dd6c",
+            "method_id": "entity-27b51a93471f2de2d06641e2",
+            "line": 104,
+            "expression": "logFile.createNewFile();",
+            "role": "SINK"
+          },
+          {
+            "evidence_id": "bsrc-a2012c4a73bebd681ae2dd6c",
+            "method_id": "entity-27b51a93471f2de2d06641e2",
+            "line": 120,
+            "expression": "fos = new FileOutputStream(logFile, true);",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 106,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-006",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Callback failure filename may allow writes outside the intended log location",
+        "input_reason": "`failCallbackFileName` is interpolated into a filesystem path without visible normalization or containment validation. If its value is attacker-controlled or derived from attacker-controlled configuration, path traversal or an absolute path could select an arbitrary write target.",
+        "effect_reason": "The constructed `File` is passed to `FileUtil.writeFileContent`, which directly creates a `FileOutputStream` for the supplied path and writes serialized callback data.",
+        "guard_analysis": "The existence checks only try alternate timestamp-suffixed names when the selected file already exists. They do not canonicalize the path, reject traversal or absolute paths, or verify containment under an approved directory.",
+        "conditions": [
+          "`failCallbackFileName` must be attacker-controlled or set from an attacker-influenced configuration value.",
+          "The resulting path must resolve outside the intended callback-log directory, or otherwise target a sensitive writable file.",
+          "The callback list must reach `appendFailCallbackFile` so the write operation executes."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show the declaration, initialization, binding, or callers of `failCallbackFileName`; it may be trusted deployment configuration.",
+          "The intended base directory and any validation performed before this method are not shown.",
+          "The collision loop can alter the final filename, but does not establish whether the resolved path escapes an intended directory."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-978544a230fdf269e9d7c44e",
+            "method_id": "entity-05abb4ed0982c9e9fa14f76a",
+            "line": 210,
+            "expression": "new File(failCallbackFileName.replace(\"{x}\", String.valueOf(System.currentTimeMillis())))",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-978544a230fdf269e9d7c44e",
+            "method_id": "entity-05abb4ed0982c9e9fa14f76a",
+            "line": 213,
+            "expression": "callbackLogFile = new File(failCallbackFileName.replace(\"{x}\", String.valueOf(System.currentTimeMillis()).concat(\"-\").concat(String.valueOf(i)) ))",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-978544a230fdf269e9d7c44e",
+            "method_id": "entity-05abb4ed0982c9e9fa14f76a",
+            "line": 214,
+            "expression": "if (!callbackLogFile.exists())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-978544a230fdf269e9d7c44e",
+            "method_id": "entity-05abb4ed0982c9e9fa14f76a",
+            "line": 219,
+            "expression": "FileUtil.writeFileContent(callbackLogFile, callbackParamList_bytes)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-e1a62f2b07f6b41833a92385",
+            "method_id": "entity-7a79e957fb0ac990f282bee0",
+            "line": 61,
+            "expression": "fos = new FileOutputStream(file)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 113,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-006",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Callback log filename reaches an unconstrained file-write path",
+        "input_reason": "The callback output path is derived from the field `failCallbackFileName` in `new File(failCallbackFileName.replace(\"{x}\", String.valueOf(System.currentTimeMillis())))`; the supplied evidence does not establish that this field is fixed, validated, or confined to an intended log directory.",
+        "effect_reason": "The derived `callbackLogFile` is passed to `FileUtil.writeFileContent`, which opens `new FileOutputStream(file)` and writes attacker-influenced callback data. If the filename can escape the intended directory, this can create or overwrite an arbitrary filesystem path.",
+        "guard_analysis": "The shown guards only check whether the candidate file exists and try up to 100 timestamp suffixes. They do not resolve the path, verify containment, reject traversal or absolute paths, or otherwise constrain the target.",
+        "conditions": [
+          "An attacker or lower-trust configuration can influence `failCallbackFileName` or its underlying `failCallbackFilePath`.",
+          "The callback retry path executes and reaches `appendFailCallbackFile`.",
+          "The process has write permission on the resolved target path.",
+          "No validation or containment guard exists before or inside the shown file-write boundary."
+        ],
+        "uncertainties": [
+          "The supplied source does not show initialization of `failCallbackFileName` or `failCallbackFilePath`, so attacker control and intended root are unconfirmed.",
+          "The supplied source does not show whether callers or configuration code validate the path before this method executes.",
+          "The filesystem effects of an escaped path depend on process permissions and platform path semantics."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-978544a230fdf269e9d7c44e",
+            "method_id": "entity-05abb4ed0982c9e9fa14f76a",
+            "line": 210,
+            "expression": "new File(failCallbackFileName.replace(\"{x}\", String.valueOf(System.currentTimeMillis())))",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-978544a230fdf269e9d7c44e",
+            "method_id": "entity-05abb4ed0982c9e9fa14f76a",
+            "line": 211,
+            "expression": "if (callbackLogFile.exists())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-978544a230fdf269e9d7c44e",
+            "method_id": "entity-05abb4ed0982c9e9fa14f76a",
+            "line": 219,
+            "expression": "FileUtil.writeFileContent(callbackLogFile, callbackParamList_bytes)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-e1a62f2b07f6b41833a92385",
+            "method_id": "entity-7a79e957fb0ac990f282bee0",
+            "line": 61,
+            "expression": "fos = new FileOutputStream(file)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 114,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-006",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Callback filename reaches file creation and write without demonstrated path containment",
+        "input_reason": "The file path used by the write operation is derived from the `failCallbackFileName` field through `replace`, and the supplied evidence does not establish that this field or its base log path is confined to an intended directory. The shown code treats the resulting path as a filesystem location.",
+        "effect_reason": "The constructed `File` is passed to `FileUtil.writeFileContent`, which opens it with `new FileOutputStream(file)` and writes callback data, creating or overwriting the selected filesystem entry.",
+        "guard_analysis": "The checks only test whether the candidate path exists and try timestamp/index suffixes to avoid collisions. They do not canonicalize the path, verify containment under a trusted root, reject traversal, or otherwise constrain the resolved target. However, the supplied evidence does not establish attacker control of `failCallbackFileName` or its base path; the field may be internally initialized.",
+        "conditions": [
+          "An attacker or lower-trust configuration path can influence `failCallbackFileName`, its base log path, or an equivalent value before `appendFailCallbackFile` runs.",
+          "The resulting path can resolve outside the intended callback-log directory.",
+          "The callback failure branch is reached, causing `appendFailCallbackFile` to execute."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show initialization or binding of `failCallbackFileName` and its base path, so attacker control is unconfirmed.",
+          "No canonical-path or containment checks outside the shown methods were supplied.",
+          "The collision loop can select a different filename, but this does not demonstrate containment of the resolved target."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-978544a230fdf269e9d7c44e",
+            "method_id": "entity-05abb4ed0982c9e9fa14f76a",
+            "line": 210,
+            "expression": "new File(failCallbackFileName.replace(\"{x}\", String.valueOf(System.currentTimeMillis())))",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-978544a230fdf269e9d7c44e",
+            "method_id": "entity-05abb4ed0982c9e9fa14f76a",
+            "line": 211,
+            "expression": "if (callbackLogFile.exists())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-978544a230fdf269e9d7c44e",
+            "method_id": "entity-05abb4ed0982c9e9fa14f76a",
+            "line": 219,
+            "expression": "FileUtil.writeFileContent(callbackLogFile, callbackParamList_bytes)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-e1a62f2b07f6b41833a92385",
+            "method_id": "entity-7a79e957fb0ac990f282bee0",
+            "line": 61,
+            "expression": "fos = new FileOutputStream(file)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 115,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    }
+  ],
+  "unverified_candidates": [],
+  "retained": 12,
+  "stop": null,
+  "last_error": null
+}

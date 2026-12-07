@@ -1,0 +1,4472 @@
+[
+  {
+    "query": {
+      "method_id": "entity-13ddee99b51542700d0b0783",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-13ddee99b51542700d0b0783",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+            "line": 55,
+            "column": 9,
+            "canonical_callable_id": "entity-13ddee99b51542700d0b0783"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+            "line": 65,
+            "column": 34,
+            "canonical_callable_id": "entity-91b97084a2afefd88a1d085d"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+              "start_line": 55,
+              "end_line": 55,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.newInstance",
+              "source": "        setBranch(job, branch);",
+              "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+              "start_line": 65,
+              "end_line": 65,
+              "symbol": null,
+              "source": "    @Override public WorkflowJob setBranch(@NonNull WorkflowJob project, @NonNull Branch branch) {",
+              "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-13ddee99b51542700d0b0783",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-13ddee99b51542700d0b0783",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-13ddee99b51542700d0b0783",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 56,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "local_value_flow",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+            "line": 55,
+            "column": 19,
+            "canonical_callable_id": "entity-13ddee99b51542700d0b0783"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+            "line": 56,
+            "column": 16,
+            "canonical_callable_id": "entity-13ddee99b51542700d0b0783"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+              "start_line": 55,
+              "end_line": 55,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.newInstance",
+              "source": "        setBranch(job, branch);",
+              "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+              "start_line": 56,
+              "end_line": 56,
+              "symbol": null,
+              "source": "        return job;",
+              "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_LOCAL_FLOW",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-91b97084a2afefd88a1d085d",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-91b97084a2afefd88a1d085d",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+            "line": 70,
+            "column": 37,
+            "canonical_callable_id": "entity-91b97084a2afefd88a1d085d"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+            "line": 50,
+            "column": 5,
+            "canonical_callable_id": "entity-df58d705c41d52388d0c97d0"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+              "start_line": 70,
+              "end_line": 70,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.setBranch",
+              "source": "                project.addProperty(new BranchJobProperty(branch));",
+              "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "start_line": 50,
+              "end_line": 50,
+              "symbol": null,
+              "source": "    BranchJobProperty(@NonNull Branch branch) {",
+              "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_DIRECT_CALL",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+            "line": 66,
+            "column": 31,
+            "canonical_callable_id": "entity-91b97084a2afefd88a1d085d"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+            "line": 49,
+            "column": 39,
+            "canonical_callable_id": "entity-9737e9e338e1f9ea9f772ce1"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+              "start_line": 66,
+              "end_line": 66,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.setBranch",
+              "source": "        project.setDefinition(createDefinition());",
+              "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+              "start_line": 49,
+              "end_line": 49,
+              "symbol": null,
+              "source": "    protected abstract FlowDefinition createDefinition();",
+              "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+            "line": 72,
+            "column": 17,
+            "canonical_callable_id": "entity-91b97084a2afefd88a1d085d"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+            "line": 59,
+            "column": 23,
+            "canonical_callable_id": "entity-2d51aa3a095b36cfbb845f96"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+              "start_line": 72,
+              "end_line": 72,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.setBranch",
+              "source": "                property.setBranch(branch);",
+              "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "start_line": 59,
+              "end_line": 59,
+              "symbol": null,
+              "source": "    synchronized void setBranch(@NonNull Branch branch) {",
+              "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "possible_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+            "line": 66,
+            "column": 31,
+            "canonical_callable_id": "entity-91b97084a2afefd88a1d085d"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+            "line": 68,
+            "column": 40,
+            "canonical_callable_id": "entity-06af5964d11187017fd1ae2f"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+              "start_line": 66,
+              "end_line": 66,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.setBranch",
+              "source": "        project.setDefinition(createDefinition());",
+              "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+              "start_line": 68,
+              "end_line": 68,
+              "symbol": null,
+              "source": "    @Override protected FlowDefinition createDefinition() {",
+              "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path.",
+            "Possible runtime target only. Registration or receiver binding must be checked."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_VIRTUAL_DISPATCH",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-91b97084a2afefd88a1d085d",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-91b97084a2afefd88a1d085d",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-91b97084a2afefd88a1d085d",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 78,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-ea125fd00f4708a2bcf80203",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-ea125fd00f4708a2bcf80203",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-ea125fd00f4708a2bcf80203",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-ea125fd00f4708a2bcf80203",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-ea125fd00f4708a2bcf80203",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 56,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "field_state_association",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+            "line": 51,
+            "column": 9,
+            "canonical_callable_id": "entity-df58d705c41d52388d0c97d0"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+            "line": 56,
+            "column": 16,
+            "canonical_callable_id": "entity-ea125fd00f4708a2bcf80203"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "start_line": 51,
+              "end_line": 51,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.getBranch",
+              "source": "        this.branch = branch;",
+              "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "start_line": 56,
+              "end_line": 56,
+              "symbol": null,
+              "source": "        return branch;",
+              "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path.",
+            "The exact declaration is shared. Receiver identity and lifecycle ordering are unknown."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_FIELD_STATE",
+            "detail": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.branch"
+          }
+        },
+        {
+          "relation_type": "field_state_association",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+            "line": 61,
+            "column": 9,
+            "canonical_callable_id": "entity-2d51aa3a095b36cfbb845f96"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+            "line": 56,
+            "column": 16,
+            "canonical_callable_id": "entity-ea125fd00f4708a2bcf80203"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "start_line": 61,
+              "end_line": 61,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.getBranch",
+              "source": "        this.branch = branch;",
+              "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "start_line": 56,
+              "end_line": 56,
+              "symbol": null,
+              "source": "        return branch;",
+              "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path.",
+            "The exact declaration is shared. Receiver identity and lifecycle ordering are unknown."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_FIELD_STATE",
+            "detail": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.branch"
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-f5eab86085418c107783ca77",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-f5eab86085418c107783ca77",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-f5eab86085418c107783ca77",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-f5eab86085418c107783ca77",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-21a5ea38e3ed9532b747b698",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-21a5ea38e3ed9532b747b698",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+            "line": 207,
+            "column": 20,
+            "canonical_callable_id": "entity-21a5ea38e3ed9532b747b698"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+            "line": 77,
+            "column": 34,
+            "canonical_callable_id": "entity-f5eab86085418c107783ca77"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+              "start_line": 207,
+              "end_line": 207,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.DescriptorImpl.newInstance",
+              "source": "            return new JobPropertyStep(properties);",
+              "source_hash": "858a2d0329f852d9b9c3d7217eed426b9b55b63636b1705cc8d3c104fa0a31da",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+              "start_line": 77,
+              "end_line": 77,
+              "symbol": null,
+              "source": "    @DataBoundConstructor public JobPropertyStep(List<JobProperty> properties) {",
+              "source_hash": "858a2d0329f852d9b9c3d7217eed426b9b55b63636b1705cc8d3c104fa0a31da",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_DIRECT_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-21a5ea38e3ed9532b747b698",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-21a5ea38e3ed9532b747b698",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-21a5ea38e3ed9532b747b698",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 207,
+        "column": 20
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-7287a487f664304a9da8d397",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-7287a487f664304a9da8d397",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-7287a487f664304a9da8d397",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-7287a487f664304a9da8d397",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-3d7967ade31cabd0007fa689",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-3d7967ade31cabd0007fa689",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-3d7967ade31cabd0007fa689",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-3d7967ade31cabd0007fa689",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-3d7967ade31cabd0007fa689",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 80,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "field_state_association",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+            "line": 76,
+            "column": 9,
+            "canonical_callable_id": "entity-7287a487f664304a9da8d397"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+            "line": 80,
+            "column": 16,
+            "canonical_callable_id": "entity-3d7967ade31cabd0007fa689"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+              "start_line": 76,
+              "end_line": 76,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.getPath",
+              "source": "        this.path = path;",
+              "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+              "start_line": 80,
+              "end_line": 80,
+              "symbol": null,
+              "source": "        return path;",
+              "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path.",
+            "The exact declaration is shared. Receiver identity and lifecycle ordering are unknown."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_FIELD_STATE",
+            "detail": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.path"
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+            "line": 131,
+            "column": 23,
+            "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+            "line": 218,
+            "column": 26,
+            "canonical_callable_id": "entity-2238c731b8428484ff713e1c"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+              "start_line": 131,
+              "end_line": 131,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+              "source": "                dir = getFilePathWithSuffix(baseWorkspace);",
+              "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+              "start_line": 218,
+              "end_line": 218,
+              "symbol": null,
+              "source": "        private FilePath getFilePathWithSuffix(FilePath baseWorkspace) {",
+              "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_DIRECT_CALL",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+            "line": 155,
+            "column": 29,
+            "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+            "line": 55,
+            "column": 41,
+            "canonical_callable_id": "entity-ea125fd00f4708a2bcf80203"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+              "start_line": 155,
+              "end_line": 155,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+              "source": "            Branch branch = property.getBranch();",
+              "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "start_line": 55,
+              "end_line": 55,
+              "symbol": null,
+              "source": "    public synchronized @NonNull Branch getBranch() {",
+              "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 215,
+        "column": 20
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-c180a4808c8f555c447cc5ec",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "security_contract",
+          "source": {
+            "method_id": "entity-c180a4808c8f555c447cc5ec",
+            "entity_id": "entity-c180a4808c8f555c447cc5ec",
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "type": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep",
+            "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.ResolveScmStep",
+            "signature": "ResolveScmStep(SCMSource,List<String>)",
+            "start_line": 91,
+            "end_line": 95
+          },
+          "target": {
+            "kind": "declared_contract",
+            "method_signature": "ResolveScmStep(SCMSource,List<String>)"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 85,
+              "end_line": 95,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.ResolveScmStep",
+              "source": "    /**\n     * Constructor.\n     *\n     * @param source  The {@link SCMSource}\n     * @param targets The {@link SCMSource}\n     */\n    @DataBoundConstructor\n    public ResolveScmStep(@NonNull SCMSource source, @NonNull List<String> targets) {\n        this.source = source;\n        this.targets = new ArrayList<>(targets);\n    }",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Javadoc describes a contract. Implementation and actual usage must be checked independently."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06"
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-c180a4808c8f555c447cc5ec",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-c180a4808c8f555c447cc5ec",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-c180a4808c8f555c447cc5ec",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-8c6afaa801d6edd77813bc27",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "security_contract",
+          "source": {
+            "method_id": "entity-8c6afaa801d6edd77813bc27",
+            "entity_id": "entity-8c6afaa801d6edd77813bc27",
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "type": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep",
+            "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.setIgnoreErrors",
+            "signature": "setIgnoreErrors(boolean)",
+            "start_line": 131,
+            "end_line": 134
+          },
+          "target": {
+            "kind": "declared_contract",
+            "method_signature": "setIgnoreErrors(boolean)"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 126,
+              "end_line": 134,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.setIgnoreErrors",
+              "source": "    /**\n     * Sets the error handling behaviour.\n     *\n     * @param ignoreErrors {@code true} if and only if errors will be ignored.\n     */\n    @DataBoundSetter\n    public void setIgnoreErrors(boolean ignoreErrors) {\n        this.ignoreErrors = ignoreErrors;\n    }",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Javadoc describes a contract. Implementation and actual usage must be checked independently."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06"
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-8c6afaa801d6edd77813bc27",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-8c6afaa801d6edd77813bc27",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-8c6afaa801d6edd77813bc27",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-a76f10b290e7bdeec1098dcf",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "security_contract",
+          "source": {
+            "method_id": "entity-a76f10b290e7bdeec1098dcf",
+            "entity_id": "entity-a76f10b290e7bdeec1098dcf",
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "type": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep",
+            "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.start",
+            "signature": "start(StepContext)",
+            "start_line": 139,
+            "end_line": 142
+          },
+          "target": {
+            "kind": "declared_contract",
+            "method_signature": "start(StepContext)"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 136,
+              "end_line": 142,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.start",
+              "source": "    /**\n     * {@inheritDoc}\n     */\n    @Override\n    public StepExecution start(StepContext context) throws Exception {\n        return new Execution(context, this);\n    }",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Javadoc describes a contract. Implementation and actual usage must be checked independently."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06"
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-a76f10b290e7bdeec1098dcf",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 141,
+            "column": 16,
+            "canonical_callable_id": "entity-a76f10b290e7bdeec1098dcf"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 257,
+            "column": 9,
+            "canonical_callable_id": "entity-cc24389fc31de41b6ea7a74a"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 141,
+              "end_line": 141,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.start",
+              "source": "        return new Execution(context, this);",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 257,
+              "end_line": 257,
+              "symbol": null,
+              "source": "        Execution(StepContext context, ResolveScmStep step) {",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_DIRECT_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-a76f10b290e7bdeec1098dcf",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-a76f10b290e7bdeec1098dcf",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-a76f10b290e7bdeec1098dcf",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 141,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-5171ed68e8b72a685b631c03",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-5171ed68e8b72a685b631c03",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 208,
+            "column": 35,
+            "canonical_callable_id": "entity-5171ed68e8b72a685b631c03"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 92,
+            "column": 12,
+            "canonical_callable_id": "entity-c180a4808c8f555c447cc5ec"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 208,
+              "end_line": 208,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.DescriptorImpl.newInstance",
+              "source": "            ResolveScmStep step = new ResolveScmStep(source, targets);",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 92,
+              "end_line": 92,
+              "symbol": null,
+              "source": "    public ResolveScmStep(@NonNull SCMSource source, @NonNull List<String> targets) {",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_DIRECT_CALL",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 210,
+            "column": 17,
+            "canonical_callable_id": "entity-5171ed68e8b72a685b631c03"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 132,
+            "column": 17,
+            "canonical_callable_id": "entity-8c6afaa801d6edd77813bc27"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 210,
+              "end_line": 210,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.DescriptorImpl.newInstance",
+              "source": "                step.setIgnoreErrors(true);",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 132,
+              "end_line": 132,
+              "symbol": null,
+              "source": "    public void setIgnoreErrors(boolean ignoreErrors) {",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-5171ed68e8b72a685b631c03",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-5171ed68e8b72a685b631c03",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-5171ed68e8b72a685b631c03",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 212,
+        "column": 20
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "local_value_flow",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 210,
+            "column": 17,
+            "canonical_callable_id": "entity-5171ed68e8b72a685b631c03"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 212,
+            "column": 20,
+            "canonical_callable_id": "entity-5171ed68e8b72a685b631c03"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 210,
+              "end_line": 210,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.DescriptorImpl.newInstance",
+              "source": "                step.setIgnoreErrors(true);",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 212,
+              "end_line": 212,
+              "symbol": null,
+              "source": "            return step;",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_LOCAL_FLOW",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-cc24389fc31de41b6ea7a74a",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "security_contract",
+          "source": {
+            "method_id": "entity-cc24389fc31de41b6ea7a74a",
+            "entity_id": "entity-cc24389fc31de41b6ea7a74a",
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "type": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution",
+            "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.Execution",
+            "signature": "Execution(StepContext,ResolveScmStep)",
+            "start_line": 257,
+            "end_line": 262
+          },
+          "target": {
+            "kind": "declared_contract",
+            "method_signature": "Execution(StepContext,ResolveScmStep)"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 251,
+              "end_line": 262,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.Execution",
+              "source": "        /**\n         * Our constructor.\n         *\n         * @param context the context.\n         * @param step    the step.\n         */\n        Execution(StepContext context, ResolveScmStep step) {\n            super(context);\n            this.source = step.getSource();\n            this.targets = new ArrayList<>(step.getTargets());\n            this.ignoreErrors = step.isIgnoreErrors();\n        }",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Javadoc describes a contract. Implementation and actual usage must be checked independently."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06"
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-cc24389fc31de41b6ea7a74a",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 259,
+            "column": 27,
+            "canonical_callable_id": "entity-cc24389fc31de41b6ea7a74a"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 103,
+            "column": 22,
+            "canonical_callable_id": "entity-271cb6bcc03014eb5476c94a"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 259,
+              "end_line": 259,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.Execution",
+              "source": "            this.source = step.getSource();",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 103,
+              "end_line": 103,
+              "symbol": null,
+              "source": "    public SCMSource getSource() {",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 260,
+            "column": 44,
+            "canonical_callable_id": "entity-cc24389fc31de41b6ea7a74a"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 113,
+            "column": 25,
+            "canonical_callable_id": "entity-f630c9c80e207e16770b6439"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 260,
+              "end_line": 260,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.Execution",
+              "source": "            this.targets = new ArrayList<>(step.getTargets());",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 113,
+              "end_line": 113,
+              "symbol": null,
+              "source": "    public List<String> getTargets() {",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 261,
+            "column": 33,
+            "canonical_callable_id": "entity-cc24389fc31de41b6ea7a74a"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 122,
+            "column": 20,
+            "canonical_callable_id": "entity-8454deaace2fc1e445fe48b7"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 261,
+              "end_line": 261,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.Execution",
+              "source": "            this.ignoreErrors = step.isIgnoreErrors();",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 122,
+              "end_line": 122,
+              "symbol": null,
+              "source": "    public boolean isIgnoreErrors() {",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-cc24389fc31de41b6ea7a74a",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-cc24389fc31de41b6ea7a74a",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-82ec465f5ca960f462ca4a6b",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "security_contract",
+          "source": {
+            "method_id": "entity-82ec465f5ca960f462ca4a6b",
+            "entity_id": "entity-82ec465f5ca960f462ca4a6b",
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "type": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution",
+            "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.run",
+            "signature": "run()",
+            "start_line": 267,
+            "end_line": 284
+          },
+          "target": {
+            "kind": "declared_contract",
+            "method_signature": "run()"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 264,
+              "end_line": 273,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.run",
+              "source": "        /**\n         * {@inheritDoc}\n         */\n        @Override\n        protected SCM run() throws Exception {\n            StepContext context = getContext();\n            TaskListener listener = context.get(TaskListener.class);\n            assert listener != null;\n            PrintStream out = listener.getLogger();\n            out.printf(\"Checking for first existing branch from %s...%n\", targets);",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Javadoc describes a contract. Implementation and actual usage must be checked independently."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06"
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-82ec465f5ca960f462ca4a6b",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 274,
+            "column": 46,
+            "canonical_callable_id": "entity-82ec465f5ca960f462ca4a6b"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 303,
+            "column": 16,
+            "canonical_callable_id": "entity-9c45b83af3f19a17cae7e0c8"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 274,
+              "end_line": 274,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.run",
+              "source": "            SCMRevision fetch = source.fetch(new ObserverImpl(targets), listener).result();",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 303,
+              "end_line": 303,
+              "symbol": null,
+              "source": "        public ObserverImpl(@NonNull List<String> heads) {",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_DIRECT_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-82ec465f5ca960f462ca4a6b",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-82ec465f5ca960f462ca4a6b",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-82ec465f5ca960f462ca4a6b",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 283,
+        "column": 20
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "local_value_flow",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 274,
+            "column": 33,
+            "canonical_callable_id": "entity-82ec465f5ca960f462ca4a6b"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 283,
+            "column": 20,
+            "canonical_callable_id": "entity-82ec465f5ca960f462ca4a6b"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 274,
+              "end_line": 274,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.run",
+              "source": "            SCMRevision fetch = source.fetch(new ObserverImpl(targets), listener).result();",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 283,
+              "end_line": 283,
+              "symbol": null,
+              "source": "            return source.build(fetch.getHead(), fetch);",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_LOCAL_FLOW",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "field_state_association",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 259,
+            "column": 13,
+            "canonical_callable_id": "entity-cc24389fc31de41b6ea7a74a"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 283,
+            "column": 20,
+            "canonical_callable_id": "entity-82ec465f5ca960f462ca4a6b"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 259,
+              "end_line": 259,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.run",
+              "source": "            this.source = step.getSource();",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 283,
+              "end_line": 283,
+              "symbol": null,
+              "source": "            return source.build(fetch.getHead(), fetch);",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path.",
+            "The exact declaration is shared. Receiver identity and lifecycle ordering are unknown."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_FIELD_STATE",
+            "detail": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep$Execution.source"
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-9c45b83af3f19a17cae7e0c8",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "security_contract",
+          "source": {
+            "method_id": "entity-9c45b83af3f19a17cae7e0c8",
+            "entity_id": "entity-9c45b83af3f19a17cae7e0c8",
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "type": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.ObserverImpl",
+            "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.ObserverImpl.ObserverImpl",
+            "signature": "ObserverImpl(List<String>)",
+            "start_line": 303,
+            "end_line": 310
+          },
+          "target": {
+            "kind": "declared_contract",
+            "method_signature": "ObserverImpl(List<String>)"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 298,
+              "end_line": 309,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.ObserverImpl.ObserverImpl",
+              "source": "        /**\n         * Constructor.\n         *\n         * @param heads the {@link SCMHead#getName()} to get the {@link SCMRevision} of.\n         */\n        public ObserverImpl(@NonNull List<String> heads) {\n            heads.getClass(); // fail fast if null\n            for (String head : heads) {\n                if (StringUtils.isNotBlank(head)) {\n                    revision.put(head, null);\n                }\n            }",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Javadoc describes a contract. Implementation and actual usage must be checked independently."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06"
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-9c45b83af3f19a17cae7e0c8",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 303,
+            "column": 16,
+            "canonical_callable_id": "entity-9c45b83af3f19a17cae7e0c8"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+            "line": 292,
+            "column": 26,
+            "canonical_callable_id": null
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 303,
+              "end_line": 303,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.ObserverImpl.ObserverImpl",
+              "source": "        public ObserverImpl(@NonNull List<String> heads) {",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+              "start_line": 292,
+              "end_line": 292,
+              "symbol": null,
+              "source": "    private static class ObserverImpl extends SCMHeadObserver {",
+              "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_DIRECT_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-9c45b83af3f19a17cae7e0c8",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-9c45b83af3f19a17cae7e0c8",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-2ac9f7c7d234b608f25108b4",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-2ac9f7c7d234b608f25108b4",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-2ac9f7c7d234b608f25108b4",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-2ac9f7c7d234b608f25108b4",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-2ac9f7c7d234b608f25108b4",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 72,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "local_value_flow",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+            "line": 69,
+            "column": 13,
+            "canonical_callable_id": "entity-2ac9f7c7d234b608f25108b4"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+            "line": 72,
+            "column": 16,
+            "canonical_callable_id": "entity-2ac9f7c7d234b608f25108b4"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+              "start_line": 69,
+              "end_line": 69,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.readResolve",
+              "source": "        if (this.scriptPath == null) {",
+              "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+              "start_line": 72,
+              "end_line": 72,
+              "symbol": null,
+              "source": "        return this;",
+              "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_LOCAL_FLOW",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "local_value_flow",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+            "line": 70,
+            "column": 13,
+            "canonical_callable_id": "entity-2ac9f7c7d234b608f25108b4"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+            "line": 72,
+            "column": 16,
+            "canonical_callable_id": "entity-2ac9f7c7d234b608f25108b4"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+              "start_line": 70,
+              "end_line": 70,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.readResolve",
+              "source": "            this.scriptPath = WorkflowBranchProjectFactory.SCRIPT;",
+              "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+              "start_line": 72,
+              "end_line": 72,
+              "symbol": null,
+              "source": "        return this;",
+              "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_LOCAL_FLOW",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-33de4d4a9d41977374bf6119",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-33de4d4a9d41977374bf6119",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+            "line": 75,
+            "column": 12,
+            "canonical_callable_id": "entity-33de4d4a9d41977374bf6119"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+            "line": 62,
+            "column": 7,
+            "canonical_callable_id": null
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+              "start_line": 75,
+              "end_line": 75,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.SCMBinder",
+              "source": "    public SCMBinder(String scriptPath) {",
+              "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+              "start_line": 62,
+              "end_line": 62,
+              "symbol": null,
+              "source": "class SCMBinder extends FlowDefinition {",
+              "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_DIRECT_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-33de4d4a9d41977374bf6119",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-33de4d4a9d41977374bf6119",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+            "line": 129,
+            "column": 55,
+            "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+            "line": 172,
+            "column": 25,
+            "canonical_callable_id": null
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+              "start_line": 129,
+              "end_line": 129,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+              "source": "                                    listener.annotate(new WarningNote());",
+              "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+              "start_line": 172,
+              "end_line": 172,
+              "symbol": null,
+              "source": "    public static class WarningNote extends ConsoleNote {",
+              "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_DIRECT_CALL",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+            "line": 91,
+            "column": 25,
+            "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+            "line": 55,
+            "column": 41,
+            "canonical_callable_id": "entity-ea125fd00f4708a2bcf80203"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+              "start_line": 91,
+              "end_line": 91,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+              "source": "        Branch branch = property.getBranch();",
+              "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "start_line": 55,
+              "end_line": 55,
+              "symbol": null,
+              "source": "    public synchronized @NonNull Branch getBranch() {",
+              "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 145,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-7cc0ca1bd2a6866200be7eb7",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-7cc0ca1bd2a6866200be7eb7",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+            "line": 87,
+            "column": 25,
+            "canonical_callable_id": "entity-7cc0ca1bd2a6866200be7eb7"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+            "line": 55,
+            "column": 41,
+            "canonical_callable_id": "entity-ea125fd00f4708a2bcf80203"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+              "start_line": 87,
+              "end_line": 87,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.SCMVar.getValue",
+              "source": "        Branch branch = property.getBranch();",
+              "source_hash": "5882c097bba9249b7a4f526ae7ae6669d0d41845435cb46d6d487ec306e52e78",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "start_line": 55,
+              "end_line": 55,
+              "symbol": null,
+              "source": "    public synchronized @NonNull Branch getBranch() {",
+              "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-7cc0ca1bd2a6866200be7eb7",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-7cc0ca1bd2a6866200be7eb7",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-7cc0ca1bd2a6866200be7eb7",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 111,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "local_value_flow",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+            "line": 108,
+            "column": 52,
+            "canonical_callable_id": "entity-7cc0ca1bd2a6866200be7eb7"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+            "line": 111,
+            "column": 16,
+            "canonical_callable_id": "entity-7cc0ca1bd2a6866200be7eb7"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+              "start_line": 108,
+              "end_line": 108,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.SCMVar.getValue",
+              "source": "            revisionAction = new SCMRevisionAction(scmSource, tip);",
+              "source_hash": "5882c097bba9249b7a4f526ae7ae6669d0d41845435cb46d6d487ec306e52e78",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+              "start_line": 111,
+              "end_line": 111,
+              "symbol": null,
+              "source": "        return scmSource.build(branch.getHead(), tip);",
+              "source_hash": "5882c097bba9249b7a4f526ae7ae6669d0d41845435cb46d6d487ec306e52e78",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_LOCAL_FLOW",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-8296aff3a56a7d390755c856",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-8296aff3a56a7d390755c856",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-8296aff3a56a7d390755c856",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-8296aff3a56a7d390755c856",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-8296aff3a56a7d390755c856",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 50,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "local_value_flow",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+            "line": 47,
+            "column": 13,
+            "canonical_callable_id": "entity-8296aff3a56a7d390755c856"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+            "line": 50,
+            "column": 16,
+            "canonical_callable_id": "entity-8296aff3a56a7d390755c856"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+              "start_line": 47,
+              "end_line": 47,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.readResolve",
+              "source": "        if (this.scriptPath == null) {",
+              "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+              "start_line": 50,
+              "end_line": 50,
+              "symbol": null,
+              "source": "        return this;",
+              "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_LOCAL_FLOW",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "local_value_flow",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+            "line": 48,
+            "column": 13,
+            "canonical_callable_id": "entity-8296aff3a56a7d390755c856"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+            "line": 50,
+            "column": 16,
+            "canonical_callable_id": "entity-8296aff3a56a7d390755c856"
+          },
+          "direction": "backward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+              "start_line": 48,
+              "end_line": 48,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.readResolve",
+              "source": "            this.scriptPath = WorkflowBranchProjectFactory.SCRIPT;",
+              "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+              "start_line": 50,
+              "end_line": 50,
+              "symbol": null,
+              "source": "        return this;",
+              "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_LOCAL_FLOW",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-e3d1c05f9034e84ff27f025d",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-e3d1c05f9034e84ff27f025d",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-e3d1c05f9034e84ff27f025d",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-e3d1c05f9034e84ff27f025d",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-06af5964d11187017fd1ae2f",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-06af5964d11187017fd1ae2f",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+            "line": 69,
+            "column": 16,
+            "canonical_callable_id": "entity-06af5964d11187017fd1ae2f"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+            "line": 75,
+            "column": 12,
+            "canonical_callable_id": "entity-33de4d4a9d41977374bf6119"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+              "start_line": 69,
+              "end_line": 69,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.createDefinition",
+              "source": "        return new SCMBinder(scriptPath);",
+              "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+              "start_line": 75,
+              "end_line": 75,
+              "symbol": null,
+              "source": "    public SCMBinder(String scriptPath) {",
+              "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_DIRECT_CALL",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-06af5964d11187017fd1ae2f",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-06af5964d11187017fd1ae2f",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-06af5964d11187017fd1ae2f",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 69,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-07c567221df58427283c0aa4",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-07c567221df58427283c0aa4",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-07c567221df58427283c0aa4",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-07c567221df58427283c0aa4",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-07c567221df58427283c0aa4",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 73,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-696392e404ac5398afa95daf",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-696392e404ac5398afa95daf",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+            "line": 79,
+            "column": 16,
+            "canonical_callable_id": "entity-696392e404ac5398afa95daf"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+            "line": 51,
+            "column": 42,
+            "canonical_callable_id": "entity-101e773a398fb462be0c93ee"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+              "start_line": 79,
+              "end_line": 79,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.getSCMSourceCriteria",
+              "source": "        return ((AbstractWorkflowBranchProjectFactory) getProjectFactory()).getSCMSourceCriteria(source);",
+              "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+              "start_line": 51,
+              "end_line": 51,
+              "symbol": null,
+              "source": "    protected abstract SCMSourceCriteria getSCMSourceCriteria(SCMSource source);",
+              "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "possible_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+            "line": 79,
+            "column": 16,
+            "canonical_callable_id": "entity-696392e404ac5398afa95daf"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+            "line": 72,
+            "column": 43,
+            "canonical_callable_id": "entity-07c567221df58427283c0aa4"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+              "start_line": 79,
+              "end_line": 79,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.getSCMSourceCriteria",
+              "source": "        return ((AbstractWorkflowBranchProjectFactory) getProjectFactory()).getSCMSourceCriteria(source);",
+              "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+              "start_line": 72,
+              "end_line": 72,
+              "symbol": null,
+              "source": "    @Override protected SCMSourceCriteria getSCMSourceCriteria(SCMSource source) {",
+              "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path.",
+            "Possible runtime target only. Registration or receiver binding must be checked."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_VIRTUAL_DISPATCH",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-696392e404ac5398afa95daf",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-696392e404ac5398afa95daf",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-696392e404ac5398afa95daf",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 79,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-5dfcfd179effd9b72c853c36",
+      "query_type": "api_contract",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-5dfcfd179effd9b72c853c36",
+      "query_type": "dynamic_dispatch",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "supported",
+      "relations": [
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+            "line": 65,
+            "column": 16,
+            "canonical_callable_id": "entity-5dfcfd179effd9b72c853c36"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+            "line": 68,
+            "column": 50,
+            "canonical_callable_id": "entity-d9b25c6a5e488e0ea090dab0"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+              "start_line": 65,
+              "end_line": 65,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.getSCMSourceCriteria",
+              "source": "        return newProjectFactory().getSCMSourceCriteria(source);",
+              "source_hash": "31e8e4d1ed652b40838d7a5815c3e9a3032ee64c72f2aca6ce9bc937aa01e5c9",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+              "start_line": 68,
+              "end_line": 68,
+              "symbol": null,
+              "source": "    private AbstractWorkflowBranchProjectFactory newProjectFactory() {",
+              "source_hash": "31e8e4d1ed652b40838d7a5815c3e9a3032ee64c72f2aca6ce9bc937aa01e5c9",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_DIRECT_CALL",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "ordinary_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+            "line": 65,
+            "column": 16,
+            "canonical_callable_id": "entity-5dfcfd179effd9b72c853c36"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+            "line": 51,
+            "column": 42,
+            "canonical_callable_id": "entity-101e773a398fb462be0c93ee"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+              "start_line": 65,
+              "end_line": 65,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.getSCMSourceCriteria",
+              "source": "        return newProjectFactory().getSCMSourceCriteria(source);",
+              "source_hash": "31e8e4d1ed652b40838d7a5815c3e9a3032ee64c72f2aca6ce9bc937aa01e5c9",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+              "start_line": 51,
+              "end_line": 51,
+              "symbol": null,
+              "source": "    protected abstract SCMSourceCriteria getSCMSourceCriteria(SCMSource source);",
+              "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_CALL",
+            "detail": ""
+          }
+        },
+        {
+          "relation_type": "possible_call",
+          "source": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+            "line": 65,
+            "column": 16,
+            "canonical_callable_id": "entity-5dfcfd179effd9b72c853c36"
+          },
+          "target": {
+            "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+            "line": 72,
+            "column": 43,
+            "canonical_callable_id": "entity-07c567221df58427283c0aa4"
+          },
+          "direction": "forward",
+          "confidence": "source_anchored",
+          "evidence": [
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+              "start_line": 65,
+              "end_line": 65,
+              "symbol": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.getSCMSourceCriteria",
+              "source": "        return newProjectFactory().getSCMSourceCriteria(source);",
+              "source_hash": "31e8e4d1ed652b40838d7a5815c3e9a3032ee64c72f2aca6ce9bc937aa01e5c9",
+              "origin": "project_source"
+            },
+            {
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+              "start_line": 72,
+              "end_line": 72,
+              "symbol": null,
+              "source": "    @Override protected SCMSourceCriteria getSCMSourceCriteria(SCMSource source) {",
+              "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2",
+              "origin": "project_source"
+            }
+          ],
+          "applicable_conditions": [
+            "Static relation from the pinned CodeQL export.",
+            "This edge alone does not prove a feasible vulnerability path.",
+            "Possible runtime target only. Registration or receiver binding must be checked."
+          ],
+          "provenance": {
+            "rule_version": "e2-contract-query-01",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "codeql_kind": "CODEQL_VIRTUAL_DISPATCH",
+            "detail": ""
+          }
+        }
+      ],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-5dfcfd179effd9b72c853c36",
+      "query_type": "framework_consumer",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-5dfcfd179effd9b72c853c36",
+      "query_type": "template_binding",
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "query": {
+      "method_id": "entity-5dfcfd179effd9b72c853c36",
+      "query_type": "value_consumer",
+      "direction": "backward",
+      "slot": {
+        "kind": "return",
+        "line": 65,
+        "column": 16
+      },
+      "context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      }
+    },
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "Input control, runtime consumers and vulnerability-specific guarantees remain separate questions."
+      ],
+      "query_context": {
+        "consumer": "unspecified",
+        "runtime_binding": "unknown"
+      },
+      "rule_version": "e2-contract-query-01"
+    }
+  }
+]

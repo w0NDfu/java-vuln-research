@@ -1,0 +1,885 @@
+{
+  "facts": {
+    "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e": {
+      "type": "CODEQL_DIRECT_CALL",
+      "origin": {
+        "csv_record": 36375
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4": {
+      "type": "CODEQL_LOCAL_FLOW",
+      "origin": {
+        "csv_record": 45616
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1": {
+      "type": "CODEQL_CALL",
+      "origin": {
+        "csv_record": 37264
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7": {
+      "type": "CODEQL_DIRECT_CALL",
+      "origin": {
+        "csv_record": 36585
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940": {
+      "type": "CODEQL_LOCAL_FLOW",
+      "origin": {
+        "csv_record": 46559
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482": {
+      "type": "CODEQL_FIELD_STATE",
+      "origin": {
+        "csv_record": 49381
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6": {
+      "type": "CODEQL_DIRECT_CALL",
+      "origin": {
+        "csv_record": 35861
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461": {
+      "type": "CODEQL_LOCAL_FLOW",
+      "origin": {
+        "csv_record": 42076
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0": {
+      "type": "CODEQL_CALL",
+      "origin": {
+        "csv_record": 36748
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5": {
+      "type": "CODEQL_DIRECT_CALL",
+      "origin": {
+        "csv_record": 36312
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373": {
+      "type": "CODEQL_LOCAL_FLOW",
+      "origin": {
+        "csv_record": 45276
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85": {
+      "type": "CODEQL_FIELD_STATE",
+      "origin": {
+        "csv_record": 49350
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14": {
+      "type": "CODEQL_DIRECT_CALL",
+      "origin": {
+        "csv_record": 36446
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c": {
+      "type": "CODEQL_LOCAL_FLOW",
+      "origin": {
+        "csv_record": 46014
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc": {
+      "type": "CODEQL_DIRECT_CALL",
+      "origin": {
+        "csv_record": 35860
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e": {
+      "type": "CODEQL_LOCAL_FLOW",
+      "origin": {
+        "csv_record": 42038
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca": {
+      "type": "CODEQL_FIELD_STATE",
+      "origin": {
+        "csv_record": 48532
+      },
+      "path_points": 0,
+      "checked": true
+    }
+  },
+  "request_source_exposure": [
+    {
+      "request_num": 2,
+      "focus": "entity-c31076d6c655645ec6329cb0",
+      "source_windows": [
+        {
+          "method_id": "entity-c31076d6c655645ec6329cb0",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "start_line": 30,
+          "end_line": 106
+        },
+        {
+          "method_id": "entity-9c80aafcd8d0d49387eb3562",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+          "start_line": 65,
+          "end_line": 82
+        },
+        {
+          "method_id": "entity-feb5a6df381728428b44fb57",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "start_line": 108,
+          "end_line": 122
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-c31076d6c655645ec6329cb0",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "start_line": 30,
+          "end_line": 106,
+          "evidence_id": "bsrc-de51f45df313e59cca2a9366"
+        },
+        {
+          "method_id": "entity-9c80aafcd8d0d49387eb3562",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+          "start_line": 65,
+          "end_line": 82,
+          "evidence_id": "bsrc-df99052575c675e371a42d27"
+        },
+        {
+          "method_id": "entity-feb5a6df381728428b44fb57",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "start_line": 108,
+          "end_line": 122,
+          "evidence_id": "bsrc-1e0e4773f5fa3231630ed69a"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+        "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+        "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+      ],
+      "requested_actions": [
+        {
+          "action": "search_symbols",
+          "query": "FileUtil.deleteRecursively"
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "XxlJobFileAppender.initLogPath"
+        },
+        {
+          "action": "search_code",
+          "query": "deleteRecursively("
+        }
+      ],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 3,
+      "focus": "entity-c31076d6c655645ec6329cb0",
+      "source_windows": [
+        {
+          "method_id": "entity-c31076d6c655645ec6329cb0",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "start_line": 30,
+          "end_line": 106
+        },
+        {
+          "method_id": "entity-9c80aafcd8d0d49387eb3562",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+          "start_line": 65,
+          "end_line": 82
+        },
+        {
+          "method_id": "entity-feb5a6df381728428b44fb57",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "start_line": 108,
+          "end_line": 122
+        },
+        {
+          "method_id": "entity-75747235203faa2de746684f",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+          "start_line": 38,
+          "end_line": 56
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-75747235203faa2de746684f",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+          "start_line": 38,
+          "end_line": 56,
+          "evidence_id": "bsrc-e89a6cb8990fdd9857d1d006"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+        "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+        "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-20d7f27e0bc285f226c9c39c",
+          "start_line": 26,
+          "end_line": 39
+        }
+      ],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 4,
+      "focus": "entity-c31076d6c655645ec6329cb0",
+      "source_windows": [
+        {
+          "method_id": "entity-c31076d6c655645ec6329cb0",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "start_line": 30,
+          "end_line": 106
+        },
+        {
+          "method_id": "entity-9c80aafcd8d0d49387eb3562",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+          "start_line": 65,
+          "end_line": 82
+        },
+        {
+          "method_id": "entity-feb5a6df381728428b44fb57",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "start_line": 108,
+          "end_line": 122
+        },
+        {
+          "method_id": "entity-75747235203faa2de746684f",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+          "start_line": 38,
+          "end_line": 56
+        },
+        {
+          "method_id": "entity-20d7f27e0bc285f226c9c39c",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+          "start_line": 26,
+          "end_line": 39
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-20d7f27e0bc285f226c9c39c",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+          "start_line": 26,
+          "end_line": 39,
+          "evidence_id": "bsrc-42f7bb212afbe6ab345603c0"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+        "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+        "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+      ],
+      "requested_actions": [],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 5,
+      "focus": "entity-041d8953747c69483996dd18",
+      "source_windows": [
+        {
+          "method_id": "entity-041d8953747c69483996dd18",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "start_line": 77,
+          "end_line": 111
+        },
+        {
+          "method_id": "entity-d52734c19242f3a8769432da",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "start_line": 74,
+          "end_line": 82
+        },
+        {
+          "method_id": "entity-fb6e3e3242e886a607050a70",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "start_line": 55,
+          "end_line": 67
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-041d8953747c69483996dd18",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "start_line": 77,
+          "end_line": 111,
+          "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a"
+        },
+        {
+          "method_id": "entity-d52734c19242f3a8769432da",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "start_line": 74,
+          "end_line": 82,
+          "evidence_id": "bsrc-76ec99ec040dbe3b1d4cc381"
+        },
+        {
+          "method_id": "entity-fb6e3e3242e886a607050a70",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "start_line": 55,
+          "end_line": 67,
+          "evidence_id": "bsrc-0807b9fb79fd54f0daf66fde"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+        "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+        "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482"
+      ],
+      "requested_actions": [
+        {
+          "action": "follow_graph",
+          "entity_id": "entity-041d8953747c69483996dd18"
+        },
+        {
+          "action": "search_code",
+          "query": "getJobParam"
+        }
+      ],
+      "fact_endpoint_requests": [
+        {
+          "fact_id": "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+          "request": {
+            "action": "follow_graph",
+            "entity_id": "entity-041d8953747c69483996dd18"
+          }
+        },
+        {
+          "fact_id": "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+          "request": {
+            "action": "follow_graph",
+            "entity_id": "entity-041d8953747c69483996dd18"
+          }
+        },
+        {
+          "fact_id": "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482",
+          "request": {
+            "action": "follow_graph",
+            "entity_id": "entity-041d8953747c69483996dd18"
+          }
+        }
+      ]
+    },
+    {
+      "request_num": 6,
+      "focus": "entity-041d8953747c69483996dd18",
+      "source_windows": [
+        {
+          "method_id": "entity-041d8953747c69483996dd18",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "start_line": 77,
+          "end_line": 111
+        },
+        {
+          "method_id": "entity-d52734c19242f3a8769432da",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "start_line": 74,
+          "end_line": 82
+        },
+        {
+          "method_id": "entity-fb6e3e3242e886a607050a70",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "start_line": 55,
+          "end_line": 67
+        }
+      ],
+      "newly_seen_windows_for_focus": [],
+      "explicitly_discussed_ids": [
+        "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+        "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+        "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482"
+      ],
+      "requested_actions": [],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 7,
+      "focus": "entity-2fda58fcb7db775b7ec3242e",
+      "source_windows": [
+        {
+          "method_id": "entity-2fda58fcb7db775b7ec3242e",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "start_line": 35,
+          "end_line": 84
+        },
+        {
+          "method_id": "entity-a7b80d43ea6b057e13848bc4",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "start_line": 91,
+          "end_line": 115
+        },
+        {
+          "method_id": "entity-b3c4385a5e54879778ee47c4",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/JobAlarmer.java",
+          "start_line": 44,
+          "end_line": 63
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-2fda58fcb7db775b7ec3242e",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "start_line": 35,
+          "end_line": 84,
+          "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f"
+        },
+        {
+          "method_id": "entity-a7b80d43ea6b057e13848bc4",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "start_line": 91,
+          "end_line": 115,
+          "evidence_id": "bsrc-575877e87472fdf82acd0da8"
+        },
+        {
+          "method_id": "entity-b3c4385a5e54879778ee47c4",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/JobAlarmer.java",
+          "start_line": 44,
+          "end_line": 63,
+          "evidence_id": "bsrc-fa4ca957014d4a193dfe7870"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6",
+        "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461",
+        "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0"
+      ],
+      "requested_actions": [
+        {
+          "action": "search_code",
+          "query": "setJobDesc("
+        },
+        {
+          "action": "search_code",
+          "query": "setHandleMsg("
+        }
+      ],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 8,
+      "focus": "entity-2fda58fcb7db775b7ec3242e",
+      "source_windows": [
+        {
+          "method_id": "entity-2fda58fcb7db775b7ec3242e",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "start_line": 35,
+          "end_line": 84
+        },
+        {
+          "method_id": "entity-a7b80d43ea6b057e13848bc4",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "start_line": 91,
+          "end_line": 115
+        },
+        {
+          "method_id": "entity-b3c4385a5e54879778ee47c4",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/JobAlarmer.java",
+          "start_line": 44,
+          "end_line": 63
+        }
+      ],
+      "newly_seen_windows_for_focus": [],
+      "explicitly_discussed_ids": [
+        "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6",
+        "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461",
+        "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0"
+      ],
+      "requested_actions": [],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 9,
+      "focus": "entity-47d4e2b128ae93fb1235ea91",
+      "source_windows": [
+        {
+          "method_id": "entity-47d4e2b128ae93fb1235ea91",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "start_line": 64,
+          "end_line": 79
+        },
+        {
+          "method_id": "entity-cf3abeaaebc2b8839f96938e",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "start_line": 46,
+          "end_line": 63
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-47d4e2b128ae93fb1235ea91",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "start_line": 64,
+          "end_line": 79,
+          "evidence_id": "bsrc-55022c6de96c4313e4c83e48"
+        },
+        {
+          "method_id": "entity-cf3abeaaebc2b8839f96938e",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "start_line": 46,
+          "end_line": 63,
+          "evidence_id": "bsrc-f082575d2bd356f65d88d252"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+        "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+        "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+      ],
+      "requested_actions": [
+        {
+          "action": "search_symbols",
+          "query": "JobCodeController.save"
+        },
+        {
+          "action": "search_symbols",
+          "query": "loadNewInstance"
+        },
+        {
+          "action": "search_symbols",
+          "query": "getCodeSourceClass"
+        }
+      ],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 10,
+      "focus": "entity-47d4e2b128ae93fb1235ea91",
+      "source_windows": [
+        {
+          "method_id": "entity-47d4e2b128ae93fb1235ea91",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "start_line": 64,
+          "end_line": 79
+        },
+        {
+          "method_id": "entity-cf3abeaaebc2b8839f96938e",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "start_line": 46,
+          "end_line": 63
+        }
+      ],
+      "newly_seen_windows_for_focus": [],
+      "explicitly_discussed_ids": [
+        "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+        "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+        "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-5e172aad1b1b42bd46251e0e",
+          "start_line": 56,
+          "end_line": 94
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-5cae6f78637a7469678793a0",
+          "start_line": 82,
+          "end_line": 105
+        }
+      ],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 11,
+      "focus": "entity-47d4e2b128ae93fb1235ea91",
+      "source_windows": [
+        {
+          "method_id": "entity-47d4e2b128ae93fb1235ea91",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "start_line": 64,
+          "end_line": 79
+        },
+        {
+          "method_id": "entity-cf3abeaaebc2b8839f96938e",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "start_line": 46,
+          "end_line": 63
+        },
+        {
+          "method_id": "entity-c4fbaf77e997703bba7653bb",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+          "start_line": 82,
+          "end_line": 105
+        },
+        {
+          "method_id": "entity-5e172aad1b1b42bd46251e0e",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+          "start_line": 56,
+          "end_line": 94
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-c4fbaf77e997703bba7653bb",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+          "start_line": 82,
+          "end_line": 105,
+          "evidence_id": "bsrc-1ccaf0619963f8764fe25b3b"
+        },
+        {
+          "method_id": "entity-5e172aad1b1b42bd46251e0e",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+          "start_line": 56,
+          "end_line": 94,
+          "evidence_id": "bsrc-c03ddd4ba42f353cca1ad180"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+        "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+        "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+      ],
+      "requested_actions": [],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 12,
+      "focus": "entity-20a85a28747e178ba336bf51",
+      "source_windows": [
+        {
+          "method_id": "entity-20a85a28747e178ba336bf51",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "start_line": 55,
+          "end_line": 130
+        },
+        {
+          "method_id": "entity-d52734c19242f3a8769432da",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "start_line": 74,
+          "end_line": 82
+        },
+        {
+          "method_id": "entity-82a590c846a3c15e9586c11a",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+          "start_line": 48,
+          "end_line": 90
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-20a85a28747e178ba336bf51",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "start_line": 55,
+          "end_line": 130,
+          "evidence_id": "bsrc-da402be0e946e7fb9c474abe"
+        },
+        {
+          "method_id": "entity-d52734c19242f3a8769432da",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "start_line": 74,
+          "end_line": 82,
+          "evidence_id": "bsrc-76ec99ec040dbe3b1d4cc381"
+        },
+        {
+          "method_id": "entity-82a590c846a3c15e9586c11a",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+          "start_line": 48,
+          "end_line": 90,
+          "evidence_id": "bsrc-25b17a94074723a18fb32111"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+        "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+      ],
+      "requested_actions": [
+        {
+          "action": "search_symbols",
+          "query": "GlueType getCmd"
+        }
+      ],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 13,
+      "focus": "entity-20a85a28747e178ba336bf51",
+      "source_windows": [
+        {
+          "method_id": "entity-20a85a28747e178ba336bf51",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "start_line": 55,
+          "end_line": 130
+        },
+        {
+          "method_id": "entity-d52734c19242f3a8769432da",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "start_line": 74,
+          "end_line": 82
+        },
+        {
+          "method_id": "entity-82a590c846a3c15e9586c11a",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+          "start_line": 48,
+          "end_line": 90
+        }
+      ],
+      "newly_seen_windows_for_focus": [],
+      "explicitly_discussed_ids": [
+        "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+        "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+      ],
+      "requested_actions": [
+        {
+          "action": "search_code",
+          "query": "getCmd()"
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-82a590c846a3c15e9586c11a",
+          "start_line": 1,
+          "end_line": 47
+        }
+      ],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 14,
+      "focus": "entity-20a85a28747e178ba336bf51",
+      "source_windows": [
+        {
+          "method_id": "entity-20a85a28747e178ba336bf51",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "start_line": 55,
+          "end_line": 130
+        },
+        {
+          "method_id": "entity-d52734c19242f3a8769432da",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "start_line": 74,
+          "end_line": 82
+        },
+        {
+          "method_id": "entity-82a590c846a3c15e9586c11a",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+          "start_line": 48,
+          "end_line": 90
+        }
+      ],
+      "newly_seen_windows_for_focus": [],
+      "explicitly_discussed_ids": [
+        "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+        "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+      ],
+      "requested_actions": [
+        {
+          "action": "search_code",
+          "query": "enum GlueTypeEnum"
+        }
+      ],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 15,
+      "focus": "entity-d511994373259f9cea690036",
+      "source_windows": [
+        {
+          "method_id": "entity-d511994373259f9cea690036",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "start_line": 27,
+          "end_line": 62
+        },
+        {
+          "method_id": "entity-2e37c9deba843de3bc1bb2f6",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+          "start_line": 36,
+          "end_line": 47
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-d511994373259f9cea690036",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "start_line": 27,
+          "end_line": 62,
+          "evidence_id": "bsrc-8fab39c6e63a391cfed638c5"
+        },
+        {
+          "method_id": "entity-2e37c9deba843de3bc1bb2f6",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+          "start_line": 36,
+          "end_line": 47,
+          "evidence_id": "bsrc-2b8c172e25028ce5a081d0cb"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+        "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+        "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca"
+      ],
+      "requested_actions": [
+        {
+          "action": "search_code",
+          "query": "exceptionMsg"
+        }
+      ],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 16,
+      "focus": "entity-d511994373259f9cea690036",
+      "source_windows": [
+        {
+          "method_id": "entity-d511994373259f9cea690036",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "start_line": 27,
+          "end_line": 62
+        },
+        {
+          "method_id": "entity-2e37c9deba843de3bc1bb2f6",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+          "start_line": 36,
+          "end_line": 47
+        }
+      ],
+      "newly_seen_windows_for_focus": [],
+      "explicitly_discussed_ids": [
+        "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+        "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+        "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca"
+      ],
+      "requested_actions": [
+        {
+          "action": "search_code",
+          "query": "exceptionMsg"
+        }
+      ],
+      "fact_endpoint_requests": []
+    }
+  ]
+}

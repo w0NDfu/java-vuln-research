@@ -1,0 +1,5301 @@
+{
+  "strategy": "A1",
+  "rows": [
+    {
+      "method_id": "entity-c6073e64595b023285ec4674",
+      "name": "org.owasp.validator.html.Policy.getInstance",
+      "signature": "getInstance(String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 274,
+      "end_line": 277,
+      "calls": [
+        "File",
+        "getInstance"
+      ],
+      "scores": {
+        "CWE-22": 4,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-91e2f6b4ae3dde9154fa9256",
+      "name": "org.owasp.validator.css.CssScanner.parseImportedStylesheets",
+      "signature": "parseImportedStylesheets(LinkedList<URI>,List<String>,int)",
+      "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+      "start_line": 256,
+      "end_line": 345,
+      "calls": [
+        "ByteArrayInputStream",
+        "HttpGet",
+        "InputSource",
+        "InputStreamReader",
+        "ScanException",
+        "add",
+        "build",
+        "create",
+        "custom",
+        "disableAutomaticRetries",
+        "disableConnectionState",
+        "disableCookieManagement",
+        "execute",
+        "forName",
+        "getDirective",
+        "getEntity",
+        "getMaxInputSize",
+        "getMessage",
+        "htmlEntityEncode",
+        "isEmpty",
+        "parseInt",
+        "parseStyleSheet",
+        "releaseConnection",
+        "removeFirst"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 4,
+        "CWE-79": 3,
+        "CWE-94": 6
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e564cca1c96b319a5dc49516",
+      "name": "org.owasp.validator.css.CssValidator.lexicalValueToString",
+      "signature": "lexicalValueToString(LexicalUnit)",
+      "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+      "start_line": 329,
+      "end_line": 399,
+      "calls": [
+        "StringBuffer",
+        "append",
+        "getDimensionUnitText",
+        "getFloatValue",
+        "getIntegerValue",
+        "getLexicalUnitType",
+        "getNextLexicalUnit",
+        "getParameters",
+        "getStringValue",
+        "indexOf",
+        "toString",
+        "valueOf"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 6,
+        "CWE-94": 2
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6f9156c032f065b29658f8ce",
+      "name": "org.owasp.validator.css.CssHandler.emptyStyleSheet",
+      "signature": "emptyStyleSheet()",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 229,
+      "end_line": 231,
+      "calls": [
+        "delete",
+        "length"
+      ],
+      "scores": {
+        "CWE-22": 3,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-583f7a0e9db2f51f4986f282",
+      "name": "org.owasp.validator.html.Policy.getDynamicAttributeByName",
+      "signature": "getDynamicAttributeByName(String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 955,
+      "end_line": 965,
+      "calls": [
+        "entrySet",
+        "getKey",
+        "getValue",
+        "startsWith"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 3,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0e9a09634d369384b43d3ee0",
+      "name": "org.owasp.validator.css.CssHandler.startSelector",
+      "signature": "startSelector(SelectorList)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 442,
+      "end_line": 516,
+      "calls": [
+        "add",
+        "append",
+        "getLength",
+        "getMessage",
+        "htmlEntityEncode",
+        "isValidSelector",
+        "item",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 5,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e1981df0bf3808e45e68c7dc",
+      "name": "org.owasp.validator.html.Policy.parseCommonRegExps",
+      "signature": "parseCommonRegExps(Element,Map<String,AntiSamyPattern>)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 742,
+      "end_line": 749,
+      "calls": [
+        "AntiSamyPattern",
+        "compile",
+        "getAttributeValue",
+        "getByTagName",
+        "put"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 6
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d2e6afc712dc766e468c108c",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.processAttributes",
+      "signature": "processAttributes(Element,String,Tag,int)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 478,
+      "end_line": 610,
+      "calls": [
+        "CssScanner",
+        "addAll",
+        "addError",
+        "containsAllowedValue",
+        "encodeAndPromoteChildren",
+        "equals",
+        "getAttributeByName",
+        "getAttributes",
+        "getCleanHTML",
+        "getDynamicAttributeByName",
+        "getErrorMessages",
+        "getGlobalAttributeByName",
+        "getLength",
+        "getMaxInputSize",
+        "getNodeName",
+        "getNodeValue",
+        "getOnInvalid",
+        "htmlEntityEncode",
+        "isAllowDynamicAttributes",
+        "item",
+        "matchesAllowedExpression",
+        "processChildren",
+        "promoteChildren",
+        "removeAttribute"
+      ],
+      "scores": {
+        "CWE-22": 3,
+        "CWE-78": 1,
+        "CWE-79": 2,
+        "CWE-94": 2
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8c9c27d68fc342a91cb3f926",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.emptyElement",
+      "signature": "emptyElement(QName,XMLAttributes,Augmentations)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 137,
+      "end_line": 140,
+      "calls": [
+        "endElement",
+        "startElement"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 3,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5fd718d702a1a40a78fe1732",
+      "name": "org.owasp.validator.css.CssHandler.property",
+      "signature": "property(String,LexicalUnit,boolean)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 540,
+      "end_line": 584,
+      "calls": [
+        "add",
+        "append",
+        "getMessage",
+        "getNextLexicalUnit",
+        "htmlEntityEncode",
+        "isValidProperty",
+        "lexicalValueToString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 5,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-9022a8721db9ace98df4a476",
+      "name": "org.owasp.validator.html.Policy.getAllowedRegexps",
+      "signature": "getAllowedRegexps(Map<String,AntiSamyPattern>,Element)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 787,
+      "end_line": 798,
+      "calls": [
+        "add",
+        "compile",
+        "get",
+        "getAttributeValue",
+        "getGrandChildrenByTagName",
+        "getPattern",
+        "length"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 6
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2252ddf70995674bbcc00054",
+      "name": "org.owasp.validator.css.CssHandler.importStyle",
+      "signature": "importStyle(String,SACMediaList,String)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 286,
+      "end_line": 350,
+      "calls": [
+        "URI",
+        "add",
+        "getCommonRegularExpressions",
+        "getMessage",
+        "htmlEntityEncode",
+        "isAbsolute",
+        "isEmbedStyleSheets",
+        "matches",
+        "normalize",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d6cbe513bcafbb52248a3da8",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.endElement",
+      "signature": "endElement(QName,Augmentations)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 150,
+      "end_line": 209,
+      "calls": [
+        "AugmentationsImpl",
+        "XMLStringBuffer",
+        "addAll",
+        "addError",
+        "characters",
+        "endElement",
+        "equals",
+        "getCleanHTML",
+        "getErrorMessages",
+        "htmlEntityEncode",
+        "makeCssScanner",
+        "makeEndTag",
+        "peekTop",
+        "pop",
+        "scanStyleSheet",
+        "startElement",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 3,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d0197d8da85eb2312ff13e95",
+      "name": "org.owasp.validator.html.scan.ASHTMLSerializer.endElementIO",
+      "signature": "endElementIO(String,String,String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+      "start_line": 30,
+      "end_line": 71,
+      "calls": [
+        "breakLine",
+        "equalsIgnoreCase",
+        "flush",
+        "getElementState",
+        "isDocumentState",
+        "isOnlyOpening",
+        "leaveElementState",
+        "printText",
+        "unindent"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 5,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-db53b5fabb108d9075661b4d",
+      "name": "org.owasp.validator.html.Policy.getAllowedRegexps2",
+      "signature": "getAllowedRegexps2(Map<String,AntiSamyPattern>,Element,String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 800,
+      "end_line": 826,
+      "calls": [
+        "PolicyException",
+        "add",
+        "compile",
+        "get",
+        "getAttributeValue",
+        "getGrandChildrenByTagName",
+        "getPattern",
+        "length"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 6
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-13fb414091e8df6dea84be5c",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.startCDATA",
+      "signature": "startCDATA(Augmentations)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 222,
+      "end_line": 225,
+      "calls": [
+        "startCDATA"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 3,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-72a679afdb59199472c9a001",
+      "name": "org.owasp.validator.html.scan.ASHTMLSerializer.escapeURI",
+      "signature": "escapeURI(String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+      "start_line": 79,
+      "end_line": 87,
+      "calls": [
+        "error",
+        "printEscaped"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 5,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f31a693935b20c5838e75003",
+      "name": "org.owasp.validator.html.Policy.getAllowedRegexp3",
+      "signature": "getAllowedRegexp3(Map<String,AntiSamyPattern>,Element,String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 828,
+      "end_line": 847,
+      "calls": [
+        "PolicyException",
+        "add",
+        "compile",
+        "get",
+        "getAttributeValue",
+        "getGrandChildrenByTagName",
+        "getPattern"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 6
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e5ad1e9300257e800141bb3b",
+      "name": "org.owasp.validator.css.CssValidator.validateValue",
+      "signature": "validateValue(Property,String)",
+      "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+      "start_line": 280,
+      "end_line": 318,
+      "calls": [
+        "equals",
+        "getAllowedRegExp",
+        "getAllowedValues",
+        "getPropertyByName",
+        "getShorthandRefs",
+        "hasNext",
+        "iterator",
+        "matcher",
+        "matches",
+        "next",
+        "toLowerCase",
+        "validateValue"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 2
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c30dfc93e91711d1a7c67d8b",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.startElement",
+      "signature": "startElement(QName,XMLAttributes,Augmentations)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 232,
+      "end_line": 419,
+      "calls": [
+        "StringBuffer",
+        "XMLAttributesImpl",
+        "XMLString",
+        "addAll",
+        "addAttribute",
+        "addError",
+        "characters",
+        "containsAllowedValue",
+        "endsWith",
+        "equals",
+        "equalsIgnoreCase",
+        "getAttributeByName",
+        "getCleanHTML",
+        "getDynamicAttributeByName",
+        "getEmbedTag",
+        "getErrorMessages",
+        "getGlobalAttributeByName",
+        "getLength",
+        "getName",
+        "getOnInvalid",
+        "getQName",
+        "getTagByLowercaseName",
+        "getValue",
+        "htmlEntityEncode"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 3,
+        "CWE-79": 2,
+        "CWE-94": 2
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7225e3b908256461169883d9",
+      "name": "org.owasp.validator.html.scan.ASXHTMLSerializer.endElementIO",
+      "signature": "endElementIO(String,String,String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/ASXHTMLSerializer.java",
+      "start_line": 36,
+      "end_line": 73,
+      "calls": [
+        "equalsIgnoreCase",
+        "flush",
+        "getElementState",
+        "isAllowedEmptyTag",
+        "isDocumentState",
+        "leaveElementState",
+        "printText",
+        "requiresClosingTag",
+        "toLowerCase",
+        "unindent"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 5,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0f620dd909b4f35e3d50a4c0",
+      "name": "org.owasp.validator.css.CssParser.parseStyleDeclaration",
+      "signature": "parseStyleDeclaration(boolean)",
+      "file": "src/main/java/org/owasp/validator/css/CssParser.java",
+      "start_line": 44,
+      "end_line": 96,
+      "calls": [
+        "createCSSParseException",
+        "getStringValue",
+        "next",
+        "nextIgnoreSpaces",
+        "parseExpression",
+        "property",
+        "reportError"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 4
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-a9f64f88044abdf54edf2217",
+      "name": "org.owasp.validator.html.Policy.getSimpleParseContext",
+      "signature": "getSimpleParseContext(Element)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 355,
+      "end_line": 363,
+      "calls": [
+        "IllegalArgumentException",
+        "ParseContext",
+        "getByTagName",
+        "hasNext",
+        "iterator",
+        "parsePolicy"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ff258a962c24d0c3603fbe20",
+      "name": "org.owasp.validator.css.CssValidator.isValidSelector",
+      "signature": "isValidSelector(String,Selector)",
+      "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+      "start_line": 123,
+      "end_line": 166,
+      "calls": [
+        "UnknownSelectorException",
+        "getAncestorSelector",
+        "getCondition",
+        "getSelector",
+        "getSelectorType",
+        "getSiblingSelector",
+        "getSimpleSelector",
+        "htmlEntityEncode",
+        "isValidCondition",
+        "isValidSelector",
+        "toString",
+        "validateSimpleSelector"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2b5cababd290249c19aa67d6",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.toString",
+      "signature": "toString(Element)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 758,
+      "end_line": 780,
+      "calls": [
+        "StringBuilder",
+        "append",
+        "getAttributes",
+        "getLength",
+        "getNodeName",
+        "getNodeValue",
+        "hasChildNodes",
+        "htmlEntityEncode",
+        "item",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 5,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-55b5593bcffe8cd1fa9289ff",
+      "name": "org.owasp.validator.html.Policy.toByteArrayStream",
+      "signature": "toByteArrayStream(InputStream)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 463,
+      "end_line": 478,
+      "calls": [
+        "ByteArrayInputStream",
+        "InputStreamReader",
+        "PolicyException",
+        "StringBuilder",
+        "append",
+        "forName",
+        "getBytes",
+        "read",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 3,
+        "CWE-94": 3
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d58a04a8e3a907745fa90298",
+      "name": "org.owasp.validator.html.TagMatcher.matches",
+      "signature": "matches(String)",
+      "file": "src/main/java/org/owasp/validator/html/TagMatcher.java",
+      "start_line": 50,
+      "end_line": 52,
+      "calls": [
+        "contains",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d962e4b4c5bd431dfb275ab1",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.characters",
+      "signature": "characters(XMLString,Augmentations)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 97,
+      "end_line": 115,
+      "calls": [
+        "addError",
+        "append",
+        "characters",
+        "htmlEntityEncode",
+        "peekTop",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 5,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4061964ec1b1b32ef5a1745d",
+      "name": "org.owasp.validator.html.Policy.parseCommonAttributes",
+      "signature": "parseCommonAttributes(Element,Map<String,Attribute>,Map<String,AntiSamyPattern>)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 751,
+      "end_line": 771,
+      "calls": [
+        "Attribute",
+        "getAllowedLiterals",
+        "getAllowedRegexps",
+        "getAttributeValue",
+        "getByTagName",
+        "length",
+        "put",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 3
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5882fd9a223eda27d01e32b2",
+      "name": "org.owasp.validator.html.model.Attribute.containsAllowedValue",
+      "signature": "containsAllowedValue(String)",
+      "file": "src/main/java/org/owasp/validator/html/model/Attribute.java",
+      "start_line": 76,
+      "end_line": 78,
+      "calls": [
+        "contains"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5346f0c901a1701429f57e58",
+      "name": "org.owasp.validator.html.Policy.getTopLevelElement",
+      "signature": "getTopLevelElement(InputSource,Callable<InputSource>)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 427,
+      "end_line": 454,
+      "calls": [
+        "PolicyException",
+        "call",
+        "getDocumentElementFromSource",
+        "getMessage",
+        "warn"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d6ae14cf552fd72a74f17924",
+      "name": "org.owasp.validator.html.util.HTMLEntityEncoder.htmlEntityEncode",
+      "signature": "htmlEntityEncode(String)",
+      "file": "src/main/java/org/owasp/validator/html/util/HTMLEntityEncoder.java",
+      "start_line": 34,
+      "end_line": 64,
+      "calls": [
+        "StringBuffer",
+        "append",
+        "charAt",
+        "isLetterOrDigit",
+        "isWhitespace",
+        "length",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 5,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f9f762ba05a9c1997e0cfea7",
+      "name": "org.owasp.validator.html.Policy.getTagAttributes",
+      "signature": "getTagAttributes(Map<String,Attribute>,Map<String,AntiSamyPattern>,NodeList,String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 866,
+      "end_line": 906,
+      "calls": [
+        "Attribute",
+        "PolicyException",
+        "get",
+        "getAllowedLiterals",
+        "getAllowedRegexps2",
+        "getAttributeValue",
+        "getLength",
+        "hasChildNodes",
+        "item",
+        "mutate",
+        "put",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 3
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8f32f9bebc4e6f5a07ce1bc8",
+      "name": "org.owasp.validator.html.model.Attribute.matcherRegEx",
+      "signature": "matcherRegEx(boolean)",
+      "file": "src/main/java/org/owasp/validator/html/model/Attribute.java",
+      "start_line": 98,
+      "end_line": 146,
+      "calls": [
+        "StringBuilder",
+        "append",
+        "asList",
+        "escapeRegularExpressionCharacters",
+        "getName",
+        "hasNext",
+        "iterator",
+        "next",
+        "pattern",
+        "size",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 4,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-72afecb3755fb6b4320c9913",
+      "name": "org.owasp.validator.html.Policy.parseCSSRules",
+      "signature": "parseCSSRules(Element,Map<String,Property>,Map<String,AntiSamyPattern>)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 908,
+      "end_line": 935,
+      "calls": [
+        "Property",
+        "add",
+        "getAllowedRegexp3",
+        "getAttributeValue",
+        "getByTagName",
+        "getGrandChildrenByTagName",
+        "length",
+        "put",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 3
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-625fdc7fbf7ab85f300107e5",
+      "name": "org.owasp.validator.html.util.URIUtils.normalize",
+      "signature": "normalize(String)",
+      "file": "src/main/java/org/owasp/validator/html/util/URIUtils.java",
+      "start_line": 149,
+      "end_line": 191,
+      "calls": [
+        "MalformedURLException",
+        "StringBuffer",
+        "StringTokenizer",
+        "append",
+        "elementAt",
+        "empty",
+        "equals",
+        "hasMoreTokens",
+        "indexOf",
+        "length",
+        "nextToken",
+        "pop",
+        "push",
+        "size",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 3,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-226fde95f0e4c3028a40e44c",
+      "name": "org.owasp.validator.css.CssHandler.endSelector",
+      "signature": "endSelector(SelectorList)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 523,
+      "end_line": 532,
+      "calls": [
+        "append"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 3,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1dda524904fcc33b1a104fda",
+      "name": "org.owasp.validator.html.util.URIUtils.createFileURL",
+      "signature": "createFileURL(String)",
+      "file": "src/main/java/org/owasp/validator/html/util/URIUtils.java",
+      "start_line": 199,
+      "end_line": 214,
+      "calls": [
+        "StringBuffer",
+        "append",
+        "length",
+        "toCharArray",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 3,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-80356c8ea95147aabc7fa5bc",
+      "name": "org.owasp.validator.css.CssHandler.CssHandler",
+      "signature": "CssHandler(Policy,LinkedList<URI>,List<String>,ResourceBundle)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 134,
+      "end_line": 138,
+      "calls": [
+        "this"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1637bb058127331f179a3985",
+      "name": "org.owasp.validator.html.model.Attribute.Attribute",
+      "signature": "Attribute(String,List<Pattern>,List<String>,String,String)",
+      "file": "src/main/java/org/owasp/validator/html/model/Attribute.java",
+      "start_line": 52,
+      "end_line": 64,
+      "calls": [
+        "add",
+        "size",
+        "toArray",
+        "toLowerCase",
+        "unmodifiableList"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-da6c14b8a94f9e58fa704b00",
+      "name": "org.owasp.validator.html.Policy.parseTagRules",
+      "signature": "parseTagRules(Element,Map<String,Attribute>,Map<String,AntiSamyPattern>,Map<String,Tag>)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 849,
+      "end_line": 864,
+      "calls": [
+        "Tag",
+        "getAttributeValue",
+        "getByTagName",
+        "getElementsByTagName",
+        "getTagAttributes",
+        "put",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 2
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-97f91648b135c73253ad8d3d",
+      "name": "org.owasp.validator.css.CssHandler.CssHandler",
+      "signature": "CssHandler(Policy,List<String>,ResourceBundle)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 152,
+      "end_line": 154,
+      "calls": [
+        "this"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6840ec5ef8093f93fee8055a",
+      "name": "org.owasp.validator.html.model.Attribute.mutate",
+      "signature": "mutate(String,String)",
+      "file": "src/main/java/org/owasp/validator/html/model/Attribute.java",
+      "start_line": 93,
+      "end_line": 96,
+      "calls": [
+        "Attribute",
+        "asList",
+        "length"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4c156c8b7c3b558d0dcf9da0",
+      "name": "org.owasp.validator.html.model.Tag.getRegularExpression",
+      "signature": "getRegularExpression()",
+      "file": "src/main/java/org/owasp/validator/html/model/Tag.java",
+      "start_line": 84,
+      "end_line": 110,
+      "calls": [
+        "StringBuilder",
+        "append",
+        "compare",
+        "compareTo",
+        "getName",
+        "hasNext",
+        "iterator",
+        "matcherRegEx",
+        "next",
+        "size",
+        "sort",
+        "toString",
+        "values"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 3,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2259d4e2ecd99a9e134230ee",
+      "name": "org.owasp.validator.css.CssHandler.CssHandler",
+      "signature": "CssHandler(Policy,List<String>,ResourceBundle,String)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 169,
+      "end_line": 171,
+      "calls": [
+        "this"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-95f818b0f90151dfc572cfb5",
+      "name": "org.owasp.validator.html.model.Property.Property",
+      "signature": "Property(String,List<Pattern>,List<String>,List<String>,String,String)",
+      "file": "src/main/java/org/owasp/validator/html/model/Property.java",
+      "start_line": 50,
+      "end_line": 55,
+      "calls": [
+        "unmodifiableList"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c7023d7a6217518936c67ed0",
+      "name": "org.owasp.validator.html.scan.ASHTMLSerializer.ASHTMLSerializer",
+      "signature": "ASHTMLSerializer(Writer,OutputFormat,InternalPolicy)",
+      "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+      "start_line": 19,
+      "end_line": 22,
+      "calls": [
+        "isEntityEncodeIntlCharacters",
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 3,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e4170e02e61321ccc981c52d",
+      "name": "org.owasp.validator.css.CssHandler.CssHandler",
+      "signature": "CssHandler(Policy,LinkedList<URI>,List<String>,String,ResourceBundle)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 192,
+      "end_line": 205,
+      "calls": [
+        "CssValidator",
+        "getClass"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-efa6aceb87da10f2579d8494",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.scan",
+      "signature": "scan(String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 114,
+      "end_line": 207,
+      "calls": [
+        "CachedItem",
+        "CleanResults",
+        "InputSource",
+        "NullPointerException",
+        "ScanException",
+        "StringReader",
+        "StringWriter",
+        "add",
+        "addError",
+        "call",
+        "clear",
+        "currentTimeMillis",
+        "get",
+        "getBuffer",
+        "getDomFragmentParser",
+        "getHTMLSerializer",
+        "getMaxInputSize",
+        "getOutputFormat",
+        "isNofollowAnchors",
+        "isNoopenerAndNoreferrerAnchors",
+        "isValidateParamAsEmbed",
+        "length",
+        "parse",
+        "poll"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 3,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ebf3ecbc7f38136be3488f6c",
+      "name": "org.owasp.validator.html.scan.ASXHTMLSerializer.ASXHTMLSerializer",
+      "signature": "ASXHTMLSerializer(Writer,OutputFormat,InternalPolicy)",
+      "file": "src/main/java/org/owasp/validator/html/scan/ASXHTMLSerializer.java",
+      "start_line": 23,
+      "end_line": 28,
+      "calls": [
+        "getAllowedEmptyTags",
+        "getRequiresClosingTags",
+        "isEntityEncodeIntlCharacters",
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 3,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0dffa4d07bcb51bcb1a68601",
+      "name": "org.owasp.validator.css.CssHandler.getCleanStylesheet",
+      "signature": "getCleanStylesheet()",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 212,
+      "end_line": 215,
+      "calls": [
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c6fbff11531e40381c6a8dfe",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.recursiveValidateTag",
+      "signature": "recursiveValidateTag(Node,int)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 233,
+      "end_line": 301,
+      "calls": [
+        "ScanException",
+        "actionFilter",
+        "actionTruncate",
+        "actionValidate",
+        "addError",
+        "encodeTag",
+        "getChildNodes",
+        "getEmbedTag",
+        "getLength",
+        "getNodeName",
+        "getNodeType",
+        "getParentNode",
+        "getTagByLowercaseName",
+        "htmlEntityEncode",
+        "isAction",
+        "isEncodeUnknownTag",
+        "isMasqueradingParam",
+        "processCommentNode",
+        "removeDisallowedEmpty",
+        "removeNode",
+        "removePI",
+        "stripCData",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 2,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4de5528023d5c4e4f303dd9f",
+      "name": "org.owasp.validator.html.scan.AbstractAntiSamyScanner.getOutputFormat",
+      "signature": "getOutputFormat()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AbstractAntiSamyScanner.java",
+      "start_line": 81,
+      "end_line": 96,
+      "calls": [
+        "OutputFormat",
+        "isFormatOutput",
+        "isOmitDoctypeDeclaration",
+        "isOmitXmlDeclaration",
+        "isPreserveSpace",
+        "setIndent",
+        "setIndenting",
+        "setLineWidth",
+        "setOmitDocumentType",
+        "setOmitXMLDeclaration",
+        "setPreserveEmptyAttributes",
+        "setPreserveSpace"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 3,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-cab10dbe51d40d0ab2daf31e",
+      "name": "org.owasp.validator.css.CssValidator.isValidProperty",
+      "signature": "isValidProperty(String,LexicalUnit)",
+      "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+      "start_line": 83,
+      "end_line": 109,
+      "calls": [
+        "getNextLexicalUnit",
+        "getPropertyByName",
+        "lexicalValueToString",
+        "toLowerCase",
+        "validateValue"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2c85f3f6976c63d66c36dd53",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.encodeTag",
+      "signature": "encodeTag(int,Element,String,NodeList)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 310,
+      "end_line": 322,
+      "calls": [
+        "addError",
+        "encodeAndPromoteChildren",
+        "htmlEntityEncode",
+        "processChildren"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c77691c733de21841287e053",
+      "name": "org.owasp.validator.css.CssValidator.validateSimpleSelector",
+      "signature": "validateSimpleSelector(SimpleSelector)",
+      "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+      "start_line": 175,
+      "end_line": 184,
+      "calls": [
+        "getCommonRegularExpressions",
+        "matches",
+        "toLowerCase",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-377b0fa9cd25b50cfa60076f",
+      "name": "org.owasp.validator.css.CssScanner.CssScanner",
+      "signature": "CssScanner(InternalPolicy,ResourceBundle)",
+      "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+      "start_line": 108,
+      "end_line": 110,
+      "calls": [
+        "this"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5f0ea470a88403277d720843",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.actionFilter",
+      "signature": "actionFilter(int,Element,String,Tag,NodeList)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 324,
+      "end_line": 333,
+      "calls": [
+        "addError",
+        "htmlEntityEncode",
+        "processChildren",
+        "promoteChildren"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4baf64d1d80eb07ed9f19b87",
+      "name": "org.owasp.validator.css.CssValidator.isValidCondition",
+      "signature": "isValidCondition(String,Condition)",
+      "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+      "start_line": 198,
+      "end_line": 245,
+      "calls": [
+        "UnknownSelectorException",
+        "getCommonRegularExpressions",
+        "getCondition",
+        "getConditionType",
+        "getFirstCondition",
+        "getSecondCondition",
+        "htmlEntityEncode",
+        "isValidCondition",
+        "validateCondition"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4e671b563e44f5290bfa4ab4",
+      "name": "org.owasp.validator.css.CssScanner.CssScanner",
+      "signature": "CssScanner(InternalPolicy,ResourceBundle,boolean)",
+      "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+      "start_line": 124,
+      "end_line": 128,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-424e8f31f9f16d4dfda00c47",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.actionValidate",
+      "signature": "actionValidate(int,Element,Node,String,String,Tag,boolean,Tag,NodeList)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 335,
+      "end_line": 401,
+      "calls": [
+        "equals",
+        "equalsIgnoreCase",
+        "getAttribute",
+        "getAttributes",
+        "getNamedItem",
+        "getNodeValue",
+        "getStyleTag",
+        "isEmpty",
+        "mergeRelValuesInAnchor",
+        "processAttributes",
+        "processChildren",
+        "processStyleTag",
+        "removeAttribute",
+        "setAttribute",
+        "trim"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6e06c48328ae659f599b4c34",
+      "name": "org.owasp.validator.html.Policy.getInstance",
+      "signature": "getInstance()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 263,
+      "end_line": 265,
+      "calls": [
+        "getClassLoader",
+        "getInstance",
+        "getResource"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ab0a3cdbad454f21a5c16273",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.processStyleTag",
+      "signature": "processStyleTag(Element,Node)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 403,
+      "end_line": 447,
+      "calls": [
+        "CssScanner",
+        "addAll",
+        "addError",
+        "equals",
+        "getCleanHTML",
+        "getErrorMessages",
+        "getFirstChild",
+        "getMaxInputSize",
+        "getNodeValue",
+        "htmlEntityEncode",
+        "isEmbedStyleSheets",
+        "removeChild",
+        "scanStyleSheet",
+        "setNodeValue"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 2,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0942cbf87c85e9ea909e8160",
+      "name": "org.owasp.validator.css.CssHandler.comment",
+      "signature": "comment(String)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 246,
+      "end_line": 251,
+      "calls": [
+        "add",
+        "getMessage",
+        "htmlEntityEncode"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-197a0e0d30c04cfc2928d9e1",
+      "name": "org.owasp.validator.html.Policy.Policy",
+      "signature": "Policy(ParseContext)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 333,
+      "end_line": 342,
+      "calls": [
+        "TagMatcher",
+        "unmodifiableMap"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-510539b9b3c77bc6debc0fb0",
+      "name": "org.owasp.validator.html.AntiSamy.scan",
+      "signature": "scan(String,String)",
+      "file": "src/main/java/org/owasp/validator/html/AntiSamy.java",
+      "start_line": 156,
+      "end_line": 161,
+      "calls": [
+        "getInstance",
+        "scan"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-abea49825a26023104884ce0",
+      "name": "org.owasp.validator.css.CssHandler.ignorableAtRule",
+      "signature": "ignorableAtRule(String)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 258,
+      "end_line": 278,
+      "calls": [
+        "add",
+        "getMessage",
+        "htmlEntityEncode"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-80ef4b72c2e0d464c9313a4b",
+      "name": "org.owasp.validator.html.Policy.Policy",
+      "signature": "Policy(Policy,Map<String,String>,Map<String,Tag>,Map<String,Property>)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 344,
+      "end_line": 353,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5a1d913ac8d874084467e28b",
+      "name": "org.owasp.validator.html.AntiSamy.scan",
+      "signature": "scan(String,File)",
+      "file": "src/main/java/org/owasp/validator/html/AntiSamy.java",
+      "start_line": 174,
+      "end_line": 179,
+      "calls": [
+        "getInstance",
+        "scan"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-eb8eb571e48be27d8ffba3d1",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.processChildren",
+      "signature": "processChildren(Node,int)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 612,
+      "end_line": 614,
+      "calls": [
+        "getChildNodes",
+        "processChildren"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-00c40965a295bf954ba39892",
+      "name": "org.owasp.validator.html.Policy.getParseContext",
+      "signature": "getParseContext(Element,URL)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 365,
+      "end_line": 384,
+      "calls": [
+        "ParseContext",
+        "getAttributeValue",
+        "getByTagName",
+        "getPolicy",
+        "parsePolicy"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e6b23a039ea444d3a5e1fb5c",
+      "name": "org.owasp.validator.html.InternalPolicy.InternalPolicy",
+      "signature": "InternalPolicy(ParseContext)",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 35,
+      "end_line": 59,
+      "calls": [
+        "determineMaxInputSize",
+        "equals",
+        "getDirective",
+        "getTagByLowercaseName",
+        "isTrue",
+        "super",
+        "warn"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-19218918f6b10952728c38a5",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.processChildren",
+      "signature": "processChildren(NodeList,int)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 616,
+      "end_line": 630,
+      "calls": [
+        "getLength",
+        "getParentNode",
+        "item",
+        "recursiveValidateTag"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-94df99bc5adcf160868b58cd",
+      "name": "org.owasp.validator.html.Policy.parsePolicy",
+      "signature": "parsePolicy(Element,ParseContext)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 506,
+      "end_line": 523,
+      "calls": [
+        "getFirstChild",
+        "parseAllowedEmptyTags",
+        "parseCSSRules",
+        "parseCommonAttributes",
+        "parseCommonRegExps",
+        "parseDirectives",
+        "parseDynamicAttributes",
+        "parseGlobalAttributes",
+        "parseRequireClosingTags",
+        "parseTagRules",
+        "resetParamsWhereLastConfigWins"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0dde74129f3cd84f03b6ed5d",
+      "name": "org.owasp.validator.html.InternalPolicy.InternalPolicy",
+      "signature": "InternalPolicy(Policy,Map<String,String>,Map<String,Tag>,Map<String,Property>)",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 61,
+      "end_line": 85,
+      "calls": [
+        "determineMaxInputSize",
+        "equals",
+        "getDirective",
+        "getTagByLowercaseName",
+        "isTrue",
+        "super",
+        "warn"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-789b9c39c4cee98c8c2bb40a",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.processCommentNode",
+      "signature": "processCommentNode(Node)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 644,
+      "end_line": 655,
+      "calls": [
+        "getData",
+        "getParentNode",
+        "isPreserveComments",
+        "matcher",
+        "removeChild",
+        "replaceAll",
+        "setData"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5b2dd3aaeaf5d960728378ad",
+      "name": "org.owasp.validator.html.Policy.parseDirectives",
+      "signature": "parseDirectives(Element,Map<String,String>)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 646,
+      "end_line": 652,
+      "calls": [
+        "getAttributeValue",
+        "getByTagName",
+        "put"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-449395ab0e3744764e523434",
+      "name": "org.owasp.validator.html.InternalPolicy.isAllowDynamicAttributes",
+      "signature": "isAllowDynamicAttributes()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 155,
+      "end_line": 157,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-67b7262e1ec1fe4eb97460f8",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.processingInstruction",
+      "signature": "processingInstruction(String,XMLString,Augmentations)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 218,
+      "end_line": 220,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6ca04559505524e5f65575d9",
+      "name": "org.owasp.validator.html.Policy.parseAllowedEmptyTags",
+      "signature": "parseAllowedEmptyTags(Element,List<String>)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 660,
+      "end_line": 672,
+      "calls": [
+        "add",
+        "addAll",
+        "getAttributeValue",
+        "getGrandChildrenByTagName",
+        "length"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6bb116f9baa127feda99788a",
+      "name": "org.owasp.validator.html.Policy.ParseContext.resetParamsWhereLastConfigWins",
+      "signature": "resetParamsWhereLastConfigWins()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 214,
+      "end_line": 217,
+      "calls": [
+        "clear"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b275d29908a213f086c304a3",
+      "name": "org.owasp.validator.html.Policy.parseRequireClosingTags",
+      "signature": "parseRequireClosingTags(Element,List<String>)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 680,
+      "end_line": 692,
+      "calls": [
+        "add",
+        "addAll",
+        "getAttributeValue",
+        "getGrandChildrenByTagName",
+        "length"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-61ef4a5ae71081b9e0f59d51",
+      "name": "org.owasp.validator.html.scan.ASHTMLSerializer.getEntityRef",
+      "signature": "getEntityRef(int)",
+      "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+      "start_line": 24,
+      "end_line": 28,
+      "calls": [
+        "getEntityRef",
+        "indexOf"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ffb1dcfbdd097028a7389c61",
+      "name": "org.owasp.validator.html.Policy.parseGlobalAttributes",
+      "signature": "parseGlobalAttributes(Element,Map<String,Attribute>,Map<String,Attribute>)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 702,
+      "end_line": 712,
+      "calls": [
+        "PolicyException",
+        "get",
+        "getAttributeValue",
+        "getByTagName",
+        "put",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1ec9385331cf1f3e5b27f840",
+      "name": "org.owasp.validator.html.Policy.getInstance",
+      "signature": "getInstance(File)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 301,
+      "end_line": 308,
+      "calls": [
+        "PolicyException",
+        "getInstance",
+        "toURI",
+        "toURL"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-674f377403c84ac4a974eaba",
+      "name": "org.owasp.validator.html.scan.ASXHTMLSerializer.getEntityRef",
+      "signature": "getEntityRef(int)",
+      "file": "src/main/java/org/owasp/validator/html/scan/ASXHTMLSerializer.java",
+      "start_line": 30,
+      "end_line": 34,
+      "calls": [
+        "getEntityRef",
+        "indexOf"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0d72bdeab02a6fe4121f15cd",
+      "name": "org.owasp.validator.html.Policy.parseDynamicAttributes",
+      "signature": "parseDynamicAttributes(Element,Map<String,Attribute>,Map<String,Attribute>)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 722,
+      "end_line": 734,
+      "calls": [
+        "PolicyException",
+        "get",
+        "getAttributeValue",
+        "getByTagName",
+        "length",
+        "put",
+        "substring",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3dd5ca8ad6f250dce51f4ab1",
+      "name": "org.owasp.validator.html.scan.AbstractAntiSamyScanner.getHTMLSerializer",
+      "signature": "getHTMLSerializer(Writer,OutputFormat)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AbstractAntiSamyScanner.java",
+      "start_line": 98,
+      "end_line": 105,
+      "calls": [
+        "ASHTMLSerializer",
+        "ASXHTMLSerializer",
+        "isUseXhtml"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b4cbdd5ac99419ecc88527a3",
+      "name": "org.owasp.validator.html.Policy.getAllowedLiterals",
+      "signature": "getAllowedLiterals(Element)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 773,
+      "end_line": 785,
+      "calls": [
+        "add",
+        "getAttributeValue",
+        "getGrandChildrenByTagName",
+        "getNodeValue",
+        "length"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f7bc8d512ec662f30ea8d0d7",
+      "name": "org.owasp.validator.html.Policy.getCommonRegularExpressions",
+      "signature": "getCommonRegularExpressions(String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1101,
+      "end_line": 1103,
+      "calls": [
+        "get"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-df670b7c7d8459321cd1d82a",
+      "name": "org.owasp.validator.css.CssHandler.getImportedStylesheetsURIList",
+      "signature": "getImportedStylesheetsURIList()",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 222,
+      "end_line": 224,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-af4af00e7d98c9b8dad1ae27",
+      "name": "org.owasp.validator.html.Policy.getPolicySchema",
+      "signature": "getPolicySchema()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1105,
+      "end_line": 1112,
+      "calls": [
+        "StreamSource",
+        "getClassLoader",
+        "getResourceAsStream",
+        "newInstance",
+        "newSchema"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7ba9b1ccace4fe38edf27231",
+      "name": "org.owasp.validator.html.Policy.getDocumentElementFromSource",
+      "signature": "getDocumentElementFromSource(InputSource,boolean)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 480,
+      "end_line": 504,
+      "calls": [
+        "SAXErrorHandler",
+        "getDocumentElement",
+        "getPolicySchema",
+        "newDocumentBuilder",
+        "newInstance",
+        "parse",
+        "setErrorHandler",
+        "setFeature",
+        "setNamespaceAware",
+        "setSchema"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6aa58be3d0d9613772f694f0",
+      "name": "org.owasp.validator.css.CssHandler.getErrorMessages",
+      "signature": "getErrorMessages()",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 237,
+      "end_line": 239,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4d1b9315bf0a76a98bf80b14",
+      "name": "org.owasp.validator.html.model.Attribute.matchesAllowedExpression",
+      "signature": "matchesAllowedExpression(String)",
+      "file": "src/main/java/org/owasp/validator/html/model/Attribute.java",
+      "start_line": 66,
+      "end_line": 74,
+      "calls": [
+        "matcher",
+        "matches",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c63a502c2d8d6e31c7016935",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.actionTruncate",
+      "signature": "actionTruncate(Element,String,NodeList)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 449,
+      "end_line": 476,
+      "calls": [
+        "addError",
+        "getAttributes",
+        "getLength",
+        "getNodeName",
+        "getNodeType",
+        "htmlEntityEncode",
+        "item",
+        "removeAttribute",
+        "removeChild"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-303ad58f2ed9cab62ececaa5",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.removePI",
+      "signature": "removePI(Node)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 632,
+      "end_line": 635,
+      "calls": [
+        "addError",
+        "getTextContent",
+        "htmlEntityEncode",
+        "removeNode"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-41ca44ed23ae13f3ab6fa29e",
+      "name": "org.owasp.validator.css.CssHandler.namespaceDeclaration",
+      "signature": "namespaceDeclaration(String,String)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 358,
+      "end_line": 361,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-651f4c64562438d74e458a55",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.stripCData",
+      "signature": "stripCData(Node)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 637,
+      "end_line": 642,
+      "calls": [
+        "addError",
+        "createTextNode",
+        "getParentNode",
+        "getTextContent",
+        "htmlEntityEncode",
+        "insertBefore",
+        "removeChild"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4948a85e4fa35f0b67e35730",
+      "name": "org.owasp.validator.css.CssHandler.startDocument",
+      "signature": "startDocument(InputSource)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 368,
+      "end_line": 370,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-38fd810db171822841284ea6",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.removeDisallowedEmpty",
+      "signature": "removeDisallowedEmpty(Node)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 657,
+      "end_line": 669,
+      "calls": [
+        "addError",
+        "getNodeName",
+        "htmlEntityEncode",
+        "isAllowedEmptyTag",
+        "removeNode"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c05109a54ef97dd96317aae0",
+      "name": "org.owasp.validator.html.model.Tag.escapeRegularExpressionCharacters",
+      "signature": "escapeRegularExpressionCharacters(String)",
+      "file": "src/main/java/org/owasp/validator/html/model/Tag.java",
+      "start_line": 112,
+      "end_line": 125,
+      "calls": [
+        "charAt",
+        "length",
+        "replaceAll",
+        "valueOf"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-923c9777eb2c02f6dd386199",
+      "name": "org.owasp.validator.css.CssHandler.endDocument",
+      "signature": "endDocument(InputSource)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 377,
+      "end_line": 379,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5d438b1af47f9c3b6af6af1e",
+      "name": "org.owasp.validator.html.scan.AntiSamySAXScanner.scan",
+      "signature": "scan(String,Policy)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamySAXScanner.java",
+      "start_line": 112,
+      "end_line": 135,
+      "calls": [
+        "CleanResults",
+        "NullPointerException",
+        "ScanException",
+        "StringReader",
+        "StringWriter",
+        "addError",
+        "call",
+        "get",
+        "getErrorMessages",
+        "getMaxInputSize",
+        "getStartOfScan",
+        "length",
+        "scan",
+        "toString",
+        "trim"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4cb9433d88167d22b363da6b",
+      "name": "org.owasp.validator.css.CssHandler.startFontFace",
+      "signature": "startFontFace()",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 386,
+      "end_line": 388,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3fb292508cadbb73c835e7a6",
+      "name": "org.owasp.validator.html.scan.AntiSamySAXScanner.scan",
+      "signature": "scan(Reader,Writer)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamySAXScanner.java",
+      "start_line": 148,
+      "end_line": 188,
+      "calls": [
+        "CachedItem",
+        "CleanResults",
+        "InputSource",
+        "MagicSAXFilter",
+        "SAXResult",
+        "SAXSource",
+        "ScanException",
+        "add",
+        "addAll",
+        "clear",
+        "currentTimeMillis",
+        "getErrorMessages",
+        "getHTMLSerializer",
+        "getNewTransformer",
+        "getOutputFormat",
+        "getParser",
+        "isFormatOutput",
+        "isOmitXmlDeclaration",
+        "isUseXhtml",
+        "poll",
+        "reset",
+        "setOutputProperty",
+        "transform"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6a2637263fd80e0f676e52a9",
+      "name": "org.owasp.validator.css.CssHandler.endFontFace",
+      "signature": "endFontFace()",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 395,
+      "end_line": 397,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-57e43f43b55aa4b5d3757db2",
+      "name": "org.owasp.validator.css.CssHandler.startMedia",
+      "signature": "startMedia(SACMediaList)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 404,
+      "end_line": 406,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-43e734e71f810b4679257f69",
+      "name": "org.owasp.validator.html.Policy.getAllowedEmptyTags",
+      "signature": "getAllowedEmptyTags()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 972,
+      "end_line": 974,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f057364e22cc003384c9c413",
+      "name": "org.owasp.validator.css.CssHandler.endMedia",
+      "signature": "endMedia(SACMediaList)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 413,
+      "end_line": 415,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6527dcb62190a11d77632d10",
+      "name": "org.owasp.validator.css.CssScanner.scanStyleSheet",
+      "signature": "scanStyleSheet(String,int)",
+      "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+      "start_line": 146,
+      "end_line": 187,
+      "calls": [
+        "CleanResults",
+        "CssHandler",
+        "InputSource",
+        "ScanException",
+        "StringReader",
+        "currentTimeMillis",
+        "getCleanStylesheetWithImports",
+        "group",
+        "isUseXhtml",
+        "matcher",
+        "matches",
+        "parseStyleSheet",
+        "setDocumentHandler"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-61920961b80f6f198d73400c",
+      "name": "org.owasp.validator.html.Policy.verifyLocalUrl",
+      "signature": "verifyLocalUrl(URL)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1049,
+      "end_line": 1058,
+      "calls": [
+        "MalformedURLException",
+        "getProtocol"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-a800e7af6b53d3d5fb29825b",
+      "name": "org.owasp.validator.css.CssHandler.startPage",
+      "signature": "startPage(String,String)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 423,
+      "end_line": 425,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-05dbb027766d0b1dffebb2cc",
+      "name": "org.owasp.validator.css.CssScanner.scanInlineStyle",
+      "signature": "scanInlineStyle(String,String,int)",
+      "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+      "start_line": 209,
+      "end_line": 233,
+      "calls": [
+        "CleanResults",
+        "CssHandler",
+        "ScanException",
+        "currentTimeMillis",
+        "getCleanStylesheetWithImports",
+        "parseStyleDeclaration",
+        "setDocumentHandler"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-885031ec2e44eff4e4aff652",
+      "name": "org.owasp.validator.html.util.XMLUtil.getAttributeValue",
+      "signature": "getAttributeValue(Element,String)",
+      "file": "src/main/java/org/owasp/validator/html/util/XMLUtil.java",
+      "start_line": 52,
+      "end_line": 54,
+      "calls": [
+        "decode",
+        "getAttribute"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-18fd319d8767c45ca105b5f5",
+      "name": "org.owasp.validator.css.CssHandler.endPage",
+      "signature": "endPage(String,String)",
+      "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+      "start_line": 433,
+      "end_line": 435,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e3b7d067dba7398be6d9ccfb",
+      "name": "org.owasp.validator.html.AntiSamy.scan",
+      "signature": "scan(String)",
+      "file": "src/main/java/org/owasp/validator/html/AntiSamy.java",
+      "start_line": 69,
+      "end_line": 71,
+      "calls": [
+        "scan"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-53d93b95177c753c071fd3c7",
+      "name": "org.owasp.validator.html.util.XMLUtil.getTextValue",
+      "signature": "getTextValue(Element,String)",
+      "file": "src/main/java/org/owasp/validator/html/util/XMLUtil.java",
+      "start_line": 85,
+      "end_line": 97,
+      "calls": [
+        "decode",
+        "getElementsByTagName",
+        "getFirstChild",
+        "getLength",
+        "getNodeValue",
+        "item"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-229edc473a80c18c90534dba",
+      "name": "org.owasp.validator.html.TagMatcher.TagMatcher",
+      "signature": "TagMatcher(Iterable<String>)",
+      "file": "src/main/java/org/owasp/validator/html/TagMatcher.java",
+      "start_line": 37,
+      "end_line": 41,
+      "calls": [
+        "add",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-9f0267fb421ff2c9f6941aae",
+      "name": "org.owasp.validator.html.AntiSamy.scan",
+      "signature": "scan(String,int)",
+      "file": "src/main/java/org/owasp/validator/html/AntiSamy.java",
+      "start_line": 84,
+      "end_line": 87,
+      "calls": [
+        "scan"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0f29145343c9894c7b637b76",
+      "name": "org.owasp.validator.html.util.XMLUtil.getBooleanValue",
+      "signature": "getBooleanValue(Element,String)",
+      "file": "src/main/java/org/owasp/validator/html/util/XMLUtil.java",
+      "start_line": 107,
+      "end_line": 118,
+      "calls": [
+        "equals",
+        "getElementsByTagName",
+        "getFirstChild",
+        "getLength",
+        "getNodeValue",
+        "item"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-82edafc34f6792e4d3af4157",
+      "name": "org.owasp.validator.html.TagMatcher.size",
+      "signature": "size()",
+      "file": "src/main/java/org/owasp/validator/html/TagMatcher.java",
+      "start_line": 54,
+      "end_line": 56,
+      "calls": [
+        "size"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-70013a320f2db6f64d9a0184",
+      "name": "org.owasp.validator.html.AntiSamy.scan",
+      "signature": "scan(String,Policy)",
+      "file": "src/main/java/org/owasp/validator/html/AntiSamy.java",
+      "start_line": 100,
+      "end_line": 102,
+      "calls": [
+        "scan"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7f1c5b1ed0d1ac5785b0cdca",
+      "name": "org.owasp.validator.html.util.XMLUtil.getBooleanValue",
+      "signature": "getBooleanValue(Element,String,boolean)",
+      "file": "src/main/java/org/owasp/validator/html/util/XMLUtil.java",
+      "start_line": 128,
+      "end_line": 149,
+      "calls": [
+        "equals",
+        "getElementsByTagName",
+        "getFirstChild",
+        "getLength",
+        "getNodeValue",
+        "item"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-67af938bc1506708f07b2e22",
+      "name": "org.owasp.validator.html.AntiSamy.scan",
+      "signature": "scan(String,Policy,int)",
+      "file": "src/main/java/org/owasp/validator/html/AntiSamy.java",
+      "start_line": 116,
+      "end_line": 126,
+      "calls": [
+        "AntiSamyDOMScanner",
+        "AntiSamySAXScanner",
+        "PolicyException",
+        "scan"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-018ddafffe71a5faaeeb7779",
+      "name": "org.owasp.validator.html.AntiSamy.scan",
+      "signature": "scan(Reader,Writer,Policy)",
+      "file": "src/main/java/org/owasp/validator/html/AntiSamy.java",
+      "start_line": 141,
+      "end_line": 143,
+      "calls": [
+        "AntiSamySAXScanner",
+        "scan"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-bf7808edbeb4ff0faa551696",
+      "name": "org.owasp.validator.html.model.Attribute.mergeRelValuesInAnchor",
+      "signature": "mergeRelValuesInAnchor(boolean,boolean,String)",
+      "file": "src/main/java/org/owasp/validator/html/model/Attribute.java",
+      "start_line": 159,
+      "end_line": 186,
+      "calls": [
+        "add",
+        "contains",
+        "isEmpty",
+        "split",
+        "toLowerCase",
+        "trim"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-fd5f30260a25e3217628b524",
+      "name": "org.owasp.validator.html.CleanResults.CleanResults",
+      "signature": "CleanResults(long,String,DocumentFragment,List<String>)",
+      "file": "src/main/java/org/owasp/validator/html/CleanResults.java",
+      "start_line": 70,
+      "end_line": 81,
+      "calls": [
+        "call",
+        "this"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-06c52cd5e0a8477369e86389",
+      "name": "org.owasp.validator.html.CleanResults.CleanResults",
+      "signature": "CleanResults(long,Callable<String>,DocumentFragment,List<String>)",
+      "file": "src/main/java/org/owasp/validator/html/CleanResults.java",
+      "start_line": 90,
+      "end_line": 97,
+      "calls": [
+        "currentTimeMillis",
+        "unmodifiableList"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2d91580bdaaf689edd016514",
+      "name": "org.owasp.validator.html.model.Property.getAllowedRegExp",
+      "signature": "getAllowedRegExp()",
+      "file": "src/main/java/org/owasp/validator/html/model/Property.java",
+      "start_line": 61,
+      "end_line": 63,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-11787fba60af693e5c0708e1",
+      "name": "org.owasp.validator.css.CssScanner.getCleanStylesheetWithImports",
+      "signature": "getCleanStylesheetWithImports(int,List<String>,CssHandler)",
+      "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+      "start_line": 235,
+      "end_line": 245,
+      "calls": [
+        "emptyStyleSheet",
+        "getCleanStylesheet",
+        "getImportedStylesheetsURIList",
+        "parseImportedStylesheets"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4c216afae64031815b582c8e",
+      "name": "org.owasp.validator.html.CleanResults.getCleanHTML",
+      "signature": "getCleanHTML()",
+      "file": "src/main/java/org/owasp/validator/html/CleanResults.java",
+      "start_line": 113,
+      "end_line": 119,
+      "calls": [
+        "RuntimeException",
+        "call"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-809afadbf3fef4b51d320526",
+      "name": "org.owasp.validator.html.model.Property.getAllowedValues",
+      "signature": "getAllowedValues()",
+      "file": "src/main/java/org/owasp/validator/html/model/Property.java",
+      "start_line": 69,
+      "end_line": 71,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-92a48df08eac8606fc330aff",
+      "name": "org.owasp.validator.css.CssValidator.CssValidator",
+      "signature": "CssValidator(Policy)",
+      "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+      "start_line": 69,
+      "end_line": 71,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-282d5395a340cb37b4619d27",
+      "name": "org.owasp.validator.html.InternalPolicy.isEntityEncodeIntlCharacters",
+      "signature": "isEntityEncodeIntlCharacters()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 107,
+      "end_line": 109,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5089d033fa5ada13938ec1fe",
+      "name": "org.owasp.validator.html.model.Tag.Tag",
+      "signature": "Tag(String,Map<String,Attribute>,String)",
+      "file": "src/main/java/org/owasp/validator/html/model/Tag.java",
+      "start_line": 48,
+      "end_line": 52,
+      "calls": [
+        "unmodifiableMap"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-495cc0565343cdf4ac504bdc",
+      "name": "org.owasp.validator.html.InternalPolicy.isUseXhtml",
+      "signature": "isUseXhtml()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 135,
+      "end_line": 137,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4c948784c9327db1f7ebeca1",
+      "name": "org.owasp.validator.html.model.Tag.mutateAction",
+      "signature": "mutateAction(String)",
+      "file": "src/main/java/org/owasp/validator/html/model/Tag.java",
+      "start_line": 69,
+      "end_line": 71,
+      "calls": [
+        "Tag"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b7da546be441572569da24a7",
+      "name": "org.owasp.validator.html.InternalPolicy.isEncodeUnknownTag",
+      "signature": "isEncodeUnknownTag()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 151,
+      "end_line": 153,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-de4db50efbe27027ffcfa6b0",
+      "name": "org.owasp.validator.css.CssValidator.validateCondition",
+      "signature": "validateCondition(AttributeCondition,AntiSamyPattern,AntiSamyPattern)",
+      "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+      "start_line": 259,
+      "end_line": 267,
+      "calls": [
+        "matches",
+        "toLowerCase",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-79d346405254265a87ed1ef6",
+      "name": "org.owasp.validator.html.scan.AbstractAntiSamyScanner.scan",
+      "signature": "scan(String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AbstractAntiSamyScanner.java",
+      "start_line": 55,
+      "end_line": 55,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-693963249e45ebed53bb63bb",
+      "name": "org.owasp.validator.html.model.Tag.getAttributeByName",
+      "signature": "getAttributeByName(String)",
+      "file": "src/main/java/org/owasp/validator/html/model/Tag.java",
+      "start_line": 152,
+      "end_line": 154,
+      "calls": [
+        "get"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-89ebd937373b72354d6ebef1",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.getDomParser",
+      "signature": "getDomParser()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 209,
+      "end_line": 224,
+      "calls": [
+        "DOMFragmentParser",
+        "setFeature",
+        "setProperty"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-78631a071fe20853c1573dee",
+      "name": "org.owasp.validator.css.UnknownSelectorException.UnknownSelectorException",
+      "signature": "UnknownSelectorException(String)",
+      "file": "src/main/java/org/owasp/validator/css/UnknownSelectorException.java",
+      "start_line": 40,
+      "end_line": 44,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4ec871bebefbcbaebf4e02d8",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.encodeAndPromoteChildren",
+      "signature": "encodeAndPromoteChildren(Element)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 740,
+      "end_line": 750,
+      "calls": [
+        "createTextNode",
+        "getNextSibling",
+        "getOwnerDocument",
+        "getParentNode",
+        "getTagName",
+        "hasChildNodes",
+        "insertBefore",
+        "promoteChildren",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-20007d5ee7d29f170a8071a3",
+      "name": "org.owasp.validator.css.UnknownSelectorException.getSelectorName",
+      "signature": "getSelectorName()",
+      "file": "src/main/java/org/owasp/validator/css/UnknownSelectorException.java",
+      "start_line": 49,
+      "end_line": 51,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1b27af254d738c4225f99929",
+      "name": "org.owasp.validator.html.scan.AntiSamySAXScanner.CachedItem.CachedItem",
+      "signature": "CachedItem(Transformer,SAXParser,MagicSAXFilter)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamySAXScanner.java",
+      "start_line": 85,
+      "end_line": 95,
+      "calls": [
+        "RuntimeException",
+        "setProperty"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-26ad9ff89faaac2c77c64974",
+      "name": "org.owasp.validator.html.scan.ASXHTMLSerializer.isAllowedEmptyTag",
+      "signature": "isAllowedEmptyTag(String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/ASXHTMLSerializer.java",
+      "start_line": 79,
+      "end_line": 81,
+      "calls": [
+        "equals",
+        "matches"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-54f7e017072d7376cf9892a0",
+      "name": "org.owasp.validator.html.AntiSamy.AntiSamy",
+      "signature": "AntiSamy()",
+      "file": "src/main/java/org/owasp/validator/html/AntiSamy.java",
+      "start_line": 51,
+      "end_line": 52,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-21942e531a950eb9be405f73",
+      "name": "org.owasp.validator.html.scan.AntiSamySAXScanner.scan",
+      "signature": "scan(String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamySAXScanner.java",
+      "start_line": 107,
+      "end_line": 110,
+      "calls": [
+        "scan"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3c5f095a4ac02af3697c5a85",
+      "name": "org.owasp.validator.html.scan.AbstractAntiSamyScanner.getResourceBundle",
+      "signature": "getResourceBundle()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AbstractAntiSamyScanner.java",
+      "start_line": 68,
+      "end_line": 75,
+      "calls": [
+        "Locale",
+        "getBundle",
+        "getDefault"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-83e4e75b2849b16e0d948617",
+      "name": "org.owasp.validator.html.AntiSamy.AntiSamy",
+      "signature": "AntiSamy(Policy)",
+      "file": "src/main/java/org/owasp/validator/html/AntiSamy.java",
+      "start_line": 54,
+      "end_line": 56,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c65df1cb78e472f499a0a4b4",
+      "name": "org.owasp.validator.html.scan.AntiSamySAXScanner.getParser",
+      "signature": "getParser()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamySAXScanner.java",
+      "start_line": 204,
+      "end_line": 218,
+      "calls": [
+        "RuntimeException",
+        "SAXParser",
+        "setFeature",
+        "setProperty"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3fc6a0a65aad821ff7696857",
+      "name": "org.owasp.validator.html.util.XMLUtil.encode",
+      "signature": "encode(String)",
+      "file": "src/main/java/org/owasp/validator/html/util/XMLUtil.java",
+      "start_line": 184,
+      "end_line": 208,
+      "calls": [
+        "matcher",
+        "matches",
+        "replaceAll"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-281fdbe3664b51948b9ae3c9",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.removeNode",
+      "signature": "removeNode(Node)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 671,
+      "end_line": 680,
+      "calls": [
+        "getChildNodes",
+        "getLength",
+        "getNodeName",
+        "getParentNode",
+        "isAllowedEmptyTag",
+        "removeChild",
+        "removeNode"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-aa3821e61b568e27b539d43d",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.isAllowedEmptyTag",
+      "signature": "isAllowedEmptyTag(String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 682,
+      "end_line": 684,
+      "calls": [
+        "equals",
+        "getAllowedEmptyTags",
+        "matches"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-46bf3c9e87d4bc4de5cb0272",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.MagicSAXFilter",
+      "signature": "MagicSAXFilter(ResourceBundle)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 77,
+      "end_line": 79,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-13e33ba53fc25dd588fb5733",
+      "name": "org.owasp.validator.html.util.ErrorMessageUtil.getMessage",
+      "signature": "getMessage(ResourceBundle,String,Object[])",
+      "file": "src/main/java/org/owasp/validator/html/util/ErrorMessageUtil.java",
+      "start_line": 79,
+      "end_line": 81,
+      "calls": [
+        "format",
+        "getString"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-90f539f6bc50470e94af0779",
+      "name": "org.owasp.validator.html.CleanResults.CleanResults",
+      "signature": "CleanResults()",
+      "file": "src/main/java/org/owasp/validator/html/CleanResults.java",
+      "start_line": 59,
+      "end_line": 61,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-adf50acae6106c7979ca59c9",
+      "name": "org.owasp.validator.html.CleanResults.getCleanXMLDocumentFragment",
+      "signature": "getCleanXMLDocumentFragment()",
+      "file": "src/main/java/org/owasp/validator/html/CleanResults.java",
+      "start_line": 104,
+      "end_line": 106,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b71b349825ad571b5d55750b",
+      "name": "org.owasp.validator.html.CleanResults.getErrorMessages",
+      "signature": "getErrorMessages()",
+      "file": "src/main/java/org/owasp/validator/html/CleanResults.java",
+      "start_line": 129,
+      "end_line": 131,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-10fda30bced13a87d9035bae",
+      "name": "org.owasp.validator.html.CleanResults.getScanTime",
+      "signature": "getScanTime()",
+      "file": "src/main/java/org/owasp/validator/html/CleanResults.java",
+      "start_line": 139,
+      "end_line": 141,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1230695d5b8f9de3cd83b2fb",
+      "name": "org.owasp.validator.html.CleanResults.getNumberOfErrors",
+      "signature": "getNumberOfErrors()",
+      "file": "src/main/java/org/owasp/validator/html/CleanResults.java",
+      "start_line": 148,
+      "end_line": 150,
+      "calls": [
+        "size"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1580b8cd493fd94c097b5249",
+      "name": "org.owasp.validator.html.CleanResults.getStartOfScan",
+      "signature": "getStartOfScan()",
+      "file": "src/main/java/org/owasp/validator/html/CleanResults.java",
+      "start_line": 157,
+      "end_line": 160,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-23bc35dec7115bb59089b79c",
+      "name": "org.owasp.validator.html.InternalPolicy.getEmbedTag",
+      "signature": "getEmbedTag()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 87,
+      "end_line": 89,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6b82ec49887b619fcf92b1f7",
+      "name": "org.owasp.validator.html.InternalPolicy.getStyleTag",
+      "signature": "getStyleTag()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 91,
+      "end_line": 93,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-83c913c128d3592a490849fd",
+      "name": "org.owasp.validator.html.InternalPolicy.isEmbedStyleSheets",
+      "signature": "isEmbedStyleSheets()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 95,
+      "end_line": 97,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d4b0dea7f2f53c2d8c79d8d5",
+      "name": "org.owasp.validator.html.InternalPolicy.isPreserveComments",
+      "signature": "isPreserveComments()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 99,
+      "end_line": 101,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1dbb1c3719309fca8f646eaf",
+      "name": "org.owasp.validator.html.InternalPolicy.getMaxInputSize",
+      "signature": "getMaxInputSize()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 103,
+      "end_line": 105,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c373c2a0d5a889e23b7d0fe7",
+      "name": "org.owasp.validator.html.InternalPolicy.isNofollowAnchors",
+      "signature": "isNofollowAnchors()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 111,
+      "end_line": 113,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7a2339207468182af626a35e",
+      "name": "org.owasp.validator.html.InternalPolicy.isNoopenerAndNoreferrerAnchors",
+      "signature": "isNoopenerAndNoreferrerAnchors()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 115,
+      "end_line": 117,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7ac4df2d00f5a2a735e74d0a",
+      "name": "org.owasp.validator.html.InternalPolicy.isValidateParamAsEmbed",
+      "signature": "isValidateParamAsEmbed()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 119,
+      "end_line": 121,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c80a1edc72db195d5cda73b1",
+      "name": "org.owasp.validator.html.InternalPolicy.isFormatOutput",
+      "signature": "isFormatOutput()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 123,
+      "end_line": 125,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-493137c656dc3d81db94e96d",
+      "name": "org.owasp.validator.html.InternalPolicy.isPreserveSpace",
+      "signature": "isPreserveSpace()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 127,
+      "end_line": 129,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-09735b4eb3d753faba8f16c0",
+      "name": "org.owasp.validator.html.InternalPolicy.isOmitXmlDeclaration",
+      "signature": "isOmitXmlDeclaration()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 131,
+      "end_line": 133,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-63b5b4ca8d9abe97a4726155",
+      "name": "org.owasp.validator.html.InternalPolicy.isOmitDoctypeDeclaration",
+      "signature": "isOmitDoctypeDeclaration()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 139,
+      "end_line": 141,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2940af365d286d5785378d66",
+      "name": "org.owasp.validator.html.InternalPolicy.isTrue",
+      "signature": "isTrue(String)",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 143,
+      "end_line": 145,
+      "calls": [
+        "equals",
+        "getDirective"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-9f352a1793f3ca069ade59e8",
+      "name": "org.owasp.validator.html.InternalPolicy.getOnUnknownTag",
+      "signature": "getOnUnknownTag()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 147,
+      "end_line": 149,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-bb806b920f34947e91c64478",
+      "name": "org.owasp.validator.html.InternalPolicy.determineMaxInputSize",
+      "signature": "determineMaxInputSize()",
+      "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+      "start_line": 165,
+      "end_line": 174,
+      "calls": [
+        "getDirective",
+        "parseInt"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d3b64b94aaedbec9b15a5a54",
+      "name": "org.owasp.validator.html.Policy.loadValidateSchemaProperty",
+      "signature": "loadValidateSchemaProperty()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 181,
+      "end_line": 189,
+      "calls": [
+        "getProperty",
+        "getSchemaValidation",
+        "parseBoolean",
+        "setSchemaValidation",
+        "warn"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-62dcc4ecbd3d6590ced23bc9",
+      "name": "org.owasp.validator.html.Policy.getTagByLowercaseName",
+      "signature": "getTagByLowercaseName(String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 198,
+      "end_line": 200,
+      "calls": [
+        "get"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b55a8395c30036998eb3e349",
+      "name": "org.owasp.validator.html.Policy.getPropertyByName",
+      "signature": "getPropertyByName(String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 226,
+      "end_line": 228,
+      "calls": [
+        "get",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3a8e33752cf729c1c0644a54",
+      "name": "org.owasp.validator.html.Policy.getSchemaValidation",
+      "signature": "getSchemaValidation()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 238,
+      "end_line": 241,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-82220c000999590a478f01ff",
+      "name": "org.owasp.validator.html.Policy.setSchemaValidation",
+      "signature": "setSchemaValidation(boolean)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 252,
+      "end_line": 255,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7e4c1b5176d31dd080cbf663",
+      "name": "org.owasp.validator.html.Policy.getInstance",
+      "signature": "getInstance(InputStream)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 286,
+      "end_line": 292,
+      "calls": [
+        "InternalPolicy",
+        "getSimpleParseContext",
+        "getTopLevelElement",
+        "info",
+        "warn"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e07c0d8f5d8c4200dd6439c0",
+      "name": "org.owasp.validator.html.Policy.getInstance",
+      "signature": "getInstance(URL)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 327,
+      "end_line": 331,
+      "calls": [
+        "InternalPolicy",
+        "getParseContext",
+        "getTopLevelElement",
+        "info",
+        "toString",
+        "warn"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-fc19259da43ab78d59e34cc8",
+      "name": "org.owasp.validator.html.Policy.getTopLevelElement",
+      "signature": "getTopLevelElement(URL)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 386,
+      "end_line": 394,
+      "calls": [
+        "call",
+        "getSourceFromUrl",
+        "getTopLevelElement"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7c248865104f1085007268f6",
+      "name": "org.owasp.validator.html.Policy.getTopLevelElement",
+      "signature": "getTopLevelElement(InputStream)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 415,
+      "end_line": 425,
+      "calls": [
+        "InputSource",
+        "call",
+        "getByteStream",
+        "getTopLevelElement",
+        "reset",
+        "toByteArrayStream"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-85e787110514a623c17d3fe8",
+      "name": "org.owasp.validator.html.Policy.cloneWithDirective",
+      "signature": "cloneWithDirective(String,String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 634,
+      "end_line": 638,
+      "calls": [
+        "InternalPolicy",
+        "put",
+        "unmodifiableMap"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5dd6ca1f01aa70cfa8f01ca4",
+      "name": "org.owasp.validator.html.Policy.getGlobalAttributeByName",
+      "signature": "getGlobalAttributeByName(String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 944,
+      "end_line": 946,
+      "calls": [
+        "get",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-797ea841ab78d69c27be6f28",
+      "name": "org.owasp.validator.html.Policy.getRequiresClosingTags",
+      "signature": "getRequiresClosingTags()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 981,
+      "end_line": 983,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8f3e5a356c90da8eabbd704f",
+      "name": "org.owasp.validator.html.Policy.getDirective",
+      "signature": "getDirective(String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 991,
+      "end_line": 993,
+      "calls": [
+        "get"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-df5bd18332425c064b204be1",
+      "name": "org.owasp.validator.html.Policy.getFirstChild",
+      "signature": "getFirstChild(Element,String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1060,
+      "end_line": 1066,
+      "calls": [
+        "getElementsByTagName",
+        "getLength",
+        "item"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-9d3a8ce0437f371735143998",
+      "name": "org.owasp.validator.html.Policy.getGrandChildrenByTagName",
+      "signature": "getGrandChildrenByTagName(Element,String,String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1068,
+      "end_line": 1073,
+      "calls": [
+        "emptyList",
+        "getByTagName",
+        "getElementsByTagName",
+        "getLength",
+        "item"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2d1d33fd582c9dbaa599beac",
+      "name": "org.owasp.validator.html.Policy.getByTagName",
+      "signature": "getByTagName(Element,String)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1075,
+      "end_line": 1099,
+      "calls": [
+        "UnsupportedOperationException",
+        "emptyList",
+        "getElementsByTagName",
+        "getLength",
+        "hasNext",
+        "item",
+        "iterator",
+        "next",
+        "remove"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2260c8c1f65865e4f9e89b0d",
+      "name": "org.owasp.validator.html.Policy.SAXErrorHandler.error",
+      "signature": "error(SAXParseException)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1119,
+      "end_line": 1122,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0c3fc08d5089b0dae6cf130c",
+      "name": "org.owasp.validator.html.Policy.SAXErrorHandler.fatalError",
+      "signature": "fatalError(SAXParseException)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1124,
+      "end_line": 1127,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-19011af993f6adbf9ad6a56b",
+      "name": "org.owasp.validator.html.Policy.SAXErrorHandler.warning",
+      "signature": "warning(SAXParseException)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1129,
+      "end_line": 1132,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8e7190ec4941a35046bc53e2",
+      "name": "org.owasp.validator.html.PolicyException.PolicyException",
+      "signature": "PolicyException(Exception)",
+      "file": "src/main/java/org/owasp/validator/html/PolicyException.java",
+      "start_line": 43,
+      "end_line": 45,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f527a37d54f0f0aa489b0ac9",
+      "name": "org.owasp.validator.html.PolicyException.PolicyException",
+      "signature": "PolicyException(String)",
+      "file": "src/main/java/org/owasp/validator/html/PolicyException.java",
+      "start_line": 47,
+      "end_line": 49,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4ac89e2b3de9ec89c832588a",
+      "name": "org.owasp.validator.html.ScanException.ScanException",
+      "signature": "ScanException(Exception)",
+      "file": "src/main/java/org/owasp/validator/html/ScanException.java",
+      "start_line": 44,
+      "end_line": 46,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-22eb99f5f06e0256bf193b52",
+      "name": "org.owasp.validator.html.ScanException.ScanException",
+      "signature": "ScanException(String)",
+      "file": "src/main/java/org/owasp/validator/html/ScanException.java",
+      "start_line": 48,
+      "end_line": 50,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3b5e3a2e1452dd28c4d6509b",
+      "name": "org.owasp.validator.html.model.AntiSamyPattern.AntiSamyPattern",
+      "signature": "AntiSamyPattern(Pattern)",
+      "file": "src/main/java/org/owasp/validator/html/model/AntiSamyPattern.java",
+      "start_line": 44,
+      "end_line": 46,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-63504973b1802216543c5f6a",
+      "name": "org.owasp.validator.html.model.AntiSamyPattern.getPattern",
+      "signature": "getPattern()",
+      "file": "src/main/java/org/owasp/validator/html/model/AntiSamyPattern.java",
+      "start_line": 51,
+      "end_line": 53,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ba140f5605d57046aade1fa5",
+      "name": "org.owasp.validator.html.model.AntiSamyPattern.matcher",
+      "signature": "matcher(CharSequence)",
+      "file": "src/main/java/org/owasp/validator/html/model/AntiSamyPattern.java",
+      "start_line": 55,
+      "end_line": 57,
+      "calls": [
+        "matcher"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-41adf33c9cb9d1adfdab22e5",
+      "name": "org.owasp.validator.html.model.AntiSamyPattern.matches",
+      "signature": "matches(String)",
+      "file": "src/main/java/org/owasp/validator/html/model/AntiSamyPattern.java",
+      "start_line": 59,
+      "end_line": 61,
+      "calls": [
+        "matcher",
+        "matches"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-eeeae3403e0209a2096bba2c",
+      "name": "org.owasp.validator.html.model.Attribute.getName",
+      "signature": "getName()",
+      "file": "src/main/java/org/owasp/validator/html/model/Attribute.java",
+      "start_line": 80,
+      "end_line": 82,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-a324f13dbcfd2af40a016daf",
+      "name": "org.owasp.validator.html.model.Attribute.getOnInvalid",
+      "signature": "getOnInvalid()",
+      "file": "src/main/java/org/owasp/validator/html/model/Attribute.java",
+      "start_line": 88,
+      "end_line": 90,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6a7e376809b87b5067c2c267",
+      "name": "org.owasp.validator.html.model.Property.getShorthandRefs",
+      "signature": "getShorthandRefs()",
+      "file": "src/main/java/org/owasp/validator/html/model/Property.java",
+      "start_line": 77,
+      "end_line": 79,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-31a55288e089b6e9dadaba9c",
+      "name": "org.owasp.validator.html.model.Property.getName",
+      "signature": "getName()",
+      "file": "src/main/java/org/owasp/validator/html/model/Property.java",
+      "start_line": 85,
+      "end_line": 87,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-671b17766b1df0babeec5d50",
+      "name": "org.owasp.validator.html.model.Tag.getAction",
+      "signature": "getAction()",
+      "file": "src/main/java/org/owasp/validator/html/model/Tag.java",
+      "start_line": 57,
+      "end_line": 59,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0e2dc7cbe40090691a993f66",
+      "name": "org.owasp.validator.html.model.Tag.isAction",
+      "signature": "isAction(String)",
+      "file": "src/main/java/org/owasp/validator/html/model/Tag.java",
+      "start_line": 65,
+      "end_line": 67,
+      "calls": [
+        "equals"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-67b42e5c2df288c764a0c2b7",
+      "name": "org.owasp.validator.html.model.Tag.getName",
+      "signature": "getName()",
+      "file": "src/main/java/org/owasp/validator/html/model/Tag.java",
+      "start_line": 141,
+      "end_line": 143,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-a4e2f1f9f596a06ffd298d71",
+      "name": "org.owasp.validator.html.scan.ASXHTMLSerializer.requiresClosingTag",
+      "signature": "requiresClosingTag(String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/ASXHTMLSerializer.java",
+      "start_line": 75,
+      "end_line": 77,
+      "calls": [
+        "matches"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7ceff9ff471ed4d62d5830b5",
+      "name": "org.owasp.validator.html.scan.AbstractAntiSamyScanner.getResults",
+      "signature": "getResults()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AbstractAntiSamyScanner.java",
+      "start_line": 57,
+      "end_line": 57,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2671b31684132f17938e0a32",
+      "name": "org.owasp.validator.html.scan.AbstractAntiSamyScanner.AbstractAntiSamyScanner",
+      "signature": "AbstractAntiSamyScanner(Policy)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AbstractAntiSamyScanner.java",
+      "start_line": 59,
+      "end_line": 62,
+      "calls": [
+        "getClass"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5a47aefd7377aefddc0cb6a1",
+      "name": "org.owasp.validator.html.scan.AbstractAntiSamyScanner.AbstractAntiSamyScanner",
+      "signature": "AbstractAntiSamyScanner()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AbstractAntiSamyScanner.java",
+      "start_line": 64,
+      "end_line": 66,
+      "calls": [
+        "getInstance"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3db068d2a259254c7744eaad",
+      "name": "org.owasp.validator.html.scan.AbstractAntiSamyScanner.addError",
+      "signature": "addError(String,Object[])",
+      "file": "src/main/java/org/owasp/validator/html/scan/AbstractAntiSamyScanner.java",
+      "start_line": 77,
+      "end_line": 79,
+      "calls": [
+        "add",
+        "getMessage"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1ea626ff9a4bc6c2da036a47",
+      "name": "org.owasp.validator.html.scan.AbstractAntiSamyScanner.trim",
+      "signature": "trim(String,String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AbstractAntiSamyScanner.java",
+      "start_line": 107,
+      "end_line": 119,
+      "calls": [
+        "endsWith",
+        "length",
+        "substring"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-9b7df89f18ffb102c80bf4a1",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.CachedItem.CachedItem",
+      "signature": "CachedItem()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 86,
+      "end_line": 88,
+      "calls": [
+        "getDomParser"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1e68cc6a9498cc9e3269c568",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.CachedItem.getDomFragmentParser",
+      "signature": "getDomFragmentParser()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 90,
+      "end_line": 92,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e8870cfda7a51938037b10aa",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.AntiSamyDOMScanner",
+      "signature": "AntiSamyDOMScanner(Policy)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 95,
+      "end_line": 97,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-145afa6af20ac60add0dcf62",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.AntiSamyDOMScanner",
+      "signature": "AntiSamyDOMScanner()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 100,
+      "end_line": 102,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f1cce9ce660617a7facf0724",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.isMasqueradingParam",
+      "signature": "isMasqueradingParam(Tag,Tag,String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 303,
+      "end_line": 308,
+      "calls": [
+        "equals",
+        "isAction"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-9a06744cbf4313888e31b4cd",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.promoteChildren",
+      "signature": "promoteChildren(Element)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 691,
+      "end_line": 693,
+      "calls": [
+        "getChildNodes",
+        "promoteChildren"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-79958c9f3759189ec5d78f7b",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.promoteChildren",
+      "signature": "promoteChildren(Element,NodeList)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 695,
+      "end_line": 707,
+      "calls": [
+        "getLength",
+        "getParentNode",
+        "insertBefore",
+        "item",
+        "removeChild",
+        "removeNode"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-de3da24e6bbfb8dd80095047",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.stripNonValidXMLCharacters",
+      "signature": "stripNonValidXMLCharacters(String,Matcher)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 722,
+      "end_line": 729,
+      "calls": [
+        "equals",
+        "matches",
+        "replaceAll",
+        "reset"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-51ad8176a896e413624e6002",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.getResults",
+      "signature": "getResults()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 782,
+      "end_line": 785,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d5acf3e9b3f00c8fccb3deae",
+      "name": "org.owasp.validator.html.scan.AntiSamySAXScanner.AntiSamySAXScanner",
+      "signature": "AntiSamySAXScanner(Policy)",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamySAXScanner.java",
+      "start_line": 98,
+      "end_line": 100,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-28414d5a54dc2f2a9ae71ec5",
+      "name": "org.owasp.validator.html.scan.AntiSamySAXScanner.getResults",
+      "signature": "getResults()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamySAXScanner.java",
+      "start_line": 102,
+      "end_line": 105,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3ee2dabb3ee9d33f819dbd83",
+      "name": "org.owasp.validator.html.scan.AntiSamySAXScanner.getNewTransformer",
+      "signature": "getNewTransformer()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamySAXScanner.java",
+      "start_line": 196,
+      "end_line": 202,
+      "calls": [
+        "RuntimeException",
+        "newTransformer"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ebd8297c61ce5d193a8d0468",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.reset",
+      "signature": "reset(InternalPolicy)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 81,
+      "end_line": 95,
+      "calls": [
+        "clear",
+        "getMaxInputSize",
+        "isEmbedStyleSheets",
+        "isNofollowAnchors",
+        "isNoopenerAndNoreferrerAnchors",
+        "isPreserveComments",
+        "isValidateParamAsEmbed"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7b2999fe2c657af5f79bba2c",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.comment",
+      "signature": "comment(XMLString,Augmentations)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 120,
+      "end_line": 131,
+      "calls": [
+        "XMLString",
+        "comment",
+        "length",
+        "matcher",
+        "replaceAll",
+        "toCharArray",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2fdf502376f871aba3abef27",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.doctypeDecl",
+      "signature": "doctypeDecl(String,String,String,Augmentations)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 133,
+      "end_line": 135,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-dd779c415f90a3c7d4021e1f",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.peekTop",
+      "signature": "peekTop()",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 142,
+      "end_line": 144,
+      "calls": [
+        "empty",
+        "peek"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-15c3150b36b2728adc472609",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.makeEndTag",
+      "signature": "makeEndTag(String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 146,
+      "end_line": 148,
+      "calls": [
+        "XMLStringBuffer"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-450af50d334c2c95cda4cb2e",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.makeCssScanner",
+      "signature": "makeCssScanner()",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 211,
+      "end_line": 216,
+      "calls": [
+        "CssScanner"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3f9a8c0efe49295046d95a8e",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.endCDATA",
+      "signature": "endCDATA(Augmentations)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 227,
+      "end_line": 230,
+      "calls": [
+        "endCDATA"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6391b79f1794510c88e6d545",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.makeSimpleQname",
+      "signature": "makeSimpleQname(String)",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 421,
+      "end_line": 423,
+      "calls": [
+        "QName"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-dc6bf318a15f82338d32d69a",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.addError",
+      "signature": "addError(String,Object[])",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 425,
+      "end_line": 427,
+      "calls": [
+        "add",
+        "getMessage"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c7e16e6fce4d3c4600c7737f",
+      "name": "org.owasp.validator.html.scan.MagicSAXFilter.getErrorMessages",
+      "signature": "getErrorMessages()",
+      "file": "src/main/java/org/owasp/validator/html/scan/MagicSAXFilter.java",
+      "start_line": 429,
+      "end_line": 432,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-233f5b66656d63429b607e38",
+      "name": "org.owasp.validator.html.util.ErrorMessageUtil.ErrorMessageUtil",
+      "signature": "ErrorMessageUtil()",
+      "file": "src/main/java/org/owasp/validator/html/util/ErrorMessageUtil.java",
+      "start_line": 77,
+      "end_line": 77,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-64b1bdceafdb1625c9d679ea",
+      "name": "org.owasp.validator.html.util.XMLUtil.getIntValue",
+      "signature": "getIntValue(Element,String,int)",
+      "file": "src/main/java/org/owasp/validator/html/util/XMLUtil.java",
+      "start_line": 66,
+      "end_line": 75,
+      "calls": [
+        "getTextValue",
+        "parseInt"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-93eeda0372f0f9fe96ba1013",
+      "name": "org.owasp.validator.html.util.XMLUtil.decode",
+      "signature": "decode(String)",
+      "file": "src/main/java/org/owasp/validator/html/util/XMLUtil.java",
+      "start_line": 158,
+      "end_line": 182,
+      "calls": [
+        "matcher",
+        "matches",
+        "replaceAll"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b2a7b52eb476ec5aca8c6ed0",
+      "name": "org.owasp.validator.html.CleanResults.$anon@74:27.call",
+      "signature": "call()",
+      "file": "src/main/java/org/owasp/validator/html/CleanResults.java",
+      "start_line": 75,
+      "end_line": 77,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1b4e95c36c5fc15c7a1e6294",
+      "name": "org.owasp.validator.html.Policy.$anon@388:71.call",
+      "signature": "call()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 389,
+      "end_line": 392,
+      "calls": [
+        "getSourceFromUrl"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-406cf665b798457aefe2eab2",
+      "name": "org.owasp.validator.html.Policy.getSourceFromUrl",
+      "signature": "getSourceFromUrl(URL)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 396,
+      "end_line": 413,
+      "calls": [
+        "InputSource",
+        "PolicyException",
+        "openStream",
+        "resolveEntity",
+        "setByteStream",
+        "setSystemId",
+        "toExternalForm"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-02bc15614913b4b8b9fba561",
+      "name": "org.owasp.validator.html.Policy.$anon@418:71.call",
+      "signature": "call()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 419,
+      "end_line": 423,
+      "calls": [
+        "getByteStream",
+        "reset"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-73ae76e9d78e815cd47b428b",
+      "name": "org.owasp.validator.html.Policy.getPolicy",
+      "signature": "getPolicy(String,URL)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 528,
+      "end_line": 558,
+      "calls": [
+        "PolicyException",
+        "getDocumentElementByUrl",
+        "getMessage",
+        "warn"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0ae774341b848af1fac61f4e",
+      "name": "org.owasp.validator.html.Policy.getDocumentElementByUrl",
+      "signature": "getDocumentElementByUrl(String,URL,boolean)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 561,
+      "end_line": 626,
+      "calls": [
+        "InputSource",
+        "SAXErrorHandler",
+        "URL",
+        "getDocumentElement",
+        "getPolicySchema",
+        "info",
+        "newDocumentBuilder",
+        "newInstance",
+        "openStream",
+        "parse",
+        "resolveAsString",
+        "setErrorHandler",
+        "setFeature",
+        "setNamespaceAware",
+        "setSchema",
+        "setSystemId",
+        "toString",
+        "verifyLocalUrl",
+        "warn"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2a07391f72165bc74b2e0d60",
+      "name": "org.owasp.validator.html.Policy.resolveEntity",
+      "signature": "resolveEntity(String,URL)",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1005,
+      "end_line": 1040,
+      "calls": [
+        "InputSource",
+        "URL",
+        "openStream",
+        "resolveAsString",
+        "setSystemId",
+        "toString",
+        "verifyLocalUrl"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8ca9c1a7bd9c283114512abc",
+      "name": "org.owasp.validator.html.Policy.$anon@1079:40.iterator",
+      "signature": "iterator()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1080,
+      "end_line": 1097,
+      "calls": [
+        "Iterator<Element>"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-dc6abf74235c10c0fac1551b",
+      "name": "org.owasp.validator.html.Policy.$anon@1079:40.$anon@1081:48.hasNext",
+      "signature": "hasNext()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1085,
+      "end_line": 1087,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2481d5d7a83f9378983af077",
+      "name": "org.owasp.validator.html.Policy.$anon@1079:40.$anon@1081:48.next",
+      "signature": "next()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1089,
+      "end_line": 1091,
+      "calls": [
+        "item"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8b6e24695d381a7da0f5c9fd",
+      "name": "org.owasp.validator.html.Policy.$anon@1079:40.$anon@1081:48.remove",
+      "signature": "remove()",
+      "file": "src/main/java/org/owasp/validator/html/Policy.java",
+      "start_line": 1093,
+      "end_line": 1095,
+      "calls": [
+        "UnsupportedOperationException"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-50b81bb4b18baf559d2f9948",
+      "name": "org.owasp.validator.html.model.Tag.$anon@96:62.compare",
+      "signature": "compare(Attribute,Attribute)",
+      "file": "src/main/java/org/owasp/validator/html/model/Tag.java",
+      "start_line": 97,
+      "end_line": 99,
+      "calls": [
+        "compareTo",
+        "getName"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-da9d119c72fd0e5eea5cfe70",
+      "name": "org.owasp.validator.html.scan.AntiSamyDOMScanner.$anon@189:65.call",
+      "signature": "call()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+      "start_line": 190,
+      "end_line": 192,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b885cb29c0469fe3e1f098a4",
+      "name": "org.owasp.validator.html.scan.AntiSamySAXScanner.$anon@129:65.call",
+      "signature": "call()",
+      "file": "src/main/java/org/owasp/validator/html/scan/AntiSamySAXScanner.java",
+      "start_line": 130,
+      "end_line": 132,
+      "calls": [
+        "toString",
+        "trim"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c64f2643bbf66e43e1291734",
+      "name": "org.owasp.validator.html.util.URIUtils.resolveAsString",
+      "signature": "resolveAsString(String,String)",
+      "file": "src/main/java/org/owasp/validator/html/util/URIUtils.java",
+      "start_line": 63,
+      "end_line": 138,
+      "calls": [
+        "File",
+        "URL",
+        "createFileURL",
+        "equals",
+        "exists",
+        "getAbsolutePath",
+        "getMessage",
+        "indexOf",
+        "isAbsolute",
+        "lastIndexOf",
+        "length",
+        "normalize",
+        "substring"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    }
+  ]
+}

@@ -70,3 +70,40 @@ def validate_role(ref: EntityRoleRef, entities: Mapping[str, ProgramEntity]) -> 
 
 def proposal_role_refs(subject: EntityRoleRef, source: EntityRoleRef | None, target: EntityRoleRef | None) -> Sequence[EntityRoleRef]:
     return tuple(item for item in (subject, source, target) if item is not None)
+
+
+def role_options(entity_id: str, entities: Mapping[str, ProgramEntity]) -> list[dict]:
+    """Describe bounded legal endpoints using the same validator as the gate."""
+    entity = entities.get(entity_id)
+    if entity is None:
+        return []
+    parameter_count = _callable_parameter_count(entity, entities)
+    options = []
+    for role in EntityRole:
+        if role == EntityRole.PARAMETER:
+            indices = ([entity.provenance.get("parameter_index", -1)]
+                       if entity.kind == ProgramEntityKind.PARAMETER else range(parameter_count or 0))
+        elif role == EntityRole.ARGUMENT:
+            indices = range(int(entity.provenance.get("argument_count", 0)))
+        else:
+            indices = [None]
+        for index in list(indices)[:8]:
+            ref = EntityRoleRef(entity_id, role, index)
+            if validate_role(ref, entities)[0]:
+                options.append(ref.to_dict())
+    return options
+
+
+def canonical_role_ref(ref: EntityRoleRef, entities: Mapping[str, ProgramEntity]) -> EntityRoleRef:
+    """Unify the two supported representations of the same formal parameter."""
+    entity = entities.get(ref.entity_id)
+    if entity is None or ref.role != EntityRole.PARAMETER or entity.kind != ProgramEntityKind.PARAMETER:
+        return ref
+    owners = [
+        owner for owner in entities.values()
+        if owner.kind in CALLABLE_KINDS and owner.repository_relative_path == entity.repository_relative_path
+        and f"{owner.qualified_name}{(owner.signature or '')[len(owner.simple_name):]}" == entity.enclosing_callable
+    ]
+    if len(owners) == 1:
+        return EntityRoleRef(owners[0].entity_id, ref.role, ref.index)
+    return ref

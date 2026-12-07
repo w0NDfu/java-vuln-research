@@ -1,0 +1,32 @@
+{
+  "baseline_checks": {
+    "frozen_A1_code": 248,
+    "frozen_CD": 60,
+    "frozen_twelve": 31021,
+    "previous_E1_E3": 1014,
+    "current_detector": 215
+  },
+  "model_requests": 0,
+  "model_tokens": 0,
+  "model_ledger_bytes": 0,
+  "implementation_files": 316,
+  "implementation_manifest_sha256": "81eae3cbca9767211ef4f555ebeaaf186c881db83a83d0b80df38f3b697fa557",
+  "detector_manifest_sha256": "51097ef511cef2c085a8551a4e827d8a9392b8143c68fef24a55eb27ed26361f",
+  "reference_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+  "engineering": "381 passed, 1 pre-existing deprecation warning",
+  "scorer_cases": 12,
+  "scorer_checks": 48,
+  "scorer_equal": true,
+  "metrics_unchanged": {
+    "scorable": 12,
+    "expected": 12,
+    "#Detected": 10,
+    "AvgFDR": 0.5659722222222222,
+    "AvgF1": 0.552994227994228,
+    "fdr_denominator": 12,
+    "failed_or_unscorable": 0
+  },
+  "proposed_request_sha256": "d90dce223dcb94326d208a55509aadb4e6e72022015ca4427717fdf914074583",
+  "baseline_promotion": false,
+  "paid_probe_authorized": false
+}

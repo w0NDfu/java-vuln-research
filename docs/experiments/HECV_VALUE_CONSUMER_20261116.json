@@ -1,0 +1,417 @@
+{
+  "run": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/hecv-value-consumer-oGgKxyLE",
+  "recorded_after_seal_utc": "2026-11-16T03:47:27.934347+00:00",
+  "status": {
+    "a1_tool_calls": 28,
+    "candidates": 0,
+    "detail": "Connection anchor must quote the exact visible expression.",
+    "elapsed_seconds": 19.709,
+    "eligible_for_scoring": false,
+    "project_id": "pool_0077",
+    "requests": 1,
+    "stages": {
+      "discovery": "COMPLETE",
+      "hecv": "BLOCKED",
+      "verification": "NO_CANDIDATES"
+    },
+    "status": "PARTIAL",
+    "tokens_charged": 22221,
+    "verification_incomplete": [],
+    "verified": 0
+  },
+  "snapshot_sha256": "d4554d42bb429e5c0e530e6ebeb9af4b0de0274e61b16a36d1a9eeba2b5b5b4e",
+  "initial_scopes": [
+    {
+      "scope_id": "resource-cbcc4a1833e5bd671b5a8496",
+      "source_files": [
+        "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/IndexController.java",
+        "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+        "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobLogController.java",
+        "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobInfoMapper.xml",
+        "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobLogGlueMapper.xml",
+        "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobLogMapper.xml",
+        "xxl-job-admin/src/main/resources/static/js/index.js",
+        "xxl-job-admin/src/main/resources/templates/index.ftl"
+      ],
+      "source_windows": 13,
+      "control": "Investigate Web output consumption and its referenced inputs"
+    },
+    {
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "source_files": [
+        "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+        "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobGroupMapper.xml",
+        "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+        "xxl-job-admin/src/main/resources/templates/jobgroup/jobgroup.index.ftl"
+      ],
+      "source_windows": 13,
+      "control": "Investigate Web output consumption and its referenced inputs"
+    },
+    {
+      "scope_id": "entity-dfc6daf202b0a27fc1d1a744",
+      "source_files": [
+        "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java"
+      ],
+      "source_windows": 1,
+      "control": "Review the protection and input handling in this method"
+    },
+    {
+      "scope_id": "entity-041d8953747c69483996dd18",
+      "source_files": [
+        "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java"
+      ],
+      "source_windows": 1,
+      "control": "Review the protection and input handling in this method"
+    }
+  ],
+  "model_hypotheses_proposed": 3,
+  "model_hypothesis_summaries": [
+    {
+      "scope_id": "resource-cbcc4a1833e5bd671b5a8496",
+      "mechanism": "The chart error response field `data.msg` is supplied as the `content` of `layer.open`, but the shown path does not establish whether that consumer treats content as HTML or applies context-appropriate encoding.",
+      "value_anchor": {
+        "evidence_id": "ev-4",
+        "line": 66,
+        "expression": "data.msg"
+      },
+      "consumer_anchor": {
+        "evidence_id": "ev-4",
+        "line": 63,
+        "end_line": 68,
+        "expression": "layer.open({"
+      },
+      "open_connection": "Trace the `/chartInfo` response message through the service and response serialization to `layer.open`'s `content`, and determine the consumer's rendering and encoding behavior."
+    },
+    {
+      "scope_id": "entity-dfc6daf202b0a27fc1d1a744",
+      "mechanism": "`readLog` accepts a filename, constructs a `File` directly from it, and opens that file without a visible check that it remains inside an intended log directory.",
+      "value_anchor": null,
+      "consumer_anchor": null,
+      "open_connection": null
+    },
+    {
+      "scope_id": "entity-041d8953747c69483996dd18",
+      "mechanism": "The handler assigns its parameter directly to `command` and passes it to `Runtime.exec(String)` without a visible executable allowlist or command restriction.",
+      "value_anchor": null,
+      "consumer_anchor": null,
+      "open_connection": null
+    }
+  ],
+  "investigations_executed": 0,
+  "connections_queued": 0,
+  "project_scopes_unprocessed": 26,
+  "pending_project_scopes": {
+    "entity-20a85a28747e178ba336bf51": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 94,
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+      "scope_id": "entity-20a85a28747e178ba336bf51",
+      "start_line": 55
+    },
+    "entity-47d4e2b128ae93fb1235ea91": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 79,
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+      "scope_id": "entity-47d4e2b128ae93fb1235ea91",
+      "start_line": 64
+    },
+    "entity-612e11da13384e1f59a7faef": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 103,
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/XxlJobRemotingUtil.java",
+      "scope_id": "entity-612e11da13384e1f59a7faef",
+      "start_line": 64
+    },
+    "entity-69b6e733dcb1c30c2f14eda8": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 42,
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      "scope_id": "entity-69b6e733dcb1c30c2f14eda8",
+      "start_line": 23
+    },
+    "entity-79202f8ab03097732005bcf0": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 132,
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobThread.java",
+      "scope_id": "entity-79202f8ab03097732005bcf0",
+      "start_line": 93
+    },
+    "entity-80356a68191c3113b459804d": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 28,
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/GlueJobHandler.java",
+      "scope_id": "entity-80356a68191c3113b459804d",
+      "start_line": 24
+    },
+    "entity-900e07fe26edaaf1376054f3": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 75,
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java",
+      "scope_id": "entity-900e07fe26edaaf1376054f3",
+      "start_line": 36
+    },
+    "entity-9e1c0d93f7849e425ce4cdc0": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 111,
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/thread/JobTriggerPoolHelper.java",
+      "scope_id": "entity-9e1c0d93f7849e425ce4cdc0",
+      "start_line": 72
+    },
+    "entity-acad228e2136ad6091e03fcf": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 62,
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-frameless/src/main/java/com/xuxueli/executor/sample/frameless/config/FrameLessXxlJobConfig.java",
+      "scope_id": "entity-acad228e2136ad6091e03fcf",
+      "start_line": 33
+    },
+    "entity-bb0b2e7f19a44a234352eb1e": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 245,
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/TriggerCallbackThread.java",
+      "scope_id": "entity-bb0b2e7f19a44a234352eb1e",
+      "start_line": 222
+    },
+    "entity-bfff4ec283e83f448a343deb": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 76,
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/thread/JobScheduleHelper.java",
+      "scope_id": "entity-bfff4ec283e83f448a343deb",
+      "start_line": 37
+    },
+    "entity-c31076d6c655645ec6329cb0": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 69,
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+      "scope_id": "entity-c31076d6c655645ec6329cb0",
+      "start_line": 30
+    },
+    "entity-d511994373259f9cea690036": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 62,
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+      "scope_id": "entity-d511994373259f9cea690036",
+      "start_line": 27
+    },
+    "entity-e17da144fafb5585a5db3e7e": {
+      "control": "Unprocessed Discovery source lead. Inspect its actual values and consumers.",
+      "end_line": 60,
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-frameless/src/main/java/com/xuxueli/executor/sample/frameless/jobhandler/HttpJobHandler.java",
+      "scope_id": "entity-e17da144fafb5585a5db3e7e",
+      "start_line": 21
+    },
+    "resource-014d1c6867fb44e834f67a97": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 40,
+      "file": "xxl-job-admin/src/main/resources/templates/help.ftl",
+      "scope_id": "resource-014d1c6867fb44e834f67a97",
+      "start_line": 1
+    },
+    "resource-0ec6282553dd508544d600c8": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 40,
+      "file": "xxl-job-admin/src/main/resources/templates/joblog/joblog.detail.ftl",
+      "scope_id": "resource-0ec6282553dd508544d600c8",
+      "start_line": 1
+    },
+    "resource-2535eb6160ea9227e086c4a5": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 40,
+      "file": "xxl-job-admin/src/main/resources/templates/login.ftl",
+      "scope_id": "resource-2535eb6160ea9227e086c4a5",
+      "start_line": 1
+    },
+    "resource-35e540a0643709e06bbfd06f": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 40,
+      "file": "xxl-job-admin/src/main/resources/templates/joblog/joblog.index.ftl",
+      "scope_id": "resource-35e540a0643709e06bbfd06f",
+      "start_line": 1
+    },
+    "resource-3b064decaf18c204d8c79f1d": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 40,
+      "file": "xxl-job-admin/src/main/resources/templates/common/common.macro.ftl",
+      "scope_id": "resource-3b064decaf18c204d8c79f1d",
+      "start_line": 1
+    },
+    "resource-59308f7a12a2f6b9541b4860": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 1,
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-nutz/src/main/webapp/index.html",
+      "scope_id": "resource-59308f7a12a2f6b9541b4860",
+      "start_line": 1
+    },
+    "resource-5a59d51c7646d7a2d4ad3929": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 31,
+      "file": "xxl-job-admin/src/main/resources/templates/common/common.exception.ftl",
+      "scope_id": "resource-5a59d51c7646d7a2d4ad3929",
+      "start_line": 1
+    },
+    "resource-5a63915786875ba7731f9560": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 40,
+      "file": "xxl-job-admin/src/main/resources/templates/jobinfo/jobinfo.index.ftl",
+      "scope_id": "resource-5a63915786875ba7731f9560",
+      "start_line": 1
+    },
+    "resource-5a9637c6c66d376941a2cb2e": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 40,
+      "file": "xxl-job-admin/src/main/resources/templates/user/user.index.ftl",
+      "scope_id": "resource-5a9637c6c66d376941a2cb2e",
+      "start_line": 1
+    },
+    "resource-924d865d61cff593e87e9180": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 40,
+      "file": "xxl-job-admin/src/main/resources/templates/jobcode/jobcode.index.ftl",
+      "scope_id": "resource-924d865d61cff593e87e9180",
+      "start_line": 1
+    },
+    "resource-ea0fe6c66dc29080f79185d8": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 1,
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-jfinal/src/main/webapp/index.html",
+      "scope_id": "resource-ea0fe6c66dc29080f79185d8",
+      "start_line": 1
+    },
+    "resource-ed7cdb24c28c2fcfba2ebcc0": {
+      "control": "Inspect concrete values and consumers in this referenced page",
+      "end_line": 1,
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/webapp/index.html",
+      "scope_id": "resource-ed7cdb24c28c2fcfba2ebcc0",
+      "start_line": 1
+    }
+  },
+  "first_breakpoint": {
+    "request_file": "detection/pool_0077/messages/investigator-001.request.json",
+    "response_event": "detection/pool_0077/requests.jsonl:2",
+    "proposal_number": 1,
+    "anchor": "consumer_anchor",
+    "file": "xxl-job-admin/src/main/resources/static/js/index.js",
+    "line": 63,
+    "end_line": 68,
+    "expression": "layer.open({",
+    "expected_newlines": 5,
+    "actual_newlines": 0,
+    "error": "Connection anchor must quote the exact visible expression.",
+    "effect": "Validation exception aborts generation before any connection is enqueued or Explorer runs."
+  },
+  "promote_count": 0,
+  "accepted_candidates": 0,
+  "reviews": 0,
+  "verification_incomplete": [],
+  "iris": {
+    "entry_executed": true,
+    "eligible": false,
+    "detected": null,
+    "F1": null,
+    "FDR": null,
+    "position_hits": null,
+    "cwe_aligned_hits": null
+  },
+  "postfreeze_method_read_coverage": [
+    {
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+      "method": "save",
+      "label_range": [
+        62,
+        90
+      ],
+      "overlapping_read_windows": 1,
+      "fully_read": false,
+      "actual_declarations": [
+        {
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+          "name": "save",
+          "start_line": 60,
+          "end_line": 88
+        }
+      ],
+      "actual_overlapping_windows": [
+        {
+          "method_id": "entity-050eb816ab20d5d472b72d38",
+          "start_line": 70,
+          "end_line": 88
+        }
+      ],
+      "actual_fully_read": false
+    },
+    {
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+      "method": "pageList",
+      "label_range": [
+        51,
+        64
+      ],
+      "overlapping_read_windows": 0,
+      "fully_read": false,
+      "actual_declarations": [
+        {
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+          "name": "pageList",
+          "start_line": 48,
+          "end_line": 65
+        }
+      ],
+      "actual_overlapping_windows": [],
+      "actual_fully_read": false
+    }
+  ],
+  "cost": {
+    "physical_requests": 1,
+    "settled": 1,
+    "usage": {
+      "prompt_tokens": 19810,
+      "completion_tokens": 2411,
+      "total_tokens": 22221
+    },
+    "reused_prefix_requests": 1,
+    "reused_prefix_tokens": 16031,
+    "logical_requests": 2,
+    "logical_tokens": 38252,
+    "unknown_usage_reserved_tokens": 0,
+    "roles": {
+      "investigator": {
+        "physical_requests": 1,
+        "reported_tokens": 22221
+      },
+      "explorer": {
+        "physical_requests": 0,
+        "reported_tokens": 0
+      },
+      "verification": {
+        "physical_requests": 0,
+        "reported_tokens": 0
+      }
+    },
+    "reported_cost": [
+      null
+    ],
+    "elapsed_seconds": 19.709
+  },
+  "postrun_repair": {
+    "state": "CODE_ONLY_NOT_EXECUTED",
+    "snapshot": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/hecv-value-consumer-repair-SpJHk7B8",
+    "tests_passed": 422,
+    "tests_skipped": 2,
+    "connection_scenarios": 12,
+    "additional_physical_model_requests": 0,
+    "change": "Invalid investigation anchors become local unknown positions, invalid reported edges become UNVERIFIED, and other connections continue. Candidate citation validation remains exact."
+  },
+  "tests": {
+    "passed": 417,
+    "skipped": 2,
+    "connection_scenarios": 7
+  },
+  "all_seals_verified": true,
+  "constraints": {
+    "real_diagnostic_runs": 1,
+    "automatic_retries": 0,
+    "model": "gpt-6-luna",
+    "new_connection_probes": 0,
+    "midrun_code_changes": false,
+    "additional_targeted_evidence_runs": 0
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "projects": {
+    "pool_0030": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0030",
+      "source_tree_sha256": "9f1abb3db530df087c5ef0fcb477a9af907161314e18d59a517f0b77e791772f",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database",
+      "native_report": {
+        "bytes": 5960,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/native.canonical.json",
+        "sha256": "ea4182199575abda21e39d1d49d04be5bddc583d888e314949dacafeb0205767"
+      },
+      "native_sarif": {
+        "bytes": 95781,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/native.sarif",
+        "sha256": "95954d4fe18e7a31eae00b218df1b992f97dd7ce5729954f6b192b3c03ea59dd"
+      },
+      "graph": {
+        "bytes": 9534720,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/graph.csv",
+        "sha256": "87468d9afce21716fc4fa97d34e665f1aa50c64a5ba766b18991a0c7d87d0d1b"
+      }
+    },
+    "pool_0032": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0032",
+      "source_tree_sha256": "2429ebd9152d4770152683743abf0dba6a0e530f0dd49fbdd412cd78102823a8",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0032/database",
+      "native_report": {
+        "bytes": 28,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0032/native.canonical.json",
+        "sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb"
+      },
+      "native_sarif": {
+        "bytes": 31669,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0032/native.sarif",
+        "sha256": "d9d689f996640562daeff6bd312afb6608f6c082cdcab221817d4ae32559d614"
+      },
+      "graph": {
+        "bytes": 373628,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0032/graph.csv",
+        "sha256": "0e51fc98c76e4f4c864164a6a59e8f10a9c3d5a96719b0e51e7d0f06350feb4c"
+      }
+    },
+    "pool_0055": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/sources/project_1",
+      "source_tree_sha256": "6a422e48fe9764f0de96c388558d87d78d2d4b0d6d7fa9b411c9239b1c76cfa1",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0055/database",
+      "native_report": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0055/native.canonical.json",
+        "sha256": "8bdaeb64ad3f5bf705d11a2ed82d8085e5fa3e289538f9a65f5a4bd3d9dcaba9",
+        "bytes": 1457
+      },
+      "native_sarif": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0055/native.sarif",
+        "sha256": "1ee0dd204e0730e9a1ac632ba7fcf02c4fbd7e0a7b4d4c6397a2971c2751fa6c",
+        "bytes": 60526
+      },
+      "graph": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0055/graph.csv",
+        "sha256": "06902873aca914f74753b723d73aae8f86983fbc5d517a9a8f554d86de3cb135",
+        "bytes": 10198397
+      }
+    },
+    "pool_0062": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh",
+      "source_tree_sha256": "fe7f5eecf1381539c80ba81a3b38ceb34c35e23e748286ab4f0c4eba483f5645",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0062/database",
+      "native_report": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0062/native.canonical.json",
+        "sha256": "116cbbfe6d0995ceb8fd137ddd06c408a14f4ec4c0fc3e3c0fb55bc590d36490",
+        "bytes": 778
+      },
+      "native_sarif": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0062/native.sarif",
+        "sha256": "274cc34f8316bd3ab774935df1e6ba8a448a5b13d9fffc9116b4f8c15c366ad9",
+        "bytes": 42152
+      },
+      "graph": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0062/graph.csv",
+        "sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+        "bytes": 3753216
+      }
+    },
+    "pool_0064": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0064",
+      "source_tree_sha256": "09fc8fc7c5f19077a29bea321e486ca0175253a2a6efdbe02fdc02afa99d8d7c",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0064/database",
+      "native_report": {
+        "bytes": 8836,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0064/native.canonical.json",
+        "sha256": "addc2d84a00443e9a34922ba11662424e72910dc749eaccaa6000103ec856e25"
+      },
+      "native_sarif": {
+        "bytes": 98503,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0064/native.sarif",
+        "sha256": "81f84860f5546cfa3ca99c91d10b293036c388852d0d9cbba655a8001c6c81c9"
+      },
+      "graph": {
+        "bytes": 21882176,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0064/graph.csv",
+        "sha256": "9a5ffdf059a86faa5119e98cd1bc6667160ea32b55b6b8e143770b5fda4a1672"
+      }
+    },
+    "pool_0077": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077",
+      "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database",
+      "native_report": {
+        "bytes": 28,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native.canonical.json",
+        "sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb"
+      },
+      "native_sarif": {
+        "bytes": 115638,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native.sarif",
+        "sha256": "edaa23916aeca5706f7358cf893c9f05e08f05490c2822096dddfde2ed1cb6bb"
+      },
+      "graph": {
+        "bytes": 10231382,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/graph.csv",
+        "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+      }
+    },
+    "pool_0081": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/sources/case_e",
+      "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_e/database",
+      "native_report": {
+        "bytes": 28,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_e/native.canonical.json",
+        "sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb"
+      },
+      "native_sarif": {
+        "bytes": 50452,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_e/native.sarif",
+        "sha256": "e2bfb0848678859a894f55e72781e981bc13e8a122174711abcc4a88d2899478"
+      },
+      "graph": {
+        "bytes": 5916414,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_e/graph.csv",
+        "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+      }
+    },
+    "pool_0087": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/sources/project_3",
+      "source_tree_sha256": "89b170ec4955d4b292b4016b5065a0672d77bb5f8eb2dd445d14dfc3a8dc6b7b",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0087/database",
+      "native_report": {
+        "bytes": 28,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0087/native.canonical.json",
+        "sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb"
+      },
+      "native_sarif": {
+        "bytes": 34343,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0087/native.sarif",
+        "sha256": "2459331285ef044c9bdda3611bb4c89ef883d672437464ec529d9443d04ef3ef"
+      },
+      "graph": {
+        "bytes": 1063126,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0087/graph.csv",
+        "sha256": "e8a02813455f23058a7c4f4af896c23aeda2b0b94cae8e076da1adaf7227945e"
+      }
+    },
+    "pool_0106": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0106",
+      "source_tree_sha256": "e285378e3fa2979180f32cf36b16f98cccbf78cc5678b58b3604b35aef123937",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0106/database",
+      "native_report": {
+        "bytes": 28,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0106/native.canonical.json",
+        "sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb"
+      },
+      "native_sarif": {
+        "bytes": 233206,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0106/native.sarif",
+        "sha256": "8edce56a68da1184675b6d9e751151d427a8a3560ee32974c61cfebdfa35de04"
+      },
+      "graph": {
+        "bytes": 34377686,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0106/graph.csv",
+        "sha256": "f0bdb6d9d745679ad224da0419b9dccf458f51a3cff2d559ada66b9d133b0c81"
+      }
+    },
+    "pool_0111": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0111",
+      "source_tree_sha256": "4df5087675486541b83348448ee3cf9d44837f6a237427fd56ac390513ce83db",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0111/database",
+      "native_report": {
+        "bytes": 28,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0111/native.canonical.json",
+        "sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb"
+      },
+      "native_sarif": {
+        "bytes": 113309,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0111/native.sarif",
+        "sha256": "d2471f020260ad72c38fbb0860f49a0e5312734ec6aefa16fa4766c60af60f1c"
+      },
+      "graph": {
+        "bytes": 36696741,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0111/graph.csv",
+        "sha256": "f6a11ea9d239430b3aabbb8ed42cea58ca22ce88c5636a26fc7bb808d1e5169f"
+      }
+    },
+    "pool_0114": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0114",
+      "source_tree_sha256": "b5947500e8e1592af05174c990614f83877ea34c8da94c5c7403ff9335dd97d5",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0114/database",
+      "native_report": {
+        "bytes": 2291,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0114/native.canonical.json",
+        "sha256": "0177dfb422877f72f99e14e3d05282a77f75ffd1e3f61ebb0f807cca429f7feb"
+      },
+      "native_sarif": {
+        "bytes": 75414,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0114/native.sarif",
+        "sha256": "77d56ed33e3192715962f39ffbd6114eb22eada614d1720c199a5a403c003ee3"
+      },
+      "graph": {
+        "bytes": 14348839,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0114/graph.csv",
+        "sha256": "ca146a17e75b788408570fa55e1729cb672ce70b4b4717eceacd4cfd80301119"
+      }
+    },
+    "pool_0061": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-02/sources/pool_0061",
+      "source_tree_sha256": "65c38c4f61469778b05f9cd81ef4bb59cf2f29f9c2c674704638992bce50ee2f",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-02/static/pool_0061/database",
+      "native_report": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-02/static/pool_0061/native.canonical.json",
+        "sha256": "c8664f6b3178a59dcf33e7ba694ea360e70f621243204e029f88f724f07f23ac",
+        "bytes": 1637
+      },
+      "native_sarif": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-02/static/pool_0061/native.sarif",
+        "sha256": "82fd877d947460fa16fe986fa36a670b10dac9a73636262577b3115f353f3423",
+        "bytes": 52072
+      },
+      "graph": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-02/static/pool_0061/graph.csv",
+        "sha256": "0c28010bc31d902bf3a919b802453561733cb05170cd88dde804949a6118c2e2",
+        "bytes": 5020193
+      }
+    }
+  }
+}

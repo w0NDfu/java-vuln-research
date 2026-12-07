@@ -1,0 +1,595 @@
+{
+  "checked_arms": 24,
+  "pair_sha256": "aee3ac81368a930b8d16426c75056d140abcb4d10cb588f21a20c650fdb52848",
+  "live_model_requests": 0,
+  "arms": [
+    {
+      "sample": "pool_0032",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 0.51,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "27bc0b9e2a30b685b9872aac86a0a5e3bfe8905ae160ef092f8f0a5e965ea7bf",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0032",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 0.746,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "27bc0b9e2a30b685b9872aac86a0a5e3bfe8905ae160ef092f8f0a5e965ea7bf",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 84,
+        "max_fact_bytes": 84835,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 10
+        }
+      }
+    },
+    {
+      "sample": "pool_0061",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 2.26,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "f629430a7aa834c20b771b93500a91db35c3520e2218378ab5564703404675b2",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0062",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 1.746,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "0d26d5534abdaccc512bcb3713a83aee7bc97dfd48d656395e6e04a25a5f73e8",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0061",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 3.089,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "f629430a7aa834c20b771b93500a91db35c3520e2218378ab5564703404675b2",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 111,
+        "max_fact_bytes": 121947,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 18
+        }
+      }
+    },
+    {
+      "sample": "pool_0062",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 2.367,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "0d26d5534abdaccc512bcb3713a83aee7bc97dfd48d656395e6e04a25a5f73e8",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 79,
+        "max_fact_bytes": 87916,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 13
+        }
+      }
+    },
+    {
+      "sample": "pool_0055",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 4.047,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "4fcb09fe4948e7fbad27e5a22337627f27005c870440c3c5e8399abf9c420c38",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0030",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 4.814,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "42e2005c9492ef442b5463d75c9c75be75e340a80936f04b7454274ee0e7d46e",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0055",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 5.271,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "4fcb09fe4948e7fbad27e5a22337627f27005c870440c3c5e8399abf9c420c38",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 182,
+        "max_fact_bytes": 199168,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 24
+        }
+      }
+    },
+    {
+      "sample": "pool_0030",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 6.139,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "42e2005c9492ef442b5463d75c9c75be75e340a80936f04b7454274ee0e7d46e",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 65,
+        "max_fact_bytes": 69165,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 26
+        }
+      }
+    },
+    {
+      "sample": "pool_0087",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 0.841,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "0ba2eb08403080f818186228ef0c905e004ef32f767a2fb3441a74597c71ad90",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0087",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 1.212,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "0ba2eb08403080f818186228ef0c905e004ef32f767a2fb3441a74597c71ad90",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 51,
+        "max_fact_bytes": 51814,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 10
+        }
+      }
+    },
+    {
+      "sample": "pool_0081",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 3.442,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "f217efb6eb805e2e7973b42bb14e3f458b880a086ccde1c2bfa106ed24b5913c",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0077",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 4.608,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "40f3eb31d991c6cd4dcc00257406a7ce14a98c7ce51c493ffd898bf4e466b045",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0081",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 4.365,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "f217efb6eb805e2e7973b42bb14e3f458b880a086ccde1c2bfa106ed24b5913c",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 241,
+        "max_fact_bytes": 249693,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 31
+        }
+      }
+    },
+    {
+      "sample": "pool_0077",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 6.162,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "40f3eb31d991c6cd4dcc00257406a7ce14a98c7ce51c493ffd898bf4e466b045",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 299,
+        "max_fact_bytes": 322385,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 3
+        }
+      }
+    },
+    {
+      "sample": "pool_0064",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 11.748,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "a6f4bc1a8616153584abbc3618a1475df651aa43505aeaa2655a4e52ce1ed5d1",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0106",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 11.389,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "c39a2dd3b6bb15d48a350bdd11f5082466b5ddcca433932fce6ed191b19547b4",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0064",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 15.535,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "a6f4bc1a8616153584abbc3618a1475df651aa43505aeaa2655a4e52ce1ed5d1",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 122,
+        "max_fact_bytes": 127934,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 39
+        }
+      }
+    },
+    {
+      "sample": "pool_0114",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 10.124,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "fd49cf65685316a5b59a053c85f67864ff4ce050682c472bb0732769bb55923d",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0114",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 12.234,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "fd49cf65685316a5b59a053c85f67864ff4ce050682c472bb0732769bb55923d",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 162,
+        "max_fact_bytes": 153930,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 16
+        }
+      }
+    },
+    {
+      "sample": "pool_0106",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 14.252,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "c39a2dd3b6bb15d48a350bdd11f5082466b5ddcca433932fce6ed191b19547b4",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 70,
+        "max_fact_bytes": 80106,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 13
+        }
+      }
+    },
+    {
+      "sample": "pool_0111",
+      "arm": "A",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 18.987,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "ab0ef6daeea2fb6af8bd7240bbf74b06114489b30833058a127d5a78b4683d45",
+        "ceg_enabled": false
+      }
+    },
+    {
+      "sample": "pool_0111",
+      "arm": "B",
+      "status": "OFFLINE_CHECKED",
+      "error": null,
+      "elapsed_seconds": 23.807,
+      "ledger": {
+        "requests": 0,
+        "reported_tokens": 0,
+        "unknown_usage_reserved_tokens": 0,
+        "full_fact_packets_sent": 0,
+        "full_fact_packets_with_response": 0,
+        "full_fact_packets_not_admitted": 0,
+        "transport_failures": 0
+      },
+      "result": {
+        "inventory_sha256": "ab0ef6daeea2fb6af8bd7240bbf74b06114489b30833058a127d5a78b4683d45",
+        "ceg_enabled": true,
+        "tested_focus_packets": 20,
+        "max_facts": 403,
+        "max_fact_bytes": 419024,
+        "max_native_path_points": 0,
+        "provider_stats": {
+          "csv_reads": 1,
+          "sarif_reads": 1,
+          "fact_cache_hits": 44
+        }
+      }
+    }
+  ]
+}

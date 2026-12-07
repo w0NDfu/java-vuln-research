@@ -1,0 +1,15 @@
+{
+  "endpoint": "https://api.openlux.ai/v1/chat/completions",
+  "model": "gpt-6.1-sol",
+  "body_manifest_sha256": "ce6ede60dca7f012b3541dac6541ecbceb6a6a6530b0b5c17577e17c52d79c78",
+  "plan_sha256": "a87320c66f158752dda2ff216df62f287edf343c85c15c522ea46271a245231f",
+  "runner_sha256": "5dc85eec2cc05e129d552cb635ab81f2c6f00f25581a5fc2e29a021f3d287194",
+  "authorized_new_requests": 3,
+  "authorized_arms": {
+    "B": 18668,
+    "C": 19934,
+    "D": 20119
+  },
+  "historical_A_reused": true,
+  "retry": false
+}

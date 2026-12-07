@@ -1,0 +1,148 @@
+{
+  "detector_seal_verified": true,
+  "source_before_after_equal": true,
+  "request_count": 2,
+  "no_followup_requests_executed": true,
+  "usage": {
+    "A": {
+      "prompt_tokens": 11761,
+      "completion_tokens": 379,
+      "total_tokens": 12140,
+      "prompt_tokens_details": {
+        "cached_tokens": 3844
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 205
+      }
+    },
+    "B": {
+      "prompt_tokens": 33727,
+      "completion_tokens": 1951,
+      "total_tokens": 35678,
+      "prompt_tokens_details": {
+        "cached_tokens": 23413
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 990
+      }
+    }
+  },
+  "receipts": [
+    {
+      "request_key": "745c2ac856fecb47c0a7266af3a28749c58e01b23b0dedf4c1a2052b7b196c4c",
+      "reserved_tokens": 9691,
+      "charged_tokens": 12140,
+      "usage": {
+        "prompt_tokens": 11761,
+        "completion_tokens": 379,
+        "total_tokens": 12140,
+        "prompt_tokens_details": {
+          "cached_tokens": 3844
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 205
+        }
+      },
+      "duration_s": 29.6
+    },
+    {
+      "request_key": "a5acd60a6462cc1b215a893eb66cce9b643c2c5b9863fce5ed6976ca9438f9fa",
+      "reserved_tokens": 29966,
+      "charged_tokens": 35678,
+      "usage": {
+        "prompt_tokens": 33727,
+        "completion_tokens": 1951,
+        "total_tokens": 35678,
+        "prompt_tokens_details": {
+          "cached_tokens": 23413
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 990
+        }
+      },
+      "duration_s": 87.455
+    }
+  ],
+  "arms": {
+    "A": {
+      "candidate_count": 0,
+      "request_count": 3,
+      "unexecuted_requests": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-0fb64ad27318c24222201d3f",
+          "start_line": 86,
+          "end_line": 91
+        },
+        {
+          "action": "search_symbols",
+          "query": "validPermission"
+        },
+        {
+          "action": "search_symbols",
+          "query": "PermissionLimit"
+        }
+      ],
+      "proposal_checks": [],
+      "new_source_ids_cited": [],
+      "explicit_new_mechanism_terms": {
+        "JobGroup": false,
+        "username": false,
+        "DataTables": false,
+        "innerHTML": false,
+        "title": false
+      },
+      "original_evidence_only_in_catalog_cited": [],
+      "semantic_confirmation": "UNKNOWN; no execution/evaluation sink proof for CWE-94, no deployment test."
+    },
+    "B": {
+      "candidate_count": 1,
+      "request_count": 4,
+      "unexecuted_requests": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-5e172aad1b1b42bd46251e0e",
+          "start_line": 50,
+          "end_line": 80
+        },
+        {
+          "action": "search_symbols",
+          "query": "GlueFactory"
+        },
+        {
+          "action": "search_symbols",
+          "query": "parseClass"
+        },
+        {
+          "action": "follow_graph",
+          "entity_id": "entity-5e172aad1b1b42bd46251e0e"
+        }
+      ],
+      "proposal_checks": [
+        {
+          "title": "Authenticated non-admin access may replace persisted executable glue source",
+          "original_interface_accepted": true,
+          "candidate_path_id": "bcand-e4ef29c7a89a1297723b3d6a",
+          "meaning": "Format/source-anchor check only; no Verification or correctness claim."
+        }
+      ],
+      "new_source_ids_cited": [],
+      "explicit_new_mechanism_terms": {
+        "JobGroup": false,
+        "username": false,
+        "DataTables": false,
+        "innerHTML": false,
+        "title": true
+      },
+      "original_evidence_only_in_catalog_cited": [
+        "bsrc-c03ddd4ba42f353cca1ad180"
+      ],
+      "semantic_confirmation": "UNKNOWN; no execution/evaluation sink proof for CWE-94, no deployment test."
+    }
+  },
+  "format_failure_count": 0,
+  "valid_negative_claim": false,
+  "observable_only": "No new evidence citation or mechanism-specific use is visible; internal attention cannot be inferred.",
+  "historical_serialization_limit": "A is reconstructed from the exact sealed historical context and original body builder; journal key matches. Trace canonicalization does not preserve the old wire JSON key order.",
+  "input_audit": "B only appends source_evidence. Source code, framework config, original hypotheses and all-four-CWE scope only; no new oracle label, patch, score, answer or judgment checklist in messages."
+}

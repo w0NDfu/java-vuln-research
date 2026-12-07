@@ -1,0 +1,38 @@
+[
+  {
+    "index": 0,
+    "case": "J",
+    "arm": "BASE",
+    "execution_error": null,
+    "shared_defect": false,
+    "runtime_status": "COMPLETE",
+    "eligible_for_scoring": true,
+    "physical_requests": 12,
+    "charged_or_reserved_tokens": 198394,
+    "wall_seconds": 539.3581038340053
+  },
+  {
+    "index": 1,
+    "case": "J",
+    "arm": "V2-R1",
+    "execution_error": null,
+    "shared_defect": false,
+    "runtime_status": "PARTIAL_EXPLORATION",
+    "eligible_for_scoring": true,
+    "physical_requests": 9,
+    "charged_or_reserved_tokens": 150786,
+    "wall_seconds": 299.7214980520075
+  },
+  {
+    "index": 2,
+    "case": "K",
+    "arm": "BASE",
+    "execution_error": null,
+    "shared_defect": false,
+    "runtime_status": "PARTIAL",
+    "eligible_for_scoring": true,
+    "physical_requests": 10,
+    "charged_or_reserved_tokens": 124006,
+    "wall_seconds": 628.5989224839868
+  }
+]

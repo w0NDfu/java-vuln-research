@@ -1,0 +1,14 @@
+{
+  "first_soft_threshold_crossing": {
+    "request": 109,
+    "phase": "batch-006",
+    "reported_tokens": 2012771
+  },
+  "final_reported_tokens": 2143226,
+  "requests_after_crossing": 6,
+  "reported_tokens_after_crossing": 130455,
+  "phases_after_crossing": [
+    "batch-006"
+  ],
+  "no_new_batch_after_crossing": true
+}

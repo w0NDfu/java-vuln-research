@@ -1,0 +1,558 @@
+{
+  "A_existing_source_only": {
+    "source_evidence": [
+      {
+        "evidence_id": "bsrc-251f7fea7616f91331372d42",
+        "method_id": "entity-472a951e8ff6fca6f64d7b37",
+        "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/trigger/XxlJobTrigger.java",
+        "start_line": 111,
+        "end_line": 199,
+        "content_sha256": "f8e727b8d3d78337bf4cc8d720b2926542d87ac570c4f5e70be2cc8978804ba0",
+        "trace_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/experiment/runs/case_j/attempt-0001/trace.jsonl",
+        "trace_line": 62,
+        "physical_ordinals": [
+          12
+        ],
+        "excerpt_lines": [
+          113,
+          114
+        ],
+        "excerpt_from_sent_body": [
+          "   113 |         // param",
+          "   114 |         ExecutorBlockStrategyEnum blockStrategy = ExecutorBlockStrategyEnum.match(jobInfo.getExecutorBlockStrategy(), ExecutorBlockStrategyEnum.SERIAL_EXECUTION);  // block strategy"
+        ]
+      }
+    ]
+  },
+  "B_existing_codeql_only": {
+    "relations": [
+      {
+        "fact_id": "pool_0077:graph.csv:36101",
+        "kind": "CODEQL_DIRECT_CALL",
+        "from": {
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/trigger/XxlJobTrigger.java",
+          "line": 114,
+          "column": 51,
+          "method_id": "entity-472a951e8ff6fca6f64d7b37"
+        },
+        "to": {
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/enums/ExecutorBlockStrategyEnum.java",
+          "line": 25,
+          "column": 45,
+          "method_id": "entity-1d8676cbd9cea5e1e80f8096"
+        },
+        "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+        "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database",
+        "database_source_zip_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+        "query": {
+          "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/work1_agent/RepositorySiteGraph.ql",
+          "bytes": 3168,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3",
+          "id": null,
+          "kind": null,
+          "name": null,
+          "precision": null
+        },
+        "artifact": {
+          "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/graph.csv",
+          "bytes": 10231382,
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "csv_record": 36101,
+        "meaning": "Statically resolved Java call in this export.",
+        "unknown": [
+          "Runtime execution or reachability",
+          "Argument-to-parameter value transfer",
+          "Path guards",
+          "Security impact"
+        ]
+      }
+    ],
+    "standalone_native_example_from_another_sample": {
+      "fact_id": "pool_0003:native.sarif:0:11:0:0",
+      "kind": "CODEQL_NATIVE_REPORTED_PATH",
+      "rule_id": "java/path-injection",
+      "source_tree_sha256": "a99b3d29cc15e79e4686b32b26ba647c5d45557ad2260b6f28f59b2a38f717d6",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database",
+      "database_source_zip_sha256": "e124e9ce40f4714ce2374c867b14d8a172d71220c6bfda62737013bd28265644",
+      "query": {
+        "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/TaintedPath.ql",
+        "bytes": 747,
+        "sha256": "66da9f57532282d12b257f645f284bf7a357e9752f9b31bea6a27a6ba38fc1a1",
+        "id": "java/path-injection",
+        "kind": "path-problem",
+        "name": "Uncontrolled data used in path expression",
+        "precision": "high",
+        "pack_relative_path": "Security/CWE/CWE-022/TaintedPath.ql",
+        "selected_directory_cwe": 22
+      },
+      "artifact": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/native.sarif",
+        "bytes": 705948,
+        "sha256": "64a871267831ad3eaddb815a4fe7d2595988e360676702013d1182a258fac607"
+      },
+      "sarif_run_index": 0,
+      "sarif_result_index": 11,
+      "code_flow_index": 0,
+      "thread_flow_index": 0,
+      "ordered_sarif_nodes": [
+        {
+          "step": 0,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 67,
+            "column": 31,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 1,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 75,
+            "column": 41,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 2,
+          "location": {
+            "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+            "line": 80,
+            "column": 35,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 3,
+          "location": {
+            "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+            "line": 83,
+            "column": 24,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 4,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 75,
+            "column": 32,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 5,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 76,
+            "column": 34,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 6,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 79,
+            "column": 43,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 7,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 87,
+            "column": 38,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 8,
+          "location": {
+            "file": "src/main/java/spark/resource/UriPath.java",
+            "line": 32,
+            "column": 36,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 9,
+          "location": {
+            "file": "src/main/java/spark/resource/UriPath.java",
+            "line": 34,
+            "column": 20,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 10,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 87,
+            "column": 20,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 11,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 88,
+            "column": 43,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 12,
+          "location": {
+            "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+            "line": 80,
+            "column": 52,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 13,
+          "location": {
+            "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+            "line": 85,
+            "column": 20,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 14,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 88,
+            "column": 20,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 15,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 96,
+            "column": 45,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 16,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 108,
+            "column": 36,
+            "end_line": null
+          },
+          "kinds": []
+        },
+        {
+          "step": 17,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 109,
+            "column": 61,
+            "end_line": null
+          },
+          "kinds": []
+        }
+      ],
+      "known_declaration_bindings": [
+        {
+          "step": 0,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 67,
+            "column": 31,
+            "end_line": null
+          },
+          "method_id": "entity-1d0405ef40970153dde387a4",
+          "name": "spark.resource.JarResourceHandler.getResource"
+        },
+        {
+          "step": 1,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 75,
+            "column": 41,
+            "end_line": null
+          },
+          "method_id": "entity-1d0405ef40970153dde387a4",
+          "name": "spark.resource.JarResourceHandler.getResource"
+        },
+        {
+          "step": 2,
+          "location": {
+            "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+            "line": 80,
+            "column": 35,
+            "end_line": null
+          },
+          "method_id": "entity-40507fb43084394efd081428",
+          "name": "spark.resource.AbstractResourceHandler.addPaths"
+        },
+        {
+          "step": 3,
+          "location": {
+            "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+            "line": 83,
+            "column": 24,
+            "end_line": null
+          },
+          "method_id": "entity-40507fb43084394efd081428",
+          "name": "spark.resource.AbstractResourceHandler.addPaths"
+        },
+        {
+          "step": 4,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 75,
+            "column": 32,
+            "end_line": null
+          },
+          "method_id": "entity-1d0405ef40970153dde387a4",
+          "name": "spark.resource.JarResourceHandler.getResource"
+        },
+        {
+          "step": 5,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 76,
+            "column": 34,
+            "end_line": null
+          },
+          "method_id": "entity-1d0405ef40970153dde387a4",
+          "name": "spark.resource.JarResourceHandler.getResource"
+        },
+        {
+          "step": 6,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 79,
+            "column": 43,
+            "end_line": null
+          },
+          "method_id": "entity-2c2654fa413f2bbc3a31b025",
+          "name": "spark.resource.JarResourceHandler.getResourceStream"
+        },
+        {
+          "step": 7,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 87,
+            "column": 38,
+            "end_line": null
+          },
+          "method_id": "entity-2c2654fa413f2bbc3a31b025",
+          "name": "spark.resource.JarResourceHandler.getResourceStream"
+        },
+        {
+          "step": 8,
+          "location": {
+            "file": "src/main/java/spark/resource/UriPath.java",
+            "line": 32,
+            "column": 36,
+            "end_line": null
+          },
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "name": "spark.resource.UriPath.canonical"
+        },
+        {
+          "step": 9,
+          "location": {
+            "file": "src/main/java/spark/resource/UriPath.java",
+            "line": 34,
+            "column": 20,
+            "end_line": null
+          },
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "name": "spark.resource.UriPath.canonical"
+        },
+        {
+          "step": 10,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 87,
+            "column": 20,
+            "end_line": null
+          },
+          "method_id": "entity-2c2654fa413f2bbc3a31b025",
+          "name": "spark.resource.JarResourceHandler.getResourceStream"
+        },
+        {
+          "step": 11,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 88,
+            "column": 43,
+            "end_line": null
+          },
+          "method_id": "entity-2c2654fa413f2bbc3a31b025",
+          "name": "spark.resource.JarResourceHandler.getResourceStream"
+        },
+        {
+          "step": 12,
+          "location": {
+            "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+            "line": 80,
+            "column": 52,
+            "end_line": null
+          },
+          "method_id": "entity-40507fb43084394efd081428",
+          "name": "spark.resource.AbstractResourceHandler.addPaths"
+        },
+        {
+          "step": 13,
+          "location": {
+            "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+            "line": 85,
+            "column": 20,
+            "end_line": null
+          },
+          "method_id": "entity-40507fb43084394efd081428",
+          "name": "spark.resource.AbstractResourceHandler.addPaths"
+        },
+        {
+          "step": 14,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 88,
+            "column": 20,
+            "end_line": null
+          },
+          "method_id": "entity-2c2654fa413f2bbc3a31b025",
+          "name": "spark.resource.JarResourceHandler.getResourceStream"
+        },
+        {
+          "step": 15,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 96,
+            "column": 45,
+            "end_line": null
+          },
+          "method_id": "entity-2c2654fa413f2bbc3a31b025",
+          "name": "spark.resource.JarResourceHandler.getResourceStream"
+        },
+        {
+          "step": 16,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 108,
+            "column": 36,
+            "end_line": null
+          },
+          "method_id": "entity-afc6600ff8a6300e9dd396fe",
+          "name": "spark.resource.JarResourceHandler.loadStream"
+        },
+        {
+          "step": 17,
+          "location": {
+            "file": "src/main/java/spark/resource/JarResourceHandler.java",
+            "line": 109,
+            "column": 61,
+            "end_line": null
+          },
+          "method_id": "entity-afc6600ff8a6300e9dd396fe",
+          "name": "spark.resource.JarResourceHandler.loadStream"
+        }
+      ],
+      "native_endpoint_basis": "TaintedPath.ql selects the path query source and sink; start and end are model-defined.",
+      "unknown": [
+        "Runtime path feasibility",
+        "Deployment and permissions",
+        "Explicit guard proof",
+        "Exploitability"
+      ]
+    }
+  },
+  "C_same_j_focus_combination": {
+    "source_evidence": [
+      {
+        "evidence_id": "bsrc-251f7fea7616f91331372d42",
+        "method_id": "entity-472a951e8ff6fca6f64d7b37",
+        "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/trigger/XxlJobTrigger.java",
+        "start_line": 111,
+        "end_line": 199,
+        "content_sha256": "f8e727b8d3d78337bf4cc8d720b2926542d87ac570c4f5e70be2cc8978804ba0",
+        "trace_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/experiment/runs/case_j/attempt-0001/trace.jsonl",
+        "trace_line": 62,
+        "physical_ordinals": [
+          12
+        ],
+        "excerpt_lines": [
+          113,
+          114
+        ],
+        "excerpt_from_sent_body": [
+          "   113 |         // param",
+          "   114 |         ExecutorBlockStrategyEnum blockStrategy = ExecutorBlockStrategyEnum.match(jobInfo.getExecutorBlockStrategy(), ExecutorBlockStrategyEnum.SERIAL_EXECUTION);  // block strategy"
+        ]
+      }
+    ],
+    "codeql_evidence": [
+      {
+        "fact_id": "pool_0077:graph.csv:36101",
+        "kind": "CODEQL_DIRECT_CALL",
+        "from": {
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/trigger/XxlJobTrigger.java",
+          "line": 114,
+          "column": 51,
+          "method_id": "entity-472a951e8ff6fca6f64d7b37"
+        },
+        "to": {
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/enums/ExecutorBlockStrategyEnum.java",
+          "line": 25,
+          "column": 45,
+          "method_id": "entity-1d8676cbd9cea5e1e80f8096"
+        },
+        "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+        "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database",
+        "database_source_zip_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+        "query": {
+          "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/work1_agent/RepositorySiteGraph.ql",
+          "bytes": 3168,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3",
+          "id": null,
+          "kind": null,
+          "name": null,
+          "precision": null
+        },
+        "artifact": {
+          "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/graph.csv",
+          "bytes": 10231382,
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "csv_record": 36101,
+        "meaning": "Statically resolved Java call in this export.",
+        "unknown": [
+          "Runtime execution or reachability",
+          "Argument-to-parameter value transfer",
+          "Path guards",
+          "Security impact"
+        ]
+      }
+    ],
+    "scope": "Java navigation only. Use the new endpoint to request its source if needed."
+  }
+}

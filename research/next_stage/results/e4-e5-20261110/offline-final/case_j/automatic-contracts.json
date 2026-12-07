@@ -1,0 +1,585 @@
+{
+  "attempts": [],
+  "dependencies": [
+    {
+      "artifact": "spring-boot-starter-web",
+      "coordinate": "org.springframework.boot:spring-boot-starter-web:",
+      "group": "org.springframework.boot",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-admin/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "d21d2cd03b31d1e28333585d50b0fd468b640443012dd9bd22fff6d028e79172"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "spring-boot-starter-test",
+      "coordinate": "org.springframework.boot:spring-boot-starter-test:",
+      "group": "org.springframework.boot",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-admin/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "d21d2cd03b31d1e28333585d50b0fd468b640443012dd9bd22fff6d028e79172"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "spring-boot-starter-freemarker",
+      "coordinate": "org.springframework.boot:spring-boot-starter-freemarker:",
+      "group": "org.springframework.boot",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-admin/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "d21d2cd03b31d1e28333585d50b0fd468b640443012dd9bd22fff6d028e79172"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "spring-boot-starter-mail",
+      "coordinate": "org.springframework.boot:spring-boot-starter-mail:",
+      "group": "org.springframework.boot",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-admin/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "d21d2cd03b31d1e28333585d50b0fd468b640443012dd9bd22fff6d028e79172"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "spring-boot-starter-actuator",
+      "coordinate": "org.springframework.boot:spring-boot-starter-actuator:",
+      "group": "org.springframework.boot",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-admin/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "d21d2cd03b31d1e28333585d50b0fd468b640443012dd9bd22fff6d028e79172"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "mybatis-spring-boot-starter",
+      "coordinate": "org.mybatis.spring.boot:mybatis-spring-boot-starter:${mybatis-spring-boot-starter.version}",
+      "group": "org.mybatis.spring.boot",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-admin/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "d21d2cd03b31d1e28333585d50b0fd468b640443012dd9bd22fff6d028e79172"
+      },
+      "scope": "compile",
+      "version": "${mybatis-spring-boot-starter.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "mysql-connector-java",
+      "coordinate": "mysql:mysql-connector-java:${mysql-connector-java.version}",
+      "group": "mysql",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-admin/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "d21d2cd03b31d1e28333585d50b0fd468b640443012dd9bd22fff6d028e79172"
+      },
+      "scope": "compile",
+      "version": "${mysql-connector-java.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "xxl-job-core",
+      "coordinate": "com.xuxueli:xxl-job-core:${project.parent.version}",
+      "group": "com.xuxueli",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-admin/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "d21d2cd03b31d1e28333585d50b0fd468b640443012dd9bd22fff6d028e79172"
+      },
+      "scope": "compile",
+      "version": "${project.parent.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "netty-all",
+      "coordinate": "io.netty:netty-all:${netty-all.version}",
+      "group": "io.netty",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-core/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "4dc5a3c54e4a3284d16085374f31f243cc190ad2857c71c11d5f1b1880cb2d35"
+      },
+      "scope": "compile",
+      "version": "${netty-all.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "gson",
+      "coordinate": "com.google.code.gson:gson:${gson.version}",
+      "group": "com.google.code.gson",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-core/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "4dc5a3c54e4a3284d16085374f31f243cc190ad2857c71c11d5f1b1880cb2d35"
+      },
+      "scope": "compile",
+      "version": "${gson.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "groovy",
+      "coordinate": "org.codehaus.groovy:groovy:${groovy.version}",
+      "group": "org.codehaus.groovy",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-core/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "4dc5a3c54e4a3284d16085374f31f243cc190ad2857c71c11d5f1b1880cb2d35"
+      },
+      "scope": "compile",
+      "version": "${groovy.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "spring-context",
+      "coordinate": "org.springframework:spring-context:${spring.version}",
+      "group": "org.springframework",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-core/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "4dc5a3c54e4a3284d16085374f31f243cc190ad2857c71c11d5f1b1880cb2d35"
+      },
+      "scope": "provided",
+      "version": "${spring.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "slf4j-api",
+      "coordinate": "org.slf4j:slf4j-api:${slf4j-api.version}",
+      "group": "org.slf4j",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-core/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "4dc5a3c54e4a3284d16085374f31f243cc190ad2857c71c11d5f1b1880cb2d35"
+      },
+      "scope": "compile",
+      "version": "${slf4j-api.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "slf4j-log4j12",
+      "coordinate": "org.slf4j:slf4j-log4j12:${slf4j-api.version}",
+      "group": "org.slf4j",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-core/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "4dc5a3c54e4a3284d16085374f31f243cc190ad2857c71c11d5f1b1880cb2d35"
+      },
+      "scope": "test",
+      "version": "${slf4j-api.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "junit",
+      "coordinate": "junit:junit:${junit.version}",
+      "group": "junit",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-core/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "4dc5a3c54e4a3284d16085374f31f243cc190ad2857c71c11d5f1b1880cb2d35"
+      },
+      "scope": "test",
+      "version": "${junit.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "javax.annotation-api",
+      "coordinate": "javax.annotation:javax.annotation-api:${javax.annotation-api.version}",
+      "group": "javax.annotation",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-core/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "4dc5a3c54e4a3284d16085374f31f243cc190ad2857c71c11d5f1b1880cb2d35"
+      },
+      "scope": "provided",
+      "version": "${javax.annotation-api.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "slf4j-log4j12",
+      "coordinate": "org.slf4j:slf4j-log4j12:${slf4j-api.version}",
+      "group": "org.slf4j",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-frameless/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "bc70bdf78409b89ee6cbeeb65f56765b89ea18a4da305617d926469cec4f87ef"
+      },
+      "scope": "compile",
+      "version": "${slf4j-api.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "xxl-job-core",
+      "coordinate": "com.xuxueli:xxl-job-core:${project.parent.version}",
+      "group": "com.xuxueli",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-frameless/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "bc70bdf78409b89ee6cbeeb65f56765b89ea18a4da305617d926469cec4f87ef"
+      },
+      "scope": "compile",
+      "version": "${project.parent.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "jboot",
+      "coordinate": "io.jboot:jboot:2.0.9",
+      "group": "io.jboot",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-jboot/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "bc0c31dee29bc28f9729ad01bc7d722615d1ca62cd23aa71d9f62fb741e3f5fa"
+      },
+      "scope": "compile",
+      "version": "2.0.9",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "xxl-job-core",
+      "coordinate": "com.xuxueli:xxl-job-core:${project.parent.version}",
+      "group": "com.xuxueli",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-jboot/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "bc0c31dee29bc28f9729ad01bc7d722615d1ca62cd23aa71d9f62fb741e3f5fa"
+      },
+      "scope": "compile",
+      "version": "${project.parent.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "junit",
+      "coordinate": "junit:junit:4.11",
+      "group": "junit",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-jboot/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "bc0c31dee29bc28f9729ad01bc7d722615d1ca62cd23aa71d9f62fb741e3f5fa"
+      },
+      "scope": "test",
+      "version": "4.11",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "logback-core",
+      "coordinate": "ch.qos.logback:logback-core:1.1.11",
+      "group": "ch.qos.logback",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-jboot/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "bc0c31dee29bc28f9729ad01bc7d722615d1ca62cd23aa71d9f62fb741e3f5fa"
+      },
+      "scope": "compile",
+      "version": "1.1.11",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "logback-classic",
+      "coordinate": "ch.qos.logback:logback-classic:1.1.11",
+      "group": "ch.qos.logback",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-jboot/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "bc0c31dee29bc28f9729ad01bc7d722615d1ca62cd23aa71d9f62fb741e3f5fa"
+      },
+      "scope": "compile",
+      "version": "1.1.11",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "jfinal",
+      "coordinate": "com.jfinal:jfinal:2.2",
+      "group": "com.jfinal",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-jfinal/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "a5b5011eea60cf2082c2170f3484f7a1c672df9d037ff83e2eeda5929681f538"
+      },
+      "scope": "compile",
+      "version": "2.2",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "slf4j-log4j12",
+      "coordinate": "org.slf4j:slf4j-log4j12:${slf4j-api.version}",
+      "group": "org.slf4j",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-jfinal/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "a5b5011eea60cf2082c2170f3484f7a1c672df9d037ff83e2eeda5929681f538"
+      },
+      "scope": "compile",
+      "version": "${slf4j-api.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "xxl-job-core",
+      "coordinate": "com.xuxueli:xxl-job-core:${project.parent.version}",
+      "group": "com.xuxueli",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-jfinal/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "a5b5011eea60cf2082c2170f3484f7a1c672df9d037ff83e2eeda5929681f538"
+      },
+      "scope": "compile",
+      "version": "${project.parent.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "nutz",
+      "coordinate": "org.nutz:nutz:1.r.62",
+      "group": "org.nutz",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-nutz/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "feef304a89e5772cf937d42a53b2201e2d62118a23b6c51cbe071c6524a10a4a"
+      },
+      "scope": "compile",
+      "version": "1.r.62",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "slf4j-log4j12",
+      "coordinate": "org.slf4j:slf4j-log4j12:${slf4j-api.version}",
+      "group": "org.slf4j",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-nutz/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "feef304a89e5772cf937d42a53b2201e2d62118a23b6c51cbe071c6524a10a4a"
+      },
+      "scope": "compile",
+      "version": "${slf4j-api.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "xxl-job-core",
+      "coordinate": "com.xuxueli:xxl-job-core:${project.parent.version}",
+      "group": "com.xuxueli",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-nutz/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "feef304a89e5772cf937d42a53b2201e2d62118a23b6c51cbe071c6524a10a4a"
+      },
+      "scope": "compile",
+      "version": "${project.parent.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "spring-webmvc",
+      "coordinate": "org.springframework:spring-webmvc:${spring.version}",
+      "group": "org.springframework",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-spring/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "a32130804a23f7459d4a4453342eaffc2bd43840fd745947ec5d77234cee5695"
+      },
+      "scope": "compile",
+      "version": "${spring.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "logback-ext-spring",
+      "coordinate": "org.logback-extensions:logback-ext-spring:0.1.4",
+      "group": "org.logback-extensions",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-spring/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "a32130804a23f7459d4a4453342eaffc2bd43840fd745947ec5d77234cee5695"
+      },
+      "scope": "compile",
+      "version": "0.1.4",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "jcl-over-slf4j",
+      "coordinate": "org.slf4j:jcl-over-slf4j:1.7.25",
+      "group": "org.slf4j",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-spring/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "a32130804a23f7459d4a4453342eaffc2bd43840fd745947ec5d77234cee5695"
+      },
+      "scope": "compile",
+      "version": "1.7.25",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "xxl-job-core",
+      "coordinate": "com.xuxueli:xxl-job-core:${project.parent.version}",
+      "group": "com.xuxueli",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-spring/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "a32130804a23f7459d4a4453342eaffc2bd43840fd745947ec5d77234cee5695"
+      },
+      "scope": "compile",
+      "version": "${project.parent.version}",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "spring-boot-starter-web",
+      "coordinate": "org.springframework.boot:spring-boot-starter-web:",
+      "group": "org.springframework.boot",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-springboot/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "2cbfbee6fa722d9a6c6c9c3e98f16d2244f7f33051d9b18ad40017e67420f725"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "spring-boot-starter-test",
+      "coordinate": "org.springframework.boot:spring-boot-starter-test:",
+      "group": "org.springframework.boot",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-springboot/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "2cbfbee6fa722d9a6c6c9c3e98f16d2244f7f33051d9b18ad40017e67420f725"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "xxl-job-core",
+      "coordinate": "com.xuxueli:xxl-job-core:${project.parent.version}",
+      "group": "com.xuxueli",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077/xxl-job-executor-samples/xxl-job-executor-sample-springboot/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "2cbfbee6fa722d9a6c6c9c3e98f16d2244f7f33051d9b18ad40017e67420f725"
+      },
+      "scope": "compile",
+      "version": "${project.parent.version}",
+      "version_status": "UNRESOLVED"
+    }
+  ],
+  "manual_E1_payloads_read": false,
+  "packages": [],
+  "tool_calls": 0,
+  "tool_ledger": []
+}

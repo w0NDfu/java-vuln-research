@@ -1,0 +1,10 @@
+{
+  "frozen_A1_implementation_sha256": "f4bb22a4457742b99ae08ade40c079165ecc75aed8fb0cb483d1a529b7890034",
+  "original_benchmark_unchanged": true,
+  "parent": "frozen A1 + isolated window/transport patch; no V2",
+  "new_files": [
+    "fasttrack_wide1.py",
+    "test_fasttrack_wide1.py"
+  ],
+  "same_config_BASE_run": false
+}

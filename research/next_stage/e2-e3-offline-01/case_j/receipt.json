@@ -1,0 +1,449 @@
+{
+  "key": "case_j",
+  "source_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+  "graph_sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773",
+  "query_count": 106,
+  "status_counts": {
+    "unknown": 74,
+    "supported": 32
+  },
+  "relations_by_type": {
+    "ordinary_call": 73,
+    "field_state_association": 5,
+    "local_value_flow": 5,
+    "possible_call": 7,
+    "security_contract": 6
+  },
+  "new_unread_methods": [
+    {
+      "method_id": "entity-03da2a2203a68d655bf53e92",
+      "entity_id": "entity-03da2a2203a68d655bf53e92",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java",
+      "type": "com.xxl.job.core.glue.GlueTypeEnum",
+      "name": "com.xxl.job.core.glue.GlueTypeEnum.match",
+      "signature": "match(String)",
+      "start_line": 44,
+      "end_line": 51
+    },
+    {
+      "method_id": "entity-06bcca71cfe2602d797b8814",
+      "entity_id": "entity-06bcca71cfe2602d797b8814",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/thread/JobTriggerPoolHelper.java",
+      "type": "com.xxl.job.admin.core.thread.JobTriggerPoolHelper",
+      "name": "com.xxl.job.admin.core.thread.JobTriggerPoolHelper.trigger",
+      "signature": "trigger(int,TriggerTypeEnum,int,String,String,String)",
+      "start_line": 146,
+      "end_line": 148
+    },
+    {
+      "method_id": "entity-08145084155e9c5804379289",
+      "entity_id": "entity-08145084155e9c5804379289",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/IdleBeatParam.java",
+      "type": "com.xxl.job.core.biz.model.IdleBeatParam",
+      "name": "com.xxl.job.core.biz.model.IdleBeatParam.IdleBeatParam",
+      "signature": "IdleBeatParam(int)",
+      "start_line": 13,
+      "end_line": 15
+    },
+    {
+      "method_id": "entity-0b37e3292aa4e46eaf8440c7",
+      "entity_id": "entity-0b37e3292aa4e46eaf8440c7",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/conf/XxlJobAdminConfig.java",
+      "type": "com.xxl.job.admin.core.conf.XxlJobAdminConfig",
+      "name": "com.xxl.job.admin.core.conf.XxlJobAdminConfig.getAdminConfig",
+      "signature": "getAdminConfig()",
+      "start_line": 26,
+      "end_line": 28
+    },
+    {
+      "method_id": "entity-12d463e61a397a8d3e3fc0bc",
+      "entity_id": "entity-12d463e61a397a8d3e3fc0bc",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+      "type": "com.xxl.job.admin.core.model.XxlJobInfo",
+      "name": "com.xxl.job.admin.core.model.XxlJobInfo.setGlueSource",
+      "signature": "setGlueSource(String)",
+      "start_line": 167,
+      "end_line": 169
+    },
+    {
+      "method_id": "entity-13d67b8df74c1ea530cab5ad",
+      "entity_id": "entity-13d67b8df74c1ea530cab5ad",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/LogParam.java",
+      "type": "com.xxl.job.core.biz.model.LogParam",
+      "name": "com.xxl.job.core.biz.model.LogParam.getLogDateTim",
+      "signature": "getLogDateTim()",
+      "start_line": 23,
+      "end_line": 25
+    },
+    {
+      "method_id": "entity-18c903164b76c8b058b987bd",
+      "entity_id": "entity-18c903164b76c8b058b987bd",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/route/ExecutorRouteStrategyEnum.java",
+      "type": "com.xxl.job.admin.core.route.ExecutorRouteStrategyEnum",
+      "name": "com.xxl.job.admin.core.route.ExecutorRouteStrategyEnum.match",
+      "signature": "match(String,ExecutorRouteStrategyEnum)",
+      "start_line": 37,
+      "end_line": 46
+    },
+    {
+      "method_id": "entity-2247b2e5ff613014f30a82a8",
+      "entity_id": "entity-2247b2e5ff613014f30a82a8",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/GsonTool.java",
+      "type": "com.xxl.job.core.util.GsonTool",
+      "name": "com.xxl.job.core.util.GsonTool.fromJson",
+      "signature": "fromJson(String,Class<T>)",
+      "start_line": 39,
+      "end_line": 41
+    },
+    {
+      "method_id": "entity-23c2cff37fb5e1c5013f76b3",
+      "entity_id": "entity-23c2cff37fb5e1c5013f76b3",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+      "type": "com.xxl.job.admin.core.util.JacksonUtil",
+      "name": "com.xxl.job.admin.core.util.JacksonUtil.getInstance",
+      "signature": "getInstance()",
+      "start_line": 25,
+      "end_line": 27
+    },
+    {
+      "method_id": "entity-2b3b8ab151111a423ddd2622",
+      "entity_id": "entity-2b3b8ab151111a423ddd2622",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+      "type": "com.xxl.job.admin.core.model.XxlJobInfo",
+      "name": "com.xxl.job.admin.core.model.XxlJobInfo.getGlueType",
+      "signature": "getGlueType()",
+      "start_line": 155,
+      "end_line": 157
+    },
+    {
+      "method_id": "entity-2e3569993816bdedde4bdf2f",
+      "entity_id": "entity-2e3569993816bdedde4bdf2f",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+      "type": "com.xxl.job.core.glue.GlueFactory",
+      "name": "com.xxl.job.core.glue.GlueFactory.injectService",
+      "signature": "injectService(Object)",
+      "start_line": 86,
+      "end_line": 88
+    },
+    {
+      "method_id": "entity-442a88cda429c24eb08f91fc",
+      "entity_id": "entity-442a88cda429c24eb08f91fc",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/ExecutorBiz.java",
+      "type": "com.xxl.job.core.biz.ExecutorBiz",
+      "name": "com.xxl.job.core.biz.ExecutorBiz.idleBeat",
+      "signature": "idleBeat(IdleBeatParam)",
+      "start_line": 22,
+      "end_line": 22
+    },
+    {
+      "method_id": "entity-465017da50400d19b2596dbd",
+      "entity_id": "entity-465017da50400d19b2596dbd",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+      "type": "com.xxl.job.core.executor.XxlJobExecutor",
+      "name": "com.xxl.job.core.executor.XxlJobExecutor.loadJobHandler",
+      "signature": "loadJobHandler(String)",
+      "start_line": 171,
+      "end_line": 173
+    },
+    {
+      "method_id": "entity-48097a0f724de6fa0dd600dd",
+      "entity_id": "entity-48097a0f724de6fa0dd600dd",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/ExecutorBiz.java",
+      "type": "com.xxl.job.core.biz.ExecutorBiz",
+      "name": "com.xxl.job.core.biz.ExecutorBiz.beat",
+      "signature": "beat()",
+      "start_line": 14,
+      "end_line": 14
+    },
+    {
+      "method_id": "entity-533193fd63836173ef1c8b79",
+      "entity_id": "entity-533193fd63836173ef1c8b79",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/ExecutorBiz.java",
+      "type": "com.xxl.job.core.biz.ExecutorBiz",
+      "name": "com.xxl.job.core.biz.ExecutorBiz.run",
+      "signature": "run(TriggerParam)",
+      "start_line": 29,
+      "end_line": 29
+    },
+    {
+      "method_id": "entity-56edcbdbd33667d727f61636",
+      "entity_id": "entity-56edcbdbd33667d727f61636",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ThrowableUtil.java",
+      "type": "com.xxl.job.core.util.ThrowableUtil",
+      "name": "com.xxl.job.core.util.ThrowableUtil.toString",
+      "signature": "toString(Throwable)",
+      "start_line": 17,
+      "end_line": 22
+    },
+    {
+      "method_id": "entity-56fa1a4fb9c0a01ea01219ad",
+      "entity_id": "entity-56fa1a4fb9c0a01ea01219ad",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/client/ExecutorBizClient.java",
+      "type": "com.xxl.job.core.biz.client.ExecutorBizClient",
+      "name": "com.xxl.job.core.biz.client.ExecutorBizClient.beat",
+      "signature": "beat()",
+      "start_line": 31,
+      "end_line": 34
+    },
+    {
+      "method_id": "entity-5fa3dd7cef97695b73954567",
+      "entity_id": "entity-5fa3dd7cef97695b73954567",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+      "type": "com.xxl.job.core.biz.impl.ExecutorBizImpl",
+      "name": "com.xxl.job.core.biz.impl.ExecutorBizImpl.beat",
+      "signature": "beat()",
+      "start_line": 25,
+      "end_line": 28
+    },
+    {
+      "method_id": "entity-69b6e733dcb1c30c2f14eda8",
+      "entity_id": "entity-69b6e733dcb1c30c2f14eda8",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      "type": "com.xxl.job.core.handler.impl.ScriptJobHandler",
+      "name": "com.xxl.job.core.handler.impl.ScriptJobHandler.ScriptJobHandler",
+      "signature": "ScriptJobHandler(int,long,String,GlueTypeEnum)",
+      "start_line": 23,
+      "end_line": 42
+    },
+    {
+      "method_id": "entity-79c9bd8bf3c6061ff00b40be",
+      "entity_id": "entity-79c9bd8bf3c6061ff00b40be",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+      "type": "com.xxl.job.core.executor.XxlJobExecutor",
+      "name": "com.xxl.job.core.executor.XxlJobExecutor.loadJobThread",
+      "signature": "loadJobThread(int)",
+      "start_line": 201,
+      "end_line": 204
+    },
+    {
+      "method_id": "entity-7a617f3af3614d3de0c313ab",
+      "entity_id": "entity-7a617f3af3614d3de0c313ab",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      "type": "com.xxl.job.admin.core.model.XxlJobUser",
+      "name": "com.xxl.job.admin.core.model.XxlJobUser.getRole",
+      "signature": "getRole()",
+      "start_line": 40,
+      "end_line": 42
+    },
+    {
+      "method_id": "entity-863788f3564472a0a8ab4cbf",
+      "entity_id": "entity-863788f3564472a0a8ab4cbf",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/TriggerParam.java",
+      "type": "com.xxl.job.core.biz.model.TriggerParam",
+      "name": "com.xxl.job.core.biz.model.TriggerParam.getJobId",
+      "signature": "getJobId()",
+      "start_line": 29,
+      "end_line": 31
+    },
+    {
+      "method_id": "entity-87b55efcd358997a58fd75a0",
+      "entity_id": "entity-87b55efcd358997a58fd75a0",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      "type": "com.xxl.job.admin.core.model.XxlJobUser",
+      "name": "com.xxl.job.admin.core.model.XxlJobUser.validPermission",
+      "signature": "validPermission(int)",
+      "start_line": 57,
+      "end_line": 71
+    },
+    {
+      "method_id": "entity-88c55f0c1a6b912c4e15de0a",
+      "entity_id": "entity-88c55f0c1a6b912c4e15de0a",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/service/LoginService.java",
+      "type": "com.xxl.job.admin.service.LoginService",
+      "name": "com.xxl.job.admin.service.LoginService.ifLogin",
+      "signature": "ifLogin(HttpServletRequest,HttpServletResponse)",
+      "start_line": 85,
+      "end_line": 104
+    },
+    {
+      "method_id": "entity-8b70c36238f57baee4ef1677",
+      "entity_id": "entity-8b70c36238f57baee4ef1677",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/LogParam.java",
+      "type": "com.xxl.job.core.biz.model.LogParam",
+      "name": "com.xxl.job.core.biz.model.LogParam.getFromLineNum",
+      "signature": "getFromLineNum()",
+      "start_line": 39,
+      "end_line": 41
+    },
+    {
+      "method_id": "entity-aa69523cf3950500bc3649ba",
+      "entity_id": "entity-aa69523cf3950500bc3649ba",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/impl/SpringGlueFactory.java",
+      "type": "com.xxl.job.core.glue.impl.SpringGlueFactory",
+      "name": "com.xxl.job.core.glue.impl.SpringGlueFactory.injectService",
+      "signature": "injectService(Object)",
+      "start_line": 26,
+      "end_line": 78
+    },
+    {
+      "method_id": "entity-b01ccfa9092d54dbc03635b4",
+      "entity_id": "entity-b01ccfa9092d54dbc03635b4",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+      "type": "com.xxl.job.core.biz.impl.ExecutorBizImpl",
+      "name": "com.xxl.job.core.biz.impl.ExecutorBizImpl.idleBeat",
+      "signature": "idleBeat(IdleBeatParam)",
+      "start_line": 30,
+      "end_line": 44
+    },
+    {
+      "method_id": "entity-b7094d068be394f5117d446a",
+      "entity_id": "entity-b7094d068be394f5117d446a",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/client/ExecutorBizClient.java",
+      "type": "com.xxl.job.core.biz.client.ExecutorBizClient",
+      "name": "com.xxl.job.core.biz.client.ExecutorBizClient.idleBeat",
+      "signature": "idleBeat(IdleBeatParam)",
+      "start_line": 36,
+      "end_line": 39
+    },
+    {
+      "method_id": "entity-b9abcd7304ec0065551600c1",
+      "entity_id": "entity-b9abcd7304ec0065551600c1",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java",
+      "type": "com.xxl.job.core.glue.GlueTypeEnum",
+      "name": "com.xxl.job.core.glue.GlueTypeEnum.isScript",
+      "signature": "isScript()",
+      "start_line": 32,
+      "end_line": 34
+    },
+    {
+      "method_id": "entity-c8a36211a0e818a46c226758",
+      "entity_id": "entity-c8a36211a0e818a46c226758",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/client/ExecutorBizClient.java",
+      "type": "com.xxl.job.core.biz.client.ExecutorBizClient",
+      "name": "com.xxl.job.core.biz.client.ExecutorBizClient.run",
+      "signature": "run(TriggerParam)",
+      "start_line": 41,
+      "end_line": 44
+    },
+    {
+      "method_id": "entity-c95e58ab549eb556363fd3f1",
+      "entity_id": "entity-c95e58ab549eb556363fd3f1",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      "type": "com.xxl.job.core.log.XxlJobFileAppender",
+      "name": "com.xxl.job.core.log.XxlJobFileAppender.makeLogFileName",
+      "signature": "makeLogFileName(Date,long)",
+      "start_line": 71,
+      "end_line": 86
+    },
+    {
+      "method_id": "entity-ca126a40e4ff02b29fd55137",
+      "entity_id": "entity-ca126a40e4ff02b29fd55137",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/I18nUtil.java",
+      "type": "com.xxl.job.admin.core.util.I18nUtil",
+      "name": "com.xxl.job.admin.core.util.I18nUtil.getString",
+      "signature": "getString(String)",
+      "start_line": 51,
+      "end_line": 53
+    },
+    {
+      "method_id": "entity-d07046e688e55f6afde9abe9",
+      "entity_id": "entity-d07046e688e55f6afde9abe9",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/scheduler/XxlJobScheduler.java",
+      "type": "com.xxl.job.admin.core.scheduler.XxlJobScheduler",
+      "name": "com.xxl.job.admin.core.scheduler.XxlJobScheduler.getExecutorBiz",
+      "signature": "getExecutorBiz(String)",
+      "start_line": 81,
+      "end_line": 99
+    },
+    {
+      "method_id": "entity-d7be2dbe8ca03ca94533f213",
+      "entity_id": "entity-d7be2dbe8ca03ca94533f213",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/dao/XxlJobInfoDao.java",
+      "type": "com.xxl.job.admin.dao.XxlJobInfoDao",
+      "name": "com.xxl.job.admin.dao.XxlJobInfoDao.loadById",
+      "signature": "loadById(int)",
+      "start_line": 34,
+      "end_line": 34
+    },
+    {
+      "method_id": "entity-d966163b1b8c2970a6ceda8f",
+      "entity_id": "entity-d966163b1b8c2970a6ceda8f",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/dao/XxlJobLogGlueDao.java",
+      "type": "com.xxl.job.admin.dao.XxlJobLogGlueDao",
+      "name": "com.xxl.job.admin.dao.XxlJobLogGlueDao.findByJobId",
+      "signature": "findByJobId(int)",
+      "start_line": 18,
+      "end_line": 18
+    },
+    {
+      "method_id": "entity-dc2776d447b23fa0280aa86a",
+      "entity_id": "entity-dc2776d447b23fa0280aa86a",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/LogParam.java",
+      "type": "com.xxl.job.core.biz.model.LogParam",
+      "name": "com.xxl.job.core.biz.model.LogParam.getLogId",
+      "signature": "getLogId()",
+      "start_line": 31,
+      "end_line": 33
+    },
+    {
+      "method_id": "entity-e1f51b0628160ac9b35a8556",
+      "entity_id": "entity-e1f51b0628160ac9b35a8556",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+      "type": "com.xxl.job.admin.core.model.XxlJobInfo",
+      "name": "com.xxl.job.admin.core.model.XxlJobInfo.setGlueRemark",
+      "signature": "setGlueRemark(String)",
+      "start_line": 175,
+      "end_line": 177
+    },
+    {
+      "method_id": "entity-e5f579e06c2f3ac3a9d0ca31",
+      "entity_id": "entity-e5f579e06c2f3ac3a9d0ca31",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+      "type": "com.xxl.job.core.glue.GlueFactory",
+      "name": "com.xxl.job.core.glue.GlueFactory.getInstance",
+      "signature": "getInstance()",
+      "start_line": 21,
+      "end_line": 23
+    },
+    {
+      "method_id": "entity-eba44cec66f0a41b4a2c9d48",
+      "entity_id": "entity-eba44cec66f0a41b4a2c9d48",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/route/ExecutorRouteStrategyEnum.java",
+      "type": "com.xxl.job.admin.core.route.ExecutorRouteStrategyEnum",
+      "name": "com.xxl.job.admin.core.route.ExecutorRouteStrategyEnum.getRouter",
+      "signature": "getRouter()",
+      "start_line": 33,
+      "end_line": 35
+    },
+    {
+      "method_id": "entity-ef5f0bc759f66426765b6d46",
+      "entity_id": "entity-ef5f0bc759f66426765b6d46",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      "type": "com.xxl.job.admin.core.model.XxlJobUser",
+      "name": "com.xxl.job.admin.core.model.XxlJobUser.getUsername",
+      "signature": "getUsername()",
+      "start_line": 24,
+      "end_line": 26
+    },
+    {
+      "method_id": "entity-f6d173a9257793988e4ab84d",
+      "entity_id": "entity-f6d173a9257793988e4ab84d",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/enums/ExecutorBlockStrategyEnum.java",
+      "type": "com.xxl.job.core.enums.ExecutorBlockStrategyEnum",
+      "name": "com.xxl.job.core.enums.ExecutorBlockStrategyEnum.match",
+      "signature": "match(String,ExecutorBlockStrategyEnum)",
+      "start_line": 25,
+      "end_line": 34
+    },
+    {
+      "method_id": "entity-fe7575509d82dd27144ecd24",
+      "entity_id": "entity-fe7575509d82dd27144ecd24",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/GlueJobHandler.java",
+      "type": "com.xxl.job.core.handler.impl.GlueJobHandler",
+      "name": "com.xxl.job.core.handler.impl.GlueJobHandler.GlueJobHandler",
+      "signature": "GlueJobHandler(IJobHandler,long)",
+      "start_line": 16,
+      "end_line": 19
+    }
+  ],
+  "cache_off_executions": 212,
+  "cache_on_executions": 106,
+  "cache_hits": 106,
+  "cache_outputs_exactly_equal": true,
+  "method_queries_derived_from": "frozen source windows, not benchmark targets",
+  "candidate_file_sha256_before_and_after": "590683d1cb1a7394d8ef09dcb926f383f41208ba398e2fbe7a9df8aa6f0b488b",
+  "candidate_pool_changed": false,
+  "model_requests": 0,
+  "model_tokens": 0,
+  "elapsed_seconds": 12.337
+}

@@ -1,0 +1,57 @@
+{
+  "sources": {
+    "pool_0030": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02/runs/pool_0030",
+      "sha256sums": "9ea2bebea4360dfba5ab6f7a350c39839718d26be7a53e8a92b4a0894670ac9f"
+    },
+    "pool_0032": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02/runs/pool_0032",
+      "sha256sums": "2ac368f8e06c6e7c15714fe67ed1108db3e74105ed652273b67214b4a247cc20"
+    },
+    "pool_0055": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02/runs/pool_0055",
+      "sha256sums": "ff75475700702e59fcce2c026f3f816f4accd67083f5024bda04ee3ffb6abf8e"
+    },
+    "pool_0061": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02/runs/pool_0061",
+      "sha256sums": "4ec21c435d2f8cae6c58bbdd1aadf6009085ef87de48bffdcf86ea076753feb4"
+    },
+    "pool_0062": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02/runs/pool_0062",
+      "sha256sums": "633e4ef22b1e71ed2a13cfb6fa665686ea84465a2ce5c3e89cdb9a991b8d1d39"
+    },
+    "pool_0064": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02/runs/pool_0064",
+      "sha256sums": "88aa7a580287896df7bc5b235c6be00ba56a86c70d4c139cd9357d1996d9e140"
+    },
+    "pool_0077": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02/runs/pool_0077",
+      "sha256sums": "1519b33ecf218d1d9a04015d07f8051805c61c42d6ab285bec7ff1b53a27f8a3"
+    },
+    "pool_0081": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02/runs/pool_0081",
+      "sha256sums": "877f62646b45a9035c8b34d74e8d53b0ddd4b54cbb54160478f9e28de92a37d5"
+    },
+    "pool_0087": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02/runs/pool_0087",
+      "sha256sums": "9faad6c9fc9c0dd367ae89ba758cadb2e54b247b3aa137acc14426f8bfea1747"
+    },
+    "pool_0106": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02/runs/pool_0106",
+      "sha256sums": "1cdce4c211a7c0be405c52b4f205198473338f3a1b080293bf7f50dd9846208f"
+    },
+    "pool_0111": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02/runs/pool_0111",
+      "sha256sums": "1c20b0d8d816f9ebd8f6ded084853d0805ae42fdaa4e0c3fe03ac88682bbc7f9"
+    },
+    "pool_0114": {
+      "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/verification-completion-01",
+      "sha256sums": "1d87259807abd55313436f0ff35f066f86d9931e6adc9d32f5d8c2ea93c2747e"
+    }
+  },
+  "verification_only_new_requests": 2,
+  "verification_only_tokens": 12996,
+  "all_candidates_verified": true,
+  "source_recovery": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/recovery-02",
+  "original_interruption_reservations_retained": true
+}

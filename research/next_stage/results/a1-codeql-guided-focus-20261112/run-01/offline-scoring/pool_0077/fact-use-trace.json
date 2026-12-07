@@ -1,0 +1,3155 @@
+[
+  {
+    "request_num": 1,
+    "role": "discovery",
+    "focus": null,
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/discovery-001.request.json",
+    "wire_sha256": "ba25e8c682dacf267130e6db627509236ed86934983923d1dbecb90a25a70fda",
+    "input_tokens_estimate": 59390,
+    "usage": {
+      "prompt_tokens": 57895,
+      "completion_tokens": 3562,
+      "total_tokens": 61457,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 57893
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3233,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [],
+    "fact_selection": null,
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [],
+    "disposition": "",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 2,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-c31076d6c655645ec6329cb0",
+      "cwe": "CWE-22",
+      "reason": "The cleanup thread recursively deletes entries under the log directory. If it descends into a date-named symlink, File.isDirectory/listFiles can follow the link and delete files outside the intended root; check for link rejection or canonical containment before deletion."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-001.request.json",
+    "wire_sha256": "7282f55cfd3ab7c151047e2d629716b46c0fbef877c5ab74fbc35112fb80a118",
+    "input_tokens_estimate": 7854,
+    "usage": {
+      "prompt_tokens": 7581,
+      "completion_tokens": 1312,
+      "total_tokens": 8893,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 7579
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 32,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+        "from": {
+          "column": 34,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 37,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 36375
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 38,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 37,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+        "from": {
+          "column": 23,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 30,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 45616
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 13,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 33,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1",
+        "from": {
+          "column": 9,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+          "line": 75,
+          "method_id": "entity-9c80aafcd8d0d49387eb3562"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 37264
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 17,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 30,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+        "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+        "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+      "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+      "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+    ],
+    "disposition": "The supplied method supports a plausible CWE-22 hypothesis, not a confirmed vulnerability: it selects a child of the configured log directory and passes it to recursive deletion without a visible link or containment check. The helper's behavior is the key missing decision point, so requests target its implementation and log-path setup. Considered CodeQL facts: ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e is a static direct-call fact for the Runnable constructor at line 37, not evidence about deletion or runtime execution; it does not change the judgment. ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4 is a local value-flow step from the retention-days parameter to its minimum-value check, not end-to-end propagation to the deletion target; it shows a guard on retention configuration but leaves filesystem link handling unknown. ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1 records a statically declared call target from XxlJobExecutor.start to the cleaner start method, not proven runtime dispatch or argument-value propagation; it establishes no attacker control over the log path or symlink. None resolves the helper's behavior.",
+    "requested_actions": [
+      {
+        "action": "search_symbols",
+        "query": "FileUtil.deleteRecursively"
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "XxlJobFileAppender.initLogPath"
+      },
+      {
+        "action": "search_code",
+        "query": "deleteRecursively("
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-22",
+        "title": "Log cleanup may recursively delete outside the configured log directory through a symlink",
+        "input_reason": "The cleanup enumerates entries in the configured log path, then uses each qualifying entry's filesystem-derived name and date to decide whether to delete it. A pre-existing or attacker-created old date-named symlink under the log directory is a plausible untrusted filesystem input.",
+        "effect_reason": "For an entry that passes the directory, name, date-parse, and retention checks, the code calls FileUtil.deleteRecursively(childFile). If that helper traverses symlink targets without rejecting them or enforcing canonical containment, it could delete files outside the log directory.",
+        "guard_analysis": "The method checks that an entry is a directory, its name contains a hyphen, its name parses as yyyy-MM-dd, and its age exceeds the retention period. These checks constrain the entry name and age but do not visibly reject symbolic links or establish containment. Whether the recursive deletion helper follows links is unknown.",
+        "conditions": [
+          "An old date-named symlink or equivalent filesystem entry exists directly under XxlJobFileAppender.getLogPath().",
+          "The symlink target is considered during recursive deletion.",
+          "FileUtil.deleteRecursively follows the target and does not enforce containment within the configured log directory."
+        ],
+        "uncertainties": [
+          "The implementation of FileUtil.deleteRecursively is not supplied; link handling and canonical-path checks are unknown.",
+          "The source and configuration control for entries in the log directory are unknown; an attacker may need filesystem write access or another way to create the symlink.",
+          "The configured log path's initialization and any filesystem protections are not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 43,
+            "expression": "new File(XxlJobFileAppender.getLogPath()).listFiles()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 55,
+            "expression": "for (File childFile: childDirs)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 58,
+            "expression": "if (!childFile.isDirectory())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 69,
+            "expression": "simpleDateFormat.parse(childFile.getName())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 77,
+            "expression": "(todayDate.getTime()-logFileCreateDate.getTime()) >= logRetentionDays * (24 * 60 * 60 * 1000)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 78,
+            "expression": "FileUtil.deleteRecursively(childFile)",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 3,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-c31076d6c655645ec6329cb0",
+      "cwe": "CWE-22",
+      "reason": "The cleanup thread recursively deletes entries under the log directory. If it descends into a date-named symlink, File.isDirectory/listFiles can follow the link and delete files outside the intended root; check for link rejection or canonical containment before deletion."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-002.request.json",
+    "wire_sha256": "1b38b94d0b5fa11f5e92486719b071ed9bce044432ecf07757c33b6abe4745bf",
+    "input_tokens_estimate": 11325,
+    "usage": {
+      "prompt_tokens": 10936,
+      "completion_tokens": 2007,
+      "total_tokens": 12943,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 10934
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 908,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+        "from": {
+          "column": 34,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 37,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 36375
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 38,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 37,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+        "from": {
+          "column": 23,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 30,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 45616
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 13,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 33,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1",
+        "from": {
+          "column": 9,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+          "line": 75,
+          "method_id": "entity-9c80aafcd8d0d49387eb3562"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 37264
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 17,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 30,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+        "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+        "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+      "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+      "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+    ],
+    "disposition": "Retain this as a plausible, unconfirmed CWE-22 candidate pending inspection of the recursive deletion helper. Considered CodeQL fact ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4: it is one local value-flow step from the retention-days parameter to its minimum-value check, not propagation of a filesystem entry to deletion, so it does not resolve the hypothesis. Fact ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1 is a declared call target for start(), not proof of runtime reachability or argument propagation. Fact ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e is a static direct-call fact for the Runnable constructor, not evidence of deletion behavior. None confirms or rules out symlink traversal.",
+    "requested_actions": [
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-20d7f27e0bc285f226c9c39c",
+        "start_line": 26,
+        "end_line": 39
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-22",
+        "title": "Log cleanup may recursively delete outside the configured log directory through a symlink",
+        "input_reason": "The cleanup enumerates entries in the configured log directory. If an actor can create or replace a date-named entry there with a symlink to an external directory, that filesystem entry can influence the deletion target. The source does not establish who can write to the log directory.",
+        "effect_reason": "For entries that pass the directory-name and age checks, the code passes the entry to recursive deletion. If the helper follows a directory symlink without enforcing containment, deletion could reach files outside the log directory.",
+        "guard_analysis": "The code skips entries that are not directories, lack a hyphen, fail date parsing, or are not old enough. These checks do not visibly reject symbolic links or verify canonical-path containment. Java's directory check can follow links, but the behavior of the recursive deletion helper is not shown in the supplied source window and is material to the outcome.",
+        "conditions": [
+          "The cleanup thread runs with a retention period of at least three days.",
+          "A symlink or other suitable entry can be placed in the configured log directory with a parseable date name old enough to pass the retention check.",
+          "The recursive deletion helper follows the symlink or otherwise deletes its target without enforcing containment."
+        ],
+        "uncertainties": [
+          "The implementation of FileUtil.deleteRecursively is not visible in the supplied source window; it may reject links or enforce containment.",
+          "The source does not establish whether an attacker can write to or replace entries in the log directory.",
+          "The configured log path and its runtime permissions are not established here."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 43,
+            "expression": "new File(XxlJobFileAppender.getLogPath()).listFiles()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 55,
+            "expression": "for (File childFile: childDirs)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 58,
+            "expression": "!childFile.isDirectory()",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 77,
+            "expression": "(todayDate.getTime()-logFileCreateDate.getTime()) >= logRetentionDays * (24 * 60 * 60 * 1000)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 78,
+            "expression": "FileUtil.deleteRecursively(childFile)",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 4,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-c31076d6c655645ec6329cb0",
+      "cwe": "CWE-22",
+      "reason": "The cleanup thread recursively deletes entries under the log directory. If it descends into a date-named symlink, File.isDirectory/listFiles can follow the link and delete files outside the intended root; check for link rejection or canonical containment before deletion."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-003.request.json",
+    "wire_sha256": "a4aa2cf6df51de255d070df81af7aa0d3e264b405a530f2a94d33e0e3046397b",
+    "input_tokens_estimate": 9690,
+    "usage": {
+      "prompt_tokens": 9353,
+      "completion_tokens": 2373,
+      "total_tokens": 11726,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 9351
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 983,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+        "from": {
+          "column": 34,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 37,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 36375
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 38,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 37,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+        "from": {
+          "column": 23,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 30,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 45616
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 13,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 33,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1",
+        "from": {
+          "column": 9,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+          "line": 75,
+          "method_id": "entity-9c80aafcd8d0d49387eb3562"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 37264
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 17,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+          "line": 30,
+          "method_id": "entity-c31076d6c655645ec6329cb0"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+        "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+        "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+      "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+      "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+    ],
+    "disposition": "Retain one plausible, unconfirmed CWE-22 candidate. The source shows a path from log-directory entries through date and age checks to recursive deletion, but does not show whether an attacker can modify that directory. The helper's directory test and listing do not visibly reject symlinks or enforce containment. Considered CodeQL facts: ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e is a static direct-call fact for the Runnable constructor, not evidence of runtime execution or deletion behavior, so it does not change the judgment. ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4 is one local value-flow step from logRetentionDays to its minimum-value check; it does not establish filesystem-entry propagation and leaves the hypothesis unresolved. ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1 identifies a declared call target from XxlJobExecutor.start to the cleanup start method, not runtime dispatch or argument/value propagation; it does not establish symlink reachability. No additional source request is needed for this final focus; the remaining key gap is directory write access and runtime filesystem state.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-22",
+        "title": "Log cleanup may recursively delete files outside the log directory through a date-named symlink",
+        "input_reason": "The cleanup enumerates entries in the configured log directory. If an actor able to modify that directory creates or replaces an old, parseable date-named entry with a symlink to a directory outside the log root, that filesystem entry can influence the deletion target.",
+        "effect_reason": "The cleanup passes the entry to recursive deletion. The helper uses File.isDirectory() and listFiles(), which follow directory symlinks, recursively deletes the listed contents, and then deletes the original path. There is no visible canonical-path containment or link rejection.",
+        "guard_analysis": "The isDirectory check is not a symlink defense: for a symlink to a directory it can succeed. The name and date parsing checks, and the retention-age test, limit which entries are deleted but do not establish containment. The helper's root.exists() and root.isDirectory() checks likewise do not prevent traversal through a directory symlink.",
+        "conditions": [
+          "An actor or process capable of creating or replacing entries in the configured log directory can place a symlink there.",
+          "The symlink entry has a name that parses as a date and is older than logRetentionDays.",
+          "The symlink points to a directory containing files the cleanup process can delete."
+        ],
+        "uncertainties": [
+          "The supplied code does not establish who can write to the configured log directory or whether untrusted actors can create symlinks there.",
+          "The exact runtime log path and deployment filesystem permissions are unknown.",
+          "The behavior depends on a filesystem that supports directory symlinks and on the cleanup process having deletion permissions outside the log root."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 43,
+            "expression": "File[] childDirs = new File(XxlJobFileAppender.getLogPath()).listFiles();",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 58,
+            "expression": "if (!childFile.isDirectory()) {",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 69,
+            "expression": "logFileCreateDate = simpleDateFormat.parse(childFile.getName());",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 77,
+            "expression": "if ((todayDate.getTime()-logFileCreateDate.getTime()) >= logRetentionDays * (24 * 60 * 60 * 1000) )",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 78,
+            "expression": "FileUtil.deleteRecursively(childFile);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-42f7bb212afbe6ab345603c0",
+            "method_id": "entity-20d7f27e0bc285f226c9c39c",
+            "line": 29,
+            "expression": "File[] children = root.listFiles();",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-42f7bb212afbe6ab345603c0",
+            "method_id": "entity-20d7f27e0bc285f226c9c39c",
+            "line": 32,
+            "expression": "deleteRecursively(child);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-42f7bb212afbe6ab345603c0",
+            "method_id": "entity-20d7f27e0bc285f226c9c39c",
+            "line": 36,
+            "expression": "return root.delete();",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 5,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-041d8953747c69483996dd18",
+      "cwe": "CWE-78",
+      "reason": "The sample handler passes the job parameter to Runtime.exec(String). Java does not apply shell syntax here, but if an untrusted job submitter can choose the first token, they can select an executable; check the job-submission trust boundary and authorization."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-004.request.json",
+    "wire_sha256": "7fca79a618674b5b7387bacf32dd7c81dabfa142188baa54a5d150091796e416",
+    "input_tokens_estimate": 9087,
+    "usage": {
+      "prompt_tokens": 8849,
+      "completion_tokens": 1876,
+      "total_tokens": 10725,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 8847
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1034,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+        "from": {
+          "column": 17,
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "line": 92,
+          "method_id": "entity-041d8953747c69483996dd18"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 36585
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 24,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "line": 55,
+          "method_id": "entity-fb6e3e3242e886a607050a70"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+        "from": {
+          "column": 46,
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "line": 78,
+          "method_id": "entity-041d8953747c69483996dd18"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 46559
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 26,
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "line": 79,
+          "method_id": "entity-041d8953747c69483996dd18"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "detail": "com.xxl.job.core.handler.IJobHandler.SUCCESS",
+        "fact_id": "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482",
+        "from": {
+          "column": 2,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/IJobHandler.java",
+          "line": 16
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 49381
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 20,
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "line": 107,
+          "method_id": "entity-041d8953747c69483996dd18"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+        "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+        "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+      "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+      "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482"
+    ],
+    "disposition": "Retain one conditional CWE-78 hypothesis: direct parameter-to-process-launch flow is visible, but the untrusted submitter and framework binding remain unverified. Fact ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940 is a static local value-flow step from the method parameter to the local assignment; it supports that local propagation, not external provenance or runtime feasibility. Fact ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7 is a statically resolved call site from the handler to the logger, unrelated to process execution or input propagation. Fact ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482 is a same-field declaration/read pair for the success constant, not evidence about this parameter or runtime behavior. None resolves submitter authorization or the framework binding.",
+    "requested_actions": [
+      {
+        "action": "follow_graph",
+        "entity_id": "entity-041d8953747c69483996dd18"
+      },
+      {
+        "action": "search_code",
+        "query": "getJobParam"
+      }
+    ],
+    "exact_fact_endpoint_requests": [
+      {
+        "fact_id": "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+        "request": {
+          "action": "follow_graph",
+          "entity_id": "entity-041d8953747c69483996dd18"
+        }
+      },
+      {
+        "fact_id": "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+        "request": {
+          "action": "follow_graph",
+          "entity_id": "entity-041d8953747c69483996dd18"
+        }
+      },
+      {
+        "fact_id": "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482",
+        "request": {
+          "action": "follow_graph",
+          "entity_id": "entity-041d8953747c69483996dd18"
+        }
+      }
+    ],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-78",
+        "title": "Job parameter may select an executable launched by the executor",
+        "input_reason": "The handler accepts `param` and copies it directly into `command`. If a job submitter who is not trusted to run arbitrary programs can control this parameter, it can supply the command string.",
+        "effect_reason": "The handler passes the string to `Runtime.getRuntime().exec(command)`, launching a process. Java's `Runtime.exec(String)` does not interpret shell metacharacters as shell syntax, but the supplied string can still select an executable (including through its first token) and provide arguments.",
+        "guard_analysis": "No validation, executable allowlist, or authorization check is visible in this method. The exception handler and exit-value check do not restrict which process can be started.",
+        "conditions": [
+          "A job submitter who is not authorized to choose arbitrary executables can control the handler's `param`.",
+          "The handler is registered and reachable in the deployed executor, and the selected executable is available to the executor."
+        ],
+        "uncertainties": [
+          "The supplied source does not establish who can submit or modify jobs, what authorization is enforced, or whether this sample handler is enabled in the deployment.",
+          "The framework binding and dispatch path from submitted job parameter to this method's `param` are not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+            "method_id": "entity-041d8953747c69483996dd18",
+            "line": 78,
+            "expression": "commandJobHandler(String param)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+            "method_id": "entity-041d8953747c69483996dd18",
+            "line": 79,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+            "method_id": "entity-041d8953747c69483996dd18",
+            "line": 85,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 6,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-041d8953747c69483996dd18",
+      "cwe": "CWE-78",
+      "reason": "The sample handler passes the job parameter to Runtime.exec(String). Java does not apply shell syntax here, but if an untrusted job submitter can choose the first token, they can select an executable; check the job-submission trust boundary and authorization."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-005.request.json",
+    "wire_sha256": "5150e773e4f18c124baa336809ef3b2316540f5af7f64f5a128b45816e65ac05",
+    "input_tokens_estimate": 9827,
+    "usage": {
+      "prompt_tokens": 9567,
+      "completion_tokens": 1324,
+      "total_tokens": 10891,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 9565
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 509,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+        "from": {
+          "column": 17,
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "line": 92,
+          "method_id": "entity-041d8953747c69483996dd18"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 36585
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 24,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          "line": 55,
+          "method_id": "entity-fb6e3e3242e886a607050a70"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+        "from": {
+          "column": 46,
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "line": 78,
+          "method_id": "entity-041d8953747c69483996dd18"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 46559
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 26,
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "line": 79,
+          "method_id": "entity-041d8953747c69483996dd18"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "detail": "com.xxl.job.core.handler.IJobHandler.SUCCESS",
+        "fact_id": "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482",
+        "from": {
+          "column": 2,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/IJobHandler.java",
+          "line": 16
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 49381
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 20,
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "line": 107,
+          "method_id": "entity-041d8953747c69483996dd18"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+        "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+        "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+      "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+      "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482"
+    ],
+    "disposition": "Retain the conditional CWE-78 hypothesis based on the visible parameter-to-process flow; external control and authorization remain unverified. CodeQL fact ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940 is one local value-flow step from the handler parameter to the local assignment, supporting that propagation but not external provenance or runtime feasibility. Fact ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7 is a static direct-call target for the logger at line 92, unrelated to the process launch or parameter flow. Fact ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482 is a same-field declaration/read pair for a success constant, not evidence about command propagation or runtime behavior. None resolves the submitter trust boundary or handler binding.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-78",
+        "title": "Job parameter may select a program launched by the executor",
+        "input_reason": "The handler accepts a String parameter and copies it directly into `command`. Because the method is annotated as an XxlJob handler, the parameter may be supplied through job configuration or execution, but that binding and the submitter’s trust level are not shown.",
+        "effect_reason": "`Runtime.getRuntime().exec(command)` launches a process using the supplied command string. Java does not interpret this string through a shell, so shell metacharacters alone do not establish injection; however, if an untrusted submitter can control the first token, they may select a program for the executor to launch.",
+        "guard_analysis": "No validation, allowlist, or authorization check on `param` or `command` is visible before the process launch. The exception handler only logs failures and does not constrain the command.",
+        "conditions": [
+          "A party not trusted to choose executables can control the parameter passed to this handler.",
+          "The handler is reachable in the deployed executor, and the selected executable is available and permitted to run in its environment."
+        ],
+        "uncertainties": [
+          "The source does not establish how the framework binds job parameters to this handler argument.",
+          "The source does not establish who can submit or modify jobs, or whether authorization restricts this handler.",
+          "Runtime.exec(String) does not invoke a shell; the precise tokenization and resulting executable depend on the supplied value and Java runtime."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+            "method_id": "entity-041d8953747c69483996dd18",
+            "line": 78,
+            "expression": "commandJobHandler(String param)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+            "method_id": "entity-041d8953747c69483996dd18",
+            "line": 79,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+            "method_id": "entity-041d8953747c69483996dd18",
+            "line": 85,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 7,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-2fda58fcb7db775b7ec3242e",
+      "cwe": "CWE-79",
+      "reason": "The alarm builds HTML email from job and execution data, including job descriptions and handler messages. If these values are interpolated into the HTML template without context-appropriate escaping, an attacker-controlled job or result could inject markup or script into rendered email."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-006.request.json",
+    "wire_sha256": "e7eede27c5066f23622a1c2d363d5c6997e1096156e79ff130cc322f7ae2a278",
+    "input_tokens_estimate": 12697,
+    "usage": {
+      "prompt_tokens": 12286,
+      "completion_tokens": 2088,
+      "total_tokens": 14374,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 12284
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1207,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6",
+        "from": {
+          "column": 33,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "line": 51,
+          "method_id": "entity-2fda58fcb7db775b7ec3242e"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 35861
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 37,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/conf/XxlJobAdminConfig.java",
+          "line": 26,
+          "method_id": "entity-0b37e3292aa4e46eaf8440c7"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461",
+        "from": {
+          "column": 28,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "line": 35,
+          "method_id": "entity-2fda58fcb7db775b7ec3242e"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 42076
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 13,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "line": 39,
+          "method_id": "entity-2fda58fcb7db775b7ec3242e"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0",
+        "from": {
+          "column": 27,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "line": 39,
+          "method_id": "entity-2fda58fcb7db775b7ec3242e"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 36748
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 16,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+          "line": 99,
+          "method_id": "entity-fc8b8136f8a7c66b973f6bd8"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6",
+        "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461",
+        "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6",
+      "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461",
+      "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0"
+    ],
+    "disposition": "Retain one plausible CWE-79 candidate; the supplied code shows unencoded data reaching an HTML email sink, while input control remains unverified. Considered CodeQL fact ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6: it is a static call-site/target fact for getAdminConfig, unrelated to input propagation or HTML encoding, so it does not change the judgment. Fact ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461 is one local value-flow step from the doAlarm declaration to the email-presence check; it is not end-to-end propagation of job data to the email and leaves provenance unknown. Fact ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0 identifies a declared virtual-call target for getAlarmEmail, not proven runtime dispatch or value propagation, and does not resolve the candidate.",
+    "requested_actions": [
+      {
+        "action": "search_code",
+        "query": "setJobDesc("
+      },
+      {
+        "action": "search_code",
+        "query": "setHandleMsg("
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-79",
+        "title": "Unescaped job data may be inserted into HTML alarm email",
+        "input_reason": "The job description is inserted as a MessageFormat argument, and trigger/handler messages are concatenated into alarmContent. If job metadata or execution output can be influenced by an untrusted user, these values could contain HTML markup.",
+        "effect_reason": "The template places the description in an HTML table cell, MessageFormat does not perform HTML-context encoding, and the resulting content is passed to setText with its HTML flag enabled. A recipient's mail client may render injected markup.",
+        "guard_analysis": "Email generation requires non-null info and a non-empty alarm-email value. The trigger and handler message paths also have status-code guards. These conditions govern whether the email or message is included, but no HTML escaping is visible in the supplied code.",
+        "conditions": [
+          "An untrusted party must be able to influence the job description or an included execution message.",
+          "The alarm must be sent to a recipient whose mail client renders the HTML content."
+        ],
+        "uncertainties": [
+          "The supplied sources do not establish who can create or edit job descriptions, or whether those values are otherwise sanitized.",
+          "The supplied sources do not establish whether handler messages can contain attacker-controlled content.",
+          "Mail-client handling of the resulting markup and the actual alarm recipient are not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 57,
+            "expression": "info.getJobDesc()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 54,
+            "expression": "MessageFormat.format(loadEmailJobAlarmTemplate(),",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 71,
+            "expression": "helper.setText(content, true)",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 8,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-2fda58fcb7db775b7ec3242e",
+      "cwe": "CWE-79",
+      "reason": "The alarm builds HTML email from job and execution data, including job descriptions and handler messages. If these values are interpolated into the HTML template without context-appropriate escaping, an attacker-controlled job or result could inject markup or script into rendered email."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-007.request.json",
+    "wire_sha256": "d01b697bf7af7bad58f181c9a3db1c965f484ae44fdd8eb3d98f8086df3004c5",
+    "input_tokens_estimate": 15143,
+    "usage": {
+      "prompt_tokens": 14658,
+      "completion_tokens": 2106,
+      "total_tokens": 16764,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 14656
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1118,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6",
+        "from": {
+          "column": 33,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "line": 51,
+          "method_id": "entity-2fda58fcb7db775b7ec3242e"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 35861
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 37,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/conf/XxlJobAdminConfig.java",
+          "line": 26,
+          "method_id": "entity-0b37e3292aa4e46eaf8440c7"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461",
+        "from": {
+          "column": 28,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "line": 35,
+          "method_id": "entity-2fda58fcb7db775b7ec3242e"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 42076
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 13,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "line": 39,
+          "method_id": "entity-2fda58fcb7db775b7ec3242e"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0",
+        "from": {
+          "column": 27,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "line": 39,
+          "method_id": "entity-2fda58fcb7db775b7ec3242e"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 36748
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 16,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+          "line": 99,
+          "method_id": "entity-fc8b8136f8a7c66b973f6bd8"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6",
+        "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461",
+        "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6",
+      "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461",
+      "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0"
+    ],
+    "disposition": "Retain one plausible, unconfirmed CWE-79 candidate. The source shows job-description data passed into an HTML template and the resulting content sent with HTML enabled; it does not establish who can set the description or whether a recipient executes active content. Considered CodeQL fact ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6: it is a static direct-call site/target for getAdminConfig, unrelated to job-data propagation or encoding, and does not change the judgment. Fact ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461 is a local value-flow step from the doAlarm declaration to the email-presence check, not end-to-end taint evidence for the job description; it leaves provenance unknown. Fact ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0 is a declared virtual-call target for getAlarmEmail, not proof of runtime dispatch or value propagation, and does not resolve the candidate. No additional source request is made because this is final_for_focus and the existing evidence supports reporting the conditional hypothesis with these gaps.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-79",
+        "title": "Job description may be inserted unescaped into HTML alarm email",
+        "input_reason": "The job description is obtained from XxlJobInfo and passed as a template argument. If a user who can create or update a job controls that value, HTML markup may reach the email body.",
+        "effect_reason": "The template places the value in an HTML table cell, and the resulting content is explicitly sent as HTML. No HTML-context encoding is visible in this path.",
+        "guard_analysis": "The check at line 39 only requires a nonempty alarm-email setting. It does not constrain or encode the job description. The job description is in a text-node context in the template, but that context still requires HTML escaping.",
+        "conditions": [
+          "A user able to create or update a job can set its description to attacker-chosen markup.",
+          "An alarm is sent for that job and an email recipient renders the message as HTML.",
+          "The relevant mail client or downstream handling permits the injected markup to have a security impact; script execution is not established by this source alone."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show the job-description request binding, authorization, or validation, so external attacker control is unconfirmed.",
+          "The supplied source does not establish mail-client behavior; the demonstrated effect is unescaped HTML insertion, while script execution depends on the recipient environment.",
+          "The same construction also inserts trigger and handler messages, but their provenance is not established here."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 57,
+            "expression": "info.getJobDesc()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 54,
+            "expression": "String content = MessageFormat.format(loadEmailJobAlarmTemplate(),",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-575877e87472fdf82acd0da8",
+            "method_id": "entity-a7b80d43ea6b057e13848bc4",
+            "line": 107,
+            "expression": "<td>{2}</td>",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "line": 71,
+            "expression": "helper.setText(content, true)",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 9,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-47d4e2b128ae93fb1235ea91",
+      "cwe": "CWE-94",
+      "reason": "getCodeSourceClass passes source text to parseClass, creating executable Groovy code. JobCodeController.save is an inventory path for persisting glue source; verify that only trusted principals can supply source that reaches executor-side parsing."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-008.request.json",
+    "wire_sha256": "188940c9923c6d9158dc4777e1e85e8eca3a83aec4cc830910e1871645dc9c4a",
+    "input_tokens_estimate": 9560,
+    "usage": {
+      "prompt_tokens": 9248,
+      "completion_tokens": 1158,
+      "total_tokens": 10406,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 9246
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 114,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+        "from": {
+          "column": 21,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 48,
+          "method_id": "entity-cf3abeaaebc2b8839f96938e"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 36312
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 19,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 64,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+        "from": {
+          "column": 38,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 64,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 45276
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 57,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 67,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "detail": "com.xxl.job.core.glue.GlueFactory.groovyClassLoader",
+        "fact_id": "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85",
+        "from": {
+          "column": 2,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 36
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 49350
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 13,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 72,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+        "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+        "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+      "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+      "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+    ],
+    "disposition": "Retain the conditional CWE-94 candidate: the source-to-Groovy-parser path is visible, but the trust boundary and executor-side reachability remain unknown. Considered ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5: it is a static direct-call target from loadNewInstance to getCodeSourceClass, not proof of runtime reachability or argument propagation, so it leaves those conditions unknown. Considered ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373: it is one local flow step from the codeSource parameter to the MD5 operation, not end-to-end taint evidence, and does not resolve external provenance. Considered ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85: it is a same-field declaration/read pair for groovyClassLoader, not proof of object identity, execution order, or observed value transfer; it does not change the judgment. Request the save endpoint and callers to investigate the missing trust and execution links.",
+    "requested_actions": [
+      {
+        "action": "search_symbols",
+        "query": "JobCodeController.save"
+      },
+      {
+        "action": "search_symbols",
+        "query": "loadNewInstance"
+      },
+      {
+        "action": "search_symbols",
+        "query": "getCodeSourceClass"
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-94",
+        "title": "Glue source is parsed as executable Groovy code",
+        "input_reason": "The `codeSource` parameter is passed through `loadNewInstance` to the Groovy parser. It could be attacker-controlled if untrusted users can submit or alter job glue source; that provenance and authorization are not established by the supplied code.",
+        "effect_reason": "`groovyClassLoader.parseClass(codeSource)` parses the supplied text as Groovy code, and `loadNewInstance` then instantiates the resulting class. This is a plausible code-injection path, conditional on untrusted source reaching this method.",
+        "guard_analysis": "`loadNewInstance` only rejects null or blank source. The MD5 cache is not a security check, and the exception fallback also parses the same source. No authorization or source validation is visible in these methods.",
+        "conditions": [
+          "An untrusted or insufficiently trusted principal can control the `codeSource` ultimately passed to `loadNewInstance`.",
+          "The method is reached in a runtime execution path for the submitted glue."
+        ],
+        "uncertainties": [
+          "The supplied source does not show the administrative save endpoint, its authorization checks, persistence, or how stored glue is later passed to `loadNewInstance`.",
+          "The visible direct-call fact identifies `loadNewInstance` as a static call target of `getCodeSourceClass`, but does not establish runtime reachability or argument propagation.",
+          "The visible local-flow facts show `codeSource` used in the MD5 computation and at the parser call, but do not establish external input provenance or runtime feasibility."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 46,
+            "expression": "loadNewInstance(String codeSource)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 47,
+            "expression": "codeSource!=null && codeSource.trim().length()>0",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 48,
+            "expression": "getCodeSourceClass(codeSource)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "line": 72,
+            "expression": "groovyClassLoader.parseClass(codeSource)",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 10,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-47d4e2b128ae93fb1235ea91",
+      "cwe": "CWE-94",
+      "reason": "getCodeSourceClass passes source text to parseClass, creating executable Groovy code. JobCodeController.save is an inventory path for persisting glue source; verify that only trusted principals can supply source that reaches executor-side parsing."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-009.request.json",
+    "wire_sha256": "9361956f4bc088928f8ac89e7cc045cb032c04972769a62b0ee4bac8701523cd",
+    "input_tokens_estimate": 18409,
+    "usage": {
+      "prompt_tokens": 17885,
+      "completion_tokens": 1199,
+      "total_tokens": 19084,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 17883
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 158,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+        "from": {
+          "column": 21,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 48,
+          "method_id": "entity-cf3abeaaebc2b8839f96938e"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 36312
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 19,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 64,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+        "from": {
+          "column": 38,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 64,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 45276
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 57,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 67,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "detail": "com.xxl.job.core.glue.GlueFactory.groovyClassLoader",
+        "fact_id": "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85",
+        "from": {
+          "column": 2,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 36
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 49350
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 13,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 72,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+        "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+        "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+      "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+      "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+    ],
+    "disposition": "Retain one conditional CWE-94 hypothesis. The visible factory path shows nonblank source passed to Groovy parsing and the resulting class instantiated. The controller inventory indicates a plausible persisted-source entry point, but its implementation and authorization are not yet visible, and the executor’s source transfer is not established by these excerpts. I considered ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5: it is a static direct-call target from `loadNewInstance` to `getCodeSourceClass`, not proof of runtime reachability or argument propagation, so those conditions remain UNKNOWN. I considered ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373: it records one local flow step from the `codeSource` parameter to the MD5 operation, not end-to-end taint to the parser or external provenance; it does not change the judgment. I considered ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85: it is a same-field declaration/read pair for `groovyClassLoader`, not proof of same-object runtime use, execution order, or input propagation, and leaves those matters UNKNOWN. No possible dispatch or native taint path in the supplied facts establishes runtime behavior.",
+    "requested_actions": [
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-5e172aad1b1b42bd46251e0e",
+        "start_line": 56,
+        "end_line": 94
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-5cae6f78637a7469678793a0",
+        "start_line": 82,
+        "end_line": 105
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-94",
+        "title": "Persisted glue source is parsed as executable Groovy code on the executor",
+        "input_reason": "`JobCodeController.save` is an identified inventory path with a `glueSource` parameter, and the executor-side factory accepts source text. Whether an external or insufficiently trusted principal can submit or modify that source is not established by the supplied source.",
+        "effect_reason": "The executor-side factory passes `codeSource` to `groovyClassLoader.parseClass` (including its exception fallback), then instantiates the resulting class as an `IJobHandler`. Parsing attacker-controlled Groovy source can evaluate executable code; this is more than class loading alone.",
+        "guard_analysis": "`loadNewInstance` only rejects null or blank source. The shown factory code has no source allowlist or trust check. The controller’s actual authorization/binding guards and the transfer from saved job data to the executor are not visible here.",
+        "conditions": [
+          "A caller able to submit or alter glue source is not adequately restricted to trusted principals.",
+          "Saved glue source reaches `ExecutorBizImpl.run` as `triggerParam.getGlueSource()` and is passed to this factory."
+        ],
+        "uncertainties": [
+          "The `JobCodeController.save` implementation, request binding, and any authorization/interceptor guards have not been inspected; caller control and authorization remain unknown.",
+          "The supplied evidence identifies an executor call to `loadNewInstance`, but does not show how job data is loaded into the trigger parameter or establish runtime reachability of this particular source.",
+          "Groovy parser semantics and runtime execution details are inferred from the executable-source parsing API; no source body or execution trace is supplied."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 46,
+            "expression": "loadNewInstance(String codeSource)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 47,
+            "expression": "codeSource!=null && codeSource.trim().length()>0",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 48,
+            "expression": "getCodeSourceClass(codeSource)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "line": 72,
+            "expression": "groovyClassLoader.parseClass(codeSource)",
+            "role": "SINK"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 50,
+            "expression": "clazz.newInstance()",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 11,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-47d4e2b128ae93fb1235ea91",
+      "cwe": "CWE-94",
+      "reason": "getCodeSourceClass passes source text to parseClass, creating executable Groovy code. JobCodeController.save is an inventory path for persisting glue source; verify that only trusted principals can supply source that reaches executor-side parsing."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-010.request.json",
+    "wire_sha256": "20c254ee56217696aac5d31d1a74f7e8714d17c71abe2a3e43ab5588c569a609",
+    "input_tokens_estimate": 12605,
+    "usage": {
+      "prompt_tokens": 12131,
+      "completion_tokens": 2104,
+      "total_tokens": 14235,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 12129
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 940,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+        "from": {
+          "column": 21,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 48,
+          "method_id": "entity-cf3abeaaebc2b8839f96938e"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 36312
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 19,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 64,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+        "from": {
+          "column": 38,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 64,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 45276
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 57,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 67,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "detail": "com.xxl.job.core.glue.GlueFactory.groovyClassLoader",
+        "fact_id": "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85",
+        "from": {
+          "column": 2,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 36
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 49350
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 13,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "line": 72,
+          "method_id": "entity-47d4e2b128ae93fb1235ea91"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+        "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+        "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+      "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+      "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+    ],
+    "disposition": "Retain one conditional CWE-94 candidate and do not treat the source excerpts as proof of the missing trust boundary or cross-component transfer. Considered ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5: it is a static direct-call target from `loadNewInstance` to `getCodeSourceClass`, not proof of runtime reachability or argument propagation, so those conditions remain unknown. Considered ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373: it is one local value-flow step from `codeSource` to the MD5 operation, not end-to-end taint evidence or proof of external provenance. Considered ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85: it is a same-field declaration/read pair for `groovyClassLoader`, not proof of object identity, execution order, or observed value transfer. None of these facts resolves the candidate's unknown trust and reachability conditions.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-94",
+        "title": "Persisted glue source may be compiled as Groovy code on the executor",
+        "input_reason": "The controller accepts `glueSource` as a method parameter and assigns it to the job record. If that value is later supplied as the executor's glue source, a user able to alter it can provide Groovy source.",
+        "effect_reason": "`getCodeSourceClass` passes `codeSource` directly to `groovyClassLoader.parseClass`, a dynamic source-compilation boundary. The resulting class is instantiated, but execution of its handler methods is not shown in the supplied evidence.",
+        "guard_analysis": "The controller checks the remark and that the job exists, but the shown code does not validate `glueSource` or establish authorization. `loadNewInstance` rejects null or blank source; this does not constrain nonblank source content. The parse exception path also calls `parseClass(codeSource)` again.",
+        "conditions": [
+          "A caller can submit or modify `glueSource` through the controller, and no external authorization layer restricts this to trusted principals.",
+          "The persisted source is subsequently transferred into `triggerParam.getGlueSource()` and reaches the executor factory.",
+          "The compiled handler is invoked in a way that executes attacker-controlled code."
+        ],
+        "uncertainties": [
+          "The supplied controller excerpt does not establish HTTP parameter binding or authorization; class-level or interceptor protections may apply.",
+          "The excerpts do not prove that the controller's persisted value is the value later carried by `triggerParam.getGlueSource()`.",
+          "The executor excerpt shows the factory call, but not the full reachability or triggering conditions.",
+          "Parsing and instantiating the class are visible; invocation of its handler code is not shown in these excerpts."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-c03ddd4ba42f353cca1ad180",
+            "method_id": "entity-5e172aad1b1b42bd46251e0e",
+            "line": 58,
+            "expression": "String glueSource",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-c03ddd4ba42f353cca1ad180",
+            "method_id": "entity-5e172aad1b1b42bd46251e0e",
+            "line": 72,
+            "expression": "exists_jobInfo.setGlueSource(glueSource)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-1ccaf0619963f8764fe25b3b",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 93,
+            "expression": "GlueFactory.getInstance().loadNewInstance(triggerParam.getGlueSource())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 47,
+            "expression": "codeSource!=null && codeSource.trim().length()>0",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 48,
+            "expression": "getCodeSourceClass(codeSource)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "line": 72,
+            "expression": "groovyClassLoader.parseClass(codeSource)",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 12,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-20a85a28747e178ba336bf51",
+      "cwe": "CWE-78",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-011.request.json",
+    "wire_sha256": "efd0a11ce27ccf55b22f25281ff9064e9a75bfb8c72b86b156f8d0a3f5e329c7",
+    "input_tokens_estimate": 10571,
+    "usage": {
+      "prompt_tokens": 10274,
+      "completion_tokens": 1356,
+      "total_tokens": 11630,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 10272
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1034,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+        "from": {
+          "column": 38,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 80,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 36446
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 42,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 80,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c",
+        "from": {
+          "column": 34,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 55,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 46014
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 26,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 66,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+        "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+      "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+    ],
+    "disposition": "No CWE-78 candidate is supported by the visible flow: ScriptJobHandler passes the interpreter command, script path, and parameters to ScriptUtil.execToFile; that method builds a String[] and calls Runtime.exec(cmdarrayFinal), so the supplied parameters are separate process arguments rather than shell-interpreted command text. The script may itself execute code, but that is not evidence of shell metacharacter injection and would require separate analysis of the script source and its trust boundary. CodeQL fact ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c records only one local value-flow step from the command parameter to cmdarray.add(command); it does not establish external provenance or end-to-end flow, so those conditions remain UNKNOWN. Fact ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14 is a static call-site/target fact for a call within ScriptUtil, not evidence of argument propagation or runtime behavior, and does not change the judgment. The requested lookup may clarify whether getCmd returns a fixed interpreter command; no shell interpretation is shown in the supplied code.",
+    "requested_actions": [
+      {
+        "action": "search_symbols",
+        "query": "GlueType getCmd"
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 13,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-20a85a28747e178ba336bf51",
+      "cwe": "CWE-78",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-012.request.json",
+    "wire_sha256": "aae1721cac7dbe03c32c0b8846b4ebd1d5636947fae9db78c5d607918384ea2d",
+    "input_tokens_estimate": 10639,
+    "usage": {
+      "prompt_tokens": 10338,
+      "completion_tokens": 1802,
+      "total_tokens": 12140,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 10336
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1470,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+        "from": {
+          "column": 38,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 80,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 36446
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 42,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 80,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c",
+        "from": {
+          "column": 34,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 55,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 46014
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 26,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 66,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+        "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+      "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+    ],
+    "disposition": "No CWE-78 candidate is supported by the visible code. ScriptJobHandler passes script parameters separately to execToFile; ScriptUtil builds a String[] and invokes Runtime.exec(cmdarrayFinal), so these values are process arguments, not shell-interpreted command text. The command value comes from glueType.getCmd(), but its definition and whether it can be influenced are not shown; the requested evidence could clarify whether it selects a fixed interpreter or an attacker-controlled executable. The script itself may execute code, but that alone does not establish CWE-78. Considered CodeQL fact ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c: it is one local value-flow step from the command parameter to cmdarray.add(command), not end-to-end taint or proof of external control, and does not change the judgment. Fact ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14 is a static direct-call-site/target fact at line 80 within ScriptUtil; it does not establish argument propagation or runtime behavior relevant to command injection.",
+    "requested_actions": [
+      {
+        "action": "search_code",
+        "query": "getCmd()"
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-82a590c846a3c15e9586c11a",
+        "start_line": 1,
+        "end_line": 47
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 14,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-20a85a28747e178ba336bf51",
+      "cwe": "CWE-78",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-013.request.json",
+    "wire_sha256": "37f9d57d85b1f1a9eb458e49fc5773e2378554a1bfd1f95b4a5a731d28b90995",
+    "input_tokens_estimate": 11515,
+    "usage": {
+      "prompt_tokens": 11193,
+      "completion_tokens": 1355,
+      "total_tokens": 12548,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 11191
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1026,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+        "from": {
+          "column": 38,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 80,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 36446
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 42,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 80,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c",
+        "from": {
+          "column": 34,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 55,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 46014
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 26,
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "line": 66,
+          "method_id": "entity-20a85a28747e178ba336bf51"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+        "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+      "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+    ],
+    "disposition": "No CWE-78 candidate is supported by the visible flow. `ScriptJobHandler.execute` obtains `cmd` from `glueType.getCmd()` and passes it to `execToFile`; `ScriptUtil.execToFile` builds a `String[]` with the command, script path, and each parameter as separate elements, then invokes `Runtime.getRuntime().exec(cmdarrayFinal)`. The supplied script parameters therefore are not shown being interpreted as shell syntax. The definition of `GlueTypeEnum` is not visible, so whether the selected executable is fixed or externally influenceable remains unknown; the requested search could change that assessment. Considered CodeQL fact `ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c`: it records one local value-flow step from the `command` parameter to `cmdarray.add(command)`, but does not establish external provenance, end-to-end taint, or shell interpretation. It does not change the judgment. Fact `ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14` is a static direct-call fact for a call within `ScriptUtil`; it does not establish runtime behavior or input propagation and is irrelevant to command-injection confirmation.",
+    "requested_actions": [
+      {
+        "action": "search_code",
+        "query": "enum GlueTypeEnum"
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 15,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-d511994373259f9cea690036",
+      "cwe": "CWE-79",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-014.request.json",
+    "wire_sha256": "66c153a6ae966b48c6887fb350742888ead308892d8b86bf01878781860382bb",
+    "input_tokens_estimate": 10073,
+    "usage": {
+      "prompt_tokens": 9758,
+      "completion_tokens": 901,
+      "total_tokens": 10659,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 9756
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 146,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+        "from": {
+          "column": 32,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "line": 51,
+          "method_id": "entity-d511994373259f9cea690036"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 35860
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 26,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+          "line": 36,
+          "method_id": "entity-2e37c9deba843de3bc1bb2f6"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+        "from": {
+          "column": 4,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "line": 29,
+          "method_id": "entity-d511994373259f9cea690036"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 42038
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 5,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "line": 50,
+          "method_id": "entity-d511994373259f9cea690036"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "detail": "com.xxl.job.admin.controller.resolver.WebExceptionResolver.logger",
+        "fact_id": "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca",
+        "from": {
+          "column": 2,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "line": 25
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 48532
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 4,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "line": 32,
+          "method_id": "entity-d511994373259f9cea690036"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+        "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+        "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+      "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+      "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca"
+    ],
+    "disposition": "Retain one conditional CWE-79 hypothesis pending the view template and input provenance. The supplied code distinguishes a JSON response path from a non-JSON model-and-view path; only the latter presents a plausible HTML injection boundary. I considered ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc: it is a statically resolved direct call from the JSON response path to JacksonUtil, not proof of runtime reachability or argument propagation, and does not establish the non-JSON view behavior. I considered ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e: it is one local value-flow step involving the request/response method parameters and content-type expression, not end-to-end taint or runtime feasibility; it does not resolve exception-text provenance or view encoding. I considered ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca: it is a same-field logger declaration/read pair, with instance, order, and value-transfer unknown; it is unrelated to the candidate and changes no judgment.",
+    "requested_actions": [
+      {
+        "action": "search_code",
+        "query": "exceptionMsg"
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-79",
+        "title": "Exception text may be rendered as unescaped HTML in the exception view",
+        "input_reason": "Exception messages can contain attacker-influenced text if an exception incorporates request data; `ex.toString()` is copied into the response message.",
+        "effect_reason": "The non-JSON branch places that message in the model for `/common/common.exception`, which may render it into HTML. Replacing newline characters with `<br/>` is not HTML encoding and can also introduce markup.",
+        "guard_analysis": "The JSON branch sets `application/json` and serializes the result, so this hypothesis applies only to the non-JSON branch. No escaping or sanitization is visible before the model attribute is set. Whether the view actually inserts the attribute into an HTML context, and whether it escapes it, is unknown.",
+        "conditions": [
+          "A reachable non-JSON handler produces an exception whose text contains attacker-controlled markup.",
+          "The `/common/common.exception` view renders `exceptionMsg` into an HTML context without context-appropriate escaping."
+        ],
+        "uncertainties": [
+          "The view template and its rendering/escaping behavior are not supplied.",
+          "No caller or exception-construction path is shown establishing that untrusted input can reach `ex.toString()`.",
+          "Handler reachability and the relevant request/response content negotiation are not established."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+            "method_id": "entity-d511994373259f9cea690036",
+            "line": 44,
+            "expression": "ex.toString().replaceAll(\"\\n\", \"<br/>\")",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+            "method_id": "entity-d511994373259f9cea690036",
+            "line": 58,
+            "expression": "mv.addObject(\"exceptionMsg\", errorResult.getMsg())",
+            "role": "SINK"
+          },
+          {
+            "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+            "method_id": "entity-d511994373259f9cea690036",
+            "line": 59,
+            "expression": "mv.setViewName(\"/common/common.exception\")",
+            "role": "PROPAGATION"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 16,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-d511994373259f9cea690036",
+      "cwe": "CWE-79",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/reasoning-015.request.json",
+    "wire_sha256": "be3a0f22c70a3b8dd153d88b119e29cb35a426dbb3bbe06dced5c569ebe6bd6f",
+    "input_tokens_estimate": 10334,
+    "usage": {
+      "prompt_tokens": 10007,
+      "completion_tokens": 1896,
+      "total_tokens": 11903,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 10005
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1074,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+        "from": {
+          "column": 32,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "line": 51,
+          "method_id": "entity-d511994373259f9cea690036"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 35860
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 26,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+          "line": 36,
+          "method_id": "entity-2e37c9deba843de3bc1bb2f6"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "fact_id": "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+        "from": {
+          "column": 4,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "line": 29,
+          "method_id": "entity-d511994373259f9cea690036"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 42038
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 5,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "line": 50,
+          "method_id": "entity-d511994373259f9cea690036"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        },
+        "database": {
+          "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+          "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+          "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+        },
+        "detail": "com.xxl.job.admin.controller.resolver.WebExceptionResolver.logger",
+        "fact_id": "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca",
+        "from": {
+          "column": 2,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "line": 25
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 48532
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 4,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          "line": 32,
+          "method_id": "entity-d511994373259f9cea690036"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+        "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+        "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+      "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+      "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca"
+    ],
+    "disposition": "Retain the conditional CWE-79 candidate; the non-JSON model-to-view path is plausible, but template escaping and exception provenance remain unknown. Considered ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc: it records a static direct call from the JSON response branch to JacksonUtil, not runtime reachability or argument propagation, and does not establish safety of the non-JSON view path. Considered ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e: its local value-flow fact relates method parameters to the JSON content-type expression, not exception text to the view, so exception provenance and HTML rendering remain unknown. Considered ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca: this is a same-field pair concerning the logger, not proof of value transfer or runtime behavior relevant to the candidate.",
+    "requested_actions": [
+      {
+        "action": "search_code",
+        "query": "exceptionMsg"
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-79",
+        "title": "Exception text may be rendered without HTML escaping",
+        "input_reason": "The resolver accepts an Exception parameter and converts it to text. If an exception message can contain attacker-controlled content, that content may reach the non-JSON response model.",
+        "effect_reason": "The resolver places the message in the model attribute `exceptionMsg` for the `/common/common.exception` view. This is a plausible HTML-rendering boundary, but the view template and its escaping behavior are not supplied.",
+        "guard_analysis": "The JSON branch serializes the result and returns. The candidate concerns only the `else` branch, where the message is added to the model. Whether that branch is used depends on the handler method's `@ResponseBody` annotation.",
+        "conditions": [
+          "An attacker can cause an exception whose text contains attacker-controlled content.",
+          "The affected handler takes the non-JSON branch.",
+          "The `/common/common.exception` view renders `exceptionMsg` in an HTML context without context-appropriate escaping."
+        ],
+        "uncertainties": [
+          "The source and trust boundary of exceptions reaching this resolver are not shown.",
+          "The template's rendering context and escaping behavior are not shown; automatic escaping may prevent exploitation.",
+          "Runtime reachability of this resolver for an attacker-controlled exception is not established."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+            "method_id": "entity-d511994373259f9cea690036",
+            "line": 29,
+            "expression": "Exception ex",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+            "method_id": "entity-d511994373259f9cea690036",
+            "line": 44,
+            "expression": "ex.toString().replaceAll(\"\\n\", \"<br/>\")",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+            "method_id": "entity-d511994373259f9cea690036",
+            "line": 58,
+            "expression": "mv.addObject(\"exceptionMsg\", errorResult.getMsg())",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 17,
+    "role": "verification",
+    "focus": null,
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/verification-001.request.json",
+    "wire_sha256": "1455f70b4e6b7efe8019d154c8471083da0dff91b737081557f7f04ded83012c",
+    "input_tokens_estimate": 8105,
+    "usage": {
+      "prompt_tokens": 7843,
+      "completion_tokens": 574,
+      "total_tokens": 8417,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 7841
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 129,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [],
+    "fact_selection": null,
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [],
+    "disposition": "",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 18,
+    "role": "verification",
+    "focus": null,
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/run-01/runs/pool_0077/messages/verification-002.request.json",
+    "wire_sha256": "5f03b183e2d7811b4f4bcd5a906b9097532a50c396b452a6628d375cad742ab8",
+    "input_tokens_estimate": 7998,
+    "usage": {
+      "prompt_tokens": 7614,
+      "completion_tokens": 642,
+      "total_tokens": 8256,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 7612
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 131,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [],
+    "fact_selection": null,
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [],
+    "disposition": "",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  }
+]

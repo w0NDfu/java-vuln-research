@@ -1,0 +1,109 @@
+ M docs/experiment_protocol.md
+ M docs/research_protocol.md
+ M pyproject.toml
+ M requirements.txt
+ M schemas/candidate_path.schema.json
+ M schemas/evidence_ref.schema.json
+ M src/java_vuln_research/cli.py
+ M src/java_vuln_research/evaluation/__init__.py
+ M src/java_vuln_research/evaluation/coverage.py
+ M src/java_vuln_research/frontier/candidate_path.py
+ M src/java_vuln_research/work1_agent/hybrid_graph/model.py
+ M src/java_vuln_research/work1_agent/proposal/evidence.py
+ M src/java_vuln_research/work1_agent/proposal/gate.py
+ M src/java_vuln_research/work1_agent/proposal/model.py
+ M src/java_vuln_research/work1_agent/proposal/roles.py
+ M src/java_vuln_research/work1_agent/repository/indexer.py
+ M src/java_vuln_research/work1_agent/repository/search.py
+ M tests/unit/test_repository_index.py
+?? .codex-staging-p0-scope_manifest.py
+?? .codex-staging-p0-scope_query_manifest.csv
+?? .codex-staging-p0-scope_query_policy.json
+?? .codex-staging-test_p0_scope_manifest.py
+?? .codex-transfer/
+?? .next-stage-pytest-13294376fe60484e8277131ffa9c7eee/
+?? .next-stage-pytest-c59d6cf1373d40d8a44ae8982bc90cc9/
+?? .tmp/
+?? A1_EVIDENCE_DRIVEN_HANDOFF_20261110.md
+?? AGENTS.md
+?? VECHO_AGENT_HARNESS_STUDY.md
+?? codeql/route_b/
+?? codeql/work1_agent/RepositorySiteGraph.ql
+?? codeql/work1_agent/ValueBridges.ql
+?? docs/experiments/A1_OPTIMIZATION_20261110.md
+?? docs/experiments/A3_EVIDENCE_ROUTING_20261110.md
+?? docs/experiments/AGENTIC_FRAMEWORK_AUDIT_20261108.md
+?? docs/experiments/AGENTIC_JAVA_VULNERABILITY_EXPERIMENT_OVERVIEW_20261109.md
+?? docs/experiments/AGENTIC_R10_CONTINUATION_20261109.md
+?? docs/experiments/AGENTIC_R11_GENERAL_EVP_20261109.md
+?? docs/experiments/AGENTIC_R11_HANDOFF_20261109.md
+?? docs/experiments/AGENTIC_R12_BENCHMARK_FIRST_20261109.md
+?? docs/experiments/AGENTIC_R12_CONTINUATION_20261109.md
+?? docs/experiments/AGENTIC_R13_NATIVE_DISCOVERY_20261109.md
+?? docs/experiments/AGENTIC_VALUE_PATH_VALIDATION_20261109.md
+?? docs/experiments/FASTTRACK_20261109.md
+?? docs/experiments/FASTTRACK_A1_CODEQL_GAP_12_20261110.md
+?? docs/experiments/FASTTRACK_A1_EF_20261110.md
+?? docs/experiments/W1_E1_EFFECT_REFACTORED_REPORT.md
+?? docs/experiments/W1_P0_A1_NATIVE_POOL_REPORT.md
+?? docs/experiments/W1_P0_B_ROUTE_B_REPORT.md
+?? docs/work1-agent-v11/07_AGENT_HARNESS_PAPERS_AND_EXPERIMENT.md
+?? reports/a1-optimization-20261110/
+?? reports/a1-risk-shadow/
+?? reports/a3-evidence-routing-20261110/
+?? reports/agentic-framework-audit-20261108/
+?? reports/agentic-r12-continuation-20261109/
+?? reports/agentic-r13-native-discovery-20261109/
+?? reports/b1-real-probe-20261110/
+?? reports/fasttrack-20261109/
+?? reports/fasttrack-a1-codeql-gap-12-20261110/
+?? reports/fasttrack-a1-ef-20261110/
+?? reproduction/
+?? research/
+?? src/java_vuln_research/evaluation/hop_diagnostics.py
+?? src/java_vuln_research/evaluation/route_b.py
+?? src/java_vuln_research/native_pool.py
+?? src/java_vuln_research/route_b_detector.py
+?? src/java_vuln_research/work1_agent/benchmark.py
+?? src/java_vuln_research/work1_agent/dag_cases.py
+?? src/java_vuln_research/work1_agent/dag_harness.py
+?? src/java_vuln_research/work1_agent/dag_retrieval.py
+?? src/java_vuln_research/work1_agent/evidence_chain.py
+?? src/java_vuln_research/work1_agent/evidence_routing.py
+?? src/java_vuln_research/work1_agent/evp_memory.py
+?? src/java_vuln_research/work1_agent/experiment_policy.py
+?? src/java_vuln_research/work1_agent/fasttrack.py
+?? src/java_vuln_research/work1_agent/graph_rag.py
+?? src/java_vuln_research/work1_agent/harness.py
+?? src/java_vuln_research/work1_agent/native_discovery.py
+?? src/java_vuln_research/work1_agent/optimization_shadow.py
+?? src/java_vuln_research/work1_agent/read_repair.py
+?? src/java_vuln_research/work1_agent/repository/java_symbols.py
+?? src/java_vuln_research/work1_agent/repository/tools.py
+?? src/java_vuln_research/work1_agent/risk_shadow.py
+?? src/java_vuln_research/work1_agent/run_dag.py
+?? src/java_vuln_research/work1_agent/run_harness.py
+?? src/java_vuln_research/work1_agent/script_contract.py
+?? src/java_vuln_research/work1_agent/state_dispatch.py
+?? src/java_vuln_research/work1_agent/value_paths.py
+?? tests/fixtures/r13_native/
+?? tests/unit/test_a1_read_repair.py
+?? tests/unit/test_a3_audit.py
+?? tests/unit/test_agentic_protocol_regressions.py
+?? tests/unit/test_benchmark_first.py
+?? tests/unit/test_cohort12_selection.py
+?? tests/unit/test_evidence_routing.py
+?? tests/unit/test_fasttrack.py
+?? tests/unit/test_focus_navigation.py
+?? tests/unit/test_general_evp.py
+?? tests/unit/test_native_discovery.py
+?? tests/unit/test_native_pool.py
+?? tests/unit/test_optimization_shadow.py
+?? tests/unit/test_risk_shadow.py
+?? tests/unit/test_route_b.py
+?? tests/unit/test_validation_supervisor.py
+?? tests/unit/test_value_path_dag.py
+?? tests/unit/test_work1_dag.py
+?? tests/unit/test_work1_experiment_policy.py
+?? tests/unit/test_work1_harness.py
+?? vEcho/

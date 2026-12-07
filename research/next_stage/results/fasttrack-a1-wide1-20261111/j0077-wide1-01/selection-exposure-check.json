@@ -1,0 +1,10 @@
+{
+  "full_mapped_pool": 725,
+  "initial_visible_records": 360,
+  "selected_new_batch_methods": 24,
+  "selected_outside_discovery_visible": 0,
+  "body_outside_discovery_initial": 9,
+  "body_outside_discovery_added": 3,
+  "all_body_outside_discovery": 12,
+  "note": "The selection pool includes all mapped methods, but this run selected 24 methods still in the visible head. Related reads exposed further methods."
+}

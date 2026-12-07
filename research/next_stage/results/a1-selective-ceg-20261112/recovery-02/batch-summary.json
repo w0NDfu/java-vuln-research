@@ -1,0 +1,2437 @@
+{
+  "runs": [
+    {
+      "sample": "pool_0030",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 20,
+        "tool_calls": 46,
+        "reported_usage": {
+          "prompt_tokens": 228608,
+          "completion_tokens": 33225,
+          "total_tokens": 261833
+        },
+        "candidate_paths": 9,
+        "benchmark_candidates": 9,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 25,
+        "source_methods": 25,
+        "focuses_explored": [
+          {
+            "method_id": "entity-39bd9f965a40a36c700562bf",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-3dbd2c9820dab30ba4c06248",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-6422a8b3c12d6c00fbde535a",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-7b052617e819e6232034803a",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-ad0344e993b94a2a6b0124d2",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-b98abdb5430f3491e3eacfa3",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-f933c54c3f9d5bccd416b793",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-fc61da76fac886a9b0be791c",
+            "cwe": "CWE-94"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 11,
+        "inventory_total": 860,
+        "inventory_visible": 360,
+        "codeql_graph": {
+          "sha256": "87468d9afce21716fc4fa97d34e665f1aa50c64a5ba766b18991a0c7d87d0d1b",
+          "rows": 53292,
+          "mapped": 50518,
+          "unmapped": 2774
+        },
+        "static_report_sha256": "ea4182199575abda21e39d1d49d04be5bddc583d888e314949dacafeb0205767",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 239.98580953499186,
+      "recovery_elapsed_seconds": 99.97181043500314,
+      "ledger": {
+        "requests": 22,
+        "reported_tokens": 275502,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27109,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 3,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "new_ledger": {
+        "requests": 7,
+        "reported_tokens": 74061,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 0,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 15,
+        "reported_tokens": 201441,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27109,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "cached_response_hits": 13,
+      "first_new_request": {
+        "request_key": "8528ecfe1d188a2d31aa3dc20cd59ea7d47b508ddc18830cc88eaed97dfddfdb",
+        "role": "verification",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [
+        "bcand-04b7a254b8322ed8c22c18d3",
+        "bcand-309f0fcb10689b4d61298253",
+        "bcand-49b377ce40564160fbeeca69",
+        "bcand-72e1dc18e7436a4ff4e8c6b2",
+        "bcand-87c17bf9e3727e6d7adcb47f",
+        "bcand-8da38bf53596e09f2d0df47c"
+      ],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 20,
+        "accepted_proposals": 9,
+        "duplicate_candidates": 10,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 0
+    },
+    {
+      "sample": "pool_0032",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 26,
+        "tool_calls": 38,
+        "reported_usage": {
+          "prompt_tokens": 147690,
+          "completion_tokens": 20072,
+          "total_tokens": 167762
+        },
+        "candidate_paths": 4,
+        "benchmark_candidates": 4,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 15,
+        "source_methods": 15,
+        "focuses_explored": [
+          {
+            "method_id": "entity-04ca127d1b778ab3282de89a",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-093b5d9ea0b83f8f7a7b283f",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-160ff6ac7c862377b1cb6543",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-72a2ae9344519fc2a30de7e6",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-8054280af144c9ec7a06b43b",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-827320e19385155a76f44c0d",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-8e23025fd651ffdcd9a858c8",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-d0a0528a5b55f0debf0f12e8",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-d68a627bda81b01af152e5c8",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-ec2e39ffc4dcdc242a4c5a50",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-fc791d25aefaa77b27a68088",
+            "cwe": "CWE-78"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 0,
+        "inventory_total": 32,
+        "inventory_visible": 32,
+        "codeql_graph": {
+          "sha256": "0e51fc98c76e4f4c864164a6a59e8f10a9c3d5a96719b0e51e7d0f06350feb4c",
+          "rows": 2601,
+          "mapped": 2459,
+          "unmapped": 142
+        },
+        "static_report_sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 181.16377180699783,
+      "recovery_elapsed_seconds": 74.99277291100589,
+      "ledger": {
+        "requests": 27,
+        "reported_tokens": 173734,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 28930,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "new_ledger": {
+        "requests": 12,
+        "reported_tokens": 65212,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 0,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 0,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 15,
+        "reported_tokens": 108522,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 28930,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "cached_response_hits": 14,
+      "first_new_request": {
+        "request_key": "3795f87dae1640664ec6782f0d21d624f0684e45fcb6be52825e5a8851347f8f",
+        "role": "reasoning",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [
+        "bcand-197ea4c03ba37dc4ac7a4a70",
+        "bcand-4eebdabe900992701fad9369",
+        "bcand-586116997ac0b4d7e5ae4cef",
+        "bcand-760f885afb79012fcaaf8a8d"
+      ],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 6,
+        "accepted_proposals": 4,
+        "duplicate_candidates": 2,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 0
+    },
+    {
+      "sample": "pool_0055",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 20,
+        "tool_calls": 41,
+        "reported_usage": {
+          "prompt_tokens": 242991,
+          "completion_tokens": 26526,
+          "total_tokens": 269517
+        },
+        "candidate_paths": 6,
+        "benchmark_candidates": 6,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 24,
+        "source_methods": 22,
+        "focuses_explored": [
+          {
+            "method_id": "entity-0342af18c591ab5b9501ed9c",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-2c046ffd40e831513e578c7b",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-2d93834f19886796caa34083",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-5f92be9c139df49d1b279ce0",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-61bb2086710f49554e65208f",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-7f6d22c8b8c3ec8688d83101",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-92a7b96182954924ab98478a",
+            "cwe": "CWE-78"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 13,
+        "inventory_total": 271,
+        "inventory_visible": 271,
+        "codeql_graph": {
+          "sha256": "06902873aca914f74753b723d73aae8f86983fbc5d517a9a8f554d86de3cb135",
+          "rows": 45422,
+          "mapped": 42643,
+          "unmapped": 2779
+        },
+        "static_report_sha256": "8bdaeb64ad3f5bf705d11a2ed82d8085e5fa3e289538f9a65f5a4bd3d9dcaba9",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 206.87692568899365,
+      "recovery_elapsed_seconds": 62.31392639699334,
+      "ledger": {
+        "requests": 21,
+        "reported_tokens": 280096,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 29145,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "new_ledger": {
+        "requests": 6,
+        "reported_tokens": 72167,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 0,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 15,
+        "reported_tokens": 207929,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 29145,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "cached_response_hits": 14,
+      "first_new_request": {
+        "request_key": "a142cb4967b7bf369c724c1f92176b7fc46846fbdb96f5d475b40a3d867c7913",
+        "role": "verification",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [
+        "bcand-1ca1e21941664a67fafca747",
+        "bcand-611d0df4500b53cfd0f3c690",
+        "bcand-dca8f1ba02d7406b160d0572",
+        "bcand-f0ecf760f352c6149364614d"
+      ],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 9,
+        "accepted_proposals": 6,
+        "duplicate_candidates": 3,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 0
+    },
+    {
+      "sample": "pool_0061",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 25,
+        "tool_calls": 54,
+        "reported_usage": {
+          "prompt_tokens": 184594,
+          "completion_tokens": 30666,
+          "total_tokens": 215260
+        },
+        "candidate_paths": 8,
+        "benchmark_candidates": 7,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 1,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 26,
+        "source_methods": 26,
+        "focuses_explored": [
+          {
+            "method_id": "entity-1f515b3df35c3f2dd328602b",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-22d2742d1605c162771fa042",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-276e1fe4cfac4531119eb999",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-426d21366820dc9d3c75dad5",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-5dfdcc6909f407c3dc4ed310",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-64d17607e11583f986586863",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-67143f0151bb40e0f0a8496d",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-9975c2110bbc826ec1c1f3b3",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-9ee56a35951510584f49e8f8",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-b41394182f8d430c31140c98",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-fbe553d5fa6898a8c488bd6a",
+            "cwe": "CWE-22"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 7,
+        "inventory_total": 162,
+        "inventory_visible": 162,
+        "codeql_graph": {
+          "sha256": "0c28010bc31d902bf3a919b802453561733cb05170cd88dde804949a6118c2e2",
+          "rows": 26295,
+          "mapped": 21855,
+          "unmapped": 4440
+        },
+        "static_report_sha256": "c8664f6b3178a59dcf33e7ba694ea360e70f621243204e029f88f724f07f23ac",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 241.30342346799443,
+      "recovery_elapsed_seconds": 108.75742502399953,
+      "ledger": {
+        "requests": 27,
+        "reported_tokens": 227416,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27960,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 3,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "new_ledger": {
+        "requests": 11,
+        "reported_tokens": 76297,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 0,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 16,
+        "reported_tokens": 151119,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27960,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "cached_response_hits": 14,
+      "first_new_request": {
+        "request_key": "700a489be0f44f0f19c0662f6eb0c2fde9eac948f066d4e0cc0abb57f5fcb065",
+        "role": "verification",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [
+        "bcand-712fc25b92b8bbfdbc6b1dfe",
+        "bcand-864a53e02b3974a7ea8521ae",
+        "bcand-d90b6071cec05267329e87b6",
+        "bcand-ec1300e0e88775bd69c45b3a",
+        "bcand-f5b9106ecb7eee50902608d6"
+      ],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 11,
+        "accepted_proposals": 8,
+        "duplicate_candidates": 2,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 0
+    },
+    {
+      "sample": "pool_0062",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 26,
+        "tool_calls": 45,
+        "reported_usage": {
+          "prompt_tokens": 151886,
+          "completion_tokens": 19742,
+          "total_tokens": 171628
+        },
+        "candidate_paths": 3,
+        "benchmark_candidates": 3,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 24,
+        "source_methods": 20,
+        "focuses_explored": [
+          {
+            "method_id": "entity-07c567221df58427283c0aa4",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-21a5ea38e3ed9532b747b698",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-5171ed68e8b72a685b631c03",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-64ec07480df15ffe9393d2f6",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-7cc0ca1bd2a6866200be7eb7",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-82ec465f5ca960f462ca4a6b",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-9c45b83af3f19a17cae7e0c8",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-a76f10b290e7bdeec1098dcf",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-cc24389fc31de41b6ea7a74a",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-e3d1c05f9034e84ff27f025d",
+            "cwe": "CWE-22"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 9,
+        "inventory_total": 103,
+        "inventory_visible": 103,
+        "codeql_graph": {
+          "sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+          "rows": 18004,
+          "mapped": 14726,
+          "unmapped": 3278
+        },
+        "static_report_sha256": "116cbbfe6d0995ceb8fd137ddd06c408a14f4ec4c0fc3e3c0fb55bc590d36490",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 176.9005128239951,
+      "recovery_elapsed_seconds": 83.668513918994,
+      "ledger": {
+        "requests": 27,
+        "reported_tokens": 174204,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27995,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "new_ledger": {
+        "requests": 12,
+        "reported_tokens": 67630,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 0,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 15,
+        "reported_tokens": 106574,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27995,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "cached_response_hits": 14,
+      "first_new_request": {
+        "request_key": "06916453c55c460219a8cb294c5f9ee8e06ea98f058ec1dc6791093d872e19f9",
+        "role": "verification",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [
+        "bcand-49ed1921b29f5750d5a0bc6e",
+        "bcand-51a48d08348962b07bada5b2"
+      ],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 4,
+        "accepted_proposals": 3,
+        "duplicate_candidates": 1,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 0
+    },
+    {
+      "sample": "pool_0064",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 22,
+        "tool_calls": 44,
+        "reported_usage": {
+          "prompt_tokens": 226677,
+          "completion_tokens": 35486,
+          "total_tokens": 262163
+        },
+        "candidate_paths": 6,
+        "benchmark_candidates": 6,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 24,
+        "source_methods": 24,
+        "focuses_explored": [
+          {
+            "method_id": "entity-1117d0f2f887240596a43e07",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-14b3a2022eb33d22d17d6d01",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-305008002755082fdbf0814a",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-375ac7950db705b201ba827e",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-490d668b6e5794bbc83d3dc2",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-575fc31286a501a785e3ffa5",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-5f7f3b94b2656a60785491f7",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-8218fe35d7e59be770e3ab53",
+            "cwe": "CWE-94"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 12,
+        "inventory_total": 1198,
+        "inventory_visible": 360,
+        "codeql_graph": {
+          "sha256": "9a5ffdf059a86faa5119e98cd1bc6667160ea32b55b6b8e143770b5fda4a1672",
+          "rows": 132662,
+          "mapped": 126215,
+          "unmapped": 6447
+        },
+        "static_report_sha256": "addc2d84a00443e9a34922ba11662424e72910dc749eaccaa6000103ec856e25",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 267.44234143098583,
+      "recovery_elapsed_seconds": 93.59134219599946,
+      "ledger": {
+        "requests": 24,
+        "reported_tokens": 274711,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27008,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 3,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "new_ledger": {
+        "requests": 9,
+        "reported_tokens": 70567,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 0,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 15,
+        "reported_tokens": 204144,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27008,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "cached_response_hits": 13,
+      "first_new_request": {
+        "request_key": "f34fb46e45708aae9896fc708264d36097274a4c59359b185b28e20ff71ac19a",
+        "role": "verification",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [
+        "bcand-64bf83ed513b66d50fdbfa5d",
+        "bcand-67d375bd84ecb7585589bbf2",
+        "bcand-99d3acd336fdb79e041eb47d",
+        "bcand-b921752b4ddf791537a67f2b",
+        "bcand-fe06d9024dbd700dfe7247e7"
+      ],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 14,
+        "accepted_proposals": 6,
+        "duplicate_candidates": 6,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 0
+    },
+    {
+      "sample": "pool_0077",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 25,
+        "tool_calls": 54,
+        "reported_usage": {
+          "prompt_tokens": 235580,
+          "completion_tokens": 32209,
+          "total_tokens": 267789
+        },
+        "candidate_paths": 7,
+        "benchmark_candidates": 7,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 26,
+        "source_methods": 26,
+        "focuses_explored": [
+          {
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-75747235203faa2de746684f",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-d3b31b68f1f9fece3e57822f",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-d511994373259f9cea690036",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-dfc6daf202b0a27fc1d1a744",
+            "cwe": "CWE-22"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 12,
+        "inventory_total": 713,
+        "inventory_visible": 360,
+        "codeql_graph": {
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773",
+          "rows": 49679,
+          "mapped": 42495,
+          "unmapped": 7184
+        },
+        "static_report_sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 247.40087165200384,
+      "recovery_elapsed_seconds": 122.8008730099973,
+      "ledger": {
+        "requests": 26,
+        "reported_tokens": 276476,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 26945,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "new_ledger": {
+        "requests": 12,
+        "reported_tokens": 104009,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 0,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 14,
+        "reported_tokens": 172467,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 26945,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "cached_response_hits": 13,
+      "first_new_request": {
+        "request_key": "6848d9f989d7967187b9b9d5329a16b4ac52ce5a1bf2ee11741b74d30eb5f9c0",
+        "role": "verification",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [
+        "bcand-2353a41e742357279958c380",
+        "bcand-8bc82129f44760a1d16526b2",
+        "bcand-94d150868a04a84b9d5ce418",
+        "bcand-a15bb5e9d584b91c3cac8a51"
+      ],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 11,
+        "accepted_proposals": 7,
+        "duplicate_candidates": 3,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 0
+    },
+    {
+      "sample": "pool_0081",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 25,
+        "tool_calls": 44,
+        "reported_usage": {
+          "prompt_tokens": 208326,
+          "completion_tokens": 29319,
+          "total_tokens": 237645
+        },
+        "candidate_paths": 8,
+        "benchmark_candidates": 8,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {
+          "reasoning": 2
+        },
+        "protocol_failed_nodes": [],
+        "source_windows": 20,
+        "source_methods": 20,
+        "focuses_explored": [
+          {
+            "method_id": "entity-0dffa4d07bcb51bcb1a68601",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-0e9a09634d369384b43d3ee0",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-583f7a0e9db2f51f4986f282",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-5fd718d702a1a40a78fe1732",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-6f9156c032f065b29658f8ce",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-72a679afdb59199472c9a001",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-91e2f6b4ae3dde9154fa9256",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-c6073e64595b023285ec4674",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-e564cca1c96b319a5dc49516",
+            "cwe": "CWE-79"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 8,
+        "inventory_total": 244,
+        "inventory_visible": 244,
+        "codeql_graph": {
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7",
+          "rows": 36344,
+          "mapped": 32705,
+          "unmapped": 3639
+        },
+        "static_report_sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 237.56201118099852,
+      "recovery_elapsed_seconds": 110.42101230600383,
+      "ledger": {
+        "requests": 27,
+        "reported_tokens": 250838,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27785,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 3,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "new_ledger": {
+        "requests": 11,
+        "reported_tokens": 82690,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 0,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 16,
+        "reported_tokens": 168148,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27785,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "cached_response_hits": 14,
+      "first_new_request": {
+        "request_key": "88110a57c11a2200c2e6828a405a5fd0eb1aa0fb0eefb2600c122064e8723f98",
+        "role": "verification",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [
+        "bcand-080c6347136cfa69ac2024bb",
+        "bcand-10c28182c682d06afc71535e",
+        "bcand-2bf74d8a48d484759565f285",
+        "bcand-7c18a665ecb32a026fc0fdbc",
+        "bcand-b244aafce20537e4bd9e8590"
+      ],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 12,
+        "accepted_proposals": 8,
+        "duplicate_candidates": 3,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 0
+    },
+    {
+      "sample": "pool_0087",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 26,
+        "tool_calls": 45,
+        "reported_usage": {
+          "prompt_tokens": 179142,
+          "completion_tokens": 22488,
+          "total_tokens": 201630
+        },
+        "candidate_paths": 2,
+        "benchmark_candidates": 2,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 19,
+        "source_methods": 19,
+        "focuses_explored": [
+          {
+            "method_id": "entity-00ac711a617b5fd217a1fe65",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-603d9cf191ad53d26de33885",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-67ae6042b458173787164fbb",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-a4d0cfe64e04e83306d3c2be",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-abec514cc2397c33a50db5d9",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-b5161868d461bff86319db45",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-b699dd9bcaeac767508b30ca",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-c20343dc230218965cd32876",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-d1b74e94e225f7a0308f0ca4",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-d490e33f763cc16a549d9602",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-e24ccc6f0ef058c3287c048e",
+            "cwe": "CWE-79"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 12,
+        "inventory_total": 92,
+        "inventory_visible": 92,
+        "codeql_graph": {
+          "sha256": "e8a02813455f23058a7c4f4af896c23aeda2b0b94cae8e076da1adaf7227945e",
+          "rows": 6747,
+          "mapped": 6190,
+          "unmapped": 557
+        },
+        "static_report_sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 209.97061553299136,
+      "recovery_elapsed_seconds": 122.94761655399634,
+      "ledger": {
+        "requests": 27,
+        "reported_tokens": 201630,
+        "unknown_usage_reserved_tokens": 20892,
+        "ceg_attributed_tokens_estimate": 26279,
+        "ceg_unknown_reserve": 2868,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "new_ledger": {
+        "requests": 15,
+        "reported_tokens": 111088,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 2390,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 12,
+        "reported_tokens": 90542,
+        "unknown_usage_reserved_tokens": 20892,
+        "ceg_attributed_tokens_estimate": 23889,
+        "ceg_unknown_reserve": 2868,
+        "verification_requests": 0,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "cached_response_hits": 11,
+      "first_new_request": {
+        "request_key": "d7713d879179ec2fdfb28f734b9faf1eb56f816537f4e0ad7cc0066a20dfb1ce",
+        "role": "verification",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 6,
+        "accepted_proposals": 2,
+        "duplicate_candidates": 4,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 0
+    },
+    {
+      "sample": "pool_0106",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 24,
+        "tool_calls": 49,
+        "reported_usage": {
+          "prompt_tokens": 221977,
+          "completion_tokens": 19772,
+          "total_tokens": 241749
+        },
+        "candidate_paths": 4,
+        "benchmark_candidates": 4,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 35,
+        "source_methods": 35,
+        "focuses_explored": [
+          {
+            "method_id": "entity-1406768f68088d77ea629c84",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-31c4631911da3c689562aff7",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-3b52aed7fbca7ec4ee3ad1cd",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-4d6f476e7636e0f4e30dab1c",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-78c0ff2960a834b1cb4a07d6",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-81cd96727806728c110cd3fc",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-9c507cdd65aebc78dd34aca9",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-b31126163b7b528bbdbf8a86",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-de80b6aef9de9d3d0d5de134",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-df9e5de390a65442e1bcc5d6",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-e60352833ceb5b09cf72ff15",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-f300c4e7522c09753af1830e",
+            "cwe": "CWE-79"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 2,
+        "inventory_total": 1489,
+        "inventory_visible": 360,
+        "codeql_graph": {
+          "sha256": "f0bdb6d9d745679ad224da0419b9dccf458f51a3cff2d559ada66b9d133b0c81",
+          "rows": 119242,
+          "mapped": 105005,
+          "unmapped": 14237
+        },
+        "static_report_sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 220.73978437999904,
+      "recovery_elapsed_seconds": 146.17978571700223,
+      "ledger": {
+        "requests": 25,
+        "reported_tokens": 241749,
+        "unknown_usage_reserved_tokens": 19918,
+        "ceg_attributed_tokens_estimate": 24973,
+        "ceg_unknown_reserve": 3051,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "new_ledger": {
+        "requests": 17,
+        "reported_tokens": 137101,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 10101,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 8,
+        "reported_tokens": 104648,
+        "unknown_usage_reserved_tokens": 19918,
+        "ceg_attributed_tokens_estimate": 14872,
+        "ceg_unknown_reserve": 3051,
+        "verification_requests": 0,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "cached_response_hits": 7,
+      "first_new_request": {
+        "request_key": "48db4fa938d34cb095bed3da9b0410fd6e62c6114e8ff938a02dcb3679aaaffa",
+        "role": "verification",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 7,
+        "accepted_proposals": 4,
+        "duplicate_candidates": 3,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 0
+    },
+    {
+      "sample": "pool_0111",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 21,
+        "tool_calls": 30,
+        "reported_usage": {
+          "prompt_tokens": 216557,
+          "completion_tokens": 28415,
+          "total_tokens": 244972
+        },
+        "candidate_paths": 15,
+        "benchmark_candidates": 15,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 21,
+        "source_methods": 21,
+        "focuses_explored": [
+          {
+            "method_id": "entity-2533aa6d651deec0138a6001",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-26f76b5302e8879691749a40",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-343346259e1ff8b76257f4c3",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-3eb0c59d6384f9b62d11a750",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-481db06d9f7fb2b3174bf3b2",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-57b53736c498d7c71a655d5b",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-80cb861ff2203ca0f758c700",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-8f4239954019580d0c4ee765",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-f786be5831ba0eb42a0f6a37",
+            "cwe": "CWE-22"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 8,
+        "inventory_total": 1085,
+        "inventory_visible": 360,
+        "codeql_graph": {
+          "sha256": "f6a11ea9d239430b3aabbb8ed42cea58ca22ce88c5636a26fc7bb808d1e5169f",
+          "rows": 207805,
+          "mapped": 198272,
+          "unmapped": 9533
+        },
+        "static_report_sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 252.07338476300356,
+      "recovery_elapsed_seconds": 196.3883858360059,
+      "ledger": {
+        "requests": 22,
+        "reported_tokens": 244972,
+        "unknown_usage_reserved_tokens": 18386,
+        "ceg_attributed_tokens_estimate": 25606,
+        "ceg_unknown_reserve": 2816,
+        "verification_requests": 4,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "new_ledger": {
+        "requests": 19,
+        "reported_tokens": 186638,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 23260,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 4,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 3,
+        "reported_tokens": 58334,
+        "unknown_usage_reserved_tokens": 18386,
+        "ceg_attributed_tokens_estimate": 2346,
+        "ceg_unknown_reserve": 2816,
+        "verification_requests": 0,
+        "reported_cost_values": [
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "cached_response_hits": 2,
+      "first_new_request": {
+        "request_key": "45e27958fb947d439378e69d482720b149bc129db2a8ee1e8ed020031fb9a846",
+        "role": "verification",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 17,
+        "accepted_proposals": 15,
+        "duplicate_candidates": 2,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 0
+    },
+    {
+      "sample": "pool_0114",
+      "status": "COMPLETE",
+      "error": null,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "BENCHMARK_BUDGET_COMPLETE",
+        "model_calls": 22,
+        "tool_calls": 47,
+        "reported_usage": {
+          "prompt_tokens": 217117,
+          "completion_tokens": 25875,
+          "total_tokens": 242992
+        },
+        "candidate_paths": 5,
+        "benchmark_candidates": 5,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {
+          "reasoning": 1
+        },
+        "protocol_failed_nodes": [],
+        "source_windows": 34,
+        "source_methods": 34,
+        "focuses_explored": [
+          {
+            "method_id": "entity-02664d36f08832855a2300aa",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-743c92bff2bdbc57a50787be",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-8590745b352fc745580da55a",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-8737449ab3a6236ae8692924",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-9cb5869bb404a5e70bf9b325",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-a446012a39368298e6990879",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-a6e5f5102a6ad28cba72879d",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-d3c4ca0c60a41c954f24db0f",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-e2c4f2e451a953e7e3bb2a08",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-e37216cd2aacd882f70fd495",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-f6f8f8af3aaf63bffeff5803",
+            "cwe": "CWE-78"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 9,
+        "inventory_total": 1649,
+        "inventory_visible": 360,
+        "codeql_graph": {
+          "sha256": "ca146a17e75b788408570fa55e1729cb672ce70b4b4717eceacd4cfd80301119",
+          "rows": 106632,
+          "mapped": 100082,
+          "unmapped": 6550
+        },
+        "static_report_sha256": "0177dfb422877f72f99e14e3d05282a77f75ffd1e3f61ebb0f807cca429f7feb",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "elapsed_seconds": 226.78990936400078,
+      "recovery_elapsed_seconds": 173.30191123500117,
+      "ledger": {
+        "requests": 23,
+        "reported_tokens": 242992,
+        "unknown_usage_reserved_tokens": 14669,
+        "ceg_attributed_tokens_estimate": 26237,
+        "ceg_unknown_reserve": 2596,
+        "verification_requests": 0,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "new_ledger": {
+        "requests": 20,
+        "reported_tokens": 184289,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 24074,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 0,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "original_ledger": {
+        "requests": 3,
+        "reported_tokens": 58703,
+        "unknown_usage_reserved_tokens": 14669,
+        "ceg_attributed_tokens_estimate": 2163,
+        "ceg_unknown_reserve": 2596,
+        "verification_requests": 0,
+        "reported_cost_values": [
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "cached_response_hits": 2,
+      "first_new_request": {
+        "request_key": "de70579f22dabee92e0ed333f6053ea9cb07a3785dc6203815349dc7f6526e20",
+        "role": "reasoning",
+        "retry_of_interrupted_request": false
+      },
+      "reused_review_ids": [],
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 8,
+        "accepted_proposals": 5,
+        "duplicate_candidates": 3,
+        "source_requests_after_facts": 0
+      },
+      "fact_refs": [],
+      "verification_incomplete": 5
+    }
+  ],
+  "planned": 12,
+  "scoring": "PENDING_OFFLINE"
+}

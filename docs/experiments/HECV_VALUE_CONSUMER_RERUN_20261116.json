@@ -1,0 +1,735 @@
+{
+  "additional_reads": [
+    {
+      "hypothesis_id": "h-02",
+      "windows": [
+        {
+          "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+          "start_line": 52,
+          "end_line": 86
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "h-03",
+      "windows": [
+        {
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+          "start_line": 163,
+          "end_line": 170
+        }
+      ]
+    }
+  ],
+  "all_seals_verified": true,
+  "candidates": [
+    {
+      "candidate_path_id": "bcand-4ea6ca8c7ae9842bd015df47",
+      "cwe": "CWE-78",
+      "filter_verdict": "RETAIN_UNCONFIRMED"
+    }
+  ],
+  "connection_states": {
+    "DONE": 2,
+    "PAUSED": 6,
+    "QUEUED": 15
+  },
+  "connections_queued": 23,
+  "constraints": {
+    "automatic_retries": 0,
+    "midrun_code_changes": false,
+    "model": "gpt-6-luna",
+    "new_connection_probes": 0,
+    "real_diagnostic_runs_this_authorization": 1
+  },
+  "cost": {
+    "elapsed_seconds": 175.234,
+    "logical_request_limit": 28,
+    "logical_requests": 25,
+    "logical_tokens": 247677,
+    "physical_requests": 24,
+    "prefix_logical_requests": 1,
+    "prefix_logical_tokens": 16031,
+    "reported_cost_available": false,
+    "reported_tokens": 231646,
+    "roles": {
+      "explorer": {
+        "physical_requests": 9,
+        "usage": {
+          "completion_tokens": 14758,
+          "prompt_tokens": 55323,
+          "total_tokens": 70081
+        }
+      },
+      "investigator": {
+        "physical_requests": 14,
+        "usage": {
+          "completion_tokens": 10920,
+          "prompt_tokens": 148902,
+          "total_tokens": 159822
+        }
+      },
+      "verification": {
+        "physical_requests": 1,
+        "usage": {
+          "completion_tokens": 144,
+          "prompt_tokens": 1599,
+          "total_tokens": 1743
+        }
+      }
+    },
+    "settled": 24,
+    "unknown_usage_reserved_tokens": 0,
+    "unused_logical_requests": 3
+  },
+  "hypotheses_proposed": 7,
+  "hypothesis_states": [
+    {
+      "connection_verdict": "UNKNOWN",
+      "consumer_anchor": {
+        "end_line": 66,
+        "evidence_id": "rsrc-09d189e055a8bb865b651eb6",
+        "expression": "(data.msg || I18n.job_dashboard_report_loaddata_fail )",
+        "file": "xxl-job-admin/src/main/resources/static/js/index.js",
+        "line": 66,
+        "resource_id": "resource-a07e54f8cd6e29b7739169ce"
+      },
+      "counter_evidence": [],
+      "hypothesis_id": "h-01",
+      "next_action": "PAUSE",
+      "open_connection": "Trace the chartInfo response’s msg value through client-side transformations to the layer.open content consumer, and establish how that consumer renders content.",
+      "reason": "The shown failure branch passes data.msg directly as layer.open's content, with a fixed fallback when data.msg is falsy, and shows no encoding in that expression (ev-4, ev-5). The controller returns the chartInfo service result and the client calls the matching route (ev-3, ev-6), but the response-field flow and layer.open's rendering context are not established. No supplied follow-up window resolves those gaps, so yield this question to the project queue rather than promote or reject it.",
+      "scope_id": "resource-cbcc4a1833e5bd671b5a8496",
+      "supporting_evidence": [
+        "rsrc-09d189e055a8bb865b651eb6",
+        "rsrc-98647d96eab0d4c4349e2c38"
+      ],
+      "unknowns": [
+        "The chartInfo service implementation and response construction are not supplied, so whether its response populates data.msg or constrains that value is unknown.",
+        "The layer.open implementation is not supplied, so whether content is interpreted as HTML or rendered strictly as text is unknown.",
+        "The supplied follow-up windows do not cover either missing implementation."
+      ],
+      "value_anchor": {
+        "end_line": 48,
+        "evidence_id": "bsrc-a9af2f427c3dc6747ffeb2a9",
+        "expression": "xxlJobService.chartInfo(startDate, endDate)",
+        "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/IndexController.java",
+        "line": 48,
+        "method_id": "entity-b27619c63e2dd459bf003f5e"
+      }
+    },
+    {
+      "connection_verdict": "UNKNOWN",
+      "consumer_anchor": {
+        "end_line": 55,
+        "evidence_id": "rsrc-93dae18a255c98a1f7cfff02",
+        "expression": "return row.registryList",
+        "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+        "line": 55,
+        "resource_id": "resource-e21c6e7235730963bbe6c223"
+      },
+      "counter_evidence": [
+        "rsrc-da161622b8381fa69d65ebd2",
+        "rsrc-98cd3c4fb9a4aa30ed35fb43",
+        "rsrc-ad6fdf4a4930ec8cd4f33c46"
+      ],
+      "hypothesis_id": "h-02",
+      "next_action": "REJECT",
+      "open_connection": "Verify whether the pageList data objects expose registryList, then trace the renderer’s returned value to the table’s actual output context and encoding.",
+      "reason": "The supplied renderer shows that registryList is used only for a truthiness check and to calculate its length; its original text is not returned or interpolated into the HTML string. This refutes the specific registryList-content-to-rendered-output concern, without resolving other fields such as row.id or the response object's serialized properties.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "supporting_evidence": [],
+      "unknowns": [
+        "Whether pageList response objects expose registryList; the supplied mapper maps address_list to addressList, but model serialization is not shown.",
+        "How DataTables handles the renderer's returned HTML string; this does not change the shown fact that registryList contents are not included in that string."
+      ],
+      "value_anchor": {
+        "end_line": 56,
+        "evidence_id": "bsrc-2d78c97ed265ad1d6e1b8bfb",
+        "expression": "maps.put(\"data\", list)",
+        "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+        "line": 56,
+        "method_id": "entity-da59f3fb13ebb0a772ea9a17"
+      }
+    },
+    {
+      "connection_verdict": "UNKNOWN",
+      "consumer_anchor": null,
+      "counter_evidence": [],
+      "hypothesis_id": "h-03",
+      "next_action": "PAUSE",
+      "open_connection": "Is logFileName constrained to an approved log directory before this method opens it, either here or by a required caller-side invariant?",
+      "reason": "The shown readLog path checks for a nonblank name and file existence, then opens the supplied path without a visible containment check. However, the caller passes a value returned by makeLogFileName, whose implementation is not supplied. No available follow-up window resolves that material gap, so the evidence does not support promotion or rejection.",
+      "scope_id": "entity-dfc6daf202b0a27fc1d1a744",
+      "supporting_evidence": [
+        "bsrc-953a131d5fd7dec5468a8d69"
+      ],
+      "unknowns": [
+        "Whether makeLogFileName constrains its result to an approved log directory.",
+        "Whether the intended log-directory policy is enforced by another required caller-side invariant."
+      ],
+      "value_anchor": null
+    },
+    {
+      "connection_verdict": "UNKNOWN",
+      "consumer_anchor": null,
+      "counter_evidence": [],
+      "hypothesis_id": "h-04",
+      "next_action": "PROMOTE",
+      "open_connection": "What constrains param before this handler is invoked, and is the intended behavior to permit arbitrary executable selection or only a defined set of commands?",
+      "reason": "The supplied source shows the handler parameter assigned directly to the command passed to Runtime.exec, with no executable allowlist or parameter restriction on this path. Submit this local concern for independent review without asserting caller reachability or confirmed impact.",
+      "scope_id": "entity-041d8953747c69483996dd18",
+      "supporting_evidence": [
+        "bsrc-f8af8bd08c683ea7005ce95a"
+      ],
+      "unknowns": [
+        "The caller, job submission path, and any authorization or upstream parameter restrictions are not shown.",
+        "The intended command policy is unknown.",
+        "Runtime.exec(String) is shown, but the source does not show shell invocation or establish shell interpretation."
+      ],
+      "value_anchor": null
+    },
+    {
+      "connection_verdict": "UNKNOWN",
+      "consumer_anchor": {
+        "end_line": 66,
+        "evidence_id": "rsrc-09d189e055a8bb865b651eb6",
+        "expression": "content: (data.msg || I18n.job_dashboard_report_loaddata_fail ),",
+        "file": "xxl-job-admin/src/main/resources/static/js/index.js",
+        "line": 66,
+        "resource_id": "resource-a07e54f8cd6e29b7739169ce"
+      },
+      "counter_evidence": [],
+      "hypothesis_id": "h-05",
+      "next_action": "PAUSE",
+      "open_connection": "Confirm the `/chartInfo` response's `msg` provenance and transformations, then inspect the configured `layer.open` consumer to determine how its `content` option is rendered.",
+      "reason": "The shown JavaScript passes a truthy data.msg directly to layer.open's content option, and the controller returns the chartInfo service result unchanged. The service-to-response-field mapping and the layer.open rendering behavior remain unknown. No supplied follow-up window resolves either gap, so pause this hypothesis for the project queue rather than repeat the same question on the same evidence.",
+      "scope_id": "resource-cbcc4a1833e5bd671b5a8496",
+      "supporting_evidence": [
+        "rsrc-ae0d9b4640cec1e542bf48c9",
+        "rsrc-438344cf0b49c2c425a728e4",
+        "rsrc-09d189e055a8bb865b651eb6",
+        "bsrc-a9af2f427c3dc6747ffeb2a9"
+      ],
+      "unknowns": [
+        "The service implementation and response construction that could establish what populates data.msg are not supplied.",
+        "The layer.open implementation and its treatment of content are not supplied.",
+        "Whether another layer transforms the response before the success callback is unknown."
+      ],
+      "value_anchor": {
+        "end_line": 66,
+        "evidence_id": "rsrc-09d189e055a8bb865b651eb6",
+        "expression": "data.msg",
+        "file": "xxl-job-admin/src/main/resources/static/js/index.js",
+        "line": 66,
+        "resource_id": "resource-a07e54f8cd6e29b7739169ce"
+      }
+    },
+    {
+      "connection_verdict": "UNKNOWN",
+      "consumer_anchor": {
+        "end_line": 7,
+        "evidence_id": "rsrc-66024df353887a8c10616729",
+        "expression": "href=\"${request.contextPath}/static/adminlte/bower_components/bootstrap-daterangepicker/daterangepicker.css\"",
+        "file": "xxl-job-admin/src/main/resources/templates/index.ftl",
+        "line": 7,
+        "resource_id": "resource-cbcc4a1833e5bd671b5a8496"
+      },
+      "counter_evidence": [],
+      "hypothesis_id": "h-06",
+      "next_action": "PAUSE",
+      "open_connection": "Confirm the provenance and transformations of `request.contextPath` from the template model to the `href` attribute.",
+      "reason": "The template directly interpolates `request.contextPath` into an `href` attribute, but the supplied source does not establish the value's provenance or the effective FreeMarker escaping configuration. No available follow-up window covers this template's rendering code or configuration, so the material local question cannot be resolved from the supplied options.",
+      "scope_id": "resource-cbcc4a1833e5bd671b5a8496",
+      "supporting_evidence": [
+        "rsrc-66024df353887a8c10616729"
+      ],
+      "unknowns": [
+        "The page-rendering code that supplies `request` and any constraints or transformations on `contextPath` are not shown.",
+        "The effective FreeMarker output format and auto-escaping behavior for this rendering are not shown."
+      ],
+      "value_anchor": {
+        "end_line": 7,
+        "evidence_id": "rsrc-66024df353887a8c10616729",
+        "expression": "${request.contextPath",
+        "file": "xxl-job-admin/src/main/resources/templates/index.ftl",
+        "line": 7,
+        "resource_id": "resource-cbcc4a1833e5bd671b5a8496"
+      }
+    },
+    {
+      "connection_verdict": "UNKNOWN",
+      "consumer_anchor": {
+        "end_line": 8,
+        "evidence_id": "rsrc-66024df353887a8c10616729",
+        "expression": "<title>${I18n.admin_name}</title>",
+        "file": "xxl-job-admin/src/main/resources/templates/index.ftl",
+        "line": 8,
+        "resource_id": "resource-cbcc4a1833e5bd671b5a8496"
+      },
+      "counter_evidence": [],
+      "hypothesis_id": "h-07",
+      "next_action": "PAUSE",
+      "open_connection": "Trace the value assigned to I18n.admin_name into this title interpolation and confirm the configured FreeMarker escaping and any transformations on the response path.",
+      "reason": "The template directly interpolates I18n.admin_name in the HTML title, but the supplied source does not establish its value source or the configured FreeMarker escaping behavior. No available follow-up window resolves those local questions, so promotion or rejection is not supported.",
+      "scope_id": "resource-cbcc4a1833e5bd671b5a8496",
+      "supporting_evidence": [
+        "rsrc-66024df353887a8c10616729"
+      ],
+      "unknowns": [
+        "The source and any constraints or transformations for I18n.admin_name are not shown.",
+        "The FreeMarker auto-escaping and output-format configuration for this template are not shown.",
+        "The response-writing path and any later transformations are not shown."
+      ],
+      "value_anchor": {
+        "end_line": 8,
+        "evidence_id": "rsrc-66024df353887a8c10616729",
+        "expression": "${I18n.admin_name}",
+        "file": "xxl-job-admin/src/main/resources/templates/index.ftl",
+        "line": 8,
+        "resource_id": "resource-cbcc4a1833e5bd671b5a8496"
+      }
+    }
+  ],
+  "investigations_executed": 9,
+  "pending_project_scopes": [
+    {
+      "scope_id": "entity-20a85a28747e178ba336bf51",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java"
+    },
+    {
+      "scope_id": "entity-47d4e2b128ae93fb1235ea91",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java"
+    },
+    {
+      "scope_id": "entity-612e11da13384e1f59a7faef",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/XxlJobRemotingUtil.java"
+    },
+    {
+      "scope_id": "entity-69b6e733dcb1c30c2f14eda8",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java"
+    },
+    {
+      "scope_id": "entity-79202f8ab03097732005bcf0",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobThread.java"
+    },
+    {
+      "scope_id": "entity-80356a68191c3113b459804d",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/GlueJobHandler.java"
+    },
+    {
+      "scope_id": "entity-900e07fe26edaaf1376054f3",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java"
+    },
+    {
+      "scope_id": "entity-9e1c0d93f7849e425ce4cdc0",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/thread/JobTriggerPoolHelper.java"
+    },
+    {
+      "scope_id": "entity-acad228e2136ad6091e03fcf",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-frameless/src/main/java/com/xuxueli/executor/sample/frameless/config/FrameLessXxlJobConfig.java"
+    },
+    {
+      "scope_id": "entity-bb0b2e7f19a44a234352eb1e",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/TriggerCallbackThread.java"
+    },
+    {
+      "scope_id": "entity-bfff4ec283e83f448a343deb",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/thread/JobScheduleHelper.java"
+    },
+    {
+      "scope_id": "entity-c31076d6c655645ec6329cb0",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java"
+    },
+    {
+      "scope_id": "entity-d511994373259f9cea690036",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java"
+    },
+    {
+      "scope_id": "entity-e17da144fafb5585a5db3e7e",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-frameless/src/main/java/com/xuxueli/executor/sample/frameless/jobhandler/HttpJobHandler.java"
+    },
+    {
+      "scope_id": "resource-014d1c6867fb44e834f67a97",
+      "file": "xxl-job-admin/src/main/resources/templates/help.ftl"
+    },
+    {
+      "scope_id": "resource-0ec6282553dd508544d600c8",
+      "file": "xxl-job-admin/src/main/resources/templates/joblog/joblog.detail.ftl"
+    },
+    {
+      "scope_id": "resource-2535eb6160ea9227e086c4a5",
+      "file": "xxl-job-admin/src/main/resources/templates/login.ftl"
+    },
+    {
+      "scope_id": "resource-35e540a0643709e06bbfd06f",
+      "file": "xxl-job-admin/src/main/resources/templates/joblog/joblog.index.ftl"
+    },
+    {
+      "scope_id": "resource-3b064decaf18c204d8c79f1d",
+      "file": "xxl-job-admin/src/main/resources/templates/common/common.macro.ftl"
+    },
+    {
+      "scope_id": "resource-59308f7a12a2f6b9541b4860",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-nutz/src/main/webapp/index.html"
+    },
+    {
+      "scope_id": "resource-5a59d51c7646d7a2d4ad3929",
+      "file": "xxl-job-admin/src/main/resources/templates/common/common.exception.ftl"
+    },
+    {
+      "scope_id": "resource-5a63915786875ba7731f9560",
+      "file": "xxl-job-admin/src/main/resources/templates/jobinfo/jobinfo.index.ftl"
+    },
+    {
+      "scope_id": "resource-5a9637c6c66d376941a2cb2e",
+      "file": "xxl-job-admin/src/main/resources/templates/user/user.index.ftl"
+    },
+    {
+      "scope_id": "resource-924d865d61cff593e87e9180",
+      "file": "xxl-job-admin/src/main/resources/templates/jobcode/jobcode.index.ftl"
+    },
+    {
+      "scope_id": "resource-ea0fe6c66dc29080f79185d8",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-jfinal/src/main/webapp/index.html"
+    },
+    {
+      "scope_id": "resource-ed7cdb24c28c2fcfba2ebcc0",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/webapp/index.html"
+    }
+  ],
+  "postfreeze_method_read_coverage": [
+    {
+      "actual_declarations": [
+        {
+          "end_line": 88,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+          "name": "save",
+          "start_line": 60
+        }
+      ],
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+      "fully_read": false,
+      "method": "save",
+      "read_windows": [
+        {
+          "end_line": 88,
+          "start_line": 70
+        }
+      ]
+    },
+    {
+      "actual_declarations": [
+        {
+          "end_line": 65,
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+          "name": "pageList",
+          "start_line": 48
+        }
+      ],
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+      "fully_read": false,
+      "method": "pageList",
+      "read_windows": []
+    }
+  ],
+  "promotions": [
+    {
+      "accepted": true,
+      "candidate_id": "bcand-4ea6ca8c7ae9842bd015df47",
+      "hypothesis_id": "h-04"
+    }
+  ],
+  "recorded_after_seal_utc": "2026-11-16T04:11:26.475271+00:00",
+  "request_phases": {
+    "connection-generation": 4,
+    "evolution": 9,
+    "exploration": 7,
+    "followup": 2,
+    "generation": 1,
+    "verification": 1
+  },
+  "reviews": [
+    {
+      "candidate_path_id": "bcand-4ea6ca8c7ae9842bd015df47",
+      "cwe": "CWE-78",
+      "evidence_refs": [
+        "bsrc-f8af8bd08c683ea7005ce95a"
+      ],
+      "reason": "The method assigns param directly to command and passes it to Runtime.exec, with no effective restriction shown. The supplied source does not establish caller control or upstream authorization, so it does not refute the candidate.",
+      "strict_verification": false,
+      "verdict": "RETAIN_UNCONFIRMED"
+    }
+  ],
+  "run": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/hecv-value-consumer-rerun-XdDwV92w",
+  "scoring": {
+    "F1": null,
+    "FDR": null,
+    "IRIS_detected": null,
+    "cwe_aligned_hits": null,
+    "eligible": false,
+    "entry_completed": true,
+    "position_hits": null
+  },
+  "semantic_confirmed": 0,
+  "semantic_overlap": {
+    "exact_fingerprint_repeat_preventions": 0,
+    "hypotheses": [
+      "h-01",
+      "h-05"
+    ],
+    "observation": "Both revisit the chart response message provenance and layer content rendering, with different anchor choices and question wording. Semantic overlap remains.",
+    "same_initial_evidence_ids": true
+  },
+  "snapshot_sha256": "0eb8702a5b37f73b927097fd4d54f2e5aa3da3ceb1dfa243728da57c763fb570",
+  "status": {
+    "a1_tool_calls": 30,
+    "candidates": 1,
+    "detail": "Connection queue paused to preserve decision and Verification admission.",
+    "elapsed_seconds": 175.234,
+    "eligible_for_scoring": false,
+    "project_id": "pool_0077",
+    "requests": 24,
+    "stages": {
+      "discovery": "COMPLETE",
+      "hecv": "RESOURCE_BUDGET_EXHAUSTED",
+      "verification": "COMPLETE"
+    },
+    "status": "PARTIAL",
+    "tokens_charged": 231646,
+    "verification_incomplete": [],
+    "verified": 1
+  },
+  "tests": {
+    "connection_scenarios": 12,
+    "passed": 422,
+    "skipped": 2
+  },
+  "unprocessed_connections": [
+    {
+      "connection_id": "9ac23e2664ad5c57e9739c5035585fec6b002e4c9813b17843d0d90d48628ea5",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-cbcc4a1833e5bd671b5a8496",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 142,
+        "evidence_id": "rsrc-ae0d9b4640cec1e542bf48c9",
+        "expression": "${request.contextPath",
+        "file": "xxl-job-admin/src/main/resources/templates/index.ftl",
+        "line": 142,
+        "resource_id": "resource-cbcc4a1833e5bd671b5a8496"
+      }
+    },
+    {
+      "connection_id": "c0b9f032dc2c169ccc88e10976a1db4655b804e4ed78b7261ae6385d9a320fc9",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-cbcc4a1833e5bd671b5a8496",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 144,
+        "evidence_id": "rsrc-ae0d9b4640cec1e542bf48c9",
+        "expression": "${request.contextPath",
+        "file": "xxl-job-admin/src/main/resources/templates/index.ftl",
+        "line": 144,
+        "resource_id": "resource-cbcc4a1833e5bd671b5a8496"
+      }
+    },
+    {
+      "connection_id": "b378f1e41bdfcf5a3edcaddc754432f966c38baa4d5b51df76b841cad0a60d2e",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-cbcc4a1833e5bd671b5a8496",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 145,
+        "evidence_id": "rsrc-ae0d9b4640cec1e542bf48c9",
+        "expression": "${request.contextPath",
+        "file": "xxl-job-admin/src/main/resources/templates/index.ftl",
+        "line": 145,
+        "resource_id": "resource-cbcc4a1833e5bd671b5a8496"
+      }
+    },
+    {
+      "connection_id": "373b9d3d729032132341684e5eeec6d4a392f68fbec2a9695fab0ae51ed5f6c2",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 43,
+        "evidence_id": "rsrc-93dae18a255c98a1f7cfff02",
+        "expression": "row.addressType",
+        "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+        "line": 43,
+        "resource_id": "resource-e21c6e7235730963bbe6c223"
+      }
+    },
+    {
+      "connection_id": "749418f51c374e16ce6f0f7070b0ced8c1f10d073e530b21640787c6a94e49eb",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 55,
+        "evidence_id": "rsrc-93dae18a255c98a1f7cfff02",
+        "expression": "row.registryList",
+        "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+        "line": 55,
+        "resource_id": "resource-e21c6e7235730963bbe6c223"
+      }
+    },
+    {
+      "connection_id": "e86117eb6aae565c4cf162bc7130ec7f33d2e771b66ab08229acce68ae2eff2c",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 160,
+        "evidence_id": "rsrc-806ac9bba367a381e162d012",
+        "expression": "data.code",
+        "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+        "line": 160,
+        "resource_id": "resource-e21c6e7235730963bbe6c223"
+      }
+    },
+    {
+      "connection_id": "40b07b6ce665b3e6fb8dfc2eaf942e39608bbff80137a24a2448797b51669d70",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 7,
+        "evidence_id": "rsrc-e3602544a34d4020d4cad667",
+        "expression": "${request.contextPath",
+        "file": "xxl-job-admin/src/main/resources/templates/jobgroup/jobgroup.index.ftl",
+        "line": 7,
+        "resource_id": "resource-51c9afa642e8d06d6fd55584"
+      }
+    },
+    {
+      "connection_id": "130c43db6e74932d5a33c09d8bb6ca55c9038d0acb1063e71e4ec37e708b2666",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 8,
+        "evidence_id": "rsrc-e3602544a34d4020d4cad667",
+        "expression": "${I18n.admin_name",
+        "file": "xxl-job-admin/src/main/resources/templates/jobgroup/jobgroup.index.ftl",
+        "line": 8,
+        "resource_id": "resource-51c9afa642e8d06d6fd55584"
+      }
+    },
+    {
+      "connection_id": "7910b6330ea9e45207322024c293df4514418ffe64ffafce6231a0eebbac8e3a",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 168,
+        "evidence_id": "rsrc-e16626bd3b29327c19c37a99",
+        "expression": "${request.contextPath",
+        "file": "xxl-job-admin/src/main/resources/templates/jobgroup/jobgroup.index.ftl",
+        "line": 168,
+        "resource_id": "resource-51c9afa642e8d06d6fd55584"
+      }
+    },
+    {
+      "connection_id": "a0e5118110d1652617c56f3d940563fe6fb7cbface1698fc82177ead0508f20d",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 169,
+        "evidence_id": "rsrc-e16626bd3b29327c19c37a99",
+        "expression": "${request.contextPath",
+        "file": "xxl-job-admin/src/main/resources/templates/jobgroup/jobgroup.index.ftl",
+        "line": 169,
+        "resource_id": "resource-51c9afa642e8d06d6fd55584"
+      }
+    },
+    {
+      "connection_id": "c6521116309e285259f1d7488cf4603f0fe899523761bfb43e1b58a8ddeab16c",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 170,
+        "evidence_id": "rsrc-e16626bd3b29327c19c37a99",
+        "expression": "${request.contextPath",
+        "file": "xxl-job-admin/src/main/resources/templates/jobgroup/jobgroup.index.ftl",
+        "line": 170,
+        "resource_id": "resource-51c9afa642e8d06d6fd55584"
+      }
+    },
+    {
+      "connection_id": "fbe745ccf4a6490aa6741637700533d912f144d30ba315a3aca08238cee1cf77",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 56,
+        "evidence_id": "rsrc-ad6fdf4a4930ec8cd4f33c46",
+        "expression": "row.id",
+        "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+        "line": 56,
+        "resource_id": "resource-e21c6e7235730963bbe6c223"
+      }
+    },
+    {
+      "connection_id": "684a8ecfe752fadca533594d99fb0701da89d65bcbbe79e43b8e1698dd62d747",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 57,
+        "evidence_id": "rsrc-ad6fdf4a4930ec8cd4f33c46",
+        "expression": "row.registryList",
+        "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+        "line": 57,
+        "resource_id": "resource-e21c6e7235730963bbe6c223"
+      }
+    },
+    {
+      "connection_id": "1b5cee7c1685f7a3d98a5a086dff5c8f865ead8944f3db7f4af90d48bdf36af7",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 67,
+        "evidence_id": "rsrc-ad6fdf4a4930ec8cd4f33c46",
+        "expression": "row.id",
+        "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+        "line": 67,
+        "resource_id": "resource-e21c6e7235730963bbe6c223"
+      }
+    },
+    {
+      "connection_id": "5e029b1a14efdff7993ebdc53958fa3447ed0dc2656d7d7b4e03934f29ce8c74",
+      "consumer_anchor": null,
+      "open_connection": "Which concrete value reaches this expression, through which configured consumer and transformations? Confirm each connection in source.",
+      "scope_id": "resource-51c9afa642e8d06d6fd55584",
+      "state": "QUEUED",
+      "value_anchor": {
+        "end_line": 76,
+        "evidence_id": "rsrc-ad6fdf4a4930ec8cd4f33c46",
+        "expression": "row.id",
+        "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+        "line": 76,
+        "resource_id": "resource-e21c6e7235730963bbe6c223"
+      }
+    }
+  ]
+}

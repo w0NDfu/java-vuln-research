@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["source", "target", "relation_type", "direction", "source_location", "evidence_id", "provenance", "confidence", "applicable_conditions", "status"],
+  "properties": {
+    "source": {"type": "string", "minLength": 1},
+    "target": {"type": "string", "minLength": 1},
+    "relation_type": {"type": "string", "minLength": 1},
+    "direction": {"const": "forward"},
+    "source_location": {"type": "object", "required": ["file", "line", "column", "source_sha256"], "properties": {"file": {"type": "string"}, "line": {"type": "integer", "minimum": 1}, "column": {"type": "integer", "minimum": 1}, "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+    "evidence_id": {"type": "string", "pattern": "^psg-"},
+    "provenance": {"type": "object"},
+    "confidence": {"enum": ["syntactic", "static", "static_target", "possible", "unresolved", "runtime_observed"]},
+    "applicable_conditions": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["SUPPORTED", "UNKNOWN", "SOURCE_DECLARATION", "POSSIBLE_REGISTRATION", "CONDITIONAL_BINDING", "RUNTIME_REGISTERED"]}
+  }
+}

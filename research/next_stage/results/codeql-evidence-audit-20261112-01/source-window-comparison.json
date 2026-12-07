@@ -1,0 +1,75 @@
+{
+  "coordinates_only": true,
+  "runs": {
+    "J-frozen-FastTrack-A1": {
+      "both_endpoints_in_same_sent_request": 1653,
+      "one_or_separate": 128,
+      "no_projection_and_endpoints_not_jointly_in_windows": 86
+    },
+    "J-Wide1": {
+      "both_endpoints_in_same_sent_request": 10055,
+      "one_or_separate": 398,
+      "no_projection_and_endpoints_not_jointly_in_windows": 386,
+      "neither_endpoint_in_focused_windows": 120
+    },
+    "pool_0003-interface-only": {
+      "both_endpoints_in_same_sent_request": 266,
+      "one_or_separate": 70,
+      "no_projection_and_endpoints_not_jointly_in_windows": 53
+    },
+    "pool_0019-interface-only": {
+      "both_endpoints_in_same_sent_request": 732,
+      "one_or_separate": 152,
+      "no_projection_and_endpoints_not_jointly_in_windows": 117
+    },
+    "pool_0026-interface-only": {
+      "both_endpoints_in_same_sent_request": 522,
+      "one_or_separate": 7
+    },
+    "pool_0030-interface-only": {
+      "both_endpoints_in_same_sent_request": 223,
+      "one_or_separate": 6
+    },
+    "J-0077-interface-only": {
+      "both_endpoints_in_same_sent_request": 777,
+      "one_or_separate": 13,
+      "no_projection_and_endpoints_not_jointly_in_windows": 6
+    }
+  },
+  "selected_combo_example": {
+    "request_trace_line": 62,
+    "physical_ordinals": [
+      12
+    ],
+    "source_window": {
+      "evidence_id": "bsrc-251f7fea7616f91331372d42",
+      "method_id": "entity-472a951e8ff6fca6f64d7b37",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/trigger/XxlJobTrigger.java",
+      "start_line": 111,
+      "end_line": 199,
+      "content_sha256": "f8e727b8d3d78337bf4cc8d720b2926542d87ac570c4f5e70be2cc8978804ba0"
+    },
+    "codeql_fact": {
+      "run": "J-frozen-FastTrack-A1",
+      "sample": "pool_0077",
+      "csv_record": 36101,
+      "kind": "CODEQL_DIRECT_CALL",
+      "left": [
+        "xxl-job-admin/src/main/java/com/xxl/job/admin/core/trigger/XxlJobTrigger.java",
+        114,
+        51
+      ],
+      "right": [
+        "xxl-job-core/src/main/java/com/xxl/job/core/enums/ExecutorBlockStrategyEnum.java",
+        25,
+        45
+      ],
+      "detail": "",
+      "left_method": "entity-472a951e8ff6fca6f64d7b37",
+      "right_method": "entity-1d8676cbd9cea5e1e80f8096",
+      "projection_status": "NO_MATCHING_PROJECTION",
+      "projection_keys": []
+    },
+    "focus_method": "com.xxl.job.admin.core.trigger.XxlJobTrigger.processTrigger"
+  }
+}

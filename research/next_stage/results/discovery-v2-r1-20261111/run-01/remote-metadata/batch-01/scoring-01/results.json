@@ -1,0 +1,2667 @@
+{
+  "scope": "J_K_PAIRED_DIAGNOSTICS_WITH_SEPARATE_NEGATIVE_CONTROLS",
+  "reference_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+  "cases": [
+    {
+      "index": 0,
+      "case": "J",
+      "arm": "BASE",
+      "negative_control": false,
+      "outcome": {
+        "index": 0,
+        "case": "J",
+        "arm": "BASE",
+        "execution_error": null,
+        "shared_defect": false,
+        "runtime_status": "COMPLETE",
+        "eligible_for_scoring": true,
+        "physical_requests": 12,
+        "charged_or_reserved_tokens": 198394,
+        "wall_seconds": 539.3581038340053,
+        "artifact_trustworthy": true
+      },
+      "statistics": {
+        "runtime_status": "COMPLETE",
+        "partial_reasons": [],
+        "a1_stop_reason": "BENCHMARK_BUDGET_COMPLETE",
+        "a1_final_for_focus_requests": 7,
+        "a1_seed_tool_calls": 22,
+        "candidate_validation_source_reads": 0,
+        "runtime_reason": null,
+        "eligible_for_scoring": true,
+        "requests": 12,
+        "responses": 12,
+        "reported_tokens": 198394,
+        "charged_or_reserved_tokens": 198394,
+        "unsettled_requests": 0,
+        "unsettled_reserved_tokens": 0,
+        "protocol_failure_tokens": 0,
+        "workers": [],
+        "raw_a1_proposals": [
+          {
+            "cwe": "CWE-22",
+            "title": "Caller-controlled File may be read outside the intended log directory",
+            "input_reason": "The method accepts a caller-supplied `File` through the `logFile` parameter. If a caller constructs that object from request- or job-controlled path components, the path may represent an arbitrary filesystem location.",
+            "effect_reason": "The supplied `File` is opened directly with `new FileInputStream(logFile)` and its contents are returned, creating a potential arbitrary-file-read impact if the caller-controlled path escapes the configured log store.",
+            "guard_analysis": "No canonicalization, log-directory containment check, path normalization, or other authorization guard is present in the supplied method. The `reader != null` branch only checks successful reader creation and does not constrain the file path.",
+            "conditions": [
+              "A caller or binding layer can influence the path used to construct `logFile`.",
+              "The constructed path can resolve outside the intended log directory, including through traversal or an absolute path.",
+              "The caller exposes the returned file contents to an attacker or otherwise treats them as authorized log data."
+            ],
+            "uncertainties": [
+              "No caller, request binding, job identifier/date/path construction, configured log directory, or containment helper was supplied.",
+              "It is unknown whether all callers pass only internally generated log files or whether an upstream guard validates the path.",
+              "The supplied method returns file contents, but the externally observable disclosure path is not shown."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+                "method_id": "entity-702e6294287956f0dc444b31",
+                "line": 199,
+                "expression": "File logFile",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+                "method_id": "entity-702e6294287956f0dc444b31",
+                "line": 202,
+                "expression": "new FileInputStream(logFile)",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-22",
+            "title": "Caller-controlled File may be read outside the intended log directory",
+            "input_reason": "The method accepts a File directly as the logFile parameter, so a caller-controlled path could reach the read operation if request or job data contributes to File construction.",
+            "effect_reason": "The supplied File is opened with FileInputStream and its contents are returned, allowing disclosure of an arbitrary readable file if no caller-side containment restriction exists.",
+            "guard_analysis": "No path validation or canonical containment check is present in this method. The reader != null branch only reflects successful stream construction and does not constrain logFile to the configured log directory.",
+            "conditions": [
+              "A caller constructs logFile from request-controlled, job-controlled, or otherwise attacker-influenced path data.",
+              "The caller does not canonicalize and verify containment under the configured log directory before invoking readLines.",
+              "The target file is readable by the application process."
+            ],
+            "uncertainties": [
+              "The supplied evidence does not show any caller or binding for logFile, so attacker control of the File path is unconfirmed.",
+              "The supplied evidence does not establish whether callers enforce canonical containment under the configured log directory.",
+              "The supplied evidence does not show whether the returned file contents are exposed through a response or other externally observable channel."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+                "method_id": "entity-702e6294287956f0dc444b31",
+                "line": 199,
+                "expression": "File logFile",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+                "method_id": "entity-702e6294287956f0dc444b31",
+                "line": 202,
+                "expression": "new FileInputStream(logFile)",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-94",
+            "title": "Caller-controlled script source may be executed by the configured interpreter",
+            "input_reason": "The handler passes gluesource to script-file creation before invoking the resulting script file. If gluesource is controlled by a job author or external request, it can become executable script content.",
+            "effect_reason": "The generated script path is passed as a separate process argument and then executed by Runtime.exec. The configured command may be an interpreter, so the file contents can be evaluated as code.",
+            "guard_analysis": "Execution is conditional on glueType.isScript(). Script creation is also conditional on !scriptFile.exists(), but that only controls whether the source is written and does not constrain its contents. No content validation or trusted-source check is shown.",
+            "conditions": [
+              "glueType.isScript() returns true",
+              "gluesource can be influenced by an untrusted job author or request",
+              "glueType.getCmd() selects an interpreter that evaluates the generated script file",
+              "The existing script file is absent, or its contents are otherwise attacker-influenced"
+            ],
+            "uncertainties": [
+              "The binding and trust boundary for gluesource are not shown.",
+              "The implementation of markScriptFile and the actual contents of any pre-existing script file are not shown.",
+              "The concrete command returned by glueType.getCmd() is not shown, so interpreter evaluation is inferred rather than established."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "method_id": "entity-82a590c846a3c15e9586c11a",
+                "line": 67,
+                "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "method_id": "entity-82a590c846a3c15e9586c11a",
+                "line": 82,
+                "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "method_id": "entity-20a85a28747e178ba336bf51",
+                "line": 67,
+                "expression": "cmdarray.add(scriptFile)",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "method_id": "entity-20a85a28747e178ba336bf51",
+                "line": 76,
+                "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-94",
+            "title": "Caller-controlled script source may be executed by the configured interpreter",
+            "input_reason": "The constructor stores gluesource directly, and execute later writes that value into a generated script file before invoking the configured script command. Under the assumption that gluesource can be supplied or modified through a job/configuration binding, source code becomes executable interpreter input.",
+            "effect_reason": "The generated script path is passed to Runtime.exec as an argument to the configured command, causing the interpreter selected by cmd to process the written source.",
+            "guard_analysis": "execute returns early when glueType.isScript() is false, but this only restricts the handler to script types and does not validate gluesource or constrain the interpreter. The script file is created only when it does not already exist; that branch does not sanitize the source.",
+            "conditions": [
+              "gluesource is controllable by an attacker or by a lower-trust job/configuration binding",
+              "glueType.isScript() is true and its cmd value is an interpreter that executes the generated file",
+              "markScriptFile writes the supplied source without validation or escaping"
+            ],
+            "uncertainties": [
+              "The caller and binding of gluesource are not supplied, so its trust level is unconfirmed.",
+              "The implementation of markScriptFile is not supplied, so exact write behavior and any source validation are unknown.",
+              "The concrete cmd value and script interpreter semantics are not supplied."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-b6023b50e5f9fbf5a95f840f",
+                "method_id": "entity-69b6e733dcb1c30c2f14eda8",
+                "line": 26,
+                "expression": "this.gluesource = gluesource",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "method_id": "entity-82a590c846a3c15e9586c11a",
+                "line": 67,
+                "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "method_id": "entity-82a590c846a3c15e9586c11a",
+                "line": 82,
+                "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "method_id": "entity-20a85a28747e178ba336bf51",
+                "line": 76,
+                "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-22",
+            "title": "Context-derived log path may be opened outside the intended log directory",
+            "input_reason": "execToFile accepts logFile as a path string, and ScriptJobHandler obtains logFileName from a shared context holder before passing it across the utility boundary. If that context value is derived from attacker-controlled request or job data, it can reach the filesystem sink.",
+            "effect_reason": "The value is used directly in new FileOutputStream(logFile, true), opening or creating the selected path for append without a visible containment check.",
+            "guard_analysis": "The supplied code shows no canonicalization, configured-directory containment check, or filename validation before FileOutputStream. The script-type guard in ScriptJobHandler is unrelated to log path safety.",
+            "conditions": [
+              "XxlJobFileAppender.contextHolder contains a value influenced by an attacker or lower-trust job data",
+              "the context value is propagated unchanged as logFileName",
+              "no guard exists in the omitted context setup or FileOutputStream wrapper that enforces the intended log directory"
+            ],
+            "uncertainties": [
+              "The source and binding of contextHolder are not supplied.",
+              "The configured log-directory policy and any guard applied when contextHolder is populated are unknown.",
+              "The resulting file's exposure and permissions are not shown."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "method_id": "entity-82a590c846a3c15e9586c11a",
+                "line": 71,
+                "expression": "String logFileName = XxlJobFileAppender.contextHolder.get()",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "method_id": "entity-82a590c846a3c15e9586c11a",
+                "line": 82,
+                "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "method_id": "entity-20a85a28747e178ba336bf51",
+                "line": 55,
+                "expression": "String command, String scriptFile, String logFile, String... params",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "method_id": "entity-20a85a28747e178ba336bf51",
+                "line": 62,
+                "expression": "new FileOutputStream(logFile, true)",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-79",
+            "title": "Exception-derived message may reach an HTML error view without visible output encoding",
+            "input_reason": "The resolver derives errorResult from ex.toString(), which may include attacker-controlled exception messages or request-derived values, and only replaces newlines with <br/>; no HTML escaping is shown.",
+            "effect_reason": "On the non-JSON branch, errorResult.getMsg() is placed into the common.exception view through mv.addObject. If that view renders exceptionMsg as raw HTML, the exception-derived content can execute in a browser.",
+            "guard_analysis": "The isJson branch sets application/json and serializes the result through Jackson, which is not shown as an HTML sink. The candidate applies only when isJson is false and the common.exception view's output encoding is unknown.",
+            "conditions": [
+              "An attacker can influence the message or nested values returned by ex.toString().",
+              "The non-JSON branch is reachable for the affected request.",
+              "The common.exception view renders exceptionMsg without context-appropriate HTML escaping."
+            ],
+            "uncertainties": [
+              "The supplied source does not show the common.exception template or whether exceptionMsg is escaped before rendering.",
+              "The supplied source does not establish which exception messages or nested values are attacker-controlled.",
+              "The supplied source does not show whether a response content type or framework default prevents HTML interpretation for this view."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "method_id": "entity-d511994373259f9cea690036",
+                "line": 44,
+                "expression": "ex.toString().replaceAll(\"\\n\", \"<br/>\")",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "method_id": "entity-d511994373259f9cea690036",
+                "line": 56,
+                "expression": "} else {",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "method_id": "entity-d511994373259f9cea690036",
+                "line": 58,
+                "expression": "mv.addObject(\"exceptionMsg\", errorResult.getMsg())",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-79",
+            "title": "Exception-derived message may reach an HTML error view without visible output encoding",
+            "input_reason": "The exception object is converted into a response message, and exception text may include attacker-controlled content depending on the originating request and exception construction.",
+            "effect_reason": "The non-JSON branch places the derived message into the model attribute exceptionMsg and selects the /common/common.exception view, creating a plausible HTML rendering path where unencoded content could execute.",
+            "guard_analysis": "The isJson branch sets application/json and serializes errorResult with Jackson, which is not the reported HTML path. The candidate follows only the else branch when isJson is false. The supplied source does not show whether the common.exception view escapes exceptionMsg.",
+            "conditions": [
+              "A request-controlled value can influence ex.toString() or the resulting exception message.",
+              "The /common/common.exception view renders exceptionMsg in an HTML-unsafe context without escaping.",
+              "The non-JSON branch is reachable for the relevant request."
+            ],
+            "uncertainties": [
+              "The caller and construction of ex are not supplied, so attacker control of the exception text is unconfirmed.",
+              "The common.exception template and its escaping behavior are not supplied.",
+              "The exact response content type and rendering behavior of the selected view are not shown."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "method_id": "entity-d511994373259f9cea690036",
+                "line": 44,
+                "expression": "ex.toString()",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "method_id": "entity-d511994373259f9cea690036",
+                "line": 44,
+                "expression": "replaceAll(\"\\n\", \"<br/>\")",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "method_id": "entity-d511994373259f9cea690036",
+                "line": 48,
+                "expression": "if (isJson)",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "method_id": "entity-d511994373259f9cea690036",
+                "line": 58,
+                "expression": "mv.addObject(\"exceptionMsg\", errorResult.getMsg())",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-79",
+            "title": "Exception-derived message may reach an HTML error view without visible output encoding",
+            "input_reason": "The resolver derives errorResult from ex.toString(), which can include exception messages originating from request-controlled or otherwise attacker-influenced values. The only transformation replaces newlines with <br/> and does not visibly HTML-encode the remaining content.",
+            "effect_reason": "In the non-JSON branch, errorResult.getMsg() is added to the model under exceptionMsg and the common.exception view is selected. If that view renders the model value as HTML without context-appropriate escaping, embedded markup or script content can execute in the browser.",
+            "guard_analysis": "The isJson branch sets application/json and serializes errorResult with Jackson, which is a distinct response path and is not the reported HTML sink. The reported flow requires the handler not to have @ResponseBody, causing execution of the else branch at line 56. No visible guard or encoding is present before the model value is passed to the view.",
+            "conditions": [
+              "The request reaches this resolver with a handler that is not annotated with @ResponseBody.",
+              "Exception text can contain attacker-controlled or attacker-influenced content.",
+              "The /common/common.exception view renders exceptionMsg in an HTML context without escaping it."
+            ],
+            "uncertainties": [
+              "The exception construction and caller-controlled origin of ex.toString() are not supplied.",
+              "The template for /common/common.exception and its escaping behavior are not supplied.",
+              "The framework's view rendering configuration is not supplied."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "method_id": "entity-d511994373259f9cea690036",
+                "line": 44,
+                "expression": "ex.toString().replaceAll(\"\\n\", \"<br/>\")",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "method_id": "entity-d511994373259f9cea690036",
+                "line": 48,
+                "expression": "if (isJson)",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "method_id": "entity-d511994373259f9cea690036",
+                "line": 58,
+                "expression": "mv.addObject(\"exceptionMsg\", errorResult.getMsg())",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-94",
+            "title": "Supplied glue source is compiled and instantiated as a job handler",
+            "input_reason": "loadNewInstance accepts non-empty codeSource text, which could be attacker-controlled if a caller or stored glue binding supplies untrusted content.",
+            "effect_reason": "The source is passed to GroovyClassLoader.parseClass, then the resulting class is instantiated; Groovy compilation and class initialization/constructor execution may evaluate supplied code.",
+            "guard_analysis": "The visible guard rejects null or blank source only. The MD5 cache changes whether parsing occurs on a cache hit, but does not validate source; the exception path also calls parseClass. The IJobHandler type check occurs after instantiation.",
+            "conditions": [
+              "An untrusted party can control codeSource at a call to loadNewInstance."
+            ],
+            "uncertainties": [
+              "Caller authorization and glue-source binding/storage are not shown, so attacker control is unconfirmed.",
+              "The concrete GroovyClassLoader configuration and runtime behavior are not shown; class loading alone does not establish execution, though compilation and instantiation provide plausible evaluation effects."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "method_id": "entity-cf3abeaaebc2b8839f96938e",
+                "line": 47,
+                "expression": "codeSource.trim().length()>0",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "method_id": "entity-cf3abeaaebc2b8839f96938e",
+                "line": 48,
+                "expression": "getCodeSourceClass(codeSource)",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+                "method_id": "entity-47d4e2b128ae93fb1235ea91",
+                "line": 72,
+                "expression": "groovyClassLoader.parseClass(codeSource)",
+                "role": "SINK"
+              },
+              {
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "method_id": "entity-cf3abeaaebc2b8839f96938e",
+                "line": 50,
+                "expression": "clazz.newInstance()",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-94",
+            "title": "Caller-controlled glue source is compiled and instantiated as a job handler",
+            "input_reason": "The loadNewInstance method accepts source text through the codeSource parameter. Under the assumption that an executor-side caller can bind attacker-controlled or insufficiently trusted glue content to this parameter, the value reaches the Groovy compiler.",
+            "effect_reason": "The source is passed to groovyClassLoader.parseClass, which dynamically compiles and loads code, and the resulting Class is instantiated with clazz.newInstance(). This is a code-evaluation boundary, not merely ordinary class loading.",
+            "guard_analysis": "The only visible guard checks that codeSource is non-null and non-blank. The cache may avoid recompilation for an existing MD5 entry, but it does not validate or constrain the source. The exception path also calls parseClass(codeSource) without an additional restriction.",
+            "conditions": [
+              "An executor-side caller can supply or update glue source that reaches loadNewInstance(codeSource).",
+              "The configured GroovyClassLoader accepts the supplied source and compilation succeeds.",
+              "The compiled class implements IJobHandler so the instantiated object is returned and used."
+            ],
+            "uncertainties": [
+              "The supplied evidence does not show the caller binding, authentication or authorization protecting glue updates, or whether codeSource is restricted before this method.",
+              "The supplied evidence does not show the concrete use of the returned handler or whether class initialization/constructor behavior is relied upon for execution.",
+              "The cache key and fallback behavior are visible, but the GroovyClassLoader configuration and sandboxing, if any, are not shown."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "method_id": "entity-cf3abeaaebc2b8839f96938e",
+                "line": 46,
+                "expression": "String codeSource",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "method_id": "entity-cf3abeaaebc2b8839f96938e",
+                "line": 47,
+                "expression": "codeSource!=null && codeSource.trim().length()>0",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "method_id": "entity-cf3abeaaebc2b8839f96938e",
+                "line": 48,
+                "expression": "getCodeSourceClass(codeSource)",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+                "method_id": "entity-47d4e2b128ae93fb1235ea91",
+                "line": 72,
+                "expression": "groovyClassLoader.parseClass(codeSource)",
+                "role": "SINK"
+              }
+            ]
+          }
+        ],
+        "raw_parseable_proposal_count": 10,
+        "artifact_trustworthy": true,
+        "protocol_accepted_candidates": 7,
+        "retained_candidates": 7,
+        "candidate_statuses": {
+          "UNCONFIRMED": 7
+        },
+        "tool_calls": 22,
+        "source_anchors": [
+          [
+            "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+            27,
+            62
+          ],
+          [
+            "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+            36,
+            47
+          ],
+          [
+            "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+            46,
+            149
+          ],
+          [
+            "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+            46,
+            63
+          ],
+          [
+            "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+            64,
+            79
+          ],
+          [
+            "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+            23,
+            42
+          ],
+          [
+            "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+            48,
+            90
+          ],
+          [
+            "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+            199,
+            223
+          ],
+          [
+            "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+            74,
+            82
+          ],
+          [
+            "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+            55,
+            130
+          ]
+        ],
+        "relationship_evidence": [],
+        "consumer_navigation_evidence": [],
+        "closure_requests": 0,
+        "verification_requests": 0,
+        "allocation_transfers": [],
+        "final_budget": {
+          "actual_usage_tokens": {
+            "exploration": 198394,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "charged_or_reserved_tokens": {
+            "exploration": 198394,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "closing_start_reserves": {},
+          "followup_reservations": {},
+          "initial_worker_reserves": {},
+          "provider_usage_overrun": false,
+          "remaining_tokens": {
+            "exploration": 16606,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "requests": {
+            "exploration": 12,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "stage_request_caps": {
+            "exploration": 28,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "stage_token_caps": {
+            "exploration": 215000,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "total_token_cap": 215000,
+          "unsettled_requests": 0,
+          "unsettled_reserved_tokens": {
+            "exploration": 0,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "worker_requests": {},
+          "worker_usage_tokens": {
+            "A1_discovery": 69434,
+            "A1_reasoning": 128960
+          }
+        },
+        "raw_candidates": [
+          {
+            "candidate_path_id": "bcand-368dacdebe89901e82e72490",
+            "conditions": [
+              "A caller or binding layer can influence the path used to construct `logFile`.",
+              "The constructed path can resolve outside the intended log directory, including through traversal or an absolute path.",
+              "The caller exposes the returned file contents to an attacker or otherwise treats them as authorized log data."
+            ],
+            "cwe": "CWE-22",
+            "effect_reason": "The supplied `File` is opened directly with `new FileInputStream(logFile)` and its contents are returned, creating a potential arbitrary-file-read impact if the caller-controlled path escapes the configured log store.",
+            "evidence_refs": [
+              "bsrc-0cc652cbbe591c98ef999a10"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "No canonicalization, log-directory containment check, path normalization, or other authorization guard is present in the supplied method. The `reader != null` branch only checks successful reader creation and does not constrain the file path.",
+            "input_reason": "The method accepts a caller-supplied `File` through the `logFile` parameter. If a caller constructs that object from request- or job-controlled path components, the path may represent an arbitrary filesystem location.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "b0334368ab19a337fcc74e2d78bccf167d65d7b2dffa48acb88f3768b81197b8",
+                "end_line": 199,
+                "entity_id": "entity-702e6294287956f0dc444b31",
+                "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+                "expression": "File logFile",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+                "role": "SOURCE",
+                "start_line": 199
+              },
+              {
+                "content_sha256": "b0334368ab19a337fcc74e2d78bccf167d65d7b2dffa48acb88f3768b81197b8",
+                "end_line": 202,
+                "entity_id": "entity-702e6294287956f0dc444b31",
+                "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+                "expression": "new FileInputStream(logFile)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+                "role": "SINK",
+                "start_line": 202
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Caller-controlled File may be read outside the intended log directory",
+            "uncertainties": [
+              "No caller, request binding, job identifier/date/path construction, configured log directory, or containment helper was supplied.",
+              "It is unknown whether all callers pass only internally generated log files or whether an upstream guard validates the path.",
+              "The supplied method returns file contents, but the externally observable disclosure path is not shown."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-e4bede8589b5da25a8e98147",
+            "conditions": [
+              "glueType.isScript() returns true",
+              "gluesource can be influenced by an untrusted job author or request",
+              "glueType.getCmd() selects an interpreter that evaluates the generated script file",
+              "The existing script file is absent, or its contents are otherwise attacker-influenced"
+            ],
+            "cwe": "CWE-94",
+            "effect_reason": "The generated script path is passed as a separate process argument and then executed by Runtime.exec. The configured command may be an interpreter, so the file contents can be evaluated as code.",
+            "evidence_refs": [
+              "bsrc-25b17a94074723a18fb32111",
+              "bsrc-da402be0e946e7fb9c474abe"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "Execution is conditional on glueType.isScript(). Script creation is also conditional on !scriptFile.exists(), but that only controls whether the source is written and does not constrain its contents. No content validation or trusted-source check is shown.",
+            "input_reason": "The handler passes gluesource to script-file creation before invoking the resulting script file. If gluesource is controlled by a job author or external request, it can become executable script content.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 67,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "SOURCE",
+                "start_line": 67
+              },
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 82,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "PROPAGATION",
+                "start_line": 82
+              },
+              {
+                "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280",
+                "end_line": 67,
+                "entity_id": "entity-20a85a28747e178ba336bf51",
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "expression": "cmdarray.add(scriptFile)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                "role": "PROPAGATION",
+                "start_line": 67
+              },
+              {
+                "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280",
+                "end_line": 76,
+                "entity_id": "entity-20a85a28747e178ba336bf51",
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                "role": "SINK",
+                "start_line": 76
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Caller-controlled script source may be executed by the configured interpreter",
+            "uncertainties": [
+              "The binding and trust boundary for gluesource are not shown.",
+              "The implementation of markScriptFile and the actual contents of any pre-existing script file are not shown.",
+              "The concrete command returned by glueType.getCmd() is not shown, so interpreter evaluation is inferred rather than established."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-f972a7d746de704204b43bdf",
+            "conditions": [
+              "gluesource is controllable by an attacker or by a lower-trust job/configuration binding",
+              "glueType.isScript() is true and its cmd value is an interpreter that executes the generated file",
+              "markScriptFile writes the supplied source without validation or escaping"
+            ],
+            "cwe": "CWE-94",
+            "effect_reason": "The generated script path is passed to Runtime.exec as an argument to the configured command, causing the interpreter selected by cmd to process the written source.",
+            "evidence_refs": [
+              "bsrc-25b17a94074723a18fb32111",
+              "bsrc-b6023b50e5f9fbf5a95f840f",
+              "bsrc-da402be0e946e7fb9c474abe"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "execute returns early when glueType.isScript() is false, but this only restricts the handler to script types and does not validate gluesource or constrain the interpreter. The script file is created only when it does not already exist; that branch does not sanitize the source.",
+            "input_reason": "The constructor stores gluesource directly, and execute later writes that value into a generated script file before invoking the configured script command. Under the assumption that gluesource can be supplied or modified through a job/configuration binding, source code becomes executable interpreter input.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "895714fc97142f5ef32c16442923d7af5ba24f6ad8af33c02c7e90deac92f929",
+                "end_line": 26,
+                "entity_id": "entity-69b6e733dcb1c30c2f14eda8",
+                "evidence_id": "bsrc-b6023b50e5f9fbf5a95f840f",
+                "expression": "this.gluesource = gluesource",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "SOURCE",
+                "start_line": 26
+              },
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 67,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "PROPAGATION",
+                "start_line": 67
+              },
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 82,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "PROPAGATION",
+                "start_line": 82
+              },
+              {
+                "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280",
+                "end_line": 76,
+                "entity_id": "entity-20a85a28747e178ba336bf51",
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                "role": "SINK",
+                "start_line": 76
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Caller-controlled script source may be executed by the configured interpreter",
+            "uncertainties": [
+              "The caller and binding of gluesource are not supplied, so its trust level is unconfirmed.",
+              "The implementation of markScriptFile is not supplied, so exact write behavior and any source validation are unknown.",
+              "The concrete cmd value and script interpreter semantics are not supplied."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-22ea4107ae4ded37ba4ad168",
+            "conditions": [
+              "XxlJobFileAppender.contextHolder contains a value influenced by an attacker or lower-trust job data",
+              "the context value is propagated unchanged as logFileName",
+              "no guard exists in the omitted context setup or FileOutputStream wrapper that enforces the intended log directory"
+            ],
+            "cwe": "CWE-22",
+            "effect_reason": "The value is used directly in new FileOutputStream(logFile, true), opening or creating the selected path for append without a visible containment check.",
+            "evidence_refs": [
+              "bsrc-25b17a94074723a18fb32111",
+              "bsrc-da402be0e946e7fb9c474abe"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "The supplied code shows no canonicalization, configured-directory containment check, or filename validation before FileOutputStream. The script-type guard in ScriptJobHandler is unrelated to log path safety.",
+            "input_reason": "execToFile accepts logFile as a path string, and ScriptJobHandler obtains logFileName from a shared context holder before passing it across the utility boundary. If that context value is derived from attacker-controlled request or job data, it can reach the filesystem sink.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 71,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "String logFileName = XxlJobFileAppender.contextHolder.get()",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "SOURCE",
+                "start_line": 71
+              },
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 82,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "PROPAGATION",
+                "start_line": 82
+              },
+              {
+                "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280",
+                "end_line": 55,
+                "entity_id": "entity-20a85a28747e178ba336bf51",
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "expression": "String command, String scriptFile, String logFile, String... params",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                "role": "PROPAGATION",
+                "start_line": 55
+              },
+              {
+                "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280",
+                "end_line": 62,
+                "entity_id": "entity-20a85a28747e178ba336bf51",
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "expression": "new FileOutputStream(logFile, true)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                "role": "SINK",
+                "start_line": 62
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Context-derived log path may be opened outside the intended log directory",
+            "uncertainties": [
+              "The source and binding of contextHolder are not supplied.",
+              "The configured log-directory policy and any guard applied when contextHolder is populated are unknown.",
+              "The resulting file's exposure and permissions are not shown."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-a15bb5e9d584b91c3cac8a51",
+            "conditions": [
+              "An attacker can influence the message or nested values returned by ex.toString().",
+              "The non-JSON branch is reachable for the affected request.",
+              "The common.exception view renders exceptionMsg without context-appropriate HTML escaping."
+            ],
+            "cwe": "CWE-79",
+            "effect_reason": "On the non-JSON branch, errorResult.getMsg() is placed into the common.exception view through mv.addObject. If that view renders exceptionMsg as raw HTML, the exception-derived content can execute in a browser.",
+            "evidence_refs": [
+              "bsrc-8fab39c6e63a391cfed638c5"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "The isJson branch sets application/json and serializes the result through Jackson, which is not shown as an HTML sink. The candidate applies only when isJson is false and the common.exception view's output encoding is unknown.",
+            "input_reason": "The resolver derives errorResult from ex.toString(), which may include attacker-controlled exception messages or request-derived values, and only replaces newlines with <br/>; no HTML escaping is shown.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "ca4f157c92f8e2fbbdeb1532b4eb8ed99fb391a746d87977604a833826c15e1f",
+                "end_line": 44,
+                "entity_id": "entity-d511994373259f9cea690036",
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "expression": "ex.toString().replaceAll(\"\\n\", \"<br/>\")",
+                "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+                "role": "SOURCE",
+                "start_line": 44
+              },
+              {
+                "content_sha256": "ca4f157c92f8e2fbbdeb1532b4eb8ed99fb391a746d87977604a833826c15e1f",
+                "end_line": 56,
+                "entity_id": "entity-d511994373259f9cea690036",
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "expression": "} else {",
+                "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+                "role": "GUARD",
+                "start_line": 56
+              },
+              {
+                "content_sha256": "ca4f157c92f8e2fbbdeb1532b4eb8ed99fb391a746d87977604a833826c15e1f",
+                "end_line": 58,
+                "entity_id": "entity-d511994373259f9cea690036",
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "expression": "mv.addObject(\"exceptionMsg\", errorResult.getMsg())",
+                "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+                "role": "SINK",
+                "start_line": 58
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Exception-derived message may reach an HTML error view without visible output encoding",
+            "uncertainties": [
+              "The supplied source does not show the common.exception template or whether exceptionMsg is escaped before rendering.",
+              "The supplied source does not establish which exception messages or nested values are attacker-controlled.",
+              "The supplied source does not show whether a response content type or framework default prevents HTML interpretation for this view."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-d1e6a8bbef90b7f230c4b4d9",
+            "conditions": [
+              "An untrusted party can control codeSource at a call to loadNewInstance."
+            ],
+            "cwe": "CWE-94",
+            "effect_reason": "The source is passed to GroovyClassLoader.parseClass, then the resulting class is instantiated; Groovy compilation and class initialization/constructor execution may evaluate supplied code.",
+            "evidence_refs": [
+              "bsrc-55022c6de96c4313e4c83e48",
+              "bsrc-f082575d2bd356f65d88d252"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "The visible guard rejects null or blank source only. The MD5 cache changes whether parsing occurs on a cache hit, but does not validate source; the exception path also calls parseClass. The IJobHandler type check occurs after instantiation.",
+            "input_reason": "loadNewInstance accepts non-empty codeSource text, which could be attacker-controlled if a caller or stored glue binding supplies untrusted content.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 47,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "codeSource.trim().length()>0",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "SOURCE",
+                "start_line": 47
+              },
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 48,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "getCodeSourceClass(codeSource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "PROPAGATION",
+                "start_line": 48
+              },
+              {
+                "content_sha256": "aab2a7f795b55e7cb66812559ec4a7b9adf12b433a2f547d85a97b1bb1fb9e13",
+                "end_line": 72,
+                "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+                "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+                "expression": "groovyClassLoader.parseClass(codeSource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "SINK",
+                "start_line": 72
+              },
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 50,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "clazz.newInstance()",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "SINK",
+                "start_line": 50
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Supplied glue source is compiled and instantiated as a job handler",
+            "uncertainties": [
+              "Caller authorization and glue-source binding/storage are not shown, so attacker control is unconfirmed.",
+              "The concrete GroovyClassLoader configuration and runtime behavior are not shown; class loading alone does not establish execution, though compilation and instantiation provide plausible evaluation effects."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-a1e711443f5bd40c61d70926",
+            "conditions": [
+              "An executor-side caller can supply or update glue source that reaches loadNewInstance(codeSource).",
+              "The configured GroovyClassLoader accepts the supplied source and compilation succeeds.",
+              "The compiled class implements IJobHandler so the instantiated object is returned and used."
+            ],
+            "cwe": "CWE-94",
+            "effect_reason": "The source is passed to groovyClassLoader.parseClass, which dynamically compiles and loads code, and the resulting Class is instantiated with clazz.newInstance(). This is a code-evaluation boundary, not merely ordinary class loading.",
+            "evidence_refs": [
+              "bsrc-55022c6de96c4313e4c83e48",
+              "bsrc-f082575d2bd356f65d88d252"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "The only visible guard checks that codeSource is non-null and non-blank. The cache may avoid recompilation for an existing MD5 entry, but it does not validate or constrain the source. The exception path also calls parseClass(codeSource) without an additional restriction.",
+            "input_reason": "The loadNewInstance method accepts source text through the codeSource parameter. Under the assumption that an executor-side caller can bind attacker-controlled or insufficiently trusted glue content to this parameter, the value reaches the Groovy compiler.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 46,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "String codeSource",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "SOURCE",
+                "start_line": 46
+              },
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 47,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "codeSource!=null && codeSource.trim().length()>0",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "GUARD",
+                "start_line": 47
+              },
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 48,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "getCodeSourceClass(codeSource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "PROPAGATION",
+                "start_line": 48
+              },
+              {
+                "content_sha256": "aab2a7f795b55e7cb66812559ec4a7b9adf12b433a2f547d85a97b1bb1fb9e13",
+                "end_line": 72,
+                "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+                "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+                "expression": "groovyClassLoader.parseClass(codeSource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "SINK",
+                "start_line": 72
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Caller-controlled glue source is compiled and instantiated as a job handler",
+            "uncertainties": [
+              "The supplied evidence does not show the caller binding, authentication or authorization protecting glue updates, or whether codeSource is restricted before this method.",
+              "The supplied evidence does not show the concrete use of the returned handler or whether class initialization/constructor behavior is relied upon for execution.",
+              "The cache key and fallback behavior are visible, but the GroovyClassLoader configuration and sandboxing, if any, are not shown."
+            ]
+          }
+        ],
+        "final_candidates": [
+          {
+            "candidate_path_id": "bcand-368dacdebe89901e82e72490",
+            "conditions": [
+              "A caller or binding layer can influence the path used to construct `logFile`.",
+              "The constructed path can resolve outside the intended log directory, including through traversal or an absolute path.",
+              "The caller exposes the returned file contents to an attacker or otherwise treats them as authorized log data."
+            ],
+            "cwe": "CWE-22",
+            "effect_reason": "The supplied `File` is opened directly with `new FileInputStream(logFile)` and its contents are returned, creating a potential arbitrary-file-read impact if the caller-controlled path escapes the configured log store.",
+            "evidence_refs": [
+              "bsrc-0cc652cbbe591c98ef999a10"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "No canonicalization, log-directory containment check, path normalization, or other authorization guard is present in the supplied method. The `reader != null` branch only checks successful reader creation and does not constrain the file path.",
+            "input_reason": "The method accepts a caller-supplied `File` through the `logFile` parameter. If a caller constructs that object from request- or job-controlled path components, the path may represent an arbitrary filesystem location.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "b0334368ab19a337fcc74e2d78bccf167d65d7b2dffa48acb88f3768b81197b8",
+                "end_line": 199,
+                "entity_id": "entity-702e6294287956f0dc444b31",
+                "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+                "expression": "File logFile",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+                "role": "SOURCE",
+                "start_line": 199
+              },
+              {
+                "content_sha256": "b0334368ab19a337fcc74e2d78bccf167d65d7b2dffa48acb88f3768b81197b8",
+                "end_line": 202,
+                "entity_id": "entity-702e6294287956f0dc444b31",
+                "evidence_id": "bsrc-0cc652cbbe591c98ef999a10",
+                "expression": "new FileInputStream(logFile)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+                "role": "SINK",
+                "start_line": 202
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Caller-controlled File may be read outside the intended log directory",
+            "uncertainties": [
+              "No caller, request binding, job identifier/date/path construction, configured log directory, or containment helper was supplied.",
+              "It is unknown whether all callers pass only internally generated log files or whether an upstream guard validates the path.",
+              "The supplied method returns file contents, but the externally observable disclosure path is not shown."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-e4bede8589b5da25a8e98147",
+            "conditions": [
+              "glueType.isScript() returns true",
+              "gluesource can be influenced by an untrusted job author or request",
+              "glueType.getCmd() selects an interpreter that evaluates the generated script file",
+              "The existing script file is absent, or its contents are otherwise attacker-influenced"
+            ],
+            "cwe": "CWE-94",
+            "effect_reason": "The generated script path is passed as a separate process argument and then executed by Runtime.exec. The configured command may be an interpreter, so the file contents can be evaluated as code.",
+            "evidence_refs": [
+              "bsrc-25b17a94074723a18fb32111",
+              "bsrc-da402be0e946e7fb9c474abe"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "Execution is conditional on glueType.isScript(). Script creation is also conditional on !scriptFile.exists(), but that only controls whether the source is written and does not constrain its contents. No content validation or trusted-source check is shown.",
+            "input_reason": "The handler passes gluesource to script-file creation before invoking the resulting script file. If gluesource is controlled by a job author or external request, it can become executable script content.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 67,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "SOURCE",
+                "start_line": 67
+              },
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 82,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "PROPAGATION",
+                "start_line": 82
+              },
+              {
+                "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280",
+                "end_line": 67,
+                "entity_id": "entity-20a85a28747e178ba336bf51",
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "expression": "cmdarray.add(scriptFile)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                "role": "PROPAGATION",
+                "start_line": 67
+              },
+              {
+                "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280",
+                "end_line": 76,
+                "entity_id": "entity-20a85a28747e178ba336bf51",
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                "role": "SINK",
+                "start_line": 76
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Caller-controlled script source may be executed by the configured interpreter",
+            "uncertainties": [
+              "The binding and trust boundary for gluesource are not shown.",
+              "The implementation of markScriptFile and the actual contents of any pre-existing script file are not shown.",
+              "The concrete command returned by glueType.getCmd() is not shown, so interpreter evaluation is inferred rather than established."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-f972a7d746de704204b43bdf",
+            "conditions": [
+              "gluesource is controllable by an attacker or by a lower-trust job/configuration binding",
+              "glueType.isScript() is true and its cmd value is an interpreter that executes the generated file",
+              "markScriptFile writes the supplied source without validation or escaping"
+            ],
+            "cwe": "CWE-94",
+            "effect_reason": "The generated script path is passed to Runtime.exec as an argument to the configured command, causing the interpreter selected by cmd to process the written source.",
+            "evidence_refs": [
+              "bsrc-25b17a94074723a18fb32111",
+              "bsrc-b6023b50e5f9fbf5a95f840f",
+              "bsrc-da402be0e946e7fb9c474abe"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "execute returns early when glueType.isScript() is false, but this only restricts the handler to script types and does not validate gluesource or constrain the interpreter. The script file is created only when it does not already exist; that branch does not sanitize the source.",
+            "input_reason": "The constructor stores gluesource directly, and execute later writes that value into a generated script file before invoking the configured script command. Under the assumption that gluesource can be supplied or modified through a job/configuration binding, source code becomes executable interpreter input.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "895714fc97142f5ef32c16442923d7af5ba24f6ad8af33c02c7e90deac92f929",
+                "end_line": 26,
+                "entity_id": "entity-69b6e733dcb1c30c2f14eda8",
+                "evidence_id": "bsrc-b6023b50e5f9fbf5a95f840f",
+                "expression": "this.gluesource = gluesource",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "SOURCE",
+                "start_line": 26
+              },
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 67,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "PROPAGATION",
+                "start_line": 67
+              },
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 82,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "PROPAGATION",
+                "start_line": 82
+              },
+              {
+                "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280",
+                "end_line": 76,
+                "entity_id": "entity-20a85a28747e178ba336bf51",
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                "role": "SINK",
+                "start_line": 76
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Caller-controlled script source may be executed by the configured interpreter",
+            "uncertainties": [
+              "The caller and binding of gluesource are not supplied, so its trust level is unconfirmed.",
+              "The implementation of markScriptFile is not supplied, so exact write behavior and any source validation are unknown.",
+              "The concrete cmd value and script interpreter semantics are not supplied."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-22ea4107ae4ded37ba4ad168",
+            "conditions": [
+              "XxlJobFileAppender.contextHolder contains a value influenced by an attacker or lower-trust job data",
+              "the context value is propagated unchanged as logFileName",
+              "no guard exists in the omitted context setup or FileOutputStream wrapper that enforces the intended log directory"
+            ],
+            "cwe": "CWE-22",
+            "effect_reason": "The value is used directly in new FileOutputStream(logFile, true), opening or creating the selected path for append without a visible containment check.",
+            "evidence_refs": [
+              "bsrc-25b17a94074723a18fb32111",
+              "bsrc-da402be0e946e7fb9c474abe"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "The supplied code shows no canonicalization, configured-directory containment check, or filename validation before FileOutputStream. The script-type guard in ScriptJobHandler is unrelated to log path safety.",
+            "input_reason": "execToFile accepts logFile as a path string, and ScriptJobHandler obtains logFileName from a shared context holder before passing it across the utility boundary. If that context value is derived from attacker-controlled request or job data, it can reach the filesystem sink.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 71,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "String logFileName = XxlJobFileAppender.contextHolder.get()",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "SOURCE",
+                "start_line": 71
+              },
+              {
+                "content_sha256": "ef2e9b02a7e3f0bc613ef7829a3ea5c79ab1c16c59cc77b857b685995534cf36",
+                "end_line": 82,
+                "entity_id": "entity-82a590c846a3c15e9586c11a",
+                "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                "role": "PROPAGATION",
+                "start_line": 82
+              },
+              {
+                "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280",
+                "end_line": 55,
+                "entity_id": "entity-20a85a28747e178ba336bf51",
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "expression": "String command, String scriptFile, String logFile, String... params",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                "role": "PROPAGATION",
+                "start_line": 55
+              },
+              {
+                "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280",
+                "end_line": 62,
+                "entity_id": "entity-20a85a28747e178ba336bf51",
+                "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                "expression": "new FileOutputStream(logFile, true)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                "role": "SINK",
+                "start_line": 62
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Context-derived log path may be opened outside the intended log directory",
+            "uncertainties": [
+              "The source and binding of contextHolder are not supplied.",
+              "The configured log-directory policy and any guard applied when contextHolder is populated are unknown.",
+              "The resulting file's exposure and permissions are not shown."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-a15bb5e9d584b91c3cac8a51",
+            "conditions": [
+              "An attacker can influence the message or nested values returned by ex.toString().",
+              "The non-JSON branch is reachable for the affected request.",
+              "The common.exception view renders exceptionMsg without context-appropriate HTML escaping."
+            ],
+            "cwe": "CWE-79",
+            "effect_reason": "On the non-JSON branch, errorResult.getMsg() is placed into the common.exception view through mv.addObject. If that view renders exceptionMsg as raw HTML, the exception-derived content can execute in a browser.",
+            "evidence_refs": [
+              "bsrc-8fab39c6e63a391cfed638c5"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "The isJson branch sets application/json and serializes the result through Jackson, which is not shown as an HTML sink. The candidate applies only when isJson is false and the common.exception view's output encoding is unknown.",
+            "input_reason": "The resolver derives errorResult from ex.toString(), which may include attacker-controlled exception messages or request-derived values, and only replaces newlines with <br/>; no HTML escaping is shown.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "ca4f157c92f8e2fbbdeb1532b4eb8ed99fb391a746d87977604a833826c15e1f",
+                "end_line": 44,
+                "entity_id": "entity-d511994373259f9cea690036",
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "expression": "ex.toString().replaceAll(\"\\n\", \"<br/>\")",
+                "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+                "role": "SOURCE",
+                "start_line": 44
+              },
+              {
+                "content_sha256": "ca4f157c92f8e2fbbdeb1532b4eb8ed99fb391a746d87977604a833826c15e1f",
+                "end_line": 56,
+                "entity_id": "entity-d511994373259f9cea690036",
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "expression": "} else {",
+                "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+                "role": "GUARD",
+                "start_line": 56
+              },
+              {
+                "content_sha256": "ca4f157c92f8e2fbbdeb1532b4eb8ed99fb391a746d87977604a833826c15e1f",
+                "end_line": 58,
+                "entity_id": "entity-d511994373259f9cea690036",
+                "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                "expression": "mv.addObject(\"exceptionMsg\", errorResult.getMsg())",
+                "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+                "role": "SINK",
+                "start_line": 58
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Exception-derived message may reach an HTML error view without visible output encoding",
+            "uncertainties": [
+              "The supplied source does not show the common.exception template or whether exceptionMsg is escaped before rendering.",
+              "The supplied source does not establish which exception messages or nested values are attacker-controlled.",
+              "The supplied source does not show whether a response content type or framework default prevents HTML interpretation for this view."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-d1e6a8bbef90b7f230c4b4d9",
+            "conditions": [
+              "An untrusted party can control codeSource at a call to loadNewInstance."
+            ],
+            "cwe": "CWE-94",
+            "effect_reason": "The source is passed to GroovyClassLoader.parseClass, then the resulting class is instantiated; Groovy compilation and class initialization/constructor execution may evaluate supplied code.",
+            "evidence_refs": [
+              "bsrc-55022c6de96c4313e4c83e48",
+              "bsrc-f082575d2bd356f65d88d252"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "The visible guard rejects null or blank source only. The MD5 cache changes whether parsing occurs on a cache hit, but does not validate source; the exception path also calls parseClass. The IJobHandler type check occurs after instantiation.",
+            "input_reason": "loadNewInstance accepts non-empty codeSource text, which could be attacker-controlled if a caller or stored glue binding supplies untrusted content.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 47,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "codeSource.trim().length()>0",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "SOURCE",
+                "start_line": 47
+              },
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 48,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "getCodeSourceClass(codeSource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "PROPAGATION",
+                "start_line": 48
+              },
+              {
+                "content_sha256": "aab2a7f795b55e7cb66812559ec4a7b9adf12b433a2f547d85a97b1bb1fb9e13",
+                "end_line": 72,
+                "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+                "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+                "expression": "groovyClassLoader.parseClass(codeSource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "SINK",
+                "start_line": 72
+              },
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 50,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "clazz.newInstance()",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "SINK",
+                "start_line": 50
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Supplied glue source is compiled and instantiated as a job handler",
+            "uncertainties": [
+              "Caller authorization and glue-source binding/storage are not shown, so attacker control is unconfirmed.",
+              "The concrete GroovyClassLoader configuration and runtime behavior are not shown; class loading alone does not establish execution, though compilation and instantiation provide plausible evaluation effects."
+            ]
+          },
+          {
+            "candidate_path_id": "bcand-a1e711443f5bd40c61d70926",
+            "conditions": [
+              "An executor-side caller can supply or update glue source that reaches loadNewInstance(codeSource).",
+              "The configured GroovyClassLoader accepts the supplied source and compilation succeeds.",
+              "The compiled class implements IJobHandler so the instantiated object is returned and used."
+            ],
+            "cwe": "CWE-94",
+            "effect_reason": "The source is passed to groovyClassLoader.parseClass, which dynamically compiles and loads code, and the resulting Class is instantiated with clazz.newInstance(). This is a code-evaluation boundary, not merely ordinary class loading.",
+            "evidence_refs": [
+              "bsrc-55022c6de96c4313e4c83e48",
+              "bsrc-f082575d2bd356f65d88d252"
+            ],
+            "filter_verdict": "NOT_REVIEWED",
+            "guard_analysis": "The only visible guard checks that codeSource is non-null and non-blank. The cache may avoid recompilation for an existing MD5 entry, but it does not validate or constrain the source. The exception path also calls parseClass(codeSource) without an additional restriction.",
+            "input_reason": "The loadNewInstance method accepts source text through the codeSource parameter. Under the assumption that an executor-side caller can bind attacker-controlled or insufficiently trusted glue content to this parameter, the value reaches the Groovy compiler.",
+            "ordered_nodes": [
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 46,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "String codeSource",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "SOURCE",
+                "start_line": 46
+              },
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 47,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "codeSource!=null && codeSource.trim().length()>0",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "GUARD",
+                "start_line": 47
+              },
+              {
+                "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+                "end_line": 48,
+                "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+                "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                "expression": "getCodeSourceClass(codeSource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "PROPAGATION",
+                "start_line": 48
+              },
+              {
+                "content_sha256": "aab2a7f795b55e7cb66812559ec4a7b9adf12b433a2f547d85a97b1bb1fb9e13",
+                "end_line": 72,
+                "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+                "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+                "expression": "groovyClassLoader.parseClass(codeSource)",
+                "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                "role": "SINK",
+                "start_line": 72
+              }
+            ],
+            "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+            "status": "UNCONFIRMED",
+            "title": "Caller-controlled glue source is compiled and instantiated as a job handler",
+            "uncertainties": [
+              "The supplied evidence does not show the caller binding, authentication or authorization protecting glue updates, or whether codeSource is restricted before this method.",
+              "The supplied evidence does not show the concrete use of the returned handler or whether class initialization/constructor behavior is relied upon for execution.",
+              "The cache key and fallback behavior are visible, but the GroovyClassLoader configuration and sandboxing, if any, are not shown."
+            ]
+          }
+        ],
+        "rescan_tasks": [],
+        "monetary_cost_usd": null
+      },
+      "metric": {
+        "status": "available",
+        "#Detected": 0,
+        "recall": 0,
+        "paths": 6,
+        "tp_paths": 0,
+        "precision": 0.0,
+        "FDR": 1.0,
+        "f1": 0,
+        "alerts": 7,
+        "raw_original": {
+          "num_results": 7,
+          "num_paths": 6,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "details": [
+          {
+            "candidate_id": "bcand-368dacdebe89901e82e72490",
+            "cwe": "CWE-22",
+            "position_hit": false,
+            "matched_methods": [],
+            "ignored_by_original_reference": false
+          },
+          {
+            "candidate_id": "bcand-e4bede8589b5da25a8e98147",
+            "cwe": "CWE-94",
+            "position_hit": false,
+            "matched_methods": [],
+            "ignored_by_original_reference": false
+          },
+          {
+            "candidate_id": "bcand-f972a7d746de704204b43bdf",
+            "cwe": "CWE-94",
+            "position_hit": false,
+            "matched_methods": [],
+            "ignored_by_original_reference": false
+          },
+          {
+            "candidate_id": "bcand-22ea4107ae4ded37ba4ad168",
+            "cwe": "CWE-22",
+            "position_hit": false,
+            "matched_methods": [],
+            "ignored_by_original_reference": false
+          },
+          {
+            "candidate_id": "bcand-a15bb5e9d584b91c3cac8a51",
+            "cwe": "CWE-79",
+            "position_hit": false,
+            "matched_methods": [],
+            "ignored_by_original_reference": true
+          },
+          {
+            "candidate_id": "bcand-d1e6a8bbef90b7f230c4b4d9",
+            "cwe": "CWE-94",
+            "position_hit": false,
+            "matched_methods": [],
+            "ignored_by_original_reference": false
+          },
+          {
+            "candidate_id": "bcand-a1e711443f5bd40c61d70926",
+            "cwe": "CWE-94",
+            "position_hit": false,
+            "matched_methods": [],
+            "ignored_by_original_reference": false
+          }
+        ]
+      },
+      "target_cwe_metric": {
+        "status": "available",
+        "#Detected": 0,
+        "recall": 0,
+        "paths": 0,
+        "tp_paths": 0,
+        "precision": 0,
+        "FDR": null,
+        "f1": 0,
+        "alerts": 1,
+        "raw_original": {
+          "num_results": 1,
+          "num_paths": 0,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "details": [
+          {
+            "candidate_id": "bcand-a15bb5e9d584b91c3cac8a51",
+            "cwe": "CWE-79",
+            "position_hit": false,
+            "matched_methods": [],
+            "ignored_by_original_reference": true
+          }
+        ]
+      },
+      "expected_cwe": "CWE-79",
+      "cwe_aligned_detected": 0,
+      "target_method_count": 2,
+      "target_methods_visited": [],
+      "read_method_names": [
+        "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java:WebExceptionResolver:resolveException",
+        "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java:JacksonUtil:writeValueAsString",
+        "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java:ExecutorBizImpl:run",
+        "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java:GlueFactory:getCodeSourceClass",
+        "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java:GlueFactory:loadNewInstance",
+        "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java:ScriptJobHandler:ScriptJobHandler",
+        "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java:ScriptJobHandler:execute",
+        "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java:XxlJobFileAppender:readLines",
+        "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java:XxlJobLogger:log",
+        "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java:ScriptUtil:execToFile"
+      ],
+      "canonical_read_methods": [
+        [
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          27,
+          62,
+          "resolveException"
+        ],
+        [
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+          36,
+          47,
+          "writeValueAsString"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+          46,
+          149,
+          "run"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          46,
+          63,
+          "loadNewInstance"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          64,
+          79,
+          "getCodeSourceClass"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+          23,
+          42,
+          "ScriptJobHandler"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+          48,
+          90,
+          "execute"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+          199,
+          223,
+          "readLines"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          74,
+          82,
+          "log"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          55,
+          130,
+          "execToFile"
+        ]
+      ],
+      "wrong_cwe_position_hits": 0,
+      "negative_control_retained_candidates": null
+    },
+    {
+      "index": 1,
+      "case": "J",
+      "arm": "V2-R1",
+      "negative_control": false,
+      "outcome": {
+        "index": 1,
+        "case": "J",
+        "arm": "V2-R1",
+        "execution_error": null,
+        "shared_defect": false,
+        "runtime_status": "PARTIAL_EXPLORATION",
+        "eligible_for_scoring": true,
+        "physical_requests": 9,
+        "charged_or_reserved_tokens": 150786,
+        "wall_seconds": 299.7214980520075,
+        "artifact_trustworthy": true
+      },
+      "statistics": {
+        "runtime_status": "PARTIAL_EXPLORATION",
+        "partial_reasons": [
+          {
+            "reason": "STOPPED_PROTOCOL_REPEATED",
+            "worker": "CWE-22"
+          },
+          {
+            "reason": "STOPPED_PROTOCOL_REPEATED",
+            "worker": "CWE-94"
+          }
+        ],
+        "a1_stop_reason": "BENCHMARK_BUDGET_COMPLETE",
+        "a1_final_for_focus_requests": 0,
+        "a1_seed_tool_calls": 3,
+        "candidate_validation_source_reads": 0,
+        "runtime_reason": null,
+        "eligible_for_scoring": true,
+        "requests": 9,
+        "responses": 9,
+        "reported_tokens": 150786,
+        "charged_or_reserved_tokens": 150786,
+        "unsettled_requests": 0,
+        "unsettled_reserved_tokens": 0,
+        "protocol_failure_tokens": 54577,
+        "workers": [
+          {
+            "worker": "CWE-22",
+            "starts": 1,
+            "requests": 2,
+            "tokens": 21505,
+            "legal_responses": 0,
+            "protocol_errors": 2,
+            "protocol_failure_tokens": 21505,
+            "tool_action_attempts": 0,
+            "actual_tool_executions": 0,
+            "cache_hits": 0,
+            "source_anchors": [],
+            "relationship_evidence": [],
+            "consumer_navigation_evidence": [],
+            "raw_proposals": [],
+            "stop_reason": "STOPPED_PROTOCOL_REPEATED",
+            "closure_requests": 0
+          },
+          {
+            "worker": "CWE-78",
+            "starts": 1,
+            "requests": 2,
+            "tokens": 16844,
+            "legal_responses": 2,
+            "protocol_errors": 0,
+            "protocol_failure_tokens": 0,
+            "tool_action_attempts": 2,
+            "actual_tool_executions": 0,
+            "cache_hits": 0,
+            "source_anchors": [],
+            "relationship_evidence": [],
+            "consumer_navigation_evidence": [],
+            "raw_proposals": [],
+            "stop_reason": "MODEL_FINISHED",
+            "closure_requests": 1
+          },
+          {
+            "worker": "CWE-79",
+            "starts": 1,
+            "requests": 2,
+            "tokens": 17266,
+            "legal_responses": 1,
+            "protocol_errors": 1,
+            "protocol_failure_tokens": 10657,
+            "tool_action_attempts": 0,
+            "actual_tool_executions": 0,
+            "cache_hits": 0,
+            "source_anchors": [],
+            "relationship_evidence": [],
+            "consumer_navigation_evidence": [],
+            "raw_proposals": [],
+            "stop_reason": "MODEL_FINISHED",
+            "closure_requests": 1
+          },
+          {
+            "worker": "CWE-94",
+            "starts": 1,
+            "requests": 2,
+            "tokens": 22415,
+            "legal_responses": 0,
+            "protocol_errors": 2,
+            "protocol_failure_tokens": 22415,
+            "tool_action_attempts": 0,
+            "actual_tool_executions": 0,
+            "cache_hits": 0,
+            "source_anchors": [],
+            "relationship_evidence": [],
+            "consumer_navigation_evidence": [],
+            "raw_proposals": [],
+            "stop_reason": "STOPPED_PROTOCOL_REPEATED",
+            "closure_requests": 0
+          }
+        ],
+        "raw_a1_proposals": [],
+        "raw_parseable_proposal_count": 0,
+        "artifact_trustworthy": true,
+        "protocol_accepted_candidates": 0,
+        "retained_candidates": 0,
+        "candidate_statuses": {},
+        "tool_calls": 3,
+        "source_anchors": [
+          [
+            "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+            50,
+            149
+          ],
+          [
+            "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+            23,
+            42
+          ],
+          [
+            "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+            48,
+            90
+          ]
+        ],
+        "relationship_evidence": [],
+        "consumer_navigation_evidence": [],
+        "closure_requests": 2,
+        "verification_requests": 0,
+        "allocation_transfers": [
+          {
+            "event": "allocation_transfer",
+            "requests": 6,
+            "source": "mapping",
+            "target": "exploration",
+            "tokens": 7244,
+            "trigger": "A1 seed completed; unused mapping allocation"
+          },
+          {
+            "event": "allocation_transfer",
+            "requests": 3,
+            "source": "rescan",
+            "target": "exploration",
+            "tokens": 15000,
+            "trigger": "No executable rescan task after mapping"
+          },
+          {
+            "event": "allocation_transfer",
+            "requests": 13,
+            "source": "exploration",
+            "target": "verification",
+            "tokens": 22404,
+            "trigger": "Exploration closed; consume existing evidence"
+          },
+          {
+            "event": "allocation_transfer",
+            "requests": 0,
+            "source": "rescan",
+            "target": "verification",
+            "tokens": 0,
+            "trigger": "Rescan closed; no new reads after synthesis"
+          }
+        ],
+        "final_budget": {
+          "actual_usage_tokens": {
+            "exploration": 64840,
+            "mapping": 72756,
+            "rescan": 0,
+            "verification": 13190
+          },
+          "charged_or_reserved_tokens": {
+            "exploration": 64840,
+            "mapping": 72756,
+            "rescan": 0,
+            "verification": 13190
+          },
+          "closing_start_reserves": {},
+          "followup_reservations": {},
+          "initial_worker_reserves": {},
+          "provider_usage_overrun": false,
+          "remaining_tokens": {
+            "exploration": 0,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 64214
+          },
+          "requests": {
+            "exploration": 6,
+            "mapping": 1,
+            "rescan": 0,
+            "verification": 2
+          },
+          "stage_request_caps": {
+            "exploration": 6,
+            "mapping": 1,
+            "rescan": 0,
+            "verification": 21
+          },
+          "stage_token_caps": {
+            "exploration": 64840,
+            "mapping": 72756,
+            "rescan": 0,
+            "verification": 77404
+          },
+          "total_token_cap": 215000,
+          "unsettled_requests": 0,
+          "unsettled_reserved_tokens": {
+            "exploration": 0,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "worker_requests": {
+            "CWE-22": 2,
+            "CWE-78": 1,
+            "CWE-79": 1,
+            "CWE-94": 2
+          },
+          "worker_usage_tokens": {
+            "A1_discovery": 72756,
+            "CWE-22": 21505,
+            "CWE-78": 16844,
+            "CWE-79": 17266,
+            "CWE-94": 22415
+          }
+        },
+        "raw_candidates": [],
+        "final_candidates": [],
+        "rescan_tasks": [],
+        "monetary_cost_usd": null
+      },
+      "metric": {
+        "status": "available",
+        "#Detected": 0,
+        "recall": 0,
+        "paths": 0,
+        "tp_paths": 0,
+        "precision": 0,
+        "FDR": null,
+        "f1": 0,
+        "alerts": 0,
+        "raw_original": {
+          "num_results": 0,
+          "num_paths": 0,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "details": []
+      },
+      "target_cwe_metric": {
+        "status": "available",
+        "#Detected": 0,
+        "recall": 0,
+        "paths": 0,
+        "tp_paths": 0,
+        "precision": 0,
+        "FDR": null,
+        "f1": 0,
+        "alerts": 0,
+        "raw_original": {
+          "num_results": 0,
+          "num_paths": 0,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "details": []
+      },
+      "expected_cwe": "CWE-79",
+      "cwe_aligned_detected": 0,
+      "target_method_count": 2,
+      "target_methods_visited": [],
+      "read_method_names": [
+        "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java:ExecutorBizImpl:run",
+        "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java:ScriptJobHandler:ScriptJobHandler",
+        "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java:ScriptJobHandler:execute"
+      ],
+      "canonical_read_methods": [
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+          46,
+          149,
+          "run"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+          23,
+          42,
+          "ScriptJobHandler"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+          48,
+          90,
+          "execute"
+        ]
+      ],
+      "wrong_cwe_position_hits": 0,
+      "negative_control_retained_candidates": null
+    },
+    {
+      "index": 2,
+      "case": "K",
+      "arm": "BASE",
+      "negative_control": false,
+      "outcome": {
+        "index": 2,
+        "case": "K",
+        "arm": "BASE",
+        "execution_error": {
+          "kind": "ENVIRONMENT_RESTART",
+          "detail": "No valid final freeze"
+        },
+        "shared_defect": false,
+        "runtime_status": "INTERRUPTED_INVALID_FREEZE",
+        "eligible_for_scoring": false,
+        "physical_requests": 10,
+        "charged_or_reserved_tokens": 124006,
+        "wall_seconds": 628.5989224839868,
+        "artifact_trustworthy": false
+      },
+      "statistics": {
+        "runtime_status": null,
+        "partial_reasons": [],
+        "a1_stop_reason": null,
+        "a1_final_for_focus_requests": null,
+        "a1_seed_tool_calls": 0,
+        "candidate_validation_source_reads": null,
+        "runtime_reason": null,
+        "eligible_for_scoring": false,
+        "requests": 10,
+        "responses": 9,
+        "reported_tokens": 116210,
+        "charged_or_reserved_tokens": 124006,
+        "unsettled_requests": 1,
+        "unsettled_reserved_tokens": 7796,
+        "protocol_failure_tokens": 0,
+        "workers": [],
+        "raw_a1_proposals": [
+          {
+            "cwe": "CWE-22",
+            "title": "Potential XML external resource resolution through SAX parsing",
+            "input_reason": "The method accepts the XML text through the `xml` parameter and passes the trimmed value into an `InputSource`; under an attacker-controlled caller, XML declarations and external entity references remain part of the parsed input.",
+            "effect_reason": "The SAX reader parses the supplied XML at a framework boundary. No entity resolver, feature disabling, or access restriction is shown before parsing, so default parser behavior could resolve external system/public identifiers to local files or other resources.",
+            "guard_analysis": "The factory is created with `setValidating(false)`, which disables validation but does not by itself establish that external entities or external DTD access are disabled. Namespace awareness has no containment effect. The shown code catches parse failures and falls back to the default XML, but successful parsing returns the original XML.",
+            "conditions": [
+              "A caller can influence the `xml` argument.",
+              "The runtime SAX implementation permits external entity or external DTD resolution by default or through inherited configuration.",
+              "The XML parser can access a local file or network resource identified by attacker-controlled XML declarations."
+            ],
+            "uncertainties": [
+              "No caller or binding proving attacker control of `xml` is supplied.",
+              "The configured SAX implementation and its default external-access behavior are unknown.",
+              "No evidence shows whether parser features, an entity resolver, or JAXP access restrictions are configured elsewhere.",
+              "The supplied code does not show whether entity expansion results are exposed beyond validation."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-b3edceded5f5591eaa358821",
+                "method_id": "entity-7d5255e3005b68ce8efde65d",
+                "line": 354,
+                "expression": "String xml",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-b3edceded5f5591eaa358821",
+                "method_id": "entity-7d5255e3005b68ce8efde65d",
+                "line": 358,
+                "expression": "xml = xml.trim()",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-885aa43938643aef048eca8f",
+                "method_id": "entity-78e15213c3b5a9ee84f94a3f",
+                "line": 66,
+                "expression": "factory.setValidating(false)",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-b3edceded5f5591eaa358821",
+                "method_id": "entity-7d5255e3005b68ce8efde65d",
+                "line": 366,
+                "expression": "reader.parse(new InputSource(new StringReader(xml)))",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-22",
+            "title": "Potential XML external resource resolution through SAX parsing",
+            "input_reason": "The getValidXML method accepts the xml parameter and passes it into XML parsing. Under the caller assumption that xml can contain attacker-controlled XML, external entity or related URI declarations may influence resource resolution.",
+            "effect_reason": "The XMLReader parses attacker-influenced XML through reader.parse(...). If the SAX implementation permits external entity or external schema resolution by default, parsing may access local files or other resources.",
+            "guard_analysis": "The method trims the input and returns early only for null, empty, or invalid XML. The supplied activation code disables validation with factory.setValidating(false), but does not show disabling external entities, external DTDs, external schemas, or installing an EntityResolver. No explicit resolver or feature configuration was found in the supplied evidence.",
+            "conditions": [
+              "A caller must be able to supply XML containing an external entity, DTD, schema, or other URI-bearing construct.",
+              "The SAXParserFactory implementation and runtime configuration must permit the relevant external resource resolution.",
+              "The parser must process the relevant declaration during reader.parse(...) rather than reject it or resolve it through a restricted resolver."
+            ],
+            "uncertainties": [
+              "No caller or binding was supplied proving that xml is attacker-controlled.",
+              "The concrete SAX parser implementation and its default external-resource behavior are unknown.",
+              "Parser configuration outside the supplied activate method, including system properties or framework hardening, is unknown.",
+              "The source evidence does not establish whether a resolved resource is returned, exposed, or otherwise observable beyond parsing."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-b3edceded5f5591eaa358821",
+                "method_id": "entity-7d5255e3005b68ce8efde65d",
+                "line": 354,
+                "expression": "String xml",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-b3edceded5f5591eaa358821",
+                "method_id": "entity-7d5255e3005b68ce8efde65d",
+                "line": 358,
+                "expression": "xml = xml.trim()",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-885aa43938643aef048eca8f",
+                "method_id": "entity-78e15213c3b5a9ee84f94a3f",
+                "line": 66,
+                "expression": "factory.setValidating(false)",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-b3edceded5f5591eaa358821",
+                "method_id": "entity-7d5255e3005b68ce8efde65d",
+                "line": 364,
+                "expression": "factory.newSAXParser()",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-b3edceded5f5591eaa358821",
+                "method_id": "entity-7d5255e3005b68ce8efde65d",
+                "line": 366,
+                "expression": "reader.parse(new InputSource(new StringReader(xml)))",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-22",
+            "title": "Potential XML external resource resolution through SAX parsing",
+            "input_reason": "The method accepts the `xml` parameter and retains its contents after trimming. If a caller supplies attacker-controlled XML, it can reach the SAX parser as an external-entity or URI-bearing document.",
+            "effect_reason": "The XML is parsed by `reader.parse(new InputSource(new StringReader(xml)))`. External entity, schema, or other URI resolution behavior is delegated to the SAX parser and is not disabled in the supplied configuration, creating a potential local-file or remote-resource access boundary.",
+            "guard_analysis": "Null input is replaced with `defaultXml`, empty input returns immediately, and parse failures fall back to recursively validating `defaultXml`. `factory.setValidating(false)` disables validation but does not establish that external entity or external resource resolution is disabled. The supplied code contains no explicit entity resolver or feature restrictions.",
+            "conditions": [
+              "A caller can provide attacker-controlled content as `xml`.",
+              "The concrete SAX parser permits external entity or other external resource resolution by default or through inherited configuration.",
+              "The parser's resolution behavior can access a local file or remote resource in the deployment context."
+            ],
+            "uncertainties": [
+              "No non-test caller or request/property binding for `xml` is supplied, so attacker control is unconfirmed.",
+              "The concrete SAX parser implementation and its default external-resource behavior are not supplied.",
+              "No evidence shows whether global parser configuration, JVM settings, or an external resolver changes the behavior."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-b3edceded5f5591eaa358821",
+                "method_id": "entity-7d5255e3005b68ce8efde65d",
+                "line": 358,
+                "expression": "xml = xml.trim();",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-b3edceded5f5591eaa358821",
+                "method_id": "entity-7d5255e3005b68ce8efde65d",
+                "line": 359,
+                "expression": "\"\".equals(xml)",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-885aa43938643aef048eca8f",
+                "method_id": "entity-78e15213c3b5a9ee84f94a3f",
+                "line": 65,
+                "expression": "factory = SAXParserFactory.newInstance();",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-885aa43938643aef048eca8f",
+                "method_id": "entity-78e15213c3b5a9ee84f94a3f",
+                "line": 66,
+                "expression": "factory.setValidating(false);",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-b3edceded5f5591eaa358821",
+                "method_id": "entity-7d5255e3005b68ce8efde65d",
+                "line": 364,
+                "expression": "factory.newSAXParser()",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-b3edceded5f5591eaa358821",
+                "method_id": "entity-7d5255e3005b68ce8efde65d",
+                "line": 366,
+                "expression": "reader.parse(new InputSource(new StringReader(xml)))",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-79",
+            "title": "Potential href-context XSS from incomplete or mismatched URL validation",
+            "input_reason": "The public getValidHref method accepts the caller-provided url directly and performs only selective character replacement before validation. The supplied source does not establish that all dangerous URL syntax, encoding forms, or parser differentials are rejected.",
+            "effect_reason": "When the returned value is inserted into an HTML href or another URL-bearing output context, a validation/encoding mismatch could allow a script-capable or otherwise attacker-controlled URL to reach rendered markup. The shown method returns the validated string but does not itself show the eventual HTML sink.",
+            "guard_analysis": "The method rejects null and empty values, percent-encodes quotes, angle brackets, backticks, spaces, and some query-string colons, then applies mangleNamespaces before calling xssFilter.isValidHref. The guard is meaningful, but its allowlist and expression configuration are not supplied, and the source does not prove that validation is aligned with the caller's output context or with browser URL parsing.",
+            "conditions": [
+              "A caller can influence the url argument.",
+              "The returned value is placed into an HTML href or equivalent URL-bearing output context.",
+              "xssFilter.isValidHref permits a dangerous scheme, encoded equivalent, or parser-differential form, or its policy does not match the eventual output context.",
+              "The eventual renderer does not apply an additional context-appropriate HTML attribute and URL encoding step."
+            ],
+            "uncertainties": [
+              "No caller or template binding for getValidHref is supplied, so HTML attribute output and attacker control are unconfirmed.",
+              "The concrete hrefAttribute allowlist and matchesAllowedExpression configuration are not supplied.",
+              "Browser/parser behavior for encoded separators, schemes, and namespace-mangled values is not established by the supplied source."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 195,
+                "expression": "public String getValidHref(final String url)",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 200,
+                "expression": "String encodedUrl = url.replaceAll(\"\\\"\", \"%22\")",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 208,
+                "expression": "encodedUrl.substring(qMarkIx).replaceAll(\":\", \"%3A\")",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-f304dde4e6f794ef1721b43c",
+                "method_id": "entity-d1b74e94e225f7a0308f0ca4",
+                "line": 182,
+                "expression": "absPath = prefix + buf.toString()",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-68bd1d3d2af9bb77aed3aef6",
+                "method_id": "entity-a4d0cfe64e04e83306d3c2be",
+                "line": 246,
+                "expression": "boolean isValid = hrefAttribute.containsAllowedValue(url.toLowerCase())",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 213,
+                "expression": "return encodedUrl;",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-79",
+            "title": "Potential href-context XSS from validation/output-context mismatch",
+            "input_reason": "The public getValidHref method accepts an arbitrary url value and returns it for URL output after only selected character replacements and namespace mangling. Under a caller-controlled input assumption, scheme-like or parser-differential URL content remains relevant to the later href validation boundary.",
+            "effect_reason": "The method returns encodedUrl directly after xssFilter.isValidHref(encodedUrl) succeeds. If the configured href policy accepts a value that is unsafe for the caller's actual HTML href or URL context, the returned value can reach browser interpretation without context-specific output encoding being shown here.",
+            "guard_analysis": "The null/empty check blocks only null and empty input. Replacements encode quotes, apostrophes, angle brackets, backticks, spaces, and query-string colons, but do not establish a complete URL or HTML-attribute safety proof. mangleNamespaces changes path text rather than validating the scheme. isValidHref applies configured allowed-value and allowed-expression checks, but the hrefAttribute policy and the caller's output context are not supplied.",
+            "conditions": [
+              "A caller can influence the url argument.",
+              "The configured hrefAttribute allows a value whose scheme or syntax is active in the caller's HTML href context, or its matching behavior differs from browser URL parsing.",
+              "The returned value is inserted into an href or another URL-bearing HTML context without an additional context-appropriate encoder or canonicalization step."
+            ],
+            "uncertainties": [
+              "No caller or binding is supplied to establish attacker control of url.",
+              "The concrete hrefAttribute configuration and implementations of containsAllowedValue and matchesAllowedExpression are not supplied.",
+              "No caller is supplied showing the actual HTML/URL output context or any subsequent encoding.",
+              "The supplied code does not itself demonstrate that javascript-like schemes pass the configured policy; this remains a source-based hypothesis."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 195,
+                "expression": "public String getValidHref(final String url)",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 196,
+                "expression": "if (url != null && url.length() > 0)",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 200,
+                "expression": "String encodedUrl = url.replaceAll(\"\\\"\", \"%22\")",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 211,
+                "expression": "encodedUrl = mangleNamespaces(encodedUrl);",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 212,
+                "expression": "if (xssFilter.isValidHref(encodedUrl))",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-68bd1d3d2af9bb77aed3aef6",
+                "method_id": "entity-a4d0cfe64e04e83306d3c2be",
+                "line": 246,
+                "expression": "boolean isValid = hrefAttribute.containsAllowedValue(url.toLowerCase());",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-68bd1d3d2af9bb77aed3aef6",
+                "method_id": "entity-a4d0cfe64e04e83306d3c2be",
+                "line": 248,
+                "expression": "isValid = hrefAttribute.matchesAllowedExpression(url);",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 213,
+                "expression": "return encodedUrl;",
+                "role": "SINK"
+              }
+            ]
+          },
+          {
+            "cwe": "CWE-79",
+            "title": "Potential href-context XSS from incomplete or mismatched URL validation",
+            "input_reason": "The method accepts an arbitrary URL string and returns a value intended for URL output. Under the caller assumption that url is attacker-influenced, it is a plausible source for an href-context injection flow.",
+            "effect_reason": "The transformed value is returned after validation and may be inserted into an HTML URL attribute. If the configured href policy or downstream HTML rendering context does not consistently reject dangerous schemes, encoded delimiters, or parser-differential forms, a javascript-like URL or equivalent href payload could survive.",
+            "guard_analysis": "The method percent-encodes selected HTML characters, encodes colons only after a query marker, mangles namespace suffixes, and then calls isValidHref. isValidHref checks configured allowed values and expressions, but the supplied source does not show the policy contents, regex semantics, URL canonicalization behavior, or the caller's output-encoding context. The guard therefore reduces risk but does not establish that every dangerous URL form is rejected for the eventual rendering context.",
+            "conditions": [
+              "A caller or upstream binding supplies attacker-influenced data as url.",
+              "The returned value is placed in an HTML href or comparable URL-bearing attribute.",
+              "The configured hrefAttribute policy permits a dangerous scheme or a representation that is interpreted differently by the browser or downstream renderer than by the validation checks.",
+              "The caller does not apply an additional context-appropriate HTML attribute encoder or equivalent safe rendering operation."
+            ],
+            "uncertainties": [
+              "Caller control of url is not shown; the method parameter is only an attacker-influence-capable source under that assumption.",
+              "The href policy configuration and the implementations of containsAllowedValue and matchesAllowedExpression are not supplied.",
+              "No caller or template/rendering code proves that the return value is inserted into an href attribute or identifies the final output encoding context.",
+              "The supplied source does not establish whether URL normalization or browser parser differentials can bypass the configured policy."
+            ],
+            "steps": [
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 195,
+                "expression": "public String getValidHref(final String url)",
+                "role": "SOURCE"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 200,
+                "expression": "String encodedUrl = url.replaceAll(\"\\\"\", \"%22\")",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 211,
+                "expression": "encodedUrl = mangleNamespaces(encodedUrl);",
+                "role": "PROPAGATION"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 212,
+                "expression": "if (xssFilter.isValidHref(encodedUrl))",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-68bd1d3d2af9bb77aed3aef6",
+                "method_id": "entity-a4d0cfe64e04e83306d3c2be",
+                "line": 246,
+                "expression": "boolean isValid = hrefAttribute.containsAllowedValue(url.toLowerCase());",
+                "role": "GUARD"
+              },
+              {
+                "evidence_id": "bsrc-a87211975e6ce25d6dda23da",
+                "method_id": "entity-e24ccc6f0ef058c3287c048e",
+                "line": 213,
+                "expression": "return encodedUrl;",
+                "role": "SINK"
+              }
+            ]
+          }
+        ],
+        "raw_parseable_proposal_count": 6,
+        "artifact_trustworthy": false,
+        "protocol_accepted_candidates": null,
+        "retained_candidates": null,
+        "candidate_statuses": {},
+        "tool_calls": null,
+        "source_anchors": [],
+        "relationship_evidence": [],
+        "consumer_navigation_evidence": [],
+        "closure_requests": 0,
+        "verification_requests": 0,
+        "allocation_transfers": [],
+        "final_budget": null,
+        "raw_candidates": [],
+        "final_candidates": [],
+        "rescan_tasks": [],
+        "monetary_cost_usd": null
+      },
+      "metric": {
+        "status": "unscorable",
+        "reason": "No trustworthy final detector output"
+      }
+    },
+    {
+      "index": 3,
+      "case": "K",
+      "arm": "V2-R1",
+      "negative_control": false,
+      "outcome": {
+        "index": 3,
+        "case": "K",
+        "arm": "V2-R1",
+        "artifact_trustworthy": false,
+        "eligible_for_scoring": false,
+        "runtime_status": "INTERRUPTED_BY_RESTART",
+        "execution_error": {
+          "kind": "ENVIRONMENT_RESTART",
+          "detail": "No valid final freeze"
+        }
+      },
+      "statistics": {
+        "runtime_status": null,
+        "partial_reasons": [],
+        "a1_stop_reason": null,
+        "a1_final_for_focus_requests": null,
+        "a1_seed_tool_calls": 0,
+        "candidate_validation_source_reads": null,
+        "runtime_reason": null,
+        "eligible_for_scoring": false,
+        "requests": 1,
+        "responses": 0,
+        "reported_tokens": 0,
+        "charged_or_reserved_tokens": 23249,
+        "unsettled_requests": 1,
+        "unsettled_reserved_tokens": 23249,
+        "protocol_failure_tokens": 0,
+        "workers": [],
+        "raw_a1_proposals": [],
+        "raw_parseable_proposal_count": 0,
+        "artifact_trustworthy": false,
+        "protocol_accepted_candidates": null,
+        "retained_candidates": null,
+        "candidate_statuses": {},
+        "tool_calls": null,
+        "source_anchors": [],
+        "relationship_evidence": [],
+        "consumer_navigation_evidence": [],
+        "closure_requests": 0,
+        "verification_requests": 0,
+        "allocation_transfers": [],
+        "final_budget": null,
+        "raw_candidates": [],
+        "final_candidates": [],
+        "rescan_tasks": [],
+        "monetary_cost_usd": null
+      },
+      "metric": {
+        "status": "unscorable",
+        "reason": "No trustworthy final detector output"
+      }
+    },
+    {
+      "index": 4,
+      "case": "negative_http",
+      "arm": "V2-R1",
+      "negative_control": true,
+      "outcome": {
+        "index": 4,
+        "case": "negative_http",
+        "arm": "V2-R1",
+        "artifact_trustworthy": false,
+        "eligible_for_scoring": false,
+        "runtime_status": "NOT_STARTED",
+        "execution_error": {
+          "kind": "ENVIRONMENT_RESTART",
+          "detail": "Batch paused after shared artifact-integrity fault"
+        }
+      },
+      "statistics": {
+        "runtime_status": null,
+        "partial_reasons": [],
+        "a1_stop_reason": null,
+        "a1_final_for_focus_requests": null,
+        "a1_seed_tool_calls": 0,
+        "candidate_validation_source_reads": null,
+        "runtime_reason": null,
+        "eligible_for_scoring": false,
+        "requests": 0,
+        "responses": 0,
+        "reported_tokens": 0,
+        "charged_or_reserved_tokens": 0,
+        "unsettled_requests": 0,
+        "unsettled_reserved_tokens": 0,
+        "protocol_failure_tokens": 0,
+        "workers": [],
+        "raw_a1_proposals": [],
+        "raw_parseable_proposal_count": 0,
+        "artifact_trustworthy": false,
+        "protocol_accepted_candidates": null,
+        "retained_candidates": null,
+        "candidate_statuses": {},
+        "tool_calls": null,
+        "source_anchors": [],
+        "relationship_evidence": [],
+        "consumer_navigation_evidence": [],
+        "closure_requests": 0,
+        "verification_requests": 0,
+        "allocation_transfers": [],
+        "final_budget": null,
+        "raw_candidates": [],
+        "final_candidates": [],
+        "rescan_tasks": [],
+        "monetary_cost_usd": null
+      },
+      "metric": {
+        "status": "unscorable",
+        "reason": "No trustworthy final detector output"
+      }
+    },
+    {
+      "index": 5,
+      "case": "negative_fixed",
+      "arm": "V2-R1",
+      "negative_control": true,
+      "outcome": {
+        "index": 5,
+        "case": "negative_fixed",
+        "arm": "V2-R1",
+        "artifact_trustworthy": false,
+        "eligible_for_scoring": false,
+        "runtime_status": "NOT_STARTED",
+        "execution_error": {
+          "kind": "ENVIRONMENT_RESTART",
+          "detail": "Batch paused after shared artifact-integrity fault"
+        }
+      },
+      "statistics": {
+        "runtime_status": null,
+        "partial_reasons": [],
+        "a1_stop_reason": null,
+        "a1_final_for_focus_requests": null,
+        "a1_seed_tool_calls": 0,
+        "candidate_validation_source_reads": null,
+        "runtime_reason": null,
+        "eligible_for_scoring": false,
+        "requests": 0,
+        "responses": 0,
+        "reported_tokens": 0,
+        "charged_or_reserved_tokens": 0,
+        "unsettled_requests": 0,
+        "unsettled_reserved_tokens": 0,
+        "protocol_failure_tokens": 0,
+        "workers": [],
+        "raw_a1_proposals": [],
+        "raw_parseable_proposal_count": 0,
+        "artifact_trustworthy": false,
+        "protocol_accepted_candidates": null,
+        "retained_candidates": null,
+        "candidate_statuses": {},
+        "tool_calls": null,
+        "source_anchors": [],
+        "relationship_evidence": [],
+        "consumer_navigation_evidence": [],
+        "closure_requests": 0,
+        "verification_requests": 0,
+        "allocation_transfers": [],
+        "final_budget": null,
+        "raw_candidates": [],
+        "final_candidates": [],
+        "rescan_tasks": [],
+        "monetary_cost_usd": null
+      },
+      "metric": {
+        "status": "unscorable",
+        "reason": "No trustworthy final detector output"
+      }
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "case": "J",
+      "comparison_available": true,
+      "new_target_hits": [],
+      "lost_target_hits": [],
+      "new_read_methods": [],
+      "lost_read_methods": [
+        [
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+          27,
+          62,
+          "resolveException"
+        ],
+        [
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+          36,
+          47,
+          "writeValueAsString"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          46,
+          63,
+          "loadNewInstance"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          64,
+          79,
+          "getCodeSourceClass"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+          199,
+          223,
+          "readLines"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+          74,
+          82,
+          "log"
+        ],
+        [
+          "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          55,
+          130,
+          "execToFile"
+        ]
+      ]
+    },
+    {
+      "case": "K",
+      "comparison_available": false,
+      "new_target_hits": null,
+      "lost_target_hits": null,
+      "reason": "A valid frozen paired detector output is unavailable"
+    }
+  ],
+  "paired_benchmark_complete": false,
+  "J_K_aggregate": null,
+  "available_case_aggregate": {
+    "BASE": {
+      "scorable": 1,
+      "expected": 2,
+      "#Detected": 0,
+      "AvgFDR": 1.0,
+      "AvgF1": 0.0,
+      "fdr_denominator": 1,
+      "failed_or_unscorable": 1
+    },
+    "V2-R1": {
+      "scorable": 1,
+      "expected": 2,
+      "#Detected": 0,
+      "AvgFDR": null,
+      "AvgF1": 0.0,
+      "fdr_denominator": 0,
+      "failed_or_unscorable": 1
+    }
+  },
+  "requests": 32,
+  "reported_tokens": 465390,
+  "charged_or_reserved_tokens": 496435,
+  "protocol_failure_tokens": 54577,
+  "old_fees_included": false,
+  "offline_replay_included_as_new_detection": false,
+  "second_stage_started": false,
+  "full_120_started": false,
+  "monetary_cost_usd": null
+}

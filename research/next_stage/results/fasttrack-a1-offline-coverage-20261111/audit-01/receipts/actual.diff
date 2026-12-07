@@ -1,0 +1,1492 @@
+--- frozen-A1/pyproject.toml
++++ offline-fix/pyproject.toml
+@@ -12,6 +12,8 @@
+ [project.optional-dependencies]
+ test = ["pytest>=8,<9"]
+ agentic = [
++    "openai>=2.37,<3",
++    "httpx>=0.28,<0.29",
+     "tree-sitter==0.25.2",
+     "tree-sitter-java==0.23.5",
+     "python-dotenv==1.2.4",
+--- frozen-A1/reproduction/agentic_detection/fasttrack_a1_trace_audit.py
++++ offline-fix/reproduction/agentic_detection/fasttrack_a1_trace_audit.py
+@@ -0,0 +1,206 @@
++"""Offline accounting of sealed A1 inputs. No provider or scorer imports."""
++from __future__ import annotations
++
++import argparse
++import ast
++from collections import Counter, defaultdict, deque
++import hashlib
++import json
++from pathlib import Path
++
++
++def load(path):
++    return json.loads(path.read_bytes())
++
++
++def rows(path):
++    return [json.loads(line) for line in path.read_bytes().splitlines()]
++
++
++def windows(value):
++    """Only actual source text counts; inventory/catalog metadata does not."""
++    if isinstance(value, dict):
++        if (isinstance(value.get('source'), str) and value['source'].strip()
++                and isinstance(value.get('file'), str) and type(value.get('start_line')) is int
++                and type(value.get('end_line')) is int):
++            yield {k: value.get(k) for k in ('file', 'start_line', 'end_line', 'method_id', 'evidence_id')} | {
++                'kind': 'source_window', 'source_sha256': hashlib.sha256(value['source'].encode()).hexdigest()}
++        location = value.get('location')
++        if isinstance(value.get('snippet'), str) and value['snippet'].strip() and isinstance(location, dict):
++            file, line = location.get('repository_relative_path'), location.get('line')
++            if isinstance(file, str) and type(line) is int:
++                # Search snippets are fragments of a single line, not complete method bodies.
++                yield dict(file=file, start_line=line, end_line=line, kind='search_fragment',
++                           source_sha256=hashlib.sha256(value['snippet'].encode()).hexdigest())
++        for child in value.values():
++            yield from windows(child)
++    elif isinstance(value, list):
++        for child in value:
++            yield from windows(child)
++
++
++def audit(bundle, output):
++    if (output / 'SHA256SUMS').exists():
++        raise ValueError('Refusing to overwrite a sealed audit.')
++    output.mkdir(parents=True, exist_ok=True)
++    trace = rows(bundle / 'a1/trace.jsonl')
++    journal = rows(bundle / 'a1/requests.jsonl')
++    reconstruction = load(bundle / 'reconstruction.json')
++    assert reconstruction['trace_equal'] and reconstruction['checkpoint_equal']
++    assert reconstruction['frozen_trace_sha256'] == hashlib.sha256((bundle / 'a1/trace.jsonl').read_bytes()).hexdigest()
++    full = load(bundle / 'a1/static-candidates.json')['rows']
++    inventory = load(bundle / 'a1/discovery-inventory.json')
++    checkpoint = load(bundle / 'a1/checkpoint.json')
++    methods = reconstruction['ast_methods']
++    aliases = reconstruction['aliases']
++    by_span = defaultdict(set)
++    for i, row in methods.items():
++        by_span[row['file'], row['start_line'], row['end_line']].add(i)
++    entries = {}
++    ids = {}
++    for row in full:
++        i = row['method_id']
++        candidates = by_span[row['file'], row['start_line'], row['end_line']]
++        canonical = aliases.get(i, next(iter(candidates)) if len(candidates) == 1 else i)
++        ids[i] = canonical
++        if canonical not in entries:
++            entries[canonical] = {'canonical_id': canonical, 'declaration': methods.get(canonical, row),
++                'indexed_ids': [], 'discovery_visible': False, 'enqueued': [], 'scheduled': [],
++                'pending_at_stop': [], 'tool_source_returns': [], 'source_in_requests': [],
++                'fragment_in_requests': [], 'observable_uses': [], 'tool_results': []}
++        entries[canonical]['indexed_ids'].append(i)
++    for i in entries:
++        ids[i] = i
++    for row in inventory['methods']:
++        entries[ids[row['method_id']]]['discovery_visible'] = True
++    for event in reconstruction['events']:
++        i = ids.get(event['lead']['method_id'])
++        if i and event['event'] == 'scheduled':
++            entries[i]['scheduled'].append(event)
++        elif i and event.get('inserted'):
++            entries[i]['enqueued'].append(event)
++    for lead in checkpoint['queued']:
++        entries[ids[lead['method_id']]]['pending_at_stop'].append(lead)
++    evidence = {}
++    for line, row in enumerate(trace, 1):
++        if row['event'] == 'source_read':
++            evidence[row['evidence_id']] = row
++            entries[ids[row['method_id']]]['tool_source_returns'].append({
++                'trace_line': line, **{k: row[k] for k in ('evidence_id', 'file', 'start_line', 'end_line')}})
++    prompts = next(ast.literal_eval(n.value) for n in ast.parse((bundle / 'frozen/benchmark.py').read_text(encoding='utf-8')).body
++                   if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'PROMPTS' for t in n.targets))
++    starts = defaultdict(deque)
++    responses = defaultdict(deque)
++    for row in journal:
++        (starts if row['event'] == 'request_started' else responses)[row['request_key']].append(row)
++    requests, denied = [], []
++    for line, event in enumerate(trace, 1):
++        if event['event'] != 'model_input':
++            continue
++        context, role = event['context'], event['role']
++        key = hashlib.sha256(json.dumps(dict(context=context, system=prompts[role], model='gpt-6.1-sol',
++            endpoint='https://api.openlux.ai/v1/chat/completions', output_limit=4096),
++            ensure_ascii=False, sort_keys=True).encode()).hexdigest()
++        if not starts[key]:
++            denied.append(dict(trace_line=line, role=role, request_key=key, reason='NO_REQUEST_STARTED_RECEIPT'))
++            continue
++        start, response = starts[key].popleft(), responses[key].popleft()
++        number = len(requests) + 1
++        # Deduplicate physical occurrences of the same proof in nested input fields.
++        unique = {json.dumps(w, sort_keys=True): w for w in windows(context)}
++        full_methods, fragments, proof_ids = set(), set(), set()
++        for window in unique.values():
++            candidates = [ids.get(window.get('method_id'))] if window.get('method_id') else [
++                i for i, e in entries.items() if e['declaration']['file'] == window['file']
++                and e['declaration']['start_line'] <= window['start_line'] <= e['declaration']['end_line']]
++            if window.get('evidence_id'):
++                proof_ids.add(window['evidence_id'])
++            for i in candidates:
++                if i not in entries:
++                    continue
++                record = {'request': number, 'trace_line': line, **window}
++                if window['kind'] == 'source_window':
++                    entries[i]['source_in_requests'].append(record)
++                    full_methods.add(i)
++                else:
++                    entries[i]['fragment_in_requests'].append(record)
++                    fragments.add(i)
++        value = json.loads(response['content'])
++        uses = []
++        for draft in value.get('candidates', []):
++            for step in draft.get('steps', []):
++                proof = evidence.get(step.get('evidence_id'))
++                if proof is None:
++                    continue
++                # Explicit output citation is observable use, not semantic confirmation.
++                i = ids[proof['method_id']]
++                use = {'request': number, 'kind': 'candidate_step_citation', 'evidence_id': proof['evidence_id'],
++                       'line': step.get('line'), 'expression': step.get('expression'),
++                       'was_in_this_request': proof['evidence_id'] in proof_ids}
++                entries[i]['observable_uses'].append(use)
++                uses.append({'canonical_id': i, **use})
++        requests.append({'request': number, 'trace_line': line, 'request_key': key, 'role': role,
++            'usage': response['usage'], 'reserved_tokens': start['reserved_tokens'],
++            'charged_tokens': response['charged_tokens'], 'unique_source_methods': sorted(full_methods),
++            'unique_fragment_methods': sorted(fragments), 'windows': list(unique.values()),
++            'observable_uses': uses, 'note': 'Usage belongs to the whole request; not allocated once per method.'})
++    assert not any(starts.values()) and not any(responses.values())
++    for entry in entries.values():
++        entry['observable_use_status'] = 'EXPLICIT_CANDIDATE_CITATION' if entry['observable_uses'] else (
++            'NOT_OBSERVED' if entry['source_in_requests'] or entry['fragment_in_requests'] else 'NOT_EXPOSED')
++        decl = entry['declaration']
++        entry['full_declaration_sent'] = any(w['start_line'] <= decl['start_line'] and w['end_line'] >= decl['end_line']
++                                              for w in entry['source_in_requests'])
++    tool_events = load(bundle / 'tool-events.json')
++    assert sum(t['tool_delta'] for t in tool_events) == load(bundle / 'a1/run.json')['tool_calls']
++    for tool_number, tool in enumerate(tool_events, 1):
++        for window in {json.dumps(w, sort_keys=True): w for w in windows(tool.get('result'))}.values():
++            candidates = [ids.get(window.get('method_id'))] if window.get('method_id') else [
++                i for i, entry in entries.items() if entry['declaration']['file'] == window['file']
++                and entry['declaration']['start_line'] <= window['start_line'] <= entry['declaration']['end_line']]
++            for i in candidates:
++                if i in entries:
++                    subsequent = [w['request'] for w in entries[i]['source_in_requests'] + entries[i]['fragment_in_requests']
++                                  if w['request'] > tool['after_request'] and w['source_sha256'] == window['source_sha256']]
++                    entries[i]['tool_results'].append({'tool_record': tool_number, 'after_request': tool['after_request'],
++                        **window, 'first_subsequent_source_request': min(subsequent, default=None)})
++    summary = {'new_model_requests': 0, 'trace_equal': True, 'checkpoint_equal': True,
++        'indexed_rows': len(full), 'canonical_entries': len(entries), 'discovery_visible_rows': inventory['visible_methods'],
++        'canonical_discovery_visible': sum(e['discovery_visible'] for e in entries.values()),
++        'enqueued_canonical': sum(bool(e['enqueued']) for e in entries.values()),
++        'scheduled_canonical': sum(bool(e['scheduled']) for e in entries.values()),
++        'pending_canonical': sum(bool(e['pending_at_stop']) for e in entries.values()),
++        'source_tool_events': len(evidence), 'canonical_tool_read': sum(bool(e['tool_source_returns']) for e in entries.values()),
++        'canonical_source_sent': sum(bool(e['source_in_requests']) for e in entries.values()),
++        'canonical_fragment_sent': sum(bool(e['fragment_in_requests']) for e in entries.values()),
++        'full_declaration_sent': sum(e['full_declaration_sent'] for e in entries.values()),
++        'explicitly_cited_canonical': sum(bool(e['observable_uses']) for e in entries.values()),
++        'actual_requests': len(requests), 'reported_tokens': sum(r['usage']['total_tokens'] for r in requests),
++        'admission_denied_inputs': denied, 'total_tool_calls': load(bundle / 'a1/run.json')['tool_calls'],
++        'coverage_definition': 'Indexed production callables, not a claim that every method is an external entry.',
++        'use_definition': 'Explicit evidence-ID candidate step citations only. No absence-of-citation inference of non-use.',
++        'all_entry_records': 'entries.json', 'per_request_records': 'requests.json'}
++    summary['tool_charge_replay_equal'] = True
++    summary['tool_records'] = len(tool_events)
++    failures = []
++    for line, event in enumerate(trace, 1):
++        if event['event'] == 'retrieval_failed':
++            chosen = event['result'].get('selected_method', {})
++            i = ids.get(chosen.get('method_id'))
++            sent = entries[i]['source_in_requests'] if i in entries else []
++            failures.append({'trace_line': line, 'request': event['request'], 'result': event['result'],
++                'canonical_id': i, 'first_source_request': min((w['request'] for w in sent), default=None),
++                'first_source_trace_line': min((w['trace_line'] for w in sent), default=None),
++                'source_previously_sent': any(w['trace_line'] < line for w in sent)})
++    for name, data in [('summary.json', summary), ('entries.json', list(entries.values())),
++                       ('requests.json', requests), ('read-failures.json', failures)]:
++        (output / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
++    return summary
++
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('bundle', type=Path)
++    parser.add_argument('output', type=Path)
++    args = parser.parse_args()
++    print(json.dumps(audit(args.bundle, args.output), indent=2))
+--- frozen-A1/reproduction/agentic_detection/fasttrack_supplement_score.py
++++ offline-fix/reproduction/agentic_detection/fasttrack_supplement_score.py
+@@ -0,0 +1,151 @@
++"""Score two outputs from a single, sealed A1 lifecycle; never launches detection."""
++import argparse
++import importlib.util
++import json
++from pathlib import Path
++
++from java_vuln_research.work1_agent.fasttrack_supplement import (
++    json_rows, sha, source_digest, verify_seal, write_json,
++)
++
++
++def verified_outputs(root, source):
++    required = {"plan.json", "plan.sha256", "supplement.json", "a1_only/SHA256SUMS",
++                "a1_only/benchmark-candidates.jsonl"}
++    members = verify_seal(root, "SHA256SUMS")
++    if not required <= members:
++        raise ValueError("Incomplete A1 output seal.")
++    verify_seal(root, "plan.sha256")
++    verify_seal(root / "a1_only", "SHA256SUMS")
++    plan = json.loads((root / "plan.json").read_bytes())
++    if source_digest(source) != plan["input_binding"]["source_sha256"]:
++        raise ValueError("Source no longer matches detection input.")
++    for path, digest in plan["input_binding"]["files"].items():
++        if sha(path) != digest:
++            raise ValueError("Static input no longer matches detection input.")
++    state = json.loads((root / "supplement.json").read_bytes())
++    if not state["main_scorable"]:
++        raise ValueError("The A1 main chain did not finish normally.")
++    if state["plus_scorable"] and "a1_plus/benchmark-candidates.jsonl" not in members:
++        raise ValueError("Incomplete A1-plus output seal.")
++    return state
++
++
++def score(root, source, dataset, project_file, reference, output):
++    state = verified_outputs(root, source)
++    # The verified detection seal precedes any label-dependent import or read.
++    import pandas as pd
++    from agentic_detection.scorer_conformance import REFERENCE_SHA256, declaration_ranges, to_sarif
++    from vecho_experiment.evaluation import labels
++
++    if sha(reference) != REFERENCE_SHA256:
++        raise ValueError("IRIS evaluator differs from the pinned original.")
++    if output.resolve().is_relative_to(root.resolve()) or output.resolve().is_relative_to(source.resolve()):
++        raise ValueError("Offline scoring output must stay outside frozen detection and source directories.")
++    spec = importlib.util.spec_from_file_location("a1_supplement_original_iris", reference)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    project = json.loads(project_file.read_bytes())
++    fixes, _ = labels(dataset, project)
++    expected_cwe = "CWE-" + str(int(project["cwe_id"].split("-")[-1]))
++    targets = {(row["file"], row["class"], row["method"]) for row in fixes if "src/test" not in row["file"]}
++    if not targets:
++        raise ValueError("No applicable target methods in the offline label binding.")
++    classes, methods = declaration_ranges(source)
++    columns = ["file", "name", "start_line", "end_line"]
++    output.mkdir(parents=True, exist_ok=False)
++    class_file, method_file = output / "classes.csv", output / "methods.csv"
++    class_frame = pd.DataFrame(classes, columns=columns)
++    method_frame = pd.DataFrame(methods, columns=columns)
++    class_frame.to_csv(class_file, index=False)
++    method_frame.to_csv(method_file, index=False)
++    pipeline = module.EvaluationPipeline(pd.DataFrame(fixes, columns=["file", "class", "method"]),
++                                         str(class_file), str(method_file), str(source))
++    target_keys = {":".join(target) for target in targets}
++
++    def coverage(windows):
++        indexed, read = set(), set()
++        for file, owner, method in targets:
++            for item in methods:
++                if item["file"] != file or item["name"] != method:
++                    continue
++                first, last = item["start_line"], item["end_line"]
++                enclosing = [c for c in classes if c["file"] == file
++                             and c["start_line"] <= first <= last <= c["end_line"]]
++                if not enclosing or min(enclosing, key=lambda c: c["end_line"] - c["start_line"])["name"] != owner:
++                    continue
++                indexed.add((file, owner, method))
++                if any(f == file and lo <= last and hi >= first for f, lo, hi in windows):
++                    read.add((file, owner, method))
++        return {"target_count": len(targets), "indexed_declarations": sorted(indexed),
++                "source_windows_sent_intersecting_targets": sorted(read)}
++
++    def evaluate(name, windows):
++        candidates = json_rows(root / name / "benchmark-candidates.jsonl")
++        payload = to_sarif(candidates)
++        sarif = output / (name + ".sarif")
++        write_json(sarif, payload)
++        raw = pipeline.evaluate_sarif_result(str(sarif))
++        position_hits, aligned = [], []
++        for candidate, row in zip(candidates, payload["runs"][0]["results"], strict=True):
++            flow = row["codeFlows"][0]
++            if pipeline.ignore_code_flow(flow):
++                continue
++            visited = pipeline.extract_code_flow_passing_methods(class_frame, method_frame, flow)
++            hits = sorted(set(visited) & target_keys)
++            if hits:
++                value = {"candidate_id": candidate["candidate_path_id"], "matched_methods": hits}
++                position_hits.append(value)
++                if candidate["cwe"] == expected_cwe:
++                    aligned.append(value)
++        paths, tp = raw["num_paths"], raw["num_tp_paths_method"]
++        recall = int(raw["recall_method"])
++        precision = tp / paths if paths else 0
++        return {"status": "SCORED", "original_iris": raw, "#Detected": recall,
++                "FDR": 1 - precision if paths else None,
++                "F1": 2 * precision * recall / (precision + recall) if precision + recall else 0,
++                "position_hits": position_hits, "cwe_aligned_position_hits": aligned,
++                "semantic_confirmation": {"confirmed": 0,
++                    "unconfirmed": [c["candidate_path_id"] for c in candidates],
++                    "basis": "Original A1 Verification only rejects or retains an unconfirmed path."},
++                "target_coverage": coverage(windows)}
++
++    main_windows = state.get("main_source_windows_sent", [])
++    added = [(w["file"], w["start_line"], w["end_line"]) for w in state.get("source_windows_sent", [])]
++    main = evaluate("a1_only", main_windows)
++    plus = (evaluate("a1_plus", [*main_windows, *added]) if state["plus_scorable"]
++            else {"status": "UNSCORABLE_INCREMENT", "reason": state["status"],
++                  "target_coverage": coverage([*main_windows, *added])})
++    result = {"reference_sha256": REFERENCE_SHA256, "a1_only": main, "a1_plus": plus,
++              "expected_cwe_offline_only": expected_cwe, "supplement_status": state["status"],
++              "started": state["started"], "source_sent": state["source_sent"],
++              "explicit_proposal_evidence_use": state.get("evidence_cited_in_proposal", False),
++              "explicit_disposition_evidence_use": state.get("evidence_cited_in_disposition", False),
++              "proposals": len(state["proposals"]), "retained_added": len(state["retained_added"]),
++              "proposal_states": {status: sum(p["status"] == status for p in state["proposals"])
++                                  for status in sorted({p["status"] for p in state["proposals"]})},
++              "main_tool_calls": state["main_tool_calls"],
++              "incremental_tool_calls": state.get("incremental_tool_calls", 0),
++              "main_resources": state["main_resources"], "incremental_resources": state["incremental_resources"],
++              "total_resources": state["total_resources"]}
++    if state["status"] == "COMPLETE" and plus["status"] == "SCORED":
++        for field in ("position_hits", "cwe_aligned_position_hits"):
++            previous = {(hit["candidate_id"], method) for hit in main[field] for method in hit["matched_methods"]}
++            current = {(hit["candidate_id"], method) for hit in plus[field] for method in hit["matched_methods"]}
++            result["new_" + field] = sorted(current - previous)
++    verified_outputs(root, source)
++    if sha(reference) != REFERENCE_SHA256:
++        raise ValueError("IRIS evaluator changed during scoring.")
++    write_json(output / "results.json", result)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    for argument in ("root", "source", "dataset", "project-file", "reference", "output"):
++        parser.add_argument("--" + argument, type=Path, required=True)
++    args = parser.parse_args()
++    score(args.root, args.source, args.dataset, args.project_file, args.reference, args.output)
++
++
++if __name__ == "__main__":
++    main()
+--- frozen-A1/src/java_vuln_research/work1_agent/experiment_policy.py
++++ offline-fix/src/java_vuln_research/work1_agent/experiment_policy.py
+@@ -152,6 +152,8 @@
+                     or time.time() - self.created_at >= self.max_seconds):
+                 raise BudgetExceeded("Shared request, token admission, or wall-time budget reached.")
+             started = time.monotonic()
++            if hasattr(policy, 'deadline'):
++                policy.deadline = started + max(0, self.max_seconds - (time.time() - self.created_at))
+             self.append({"event": "request_started", "request_key": key, "reserved_tokens": reserve,
+                          "role": context["role"], "model": policy.model,
+                          "reserve_estimate": unclipped, "reserve_method": estimate_method,
+--- frozen-A1/src/java_vuln_research/work1_agent/fasttrack.py
++++ offline-fix/src/java_vuln_research/work1_agent/fasttrack.py
+@@ -127,6 +127,16 @@
+             return value
+ 
+         def request(self, action):
++            if getattr(self, 'clip_source_windows', False):
++                from .source_window import clip_exact_window
++                audit = clip_exact_window(action, self.ast, self.ast_ids)
++                if audit is not None:
++                    self.event('source_window_clipped', audit=audit)
++                    result = self._request_a1(audit['action'])
++                    return {**result, 'source_window_adjustment': audit}
++            return self._request_a1(action)
++
++        def _request_a1(self, action):
+             # Preserve successful r12 tool results. Only failed/missing resolutions use the AST view.
+             if action.get('action') != 'resolve_method':
+                 try:
+@@ -169,7 +179,7 @@
+ 
+ 
+ def build_runner(repository, output, team, *, r12_implementation, strategy, static_report=None, static_graph=None,
+-                 limits=None, tool_limit=128, request_headroom=None, token_headroom=None):
++                 limits=None, tool_limit=128, request_headroom=None, token_headroom=None, clip_source_windows=False):
+     if strategy not in {'A1','A2'}: raise ValueError('Choose A1 or A2.')
+     base = baseline(r12_implementation)
+     tools = RepositoryTools.open(repository)
+@@ -179,10 +189,11 @@
+     runner = runner_type(base)(tools,retrieval,team,Path(output),limits=limits or base.BenchmarkLimits(),
+                               tool_limit=tool_limit,request_headroom=request_headroom,token_headroom=token_headroom)
+     runner.setup(strategy,symbols)
++    runner.clip_source_windows = clip_source_windows
+     return runner
+ 
+ 
+-def run_fasttrack(repository, output, team, **kwargs):
++def run_fasttrack(repository, output, team, *, after_main=None, **kwargs):
+     output = Path(output)
+     if output.resolve().is_relative_to(Path(repository).resolve()): raise ValueError('Output must be outside source.')
+     output.mkdir(parents=True,exist_ok=False)
+@@ -191,6 +202,8 @@
+         result = runner.run()
+         result.update(fasttrack=runner.strategy,read_failures=runner.read_failures)
+         (output/'run.json').write_text(json.dumps(result,indent=2)+'\n')
++        if after_main is not None:
++            after_main(runner, result)
+         return result
+     finally: runner.trace.close()
+ 
+--- frozen-A1/src/java_vuln_research/work1_agent/fasttrack_supplement.py
++++ offline-fix/src/java_vuln_research/work1_agent/fasttrack_supplement.py
+@@ -0,0 +1,420 @@
++"""One optional source window after the frozen FastTrack A1 lifecycle."""
++from collections import Counter, defaultdict, deque
++from copy import copy, deepcopy
++import hashlib
++import json
++from pathlib import Path
++import time
++from shutil import copyfile
++
++from .benchmark import SUPPORTED_CWES, source_safe
++from .dag_harness import AgentTeam
++from .experiment_policy import BudgetExceeded, RequestJournal, request_reserve
++from .fasttrack import baseline
++
++
++PLAN = {
++    "selection": "first unseen canonical method in the original A1 discovery inventory order",
++    "entries": 1, "source_reads": 1, "relation_queries": 0, "source_lines": 80,
++    "evidence_bytes": 12000, "reasoning_requests": 1, "verification_requests": 1,
++    "tokens": 48000, "verification_reserve_tokens": 32000, "seconds": 240,
++}
++NORMAL_STOPS = {"GRAPH_COMPLETE", "BENCHMARK_BUDGET_COMPLETE"}
++
++
++def prepare(args, repository):
++    directory = Path(args.output)
++    if directory.resolve().is_relative_to(repository):
++        raise ValueError("Supplement outputs must stay outside the repository.")
++    files = [path for path in (args.static_report, args.static_graph, args.r12_implementation)
++             if path is not None]
++
++    def current_inputs():
++        return {"source_sha256": source_digest(repository),
++                "files": {str(path.resolve()): sha(path) for path in files}}
++
++    frozen = current_inputs()
++    prompts = baseline(args.r12_implementation).PROMPTS
++    directory.mkdir(parents=True, exist_ok=False)
++    write_json(directory / "plan.json", {
++        "supplement": PLAN, "input_binding": frozen,
++        "main": {"requests": args.max_physical_requests, "tokens": args.max_tokens,
++                 "seconds": args.max_seconds, "tools": args.max_tool_calls,
++                 "exact_prefix": bool(args.exact_prefix_journal), "max_candidates": args.max_candidates,
++                 "light_review": not args.no_light_review, "max_focus": args.max_focus},
++        "model_config": {"endpoint": args.endpoint, "output_tokens": args.max_output_tokens,
++                         "request_timeout": args.timeout, "json_mode": not args.legacy_protocol,
++                         "roles": {role: {"model": getattr(args, role + "_model") or args.model,
++                                          "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()}
++                                   for role, prompt in prompts.items()}},
++    })
++    seal_files(directory, [directory / "plan.json"], "plan.sha256")
++
++    def input_check():
++        if current_inputs() != frozen:
++            raise ValueError("Frozen A1 source or static inputs changed.")
++
++    def after_main(runner, summary, journal, policies, reuse, binding):
++        verify_seal(directory, "plan.sha256")
++        run_supplement(runner, summary, directory, journal=journal, policies=policies,
++                       input_binding=binding + ":supplement", input_check=input_check, reuse=reuse)
++
++    return directory / "a1_only", after_main
++
++
++def sha(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def source_digest(root):
++    digest = hashlib.sha256()
++    for path in sorted(Path(root).rglob("*.java")):
++        if path.is_file():
++            if not path.resolve().is_relative_to(Path(root).resolve()):
++                raise ValueError("Java source escapes the frozen repository.")
++            digest.update(path.relative_to(root).as_posix().encode() + b"\0")
++            digest.update(bytes.fromhex(sha(path)))
++    return digest.hexdigest()
++
++
++def write_json(path, data):
++    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++
++
++def json_rows(path):
++    if not path.exists():
++        return []
++    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
++
++
++def seal_files(directory, files, name):
++    if not files:
++        raise ValueError("Cannot seal empty detection output.")
++    manifest = directory / name
++    with manifest.open("x", encoding="utf-8") as stream:
++        for path in sorted(files):
++            stream.write(f"{sha(path)}  {path.relative_to(directory).as_posix()}\n")
++    verify_seal(directory, name)
++
++
++def verify_seal(directory, name):
++    lines = (directory / name).read_text(encoding="utf-8").splitlines()
++    if not lines:
++        raise ValueError("Empty detection seal.")
++    seen = set()
++    for line in lines:
++        expected, relative = line.split("  ", 1)
++        path = (directory / relative).resolve()
++        if (relative in seen or not path.is_relative_to(directory.resolve())
++                or sha(path) != expected):
++            raise ValueError(f"Detection seal mismatch: {relative}")
++        seen.add(relative)
++    return seen
++
++
++def request_key(context, policy):
++    # Same binding as RequestJournal. A trace entry alone precedes admission.
++    encoded = json.dumps({"context": context, "system": policy.system_prompt,
++                          "model": policy.model, "endpoint": policy.endpoint,
++                          "output_limit": policy.max_output_tokens},
++                         ensure_ascii=False, sort_keys=True).encode("utf-8")
++    return hashlib.sha256(encoded).hexdigest()
++
++
++def source_windows(value):
++    if isinstance(value, dict):
++        if (isinstance(value.get("source"), str) and value["source"].strip()
++                and isinstance(value.get("file"), str)
++                and type(value.get("start_line")) is int and type(value.get("end_line")) is int):
++            yield {key: value[key] for key in ("file", "start_line", "end_line")}
++        location = value.get("location")
++        if (isinstance(value.get("snippet"), str) and value["snippet"].strip()
++                and isinstance(location, dict) and isinstance(location.get("repository_relative_path"), str)
++                and type(location.get("line")) is int):
++            yield {"file": location["repository_relative_path"],
++                   "start_line": location["line"], "end_line": location["line"]}
++        for item in value.values():
++            yield from source_windows(item)
++    elif isinstance(value, list):
++        for item in value:
++            yield from source_windows(item)
++
++
++def sent_windows(trace, journal, policies):
++    starts = Counter(row["request_key"] for row in json_rows(journal)
++                     if row["event"] == "request_started")
++    windows = set()
++    for row in json_rows(trace):
++        if row["event"] != "model_input":
++            continue
++        key = request_key(row["context"], policies[row["role"]])
++        if starts[key]:
++            starts[key] -= 1
++            windows.update((w["file"], w["start_line"], w["end_line"])
++                           for w in source_windows(row["context"]))
++    if any(starts.values()):
++        raise ValueError("A1 trace could not account for all physical request inputs.")
++    return sorted(windows)
++
++
++def journal_totals(path):
++    rows = json_rows(path)
++    starts = [r for r in rows if r["event"] == "request_started"]
++    pending = defaultdict(deque)
++    reported = unknown = missing_usage = 0
++    for row in rows:
++        if row["event"] == "request_started":
++            pending[row["request_key"]].append(row["reserved_tokens"])
++        if row["event"] != "response":
++            continue
++        pending[row["request_key"]].popleft()
++        usage = row["usage"].get("total_tokens")
++        if type(usage) is int and usage >= 0:
++            reported += usage
++        else:
++            unknown += row["charged_tokens"]
++            missing_usage += 1
++    outstanding = [reserve for queue in pending.values() for reserve in queue]
++    return {"physical_requests": len(starts), "reported_tokens": reported,
++            "unsettled_reserved_tokens": unknown + sum(outstanding),
++            "unsettled_requests": len(outstanding) + missing_usage}
++
++
++def first_unseen(main, rows, windows):
++    seen = set()
++    for row in rows:
++        method_id = row["method_id"]
++        method = main.ast.methods.get(main.ast_ids.get(method_id)) or main.methods.get(method_id)
++        if method is None or method_id not in main.methods:
++            continue
++        key = method.repository_relative_path, method.start_line, method.end_line
++        if key in seen:
++            continue
++        seen.add(key)
++        if not any(file == key[0] and start <= key[2] and end >= key[1]
++                   for file, start, end in windows):
++            return row, main.methods[method_id]
++    return None
++
++
++def bounded_policy(policy, journal, directory, role, reserve):
++    wrapped = journal.wrap(policy)
++    used = False
++
++    def call(context):
++        nonlocal used
++        cost, method = request_reserve(context, policy)
++        available = journal.max_tokens - journal.tokens
++        seconds_left = journal.max_seconds - (time.monotonic() - journal.started)
++        admitted = not used and cost + reserve <= available and seconds_left > 0
++        effective_timeout = min(policy.timeout, seconds_left)
++        with (directory / "admissions.jsonl").open("a", encoding="utf-8") as stream:
++            stream.write(json.dumps({"role": role, "requested_tokens": cost, "estimator": method,
++                                     "held_verification_tokens": reserve, "available_tokens": available,
++                                     "seconds_left": seconds_left, "effective_read_timeout": effective_timeout,
++                                     "admitted": admitted}) + "\n")
++        if not admitted:
++            raise BudgetExceeded("Supplement role, token, or time allowance reached.")
++        used = True
++        write_json(directory / (role + "-input.json"),
++                   {"system": policy.system_prompt, "context": context, "model": policy.model})
++        # RequestJournal binds the copied transport to this increment's deadline.
++        # Keep the configured 180s distinct from its remaining-time cap.
++        started = time.monotonic()
++        try:
++            return wrapped(context)
++        except Exception as error:
++            journal.append({"event": "request_failed", "role": role,
++                            "error_type": type(error).__name__, "error": str(error),
++                            "elapsed_seconds": round(time.monotonic() - started, 3),
++                            "effective_read_timeout": effective_timeout,
++                            "usage_unsettled": True, "automatic_retry": False})
++            raise
++
++    return call
++
++
++def run_supplement(main, summary, directory, *, journal, policies, input_binding, input_check, reuse=None):
++    """Use a separate runner state; the existing A1 runner has already finished."""
++    main_dir = main.output
++    if not (main_dir / "benchmark-candidates.jsonl").is_file():
++        raise ValueError("A1 did not publish its final candidate output.")
++    kept = json_rows(main_dir / "benchmark-candidates.jsonl")
++    original_ids = set(main.candidates)
++    result = {"status": "MAIN_INCOMPLETE", "started": False, "source_sent": False,
++              "main_scorable": False, "plus_scorable": False, "proposals": [],
++              "unresolved_requests": [], "new_source_evidence": [], "retained_added": [],
++              "main_stop_reason": summary["stop_reason"]}
++    input_check()
++    main_usage = journal_totals(journal.path)
++    if journal.path.exists():
++        copyfile(journal.path, main_dir / "request-journal.jsonl")
++    write_json(main_dir / "resource-summary.json", {**main_usage, "tool_calls": main.tool_calls,
++               "logical_reuse_requests": reuse.requests if reuse else 0,
++               "logical_reuse_tokens": reuse.tokens if reuse else 0})
++    seal_files(main_dir, [p for p in main_dir.iterdir() if p.is_file()], "SHA256SUMS")
++    if (summary["stop_reason"] in NORMAL_STOPS and not summary["protocol_failed_nodes"]
++            and any(row.get("role") == "discovery" and row["event"] == "model_response"
++                    for row in json_rows(main_dir / "trace.jsonl"))):
++        result["main_scorable"] = result["plus_scorable"] = True
++        result["status"] = "SKIPPED_NO_UNSEEN_ENTRY"
++        windows = sent_windows(main_dir / "trace.jsonl", journal.path, policies)
++        result["main_source_windows_sent"] = windows
++        inventory = json.loads((main_dir / "discovery-inventory.json").read_text(encoding="utf-8"))
++        picked = first_unseen(main, inventory["methods"], windows)
++        if picked is not None:
++            if len(kept) >= main.limits.max_candidates:
++                result["status"] = "SKIPPED_CAPACITY"
++            else:
++                try:
++                    _supplement(main, picked, kept, original_ids, directory, result, policies, input_binding)
++                except (OSError, ValueError, KeyError, TypeError) as error:
++                    result.update(status="INTERRUPTED_INCREMENT", plus_scorable=False, stop_reason=str(error))
++
++    input_check()
++    verify_seal(main_dir, "SHA256SUMS")
++    increment_usage = journal_totals(directory / "incremental-requests.jsonl")
++    if increment_usage["physical_requests"] and not result["started"]:
++        result.update(started=True, source_sent=None)
++    result["incremental_resources"] = increment_usage
++    result["main_resources"] = main_usage
++    result["main_prefix_reuse"] = {"requests": reuse.requests if reuse else 0,
++                                  "tokens": reuse.tokens if reuse else 0}
++    result["total_resources"] = {key: main_usage[key] + increment_usage[key] for key in main_usage}
++    result["main_tool_calls"] = main.tool_calls
++    result["total_tool_calls"] = main.tool_calls + result.get("incremental_tool_calls", 0)
++    plus = directory / "a1_plus"
++    if result["main_scorable"]:
++        plus.mkdir()
++        old = (main_dir / "benchmark-candidates.jsonl").read_bytes()
++        extra = b"".join((json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
++                         for row in result["retained_added"])
++        (plus / "benchmark-candidates.jsonl").write_bytes(old + extra)
++        write_json(plus / "run.json", {"supplement_status": result["status"],
++                    "eligible_for_scoring": result["plus_scorable"],
++                    "main_retained_candidates": len(kept), "incremental_retained_candidates": len(result["retained_added"])})
++    write_json(directory / "incremental_proposals.json", result["proposals"])
++    write_json(directory / "supplement.json", result)
++    seal_files(directory, [p for p in directory.rglob("*") if p.is_file()], "SHA256SUMS")
++    return result
++
++
++def _supplement(main, picked, kept, original_ids, directory, result, policies, binding):
++    row, method = picked
++    result["selected_entry"] = {"method_id": row["method_id"], "file": method.repository_relative_path,
++                                "method_start_line": method.start_line, "method_end_line": method.end_line}
++    increment = copy(main)
++    increment.output = directory
++    increment.evidence, increment.reviews = {}, {}
++    increment.queue, increment.queued, increment.explored = [], set(), set()
++    increment.observations = []
++    increment.candidates = {c["candidate_path_id"]: deepcopy(c) for c in kept}
++    retained_ids = set(increment.candidates)
++    increment.stop = increment.last_error = None
++    increment.model_calls = increment.tool_calls = 0
++    increment.tool_limit = PLAN["source_reads"]
++    increment.usage, increment.protocol_failures = Counter(), Counter()
++    journal = RequestJournal(directory / "incremental-requests.jsonl",
++                             max_requests=PLAN["reasoning_requests"] + PLAN["verification_requests"],
++                             max_tokens=PLAN["tokens"], max_seconds=PLAN["seconds"], binding=binding)
++    verification_reserve = PLAN["verification_reserve_tokens"] if main.limits.light_review else 0
++    def no_discovery(_):
++        raise AssertionError("Supplement must not run Discovery.")
++
++    increment.team = AgentTeam(
++        no_discovery,
++        bounded_policy(copy(policies["reasoning"]), journal, directory, "reasoning", verification_reserve),
++        bounded_policy(copy(policies["verification"]), journal, directory, "verification", 0))
++    increment.request_headroom = lambda: journal.max_requests - journal.requests
++    increment.token_headroom = lambda: max(0, journal.max_tokens - journal.tokens)
++    with (directory / "incremental-trace.jsonl").open("x", encoding="utf-8") as trace:
++        increment.trace = trace
++        first = method.start_line
++        last = min(method.end_line, first + PLAN["source_lines"] - 1)
++        proof = increment.read(row["method_id"], first, last)
++        evidence = {**proof, "source": source_safe(proof["source"]),
++                    "truncated": proof["end_line"] < method.end_line,
++                    "unread_lines": ([proof["end_line"] + 1, method.end_line]
++                                     if proof["end_line"] < method.end_line else None),
++                    "relation_scope": "NOT_QUERIED"}
++        result["incremental_tool_calls"] = increment.tool_calls
++        if len(json.dumps(evidence, ensure_ascii=False).encode("utf-8")) > PLAN["evidence_bytes"]:
++            result["status"] = "SKIPPED_EVIDENCE_SIZE"
++            return
++        result["new_source_evidence"] = [evidence]
++        focus = {key: row[key] for key in ("method_id", "file", "start_line", "end_line") if key in row}
++        context = {"focus": focus, "supported_cwes": list(SUPPORTED_CWES),
++                   "source_evidence": [evidence], "related_methods": [], "retrieval_results": [],
++                   "evidence_catalog": [{key: value for key, value in proof.items() if key != "source"}],
++                   "existing_candidates": [{"cwe": c["cwe"], "title": c["title"],
++                                            "candidate_path_id": c["candidate_path_id"]} for c in kept],
++                   "native_alerts": [], "recent_observations": [], "feedback": [],
++                   "final_for_focus": True, "focuses_left": 0}
++        value = increment.ask("reasoning", context)
++        result["started"] = journal.requests > 0
++        result["source_sent"] = True if increment.model_calls else None if result["started"] else False
++        result["source_windows_sent"] = list(source_windows(context)) if result["source_sent"] else []
++        if not result["started"]:
++            result["status"] = "SKIPPED_BUDGET"
++            return
++        if increment.stop or increment.last_error or increment.protocol_failures["reasoning"]:
++            result.update(status="INTERRUPTED_REASONING", plus_scorable=False,
++                          stop_reason=increment.stop or increment.last_error)
++            return
++        result["unresolved_requests"] = value.get("requests", [])
++        result["unresolved_leads"] = value.get("leads", [])
++        result["reasoning_disposition"] = value.get("disposition")
++        disposition = result["reasoning_disposition"]
++        result["evidence_cited_in_disposition"] = isinstance(disposition, str) and proof["evidence_id"] in disposition
++        for index, draft in enumerate(value.get("candidates", [])):
++            proposal = {"draft": draft}
++            result["proposals"].append(proposal)
++            if index >= 3:
++                proposal["status"] = "REASONING_PROPOSAL_LIMIT"
++                continue
++            try:
++                identity = increment.candidate(draft)
++            except (ValueError, TypeError, KeyError, AttributeError) as error:
++                proposal.update(status="REJECTED_BY_A1_CANDIDATE", reason=str(error))
++                continue
++            if identity is None:
++                proposal["status"] = "CANDIDATE_CAPACITY"
++            elif identity in original_ids or any(p.get("candidate_id") == identity for p in result["proposals"][:-1]):
++                if identity not in retained_ids and identity in original_ids:
++                    increment.candidates.pop(identity, None)
++                proposal.update(status="DUPLICATE", candidate_id=identity)
++            else:
++                proposal.update(status="ACCEPTED_UNCONFIRMED", candidate_id=identity)
++
++        increment.candidates = {i: c for i, c in increment.candidates.items() if i not in retained_ids}
++        result["evidence_cited_in_proposal"] = any(
++            isinstance(draft, dict) and isinstance(draft.get("steps"), list)
++            and any(isinstance(step, dict) and step.get("evidence_id") == proof["evidence_id"]
++                    for step in draft["steps"]) for draft in value.get("candidates", []))
++        result["status"] = "COMPLETE"
++        try:
++            increment.review()
++        except (ValueError, TypeError, KeyError, AttributeError) as error:
++            result.update(status="INTERRUPTED_VERIFICATION", plus_scorable=False, stop_reason=str(error))
++        if increment.stop or increment.last_error:
++            result.update(status="INTERRUPTED_VERIFICATION", plus_scorable=False,
++                          stop_reason=increment.stop or increment.last_error)
++        write_json(directory / "incremental_reviews.json", list(increment.reviews.values()))
++        for proposal in result["proposals"]:
++            if proposal["status"] != "ACCEPTED_UNCONFIRMED":
++                continue
++            identity = proposal["candidate_id"]
++            candidate = increment.candidates[identity]
++            review = increment.reviews.get(identity)
++            if review is None and main.limits.light_review:
++                proposal["status"] = "VERIFICATION_INCOMPLETE"
++                if result["status"] == "COMPLETE":
++                    result["status"] = "PARTIAL_VERIFICATION"
++                    result["plus_scorable"] = False
++                continue
++            candidate["filter_verdict"] = review["verdict"] if review else "NOT_REVIEWED"
++            if candidate["filter_verdict"] == "REJECTED":
++                proposal["status"] = "REJECTED_BY_A1_VERIFICATION"
++            else:
++                proposal["status"] = "RETAINED_UNCONFIRMED"
++                result["retained_added"].append(candidate)
+--- frozen-A1/src/java_vuln_research/work1_agent/run_dag.py
++++ offline-fix/src/java_vuln_research/work1_agent/run_dag.py
+@@ -11,7 +11,7 @@
+ 
+ from .dag_harness import AgentTeam, run_dag
+ from .harness import ACTION_PROMPT, HarnessLimits
+-from .run_harness import ChatPolicy
++from .run_harness import ChatPolicy, OpenLuxChatPolicy, OPENLUX_ENDPOINT
+ from .experiment_policy import RequestJournal, audited_policy, exclusive_run
+ 
+ 
+@@ -339,6 +339,8 @@
+     parser.add_argument("--general-evp", action="store_true", help="Enable r11 persistent facts, scoped state probes and dynamic six-round scheduling")
+     parser.add_argument("--benchmark-first", action="store_true", help="Enable r12 source-grounded multi-candidate discovery without strict verification gating")
+     parser.add_argument('--fasttrack', choices=('A1','A2'))
++    parser.add_argument('--a1-supplement', action='store_true',
++                        help='Seal FastTrack A1, then allow one separately budgeted source supplement.')
+     parser.add_argument('--r12-implementation', type=Path)
+     parser.add_argument('--exact-prefix-journal', type=Path)
+     parser.add_argument("--no-light-review", action="store_true")
+@@ -350,12 +352,23 @@
+     parser.add_argument("--max-tokens", type=int)
+     parser.add_argument("--max-seconds", type=float, default=1200)
+     parser.add_argument("--max-output-tokens", type=int, default=2048)
+-    parser.add_argument("--timeout", type=float, default=120)
++    parser.add_argument("--timeout", type=float,
++                        help="Read timeout; defaults to 180s for OpenLux and 120s otherwise.")
++    parser.add_argument('--a1-clip-source-windows', action='store_true',
++                        help='Opt in to exact-method source-window intersection; no ranking changes.')
+     parser.add_argument("--request-journal", type=Path)
+     parser.add_argument("--legacy-protocol", action="store_true")
+     args = parser.parse_args(argv)
++    if args.timeout is None:
++        args.timeout = 180.0 if args.endpoint == OPENLUX_ENDPOINT else 120.0
++    if args.endpoint == OPENLUX_ENDPOINT and args.timeout != 180.0:
++        parser.error('New OpenLux experiments require --timeout 180; retries remain zero.')
++    if args.a1_clip_source_windows and args.fasttrack != 'A1':
++        parser.error('--a1-clip-source-windows requires --fasttrack A1.')
+     if args.fasttrack and (not args.benchmark_first or not args.r12_implementation):
+         parser.error('FastTrack requires benchmark-first and a pinned r12 implementation.')
++    if args.a1_supplement and args.fasttrack != 'A1':
++        parser.error('--a1-supplement requires --fasttrack A1.')
+     if args.benchmark_first and args.general_evp:
+         parser.error("Choose benchmark-first or general-evp; they have different output semantics.")
+     if not 1 <= args.max_focus <= 48 or not 1 <= args.max_candidates <= 24:
+@@ -392,7 +405,15 @@
+             if path is not None:
+                 binding.update(path.read_bytes())
+         binding.update(json.dumps({k: v for k, v in vars(args).items()
+-                                   if k not in {"output", "request_journal"}}, default=str, sort_keys=True).encode())
++                                   if k not in {"output", "request_journal"}
++                                   and (k not in {"a1_supplement", "a1_clip_source_windows"} or v)}, default=str, sort_keys=True).encode())
++        main_output = Path(args.output)
++        after_main = None
++        if args.a1_supplement:
++            if args.request_journal.exists():
++                raise ValueError('The paired A1 output requires a fresh request journal.')
++            from .fasttrack_supplement import prepare
++            main_output, after_main = prepare(args, repository)
+         journal = RequestJournal(args.request_journal, max_requests=args.max_physical_requests,
+                                  max_tokens=args.max_tokens, max_seconds=args.max_seconds,
+                                  binding=binding.hexdigest(), verification_reserve=witness_mode and not args.benchmark_first)
+@@ -410,13 +431,18 @@
+             with receipts.open("a", encoding="utf-8") as stream:
+                 stream.write(json.dumps(row) + "\n")
+ 
+-        policies = {
+-            role: audited_policy(journal.wrap(ChatPolicy(
++        policy_class = OpenLuxChatPolicy if args.endpoint == OPENLUX_ENDPOINT else ChatPolicy
++        transport_policies = {
++            role: policy_class(
+                 args.endpoint, getattr(args, role + "_model") or args.model, key,
+                 system_prompt=prompt, timeout=args.timeout, max_output_tokens=args.max_output_tokens,
+-                json_mode=not args.legacy_protocol)), record, input_rate=0.000002, output_rate=0.000010,
+-                repair_in_harness=True)
++                json_mode=not args.legacy_protocol)
+             for role, prompt in prompts.items()
++        }
++        policies = {
++            role: audited_policy(journal.wrap(policy), record, input_rate=0.000002, output_rate=0.000010,
++                repair_in_harness=True, max_attempts=1 if args.endpoint == OPENLUX_ENDPOINT else 3)
++            for role, policy in transport_policies.items()
+         }
+         reuse = None
+         if args.fasttrack and args.exact_prefix_journal:
+@@ -425,8 +451,13 @@
+         if args.benchmark_first:
+             entry = run_fasttrack if args.fasttrack else run_benchmark
+             options = {'strategy':args.fasttrack,'r12_implementation':args.r12_implementation} if args.fasttrack else {}
++            if args.a1_clip_source_windows:
++                options['clip_source_windows'] = True
++            if after_main is not None:
++                options["after_main"] = lambda runner, summary: after_main(
++                    runner, summary, journal, transport_policies, reuse, binding.hexdigest())
+             summary = entry(
+-                args.repository, args.output, AgentTeam(**policies), static_report=args.static_report,
++                args.repository, main_output, AgentTeam(**policies), static_report=args.static_report,
+                 static_graph=args.static_graph,
+                 limits=BenchmarkLimits(max_focus=args.max_focus, max_candidates=args.max_candidates,
+                                        light_review=not args.no_light_review),
+@@ -455,15 +486,17 @@
+         if reuse:
+             summary.update(exact_prefix_reused_requests=reuse.requests,exact_prefix_reused_tokens=reuse.tokens,
+                            logical_requests=journal.requests+reuse.requests,logical_tokens=journal.tokens+reuse.tokens)
+-            (Path(args.output)/'run.json').write_text(json.dumps(summary,indent=2)+'\n')
+-        (Path(args.output) / "resource-summary.json").write_text(
+-            json.dumps({"physical_requests": journal.requests, "charged_or_reserved_tokens": journal.tokens,
++            if not args.a1_supplement:
++                (Path(args.output)/'run.json').write_text(json.dumps(summary,indent=2)+'\n')
++        if not args.a1_supplement:
++            (Path(args.output) / "resource-summary.json").write_text(
++                json.dumps({"physical_requests": journal.requests, "charged_or_reserved_tokens": journal.tokens,
+                         "max_physical_requests": args.max_physical_requests, "max_tokens": args.max_tokens,
+                         "max_seconds": args.max_seconds,
+                         "logical_budget_requests":args.max_physical_requests,"logical_budget_tokens":args.max_tokens,
+                         "reused_requests":reuse.requests if reuse else 0,"reused_tokens":reuse.tokens if reuse else 0,
+                         "note": "Token admission uses reserves. Provider usage can exceed an individual reserve."}, indent=2) + "\n",
+-            encoding="utf-8")
++                encoding="utf-8")
+     except (OSError, ValueError) as exc:
+         print(f"ERROR: {exc}", file=sys.stderr)
+         return 2
+--- frozen-A1/src/java_vuln_research/work1_agent/run_harness.py
++++ offline-fix/src/java_vuln_research/work1_agent/run_harness.py
+@@ -6,6 +6,7 @@
+ import math
+ import os
+ import sys
++import time
+ from typing import Any, Mapping
+ from urllib.error import HTTPError, URLError
+ from urllib.parse import urlsplit
+@@ -31,6 +32,8 @@
+             raise ValueError("endpoint must be a plain chat-completions URL")
+         if not model.strip():
+             raise ValueError("model must not be empty")
++        if endpoint == OPENLUX_ENDPOINT and type(self) is ChatPolicy:
++            raise ValueError('OpenLux requests must use OpenLuxChatPolicy (180s, retries=0).')
+         if not math.isfinite(timeout) or timeout <= 0 or max_output_tokens < 1:
+             raise ValueError("timeout and output token limit must be positive")
+         self.endpoint = endpoint
+@@ -44,7 +47,7 @@
+         self.identity = f"{url.netloc}/{model}"
+         self.opener = build_opener(_NoRedirect)
+ 
+-    def __call__(self, context: Mapping[str, Any]) -> ModelTurn:
++    def request_body(self, context: Mapping[str, Any]) -> dict[str, Any]:
+         body = {
+             "model": self.model,
+             "messages": [
+@@ -58,6 +61,10 @@
+             body.update(max_tokens=self.max_output_tokens, temperature=0)
+         if self.json_mode:
+             body["response_format"] = {"type": "json_object"}
++        return body
++
++    def __call__(self, context: Mapping[str, Any]) -> ModelTurn:
++        body = self.request_body(context)
+         headers = {"Content-Type": "application/json"}
+         if self.api_key:
+             headers["Authorization"] = f"Bearer {self.api_key}"
+@@ -70,6 +77,9 @@
+             raise PolicyError(f"Model endpoint returned HTTP {error.code}.") from error
+         except (URLError, OSError) as error:
+             raise PolicyError("Model endpoint could not be reached or timed out.") from error
++        return self.response_turn(raw)
++
++    def response_turn(self, raw: bytes) -> ModelTurn:
+         if len(raw) > 128 * 1024:
+             raise PolicyError("Model response exceeded the transport size limit.")
+         try:
+@@ -87,6 +97,54 @@
+                                          "reported_cost": payload.get("cost")})
+ 
+ 
++OPENLUX_ENDPOINT = "https://api.openlux.ai/v1/chat/completions"
++
++
++class OpenLuxChatPolicy(ChatPolicy):
++    """Use the already verified SDK settings for every OpenLux role."""
++
++    def __init__(self, *args, timeout=180.0, **kwargs):
++        if timeout != 180.0:
++            raise ValueError('New OpenLux experiments require a 180-second read timeout.')
++        super().__init__(*args, timeout=timeout, **kwargs)
++        self.deadline = None
++
++    def __call__(self, context: Mapping[str, Any]) -> ModelTurn:
++        import httpx
++        from openai import OpenAI
++
++        if self.endpoint != OPENLUX_ENDPOINT:
++            raise ValueError("OpenLux policy requires its fixed endpoint.")
++        seconds = 180.0 if self.deadline is None else min(180.0, self.deadline - time.monotonic())
++        if seconds <= 0:
++            from .experiment_policy import BudgetExceeded
++            raise BudgetExceeded('Run deadline reached before transport submission.')
++        timeout = httpx.Timeout(seconds, connect=min(15.0, seconds),
++                                write=min(30.0, seconds), pool=min(15.0, seconds))
++        started = time.monotonic()
++        try:
++            with OpenAI(api_key=self.api_key, base_url="https://api.openlux.ai/v1", max_retries=0,
++                        timeout=timeout) as client:
++                response = client.chat.completions.with_raw_response.create(
++                    **self.request_body(context), timeout=timeout)
++                raw = response.http_response.content
++                metadata = {"transport": "openai_sdk", "max_retries": 0, "timeout": timeout.as_dict(),
++                            "http_status": response.status_code,
++                            "request_id": response.headers.get("x-request-id"),
++                            "elapsed_seconds": round(time.monotonic() - started, 3)}
++        except Exception as error:
++            cause = error.__cause__ or error
++            detail = {"error_type": type(error).__name__, "cause_type": type(cause).__name__,
++                      "elapsed_seconds": round(time.monotonic() - started, 3),
++                      "timeout": timeout.as_dict(), "max_retries": 0,
++                      "http_status": getattr(error, "status_code", None),
++                      "request_id": getattr(error, "request_id", None)}
++            # Exception bodies may contain provider text. Only structured fields are logged.
++            raise PolicyError("OpenLux request failed " + json.dumps(detail, sort_keys=True)) from None
++        turn = self.response_turn(raw)
++        return ModelTurn(turn.content, turn.usage, {**turn.metadata, **metadata})
++
++
+ def main(argv: list[str] | None = None) -> int:
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--repository", required=True, help="Prepared Java source snapshot")
+@@ -98,7 +156,8 @@
+     parser.add_argument("--max-tool-calls", type=int, default=12)
+     args = parser.parse_args(argv)
+     try:
+-        policy = ChatPolicy(args.endpoint, args.model, os.environ.get("WORK1_AGENT_API_KEY", ""))
++        policy_type = OpenLuxChatPolicy if args.endpoint == OPENLUX_ENDPOINT else ChatPolicy
++        policy = policy_type(args.endpoint, args.model, os.environ.get("WORK1_AGENT_API_KEY", ""))
+         summary = run_harness(
+             args.repository, args.output, policy,
+             feedback=args.feedback,
+--- frozen-A1/src/java_vuln_research/work1_agent/source_window.py
++++ offline-fix/src/java_vuln_research/work1_agent/source_window.py
+@@ -0,0 +1,22 @@
++"""Intersect only an explicitly identified callable's requested source window."""
++
++
++def clip_exact_window(request, symbols, aliases):
++    if (request.get('action') != 'inspect_entity'
++            or set(request) != {'action', 'entity_id', 'start_line', 'end_line'}):
++        return None
++    identity = request.get('entity_id')
++    if not isinstance(identity, str):
++        return None
++    method = symbols.methods.get(aliases.get(identity, identity))
++    first, last = request['start_line'], request['end_line']
++    if method is None or type(first) is not int or type(last) is not int or first > last:
++        return None
++    lo, hi = max(first, method.start_line), min(last, method.end_line)
++    if lo > hi or hi - lo + 1 > 160 or (lo, hi) == (first, last):
++        return None
++    return {'original_request': dict(request), 'action': {**request, 'start_line': lo, 'end_line': hi},
++            'status': 'CLIPPED_EXACT_METHOD', 'changed': True,
++            'selected_method': symbols.describe(method), 'returned_range': [lo, hi],
++            'excluded_requested_ranges': [[a, b] for a, b in ((first, lo - 1), (hi + 1, last)) if a <= b],
++            'reason': 'Only the intersection with the explicitly identified method is returned; excluded context is unknown.'}
+--- frozen-A1/tests/unit/test_a1_offline_window.py
++++ offline-fix/tests/unit/test_a1_offline_window.py
+@@ -0,0 +1,87 @@
++"""One source-window intervention; no model/network in these checks."""
++import json
++from pathlib import Path
++
++import pytest
++
++from java_vuln_research.work1_agent.fasttrack import baseline, build_runner
++from java_vuln_research.work1_agent.dag_harness import AgentTeam
++from java_vuln_research.work1_agent.harness import ModelTurn
++from java_vuln_research.work1_agent.source_window import clip_exact_window
++from java_vuln_research.work1_agent.repository.tools import RepositoryTools
++from java_vuln_research.work1_agent.repository.java_symbols import JavaSymbols
++
++
++def test_only_explicit_exact_method_window_is_intersected(tmp_path):
++    (tmp_path / 'F.java').write_text('class F {\n void a() {\n  use();\n }\n void b() {}\n}\n')
++    symbols = JavaSymbols(RepositoryTools.open(tmp_path).index)
++    method = symbols.resolve('F.a')[0]
++    action = dict(action='inspect_entity', entity_id=method.entity_id, start_line=1, end_line=6)
++    audit = clip_exact_window(action, symbols, {})
++    assert audit['action'] == {**action, 'start_line': 2, 'end_line': 4}
++    assert audit['original_request'] == action
++    for changed in ({'entity_id': 'entity-invalid'}, {'entity_id': 'F.a'},
++                    {'start_line': 5}, {'start_line': False}, {'target_line': 1},
++                    {'start_line': 2, 'end_line': 4}):
++        assert clip_exact_window({**action, **changed}, symbols, {}) is None
++
++
++def test_clipped_source_and_disclosure_enter_original_reasoning(tmp_path):
++    root = Path(__file__).resolve().parents[2]
++    pinned = next((p for p in (root / 'frozen-r12-benchmark.py', root / '.tmp/fasttrack-r12-benchmark.py')
++                   if p.is_file()), None)
++    if pinned is None:
++        pytest.skip('Frozen laboratory A1 reference not present.')
++    source = tmp_path / 'source'
++    source.mkdir()
++    (source / 'F.java').write_text('class F {\n void a() {\n  use();\n }\n void b() {\n  use();\n }\n}\n')
++    calls = []
++    target = None
++
++    def recorded(context):
++        nonlocal target
++        calls.append(context)
++        if context['role'] == 'discovery':
++            inventory = context['inventory']
++            target = next(r for r in inventory if r['name'].endswith('.b'))
++            first = next(r for r in inventory if r['name'].endswith('.a'))
++            value = {'leads': [{'method_id': first['method_id'], 'cwe': 'CWE-22', 'reason': 'Fixture'}]}
++        elif sum(c['role'] == 'reasoning' for c in calls) == 1:
++            value = {'requests': [{'action': 'inspect_entity', 'entity_id': target['method_id'],
++                                   'start_line': 1, 'end_line': 8}]}
++        else:
++            value = {'disposition': 'No candidate from the supplied facts.'}
++        return ModelTurn(json.dumps(value), {'total_tokens': 1})
++
++    output = tmp_path / 'run'
++    output.mkdir()
++    runner = build_runner(source, output, AgentTeam(recorded, recorded, recorded),
++                          r12_implementation=pinned, strategy='A1', clip_source_windows=True,
++                          limits=baseline(pinned).BenchmarkLimits(max_focus=1))
++    try:
++        runner.run()
++    finally:
++        runner.trace.close()
++    reasoning = [c for c in calls if c['role'] == 'reasoning']
++    assert len(reasoning) == 2
++    assert not any(p['method_id'] == target['method_id'] for p in reasoning[0]['source_evidence'])
++    assert any(p['method_id'] == target['method_id'] and p['start_line'] == 5 and p['end_line'] == 7
++               for p in reasoning[1]['source_evidence'])
++    adjustment = reasoning[1]['retrieval_results'][0]['result']['source_window_adjustment']
++    assert adjustment['original_request']['start_line'] == 1
++    assert adjustment['returned_range'] == [5, 7]
++    assert not runner.candidates and not runner.reviews
++
++
++def test_openlux_rejects_old_override_and_expired_deadline_without_network(monkeypatch):
++    import time
++    import openai
++    from java_vuln_research.work1_agent.run_harness import OpenLuxChatPolicy, OPENLUX_ENDPOINT
++    from java_vuln_research.work1_agent.experiment_policy import BudgetExceeded
++    monkeypatch.setattr(openai, 'OpenAI', lambda **_: pytest.fail('Unexpected model client'))
++    with pytest.raises(ValueError, match='180'):
++        OpenLuxChatPolicy(OPENLUX_ENDPOINT, 'gpt-6.1-sol', 'not-a-key', timeout=120)
++    policy = OpenLuxChatPolicy(OPENLUX_ENDPOINT, 'gpt-6.1-sol', 'not-a-key')
++    policy.deadline = time.monotonic() - 1
++    with pytest.raises(BudgetExceeded):
++        policy({'role': 'verification'})
+--- frozen-A1/tests/unit/test_fasttrack_supplement.py
++++ offline-fix/tests/unit/test_fasttrack_supplement.py
+@@ -0,0 +1,280 @@
++"""The supplement runs after the real pinned A1 with an offline model double."""
++import json
++from pathlib import Path
++
++import pytest
++
++from java_vuln_research.work1_agent import fasttrack_supplement as supplement, run_dag
++from java_vuln_research.work1_agent.harness import ModelTurn, PolicyError
++
++
++@pytest.fixture
++def fixture(tmp_path, monkeypatch):
++    root = Path(__file__).resolve().parents[2]
++    pinned = next((p for p in (root / "frozen-r12-benchmark.py",
++                               root / ".tmp/fasttrack-r12-benchmark.py") if p.is_file()), None)
++    if pinned is None:
++        pytest.skip("The lab-only frozen A1 baseline is unavailable.")
++    source = tmp_path / "source"
++    source.mkdir()
++    (source / "F.java").write_text(
++        "class F {\n" + "".join(
++            f"  String route{i}(String input) {{\n"
++            "    String value = input;\n"
++            "    return value;\n"
++            "  }\n" for i in range(5)) + "}\n",
++        encoding="utf-8")
++    calls = []
++    settings = {"review": "RETAIN_UNCONFIRMED", "increment_review": "RETAIN_UNCONFIRMED", "main_failure": False}
++
++    class Policy:
++        def __init__(self, endpoint, model, _key, *, system_prompt, timeout, max_output_tokens, **_):
++            self.endpoint, self.model = endpoint, model
++            self.system_prompt, self.timeout, self.max_output_tokens = system_prompt, timeout, max_output_tokens
++
++        def __call__(self, context):
++            calls.append(json.loads(json.dumps(context)))
++            role = context["role"]
++            if role == "discovery":
++                if settings["main_failure"]:
++                    raise PolicyError("offline transport failed")
++                value = {}
++            elif role == "verification":
++                is_increment = sum(c["role"] == "verification" for c in calls) > 1
++                verdict = settings["increment_review"] if is_increment else settings["review"]
++                value = {"reviews": [{"candidate_path_id": c["candidate_path_id"],
++                                      "verdict": verdict, "reason": "Review the supplied source.",
++                                      "evidence_refs": c["evidence_refs"]}
++                                     for c in context["candidates"]] if verdict else []}
++            else:
++                proof = context["source_evidence"][0]
++                first = proof["start_line"]
++                step = {"evidence_id": proof["evidence_id"], "method_id": proof["method_id"]}
++                value = {"candidates": [{"cwe": "CWE-79", "title": "Fixture candidate for lifecycle testing",
++                          "input_reason": "The method accepts a caller-supplied value.",
++                          "effect_reason": "The method returns the value to its caller.",
++                          "guard_analysis": "No caller context is present in the fixture.",
++                          "conditions": ["The caller uses the returned value."], "uncertainties": [],
++                          "steps": [{**step, "line": first + 1, "expression": "value = input", "role": "SOURCE"},
++                                    {**step, "line": first + 2, "expression": "return value", "role": "SINK"}]}]}
++                if proof.get("relation_scope") == "NOT_QUERIED":
++                    value["requests"] = [{"action": "inspect_entity", "entity_id": proof["method_id"]}]
++            return ModelTurn(json.dumps(value), {"total_tokens": 100, "prompt_tokens": 90, "completion_tokens": 10})
++
++    monkeypatch.setattr(run_dag, "ChatPolicy", Policy)
++    monkeypatch.setattr(run_dag, "OpenLuxChatPolicy", Policy)
++
++    def execute(name, enabled=True, candidate_cap=12, endpoint="http://localhost:1/v1/chat/completions"):
++        output = tmp_path / name
++        arguments = ["--repository", str(source), "--output", str(output),
++                     "--endpoint", endpoint, "--model", "offline",
++                     "--benchmark-first", "--fasttrack", "A1", "--r12-implementation", str(pinned),
++                     "--max-focus", "1", "--max-candidates", str(candidate_cap),
++                     "--max-tokens", "300000", "--max-physical-requests", "28", "--max-tool-calls", "128"]
++        if enabled:
++            arguments.append("--a1-supplement")
++        calls.clear()
++        return output, run_dag.main(arguments), list(calls)
++
++    return execute, settings, source
++
++
++def test_openlux_entry_uses_180_for_main_and_increment(fixture, monkeypatch):
++    execute, _, _ = fixture
++    settings = []
++    original = run_dag.OpenLuxChatPolicy
++
++    class Observed(original):
++        def __call__(self, context):
++            settings.append((context["role"], self.timeout))
++            return super().__call__(context)
++
++    monkeypatch.setattr(run_dag, "OpenLuxChatPolicy", Observed)
++    _, result, calls = execute("sdk-role-path", endpoint=run_dag.OPENLUX_ENDPOINT)
++    assert result == 0
++    assert [role for role, _ in settings] == [c["role"] for c in calls]
++    assert [role for role, _ in settings] == [
++        "discovery", "reasoning", "verification", "reasoning", "verification"]
++    assert all(timeout == 180.0 for _, timeout in settings)
++
++
++def test_opt_in_keeps_main_inputs_budget_and_candidates_and_sends_one_new_window(fixture):
++    execute, _, _ = fixture
++    plain, rc, plain_calls = execute("plain", enabled=False)
++    assert rc == 0
++    assert [c["role"] for c in plain_calls] == ["discovery", "reasoning", "verification"]
++    root, rc, calls = execute("with-supplement")
++    assert rc == 0 and calls[:len(plain_calls)] == plain_calls
++    assert [c["role"] for c in calls[len(plain_calls):]] == ["reasoning", "verification"]
++    for name in ("run.json", "discovery-inventory.json", "benchmark-candidates.jsonl", "trace.jsonl"):
++        assert (plain / name).read_bytes() == (root / "a1_only" / name).read_bytes()
++    plan = json.loads((root / "plan.json").read_bytes())
++    assert (plan["main"]["requests"], plan["main"]["tokens"], plan["main"]["tools"]) == (28, 300000, 128)
++    state = json.loads((root / "supplement.json").read_bytes())
++    assert state["status"] == "COMPLETE" and state["evidence_cited_in_proposal"]
++    assert state["main_resources"]["physical_requests"] == 3
++    assert state["incremental_resources"]["physical_requests"] == 2
++    assert state["total_resources"]["reported_tokens"] == 500
++    assert len(state["unresolved_requests"]) == 1
++    assert calls[3]["source_evidence"][0]["method_id"] != plain_calls[1]["source_evidence"][0]["method_id"]
++    assert calls[4]["candidates"][0]["status"] == "UNCONFIRMED"
++    assert len(calls[4]["candidates"]) == 1
++    old = (root / "a1_only/benchmark-candidates.jsonl").read_bytes()
++    new = (root / "a1_plus/benchmark-candidates.jsonl").read_bytes()
++    assert new.startswith(old) and len(new.splitlines()) == 2
++    assert "a1_only/SHA256SUMS" in supplement.verify_seal(root, "SHA256SUMS")
++    assert not (plain / "supplement.json").exists()
++
++
++def test_increment_budget_skip_and_capacity_skip_do_not_touch_main(fixture, monkeypatch):
++    execute, _, _ = fixture
++    monkeypatch.setitem(supplement.PLAN, "tokens", supplement.PLAN["verification_reserve_tokens"])
++    root, rc, calls = execute("budget")
++    state = json.loads((root / "supplement.json").read_bytes())
++    assert rc == 0 and len(calls) == 3
++    assert state["status"] == "SKIPPED_BUDGET" and not state["started"] and not state["source_sent"]
++    assert state["incremental_resources"]["physical_requests"] == 0
++    assert (root / "a1_only/benchmark-candidates.jsonl").read_bytes() == (root / "a1_plus/benchmark-candidates.jsonl").read_bytes()
++    capped, rc, calls = execute("capacity", candidate_cap=1)
++    assert rc == 0 and len(calls) == 3
++    assert json.loads((capped / "supplement.json").read_bytes())["status"] == "SKIPPED_CAPACITY"
++
++
++def test_interrupted_main_never_starts_supplement(fixture):
++    execute, settings, _ = fixture
++    settings["main_failure"] = True
++    root, rc, calls = execute("broken-main")
++    assert rc == 2 and [c["role"] for c in calls] == ["discovery"]
++    state = json.loads((root / "supplement.json").read_bytes())
++    assert state["status"] == "MAIN_INCOMPLETE" and not state["main_scorable"]
++    assert state["main_resources"]["unsettled_requests"] == 1
++    assert not (root / "a1_plus").exists()
++
++
++def test_score_refuses_unsealed_or_tampered_output_before_labels(fixture, tmp_path):
++    from reproduction.agentic_detection import fasttrack_supplement_score
++
++    execute, _, source = fixture
++    root, rc, _ = execute("sealed")
++    assert rc == 0
++    assert fasttrack_supplement_score.verified_outputs(root, source)["status"] == "COMPLETE"
++    (root / "a1_only/benchmark-candidates.jsonl").write_bytes(b"")
++    with pytest.raises(ValueError, match="seal mismatch"):
++        fasttrack_supplement_score.score(root, source, tmp_path, tmp_path / "unavailable-labels",
++                                         tmp_path / "unavailable-reference", tmp_path / "score")
++    assert not (tmp_path / "score").exists()
++
++
++def test_incomplete_verification_preserves_main_and_records_unscored_proposal(fixture):
++    execute, settings, _ = fixture
++    settings["increment_review"] = None
++    root, rc, calls = execute("incomplete-review")
++    state = json.loads((root / "supplement.json").read_bytes())
++    assert rc == 0 and [c["role"] for c in calls][-2:] == ["reasoning", "verification"]
++    assert state["status"] == "PARTIAL_VERIFICATION" and not state["plus_scorable"] and state["main_scorable"]
++    assert [p["status"] for p in state["proposals"]] == ["VERIFICATION_INCOMPLETE"]
++    assert (root / "a1_only/benchmark-candidates.jsonl").read_bytes() == (root / "a1_plus/benchmark-candidates.jsonl").read_bytes()
++
++
++def test_score_uses_original_iris_for_both_outputs_after_seal(fixture, tmp_path, monkeypatch):
++    import csv
++    from reproduction.agentic_detection import fasttrack_supplement_score
++
++    repo = Path(__file__).resolve().parents[2]
++    reference = repo / ".tmp/a1-supplement-iris-reference.py"
++    if not reference.is_file():
++        pytest.skip("The lab-only original IRIS scorer is unavailable.")
++    pytest.importorskip("pandas")
++    monkeypatch.syspath_prepend(str(repo / "reproduction"))
++    execute, _, source = fixture
++    root, rc, calls = execute("to-score")
++    assert rc == 0
++    window = calls[3]["source_evidence"][0]
++    method = window["source"].split("(", 1)[0].split()[-1]
++    dataset = tmp_path / "synthetic-labels"
++    metadata = dataset / "metadata"
++    metadata.mkdir(parents=True)
++    target = {"project_slug": "offline-fixture", "file": "F.java", "class": "F", "method": method}
++    with (metadata / "fix_info.csv").open("w", newline="", encoding="utf-8") as stream:
++        writer = csv.DictWriter(stream, fieldnames=list(target))
++        writer.writeheader()
++        writer.writerow(target)
++    project = tmp_path / "project.json"
++    supplement.write_json(project, {"project_slug": "offline-fixture", "cwe_id": "CWE-79"})
++    output = tmp_path / "scoring"
++    fasttrack_supplement_score.score(root, source, dataset, project, reference, output)
++    result = json.loads((output / "results.json").read_bytes())
++    assert result["a1_only"]["#Detected"] == 0 and result["a1_plus"]["#Detected"] == 1
++    assert len(result["new_cwe_aligned_position_hits"]) == 1
++    assert result["a1_plus"]["semantic_confirmation"]["confirmed"] == 0
++
++
++def test_openlux_sdk_effective_timeout_and_zero_retry(monkeypatch):
++    import httpx
++    import openai
++    from java_vuln_research.work1_agent.run_harness import ChatPolicy, OpenLuxChatPolicy, OPENLUX_ENDPOINT
++
++    sdk = openai.OpenAI
++    requests, clients = [], []
++
++    def response(request):
++        requests.append(request)
++        return httpx.Response(200, json={"model": "gpt-6.1-sol", "choices": [
++            {"message": {"content": '{"reviews":[]}'}, "finish_reason": "stop"}],
++            "usage": {"total_tokens": 12}})
++
++    def factory(**options):
++        clients.append(options)
++        return sdk(**options, http_client=httpx.Client(transport=httpx.MockTransport(response)))
++
++    monkeypatch.setattr(openai, "OpenAI", factory)
++    policy = OpenLuxChatPolicy(OPENLUX_ENDPOINT, "gpt-6.1-sol", "offline-key",
++                               timeout=180, max_output_tokens=4096, json_mode=True)
++    context = {"role": "verification", "candidates": []}
++    turn = policy(context)
++    assert len(requests) == 1 and clients[0]["max_retries"] == 0
++    assert requests[0].extensions["timeout"] == dict(connect=15, read=180, write=30, pool=15)
++    assert json.loads(requests[0].content) == ChatPolicy.request_body(policy, context)
++    assert turn.metadata["max_retries"] == 0 and turn.metadata["http_status"] == 200
++    import time
++    policy.deadline = time.monotonic() + 7.5
++    policy(context)
++    assert all(0 < value <= 7.5 for value in requests[1].extensions['timeout'].values())
++
++
++def test_sdk_failure_logs_category_preserves_reservation_and_never_retries(tmp_path, monkeypatch):
++    import httpx
++    import openai
++    import time
++    from java_vuln_research.work1_agent.experiment_policy import RequestJournal
++    from java_vuln_research.work1_agent.run_harness import OpenLuxChatPolicy, OPENLUX_ENDPOINT
++
++    sdk = openai.OpenAI
++    requests = []
++
++    def failure(request):
++        requests.append(request)
++        raise httpx.ReadTimeout("offline-key", request=request)
++
++    monkeypatch.setattr(openai, "OpenAI", lambda **options: sdk(
++        **options, http_client=httpx.Client(transport=httpx.MockTransport(failure))))
++    journal = RequestJournal(tmp_path / "requests.jsonl", max_requests=2, max_tokens=48000,
++                             max_seconds=240, binding="offline-failure")
++    journal.started = time.monotonic() - 230
++    journal.created_at -= 230
++    policy = OpenLuxChatPolicy(OPENLUX_ENDPOINT, "gpt-6.1-sol", "offline-key", timeout=180)
++    call = supplement.bounded_policy(policy, journal, tmp_path, "verification", 0)
++    with pytest.raises(PolicyError, match="ReadTimeout"):
++        call({"role": "verification", "benchmark_first": True})
++    assert len(requests) == 1
++    assert 0 < requests[0].extensions["timeout"]["read"] <= 10
++    failures = [r for r in supplement.json_rows(journal.path) if r["event"] == "request_failed"]
++    assert len(failures) == 1 and failures[0]["usage_unsettled"]
++    assert failures[0]["effective_read_timeout"] <= 10
++    assert "offline-key" not in failures[0]["error"]
++    totals = supplement.journal_totals(journal.path)
++    assert totals["physical_requests"] == totals["unsettled_requests"] == 1
++    assert totals["unsettled_reserved_tokens"] > 0
++    with pytest.raises(supplement.BudgetExceeded):
++        call({"role": "verification", "benchmark_first": True})
++    assert len(requests) == 1

@@ -11,6 +11,14 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest>=8,<9"]
+agentic = [
+    "openai>=2.37,<3",
+    "httpx>=0.28,<0.29",
+    "tree-sitter==0.25.2",
+    "tree-sitter-java==0.23.5",
+    "python-dotenv==1.2.4",
+    "jsonschema>=4.18,<5",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

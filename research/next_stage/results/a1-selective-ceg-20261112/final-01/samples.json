@@ -1,0 +1,263 @@
+{
+  "added_pool_id": "pool_0061",
+  "addition_rank": [
+    "pool_0061",
+    "pool_0059",
+    "pool_0068",
+    "pool_0065"
+  ],
+  "cwe_094_rank": [
+    "pool_0114",
+    "pool_0111",
+    "pool_0106",
+    "pool_0102"
+  ],
+  "dataset": "iris-sast/cwe-bench-java@afe0ebd0adc237abb46255f9cd479b1d71819136",
+  "policy": {
+    "file": "selection-policy.json",
+    "sha256": "d68aa11aa270bc0bb16f9afaf0fc368ff7b4aafb3311d67ec5c8b40c4b3caaf2"
+  },
+  "projects": [
+    {
+      "buggy_commit_id": "b9f9a425865eb47fb3665b3144ee4ca11f402704",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-022",
+      "github_tag": "3.5",
+      "github_url": "https://github.com/codehaus-plexus/plexus-archiver",
+      "id": 30,
+      "java_files": 135,
+      "native_path_results": 0,
+      "old_case": "G",
+      "pool_id": "pool_0030",
+      "project_slug": "codehaus-plexus__plexus-archiver_CVE-2018-1002200_3.5",
+      "source_tree_sha256": "9f1abb3db530df087c5ef0fcb477a9af907161314e18d59a517f0b77e791772f"
+    },
+    {
+      "buggy_commit_id": "7b275a67a5992165deb186b2b3f7764ddd062d26",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-022",
+      "github_tag": "1.1.3",
+      "github_url": "https://github.com/whitesource/CureKit",
+      "id": 32,
+      "java_files": 9,
+      "native_path_results": 0,
+      "old_case": "H",
+      "pool_id": "pool_0032",
+      "project_slug": "whitesource__curekit_CVE-2022-23082_1.1.3",
+      "source_tree_sha256": "2429ebd9152d4770152683743abf0dba6a0e530f0dd49fbdd412cd78102823a8"
+    },
+    {
+      "buggy_commit_id": "cb80c5e80144fcd9f6ac283ffb564f3b863cfbb2",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-022",
+      "github_tag": "2.10.0",
+      "github_url": "https://github.com/apache/sling-org-apache-sling-servlets-resolver",
+      "id": 55,
+      "java_files": 61,
+      "native_path_results": 1,
+      "old_case": "C",
+      "pool_id": "pool_0055",
+      "project_slug": "apache__sling-org-apache-sling-servlets-resolver_CVE-2024-23673_2.10.0",
+      "source_tree_sha256": "6a422e48fe9764f0de96c388558d87d78d2d4b0d6d7fa9b411c9239b1c76cfa1"
+    },
+    {
+      "buggy_commit_id": "ff04fa68714d2cc277e8a87512461bdf3a39e186",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-078",
+      "github_tag": "544.vff04fa68714d",
+      "github_url": "https://github.com/jenkinsci/workflow-cps-global-lib-plugin",
+      "id": 61,
+      "java_files": 45,
+      "native_path_results": null,
+      "old_case": null,
+      "pool_id": "pool_0061",
+      "project_slug": "jenkinsci__workflow-cps-global-lib-plugin_CVE-2022-25174_544.vff04fa68714d",
+      "source_tree_sha256": "65c38c4f61469778b05f9cd81ef4bb59cf2f29f9c2c674704638992bce50ee2f"
+    },
+    {
+      "buggy_commit_id": "d43c65dec013812b084fecbb4a310d856eb6b89a",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-078",
+      "github_tag": "706.vd43c65dec013",
+      "github_url": "https://github.com/jenkinsci/workflow-multibranch-plugin",
+      "id": 62,
+      "java_files": 26,
+      "native_path_results": 0,
+      "old_case": "D",
+      "pool_id": "pool_0062",
+      "project_slug": "jenkinsci__workflow-multibranch-plugin_CVE-2022-25175_706.vd43c65dec013",
+      "source_tree_sha256": "fe7f5eecf1381539c80ba81a3b38ceb34c35e23e748286ab4f0c4eba483f5645"
+    },
+    {
+      "buggy_commit_id": "3b271b43f9e5021b4232fc2ffdfb4e469c7f8685",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-078",
+      "github_tag": "3.0.15",
+      "github_url": "https://github.com/codehaus-plexus/plexus-utils",
+      "id": 64,
+      "java_files": 127,
+      "native_path_results": 1,
+      "old_case": "I",
+      "pool_id": "pool_0064",
+      "project_slug": "codehaus-plexus__plexus-utils_CVE-2017-1000487_3.0.15",
+      "source_tree_sha256": "09fc8fc7c5f19077a29bea321e486ca0175253a2a6efdbe02fdc02afa99d8d7c"
+    },
+    {
+      "buggy_commit_id": "1874c4854f81d6af4a9471d3fe111cdbf713f336",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-079",
+      "github_tag": "2.2.0",
+      "github_url": "https://github.com/xuxueli/xxl-job",
+      "id": 77,
+      "java_files": 152,
+      "native_path_results": 0,
+      "old_case": "J",
+      "pool_id": "pool_0077",
+      "project_slug": "xuxueli__xxl-job_CVE-2020-29204_2.2.0",
+      "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098"
+    },
+    {
+      "buggy_commit_id": "b7c151112dd19928e700ee48639942fd1079d1e3",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-079",
+      "github_tag": "1.6.5",
+      "github_url": "https://github.com/nahsra/antisamy",
+      "id": 81,
+      "java_files": 36,
+      "native_path_results": 0,
+      "old_case": "E",
+      "pool_id": "pool_0081",
+      "project_slug": "nahsra__antisamy_CVE-2022-28367_1.6.5",
+      "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814"
+    },
+    {
+      "buggy_commit_id": "e23ca68878dd6504066015601b6b76e8fe19b752",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-079",
+      "github_tag": "1.0.8",
+      "github_url": "https://github.com/apache/sling-org-apache-sling-xss",
+      "id": 87,
+      "java_files": 15,
+      "native_path_results": 0,
+      "old_case": "K",
+      "pool_id": "pool_0087",
+      "project_slug": "apache__sling-org-apache-sling-xss_CVE-2016-5394_1.0.8",
+      "source_tree_sha256": "89b170ec4955d4b292b4016b5065a0672d77bb5f8eb2dd445d14dfc3a8dc6b7b"
+    },
+    {
+      "buggy_commit_id": "da0f9014bcc9131d8f15141be74011b89a01420f",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-094",
+      "github_tag": "3.0.6",
+      "github_url": "https://github.com/spring-cloud/spring-cloud-gateway",
+      "id": 106,
+      "java_files": 358,
+      "native_path_results": 0,
+      "old_case": "N",
+      "pool_id": "pool_0106",
+      "project_slug": "spring-cloud__spring-cloud-gateway_CVE-2022-22947_3.0.6",
+      "source_tree_sha256": "e285378e3fa2979180f32cf36b16f98cccbf78cc5678b58b3604b35aef123937"
+    },
+    {
+      "buggy_commit_id": "cb85bed468e99d34b88d0c81fe20eb3b1615660e",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-094",
+      "github_tag": "1.9",
+      "github_url": "https://github.com/apache/commons-text",
+      "id": 111,
+      "java_files": 187,
+      "native_path_results": 0,
+      "old_case": "L",
+      "pool_id": "pool_0111",
+      "project_slug": "asf__commons-text_CVE-2022-42889_1.9",
+      "source_tree_sha256": "4df5087675486541b83348448ee3cf9d44837f6a237427fd56ac390513ce83db"
+    },
+    {
+      "buggy_commit_id": "a3322b2ae802b28624bcd4e2e20c55558e46cf99",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "17",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "cwe_id": "CWE-094",
+      "github_tag": "3.41.2.1",
+      "github_url": "https://github.com/xerial/sqlite-jdbc",
+      "id": 114,
+      "java_files": 95,
+      "native_path_results": 1,
+      "old_case": "M",
+      "pool_id": "pool_0114",
+      "project_slug": "xerial__sqlite-jdbc_CVE-2023-32697_3.41.2.1",
+      "source_tree_sha256": "b5947500e8e1592af05174c990614f83877ea34c8da94c5c7403ff9335dd97d5"
+    }
+  ],
+  "removed_pool_id": "pool_0102"
+}

@@ -1,0 +1,910 @@
+{
+  "census": {
+    "callable_ast_calls": 217,
+    "resolved_callable_ast_calls": 185
+  },
+  "sites": [
+    {
+      "api_name": "value",
+      "argument_positions": [],
+      "callable_end_line": 88,
+      "callable_name": "org.apache.sling.xss.JSONUtil.writeProtected",
+      "callable_start_line": 84,
+      "canonical_callable_id": "entity-b699dd9bcaeac767508b30ca",
+      "column": 9,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "org.apache.sling.commons.json.io.JSONWriter"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 40,
+      "end_line": 87,
+      "expression": "writer.key(key).value(xssValue)",
+      "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+      "line": 87,
+      "navigation_targets": [
+        {
+          "callable_id": "entity-3cd4b510300472aea17b98bc",
+          "column": 9,
+          "edge": [
+            [
+              "src/main/java/org/apache/sling/xss/JSONUtil.java",
+              125,
+              9
+            ],
+            [
+              "src/main/java/org/apache/sling/xss/JSONUtil.java",
+              84,
+              24
+            ],
+            ""
+          ],
+          "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+          "kind": "CODEQL_DIRECT_CALL",
+          "line": 125
+        }
+      ],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-79",
+            "method_id": "entity-3cd4b510300472aea17b98bc",
+            "reason": "writeWithProtected writes JSON through both value and writeProtected, exposing a boundary between raw serialization and HTML filtering. Inspect which output fields retain the original string and whether JSONWriter escapes HTML script delimiters. A response embedded directly into an HTML script element could execute markup from an unfiltered companion value despite the protected variant."
+          },
+          "trace_index": 85
+        },
+        {
+          "focus": {
+            "cwe": "CWE-79",
+            "method_id": "entity-3cd4b510300472aea17b98bc",
+            "reason": "writeWithProtected writes JSON through both value and writeProtected, exposing a boundary between raw serialization and HTML filtering. Inspect which output fields retain the original string and whether JSONWriter escapes HTML script delimiters. A response embedded directly into an HTML script element could execute markup from an unfiltered companion value despite the protected variant."
+          },
+          "trace_index": 89
+        }
+      ],
+      "receiver_expression": "writer.key(key)",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-c1fe1dc4d6bdb27e19ca81d5",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-e09b76898230fa7855aeff8d"
+      ],
+      "source_hash": "5548837d247ad25239e85813b5682467dc1a6777ec92f8c548413c947d8f0998",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "value",
+      "argument_positions": [
+        {
+          "column": 26,
+          "constant": false,
+          "expression": "xssValue",
+          "index": 0,
+          "line": 107,
+          "local_inbound_edges": [
+            [
+              [
+                "src/main/java/org/apache/sling/xss/JSONUtil.java",
+                106,
+                31
+              ],
+              [
+                "src/main/java/org/apache/sling/xss/JSONUtil.java",
+                107,
+                26
+              ],
+              ""
+            ]
+          ]
+        }
+      ],
+      "callable_end_line": 110,
+      "callable_name": "org.apache.sling.xss.JSONUtil.writeProtected",
+      "callable_start_line": 101,
+      "canonical_callable_id": "entity-2fd0f5336b15e2100e953bff",
+      "column": 13,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 1,
+        "codeql_owners_at_coordinate": [
+          "org.apache.sling.commons.json.io.JSONWriter"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": true,
+        "native_sink_rules": []
+      },
+      "context_cwe": "CWE-79",
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 35,
+      "end_line": 107,
+      "expression": "writer.value(xssValue)",
+      "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+      "line": 107,
+      "navigation_targets": [
+        {
+          "callable_id": "entity-97003b448f28d1932c8538b0",
+          "column": 9,
+          "edge": [
+            [
+              "src/main/java/org/apache/sling/xss/JSONUtil.java",
+              144,
+              9
+            ],
+            [
+              "src/main/java/org/apache/sling/xss/JSONUtil.java",
+              101,
+              24
+            ],
+            ""
+          ],
+          "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+          "kind": "CODEQL_DIRECT_CALL",
+          "line": 144
+        }
+      ],
+      "observed_arity": 1,
+      "reasoning_deliveries": [],
+      "receiver_expression": "writer",
+      "receiver_type": "org.apache.sling.commons.json.io.JSONWriter",
+      "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-7137bf317418d50b283a4fb2",
+      "signature_basis": null,
+      "sink_semantics": "JSON_SERIALIZATION_CONTEXT",
+      "source_evidence_ids": [],
+      "source_hash": "5548837d247ad25239e85813b5682467dc1a6777ec92f8c548413c947d8f0998",
+      "unresolved_evidence": [
+        "Check whether the JSON is embedded in HTML or script and inspect serializer escaping.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ],
+      "web_context": {
+        "output_medium": "JSON_SERIALIZATION_CONTEXT",
+        "rendered_content_type": "UNKNOWN",
+        "template_auto_escaping": "UNKNOWN"
+      }
+    },
+    {
+      "api_name": "value",
+      "argument_positions": [],
+      "callable_end_line": 127,
+      "callable_name": "org.apache.sling.xss.JSONUtil.writeWithProtected",
+      "callable_start_line": 123,
+      "canonical_callable_id": "entity-3cd4b510300472aea17b98bc",
+      "column": 9,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "org.apache.sling.commons.json.io.JSONWriter"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [
+        {
+          "candidate_path_id": "bcand-bd585dfc0d11ad68a3abc510",
+          "cwe": "CWE-79"
+        }
+      ],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 37,
+      "end_line": 126,
+      "expression": "writer.key(key).value(value)",
+      "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+      "line": 126,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-79",
+            "method_id": "entity-3cd4b510300472aea17b98bc",
+            "reason": "writeWithProtected writes JSON through both value and writeProtected, exposing a boundary between raw serialization and HTML filtering. Inspect which output fields retain the original string and whether JSONWriter escapes HTML script delimiters. A response embedded directly into an HTML script element could execute markup from an unfiltered companion value despite the protected variant."
+          },
+          "trace_index": 85
+        },
+        {
+          "focus": {
+            "cwe": "CWE-79",
+            "method_id": "entity-3cd4b510300472aea17b98bc",
+            "reason": "writeWithProtected writes JSON through both value and writeProtected, exposing a boundary between raw serialization and HTML filtering. Inspect which output fields retain the original string and whether JSONWriter escapes HTML script delimiters. A response embedded directly into an HTML script element could execute markup from an unfiltered companion value despite the protected variant."
+          },
+          "trace_index": 89
+        }
+      ],
+      "receiver_expression": "writer.key(key)",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-1800be95dfbb553eba4098f4",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-21c862a404f8b0b18f42f2ab"
+      ],
+      "source_hash": "5548837d247ad25239e85813b5682467dc1a6777ec92f8c548413c947d8f0998",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "value",
+      "argument_positions": [
+        {
+          "column": 26,
+          "constant": false,
+          "expression": "value",
+          "index": 0,
+          "line": 149,
+          "local_inbound_edges": []
+        }
+      ],
+      "callable_end_line": 152,
+      "callable_name": "org.apache.sling.xss.JSONUtil.writeWithProtected",
+      "callable_start_line": 141,
+      "canonical_callable_id": "entity-97003b448f28d1932c8538b0",
+      "column": 13,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 1,
+        "codeql_owners_at_coordinate": [
+          "org.apache.sling.commons.json.io.JSONWriter"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": true,
+        "native_sink_rules": []
+      },
+      "context_cwe": "CWE-79",
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 32,
+      "end_line": 149,
+      "expression": "writer.value(value)",
+      "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+      "line": 149,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [],
+      "receiver_expression": "writer",
+      "receiver_type": "org.apache.sling.commons.json.io.JSONWriter",
+      "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-8df367f6e3d6dd7cf6b3c8d2",
+      "signature_basis": null,
+      "sink_semantics": "JSON_SERIALIZATION_CONTEXT",
+      "source_evidence_ids": [],
+      "source_hash": "5548837d247ad25239e85813b5682467dc1a6777ec92f8c548413c947d8f0998",
+      "unresolved_evidence": [
+        "Check whether the JSON is embedded in HTML or script and inspect serializer escaping.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ],
+      "web_context": {
+        "output_medium": "JSON_SERIALIZATION_CONTEXT",
+        "rendered_content_type": "UNKNOWN",
+        "template_auto_escaping": "UNKNOWN"
+      }
+    },
+    {
+      "api_name": "scan",
+      "argument_positions": [],
+      "callable_end_line": 52,
+      "callable_name": "org.apache.sling.xss.impl.HtmlToHtmlContentContext.check",
+      "callable_start_line": 44,
+      "canonical_callable_id": "entity-fbd0cf98307168f215c2ddb4",
+      "column": 20,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 3,
+        "codeql_owners_at_coordinate": [
+          "org.apache.sling.xss.impl.PolicyHandler",
+          "org.owasp.validator.html.AntiSamy",
+          "org.owasp.validator.html.CleanResults"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 57,
+      "end_line": 46,
+      "expression": "policyHandler.getAntiSamy().scan(str)",
+      "file": "src/main/java/org/apache/sling/xss/impl/HtmlToHtmlContentContext.java",
+      "line": 46,
+      "navigation_targets": [
+        {
+          "callable_id": "entity-06b43b79dabb6424175302ed",
+          "column": 21,
+          "edge": [
+            [
+              "src/main/java/org/apache/sling/xss/impl/HtmlToHtmlContentContext.java",
+              46,
+              20
+            ],
+            [
+              "src/main/java/org/apache/sling/xss/impl/PolicyHandler.java",
+              63,
+              21
+            ],
+            ""
+          ],
+          "file": "src/main/java/org/apache/sling/xss/impl/PolicyHandler.java",
+          "kind": "CODEQL_CALL",
+          "line": 63
+        },
+        {
+          "callable_id": "entity-85c4d632b1d75a3f174bc1d0",
+          "column": 16,
+          "edge": [
+            [
+              "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+              186,
+              16
+            ],
+            [
+              "src/main/java/org/apache/sling/xss/impl/HtmlToHtmlContentContext.java",
+              44,
+              20
+            ],
+            ""
+          ],
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+          "kind": "CODEQL_VIRTUAL_DISPATCH",
+          "line": 186
+        }
+      ],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-79",
+            "method_id": "entity-fbd0cf98307168f215c2ddb4",
+            "reason": "HtmlToHtmlContentContext.check uses AntiSamy's scan error count as a boolean safety decision. Verify that zero reported errors guarantees the original input is safe, rather than merely indicating successful sanitization or normalization. Callers that emit the original HTML after a successful check could bypass transformations applied only to getCleanHTML."
+          },
+          "trace_index": 110
+        }
+      ],
+      "receiver_expression": "policyHandler.getAntiSamy()",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-f0c1eaa035598b043deec674",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-19c48762b260952ee1c8c786"
+      ],
+      "source_hash": "353689009a23756bf69dd172b7e4cb42164e78e10b8bd7ff74571477eac2010f",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "scan",
+      "argument_positions": [],
+      "callable_end_line": 75,
+      "callable_name": "org.apache.sling.xss.impl.HtmlToHtmlContentContext.filter",
+      "callable_start_line": 57,
+      "canonical_callable_id": "entity-5d3ef20d2ea61c1b7b482dbf",
+      "column": 42,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "org.apache.sling.xss.impl.PolicyHandler",
+          "org.owasp.validator.html.AntiSamy"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 79,
+      "end_line": 60,
+      "expression": "policyHandler.getAntiSamy().scan(str)",
+      "file": "src/main/java/org/apache/sling/xss/impl/HtmlToHtmlContentContext.java",
+      "line": 60,
+      "navigation_targets": [
+        {
+          "callable_id": "entity-06b43b79dabb6424175302ed",
+          "column": 21,
+          "edge": [
+            [
+              "src/main/java/org/apache/sling/xss/impl/HtmlToHtmlContentContext.java",
+              60,
+              42
+            ],
+            [
+              "src/main/java/org/apache/sling/xss/impl/PolicyHandler.java",
+              63,
+              21
+            ],
+            ""
+          ],
+          "file": "src/main/java/org/apache/sling/xss/impl/PolicyHandler.java",
+          "kind": "CODEQL_CALL",
+          "line": 63
+        },
+        {
+          "callable_id": "entity-04750683d571d5c66a1a34eb",
+          "column": 16,
+          "edge": [
+            [
+              "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+              200,
+              16
+            ],
+            [
+              "src/main/java/org/apache/sling/xss/impl/HtmlToHtmlContentContext.java",
+              57,
+              19
+            ],
+            ""
+          ],
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+          "kind": "CODEQL_VIRTUAL_DISPATCH",
+          "line": 200
+        }
+      ],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-79",
+            "method_id": "entity-04750683d571d5c66a1a34eb",
+            "reason": "The policy-selecting filter overload dispatches through getFilterRule, supportsPolicy and a policy-map lookup. Inspect the missing-policy and unsupported-policy branches for returning the original input or selecting a weaker policy. If a caller-controlled policy name reaches this overload, such behavior could bypass HTML sanitization."
+          },
+          "trace_index": 96
+        },
+        {
+          "focus": {
+            "cwe": "CWE-79",
+            "method_id": "entity-04750683d571d5c66a1a34eb",
+            "reason": "The policy-selecting filter overload dispatches through getFilterRule, supportsPolicy and a policy-map lookup. Inspect the missing-policy and unsupported-policy branches for returning the original input or selecting a weaker policy. If a caller-controlled policy name reaches this overload, such behavior could bypass HTML sanitization."
+          },
+          "trace_index": 98
+        },
+        {
+          "focus": {
+            "cwe": "CWE-79",
+            "method_id": "entity-04750683d571d5c66a1a34eb",
+            "reason": "The policy-selecting filter overload dispatches through getFilterRule, supportsPolicy and a policy-map lookup. Inspect the missing-policy and unsupported-policy branches for returning the original input or selecting a weaker policy. If a caller-controlled policy name reaches this overload, such behavior could bypass HTML sanitization."
+          },
+          "trace_index": 104
+        }
+      ],
+      "receiver_expression": "policyHandler.getAntiSamy()",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-7b31d28ce87a1a628e45d9bb",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-04f98a4a2d0d86ef4fb9d5bc"
+      ],
+      "source_hash": "353689009a23756bf69dd172b7e4cb42164e78e10b8bd7ff74571477eac2010f",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "forHtml",
+      "argument_positions": [
+        {
+          "column": 55,
+          "constant": false,
+          "expression": "source",
+          "index": 0,
+          "line": 383,
+          "local_inbound_edges": [
+            [
+              [
+                "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+                383,
+                16
+              ],
+              [
+                "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+                383,
+                55
+              ],
+              ""
+            ]
+          ]
+        }
+      ],
+      "callable_end_line": 384,
+      "callable_name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForHTML",
+      "callable_start_line": 381,
+      "canonical_callable_id": "entity-0fa2d60342e366c246f5b317",
+      "column": 40,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 1,
+        "codeql_owners_at_coordinate": [
+          "org.owasp.encoder.Encode"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": true,
+        "native_sink_rules": []
+      },
+      "context_cwe": "CWE-79",
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 62,
+      "end_line": 383,
+      "expression": "Encode.forHtml(source)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "line": 383,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [],
+      "receiver_expression": "Encode",
+      "receiver_type": "org.owasp.encoder.Encode",
+      "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-1a7b44ada6901beed4ea183f",
+      "signature_basis": null,
+      "sink_semantics": "CONTEXT_ENCODING",
+      "source_evidence_ids": [],
+      "source_hash": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29",
+      "unresolved_evidence": [
+        "Check the encoder implementation and actual consumer context.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ],
+      "web_context": {
+        "output_medium": "CONTEXT_ENCODING",
+        "rendered_content_type": "UNKNOWN",
+        "template_auto_escaping": "UNKNOWN"
+      }
+    },
+    {
+      "api_name": "forHtmlAttribute",
+      "argument_positions": [
+        {
+          "column": 64,
+          "constant": false,
+          "expression": "source",
+          "index": 0,
+          "line": 391,
+          "local_inbound_edges": [
+            [
+              [
+                "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+                391,
+                16
+              ],
+              [
+                "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+                391,
+                64
+              ],
+              ""
+            ]
+          ]
+        }
+      ],
+      "callable_end_line": 392,
+      "callable_name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForHTMLAttr",
+      "callable_start_line": 389,
+      "canonical_callable_id": "entity-36a41713914094972e3972ad",
+      "column": 40,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 1,
+        "codeql_owners_at_coordinate": [
+          "org.owasp.encoder.Encode"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": true,
+        "native_sink_rules": []
+      },
+      "context_cwe": "CWE-79",
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 71,
+      "end_line": 391,
+      "expression": "Encode.forHtmlAttribute(source)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "line": 391,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [],
+      "receiver_expression": "Encode",
+      "receiver_type": "org.owasp.encoder.Encode",
+      "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-6368b3252292fdccc6ec2e26",
+      "signature_basis": null,
+      "sink_semantics": "CONTEXT_ENCODING",
+      "source_evidence_ids": [],
+      "source_hash": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29",
+      "unresolved_evidence": [
+        "Check the encoder implementation and actual consumer context.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ],
+      "web_context": {
+        "output_medium": "CONTEXT_ENCODING",
+        "rendered_content_type": "UNKNOWN",
+        "template_auto_escaping": "UNKNOWN"
+      }
+    },
+    {
+      "api_name": "forJavaScriptSource",
+      "argument_positions": [
+        {
+          "column": 67,
+          "constant": false,
+          "expression": "source",
+          "index": 0,
+          "line": 415,
+          "local_inbound_edges": [
+            [
+              [
+                "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+                415,
+                16
+              ],
+              [
+                "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+                415,
+                67
+              ],
+              ""
+            ]
+          ]
+        }
+      ],
+      "callable_end_line": 416,
+      "callable_name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForJSString",
+      "callable_start_line": 413,
+      "canonical_callable_id": "entity-603d9cf191ad53d26de33885",
+      "column": 40,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 1,
+        "codeql_owners_at_coordinate": [
+          "org.owasp.encoder.Encode"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": true,
+        "native_sink_rules": []
+      },
+      "context_cwe": "CWE-79",
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 74,
+      "end_line": 415,
+      "expression": "Encode.forJavaScriptSource(source)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "line": 415,
+      "navigation_targets": [
+        {
+          "callable_id": "entity-87742dacfa6e52aef8d0786e",
+          "column": 28,
+          "edge": [
+            [
+              "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+              231,
+              28
+            ],
+            [
+              "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+              414,
+              19
+            ],
+            ""
+          ],
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+          "kind": "CODEQL_CALL",
+          "line": 231
+        }
+      ],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-94",
+            "method_id": "entity-87742dacfa6e52aef8d0786e",
+            "reason": "getValidJSToken produces text intended for interpretation as a JavaScript token and combines regex validation, quote handling and string encoding. Inspect every accepted branch for inputs that become expressions or additional statements when inserted into source, including token delimiters and line terminators. Verify the fallback has the same safety constraints; execution requires a caller that inserts the result into JavaScript source."
+          },
+          "trace_index": 43
+        },
+        {
+          "focus": {
+            "cwe": "CWE-94",
+            "method_id": "entity-87742dacfa6e52aef8d0786e",
+            "reason": "getValidJSToken produces text intended for interpretation as a JavaScript token and combines regex validation, quote handling and string encoding. Inspect every accepted branch for inputs that become expressions or additional statements when inserted into source, including token delimiters and line terminators. Verify the fallback has the same safety constraints; execution requires a caller that inserts the result into JavaScript source."
+          },
+          "trace_index": 47
+        },
+        {
+          "focus": {
+            "cwe": "CWE-79",
+            "method_id": "entity-603d9cf191ad53d26de33885",
+            "reason": "encodeForJSString delegates to forJavaScriptSource. Verify that this encoder's guarantees match use in an inline HTML script element: a string can be safe for JavaScript parsing yet retain an HTML closing-script sequence. Trace callers that embed the result in a quoted inline script string and test whether less-than signs or equivalent HTML delimiters remain."
+          },
+          "trace_index": 68
+        },
+        {
+          "focus": {
+            "cwe": "CWE-79",
+            "method_id": "entity-603d9cf191ad53d26de33885",
+            "reason": "encodeForJSString delegates to forJavaScriptSource. Verify that this encoder's guarantees match use in an inline HTML script element: a string can be safe for JavaScript parsing yet retain an HTML closing-script sequence. Trace callers that embed the result in a quoted inline script string and test whether less-than signs or equivalent HTML delimiters remain."
+          },
+          "trace_index": 71
+        }
+      ],
+      "receiver_expression": "Encode",
+      "receiver_type": "org.owasp.encoder.Encode",
+      "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-342fe552aa0536bb3eddb2ee",
+      "signature_basis": null,
+      "sink_semantics": "CONTEXT_ENCODING",
+      "source_evidence_ids": [
+        "bsrc-eae566f9b179eeda932a0cd2"
+      ],
+      "source_hash": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29",
+      "unresolved_evidence": [
+        "Check the encoder implementation and actual consumer context.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ],
+      "web_context": {
+        "output_medium": "CONTEXT_ENCODING",
+        "rendered_content_type": "UNKNOWN",
+        "template_auto_escaping": "UNKNOWN"
+      }
+    },
+    {
+      "api_name": "getResource",
+      "argument_positions": [
+        {
+          "column": 65,
+          "constant": true,
+          "expression": "DEFAULT_POLICY_PATH",
+          "index": 0,
+          "line": 118,
+          "local_inbound_edges": []
+        }
+      ],
+      "callable_end_line": 157,
+      "callable_name": "org.apache.sling.xss.impl.XSSFilterImpl.updateDefaultHandler",
+      "callable_start_line": 114,
+      "canonical_callable_id": "entity-abec514cc2397c33a50db5d9",
+      "column": 39,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 1,
+        "codeql_owners_at_coordinate": [
+          "org.apache.sling.api.resource.ResourceResolver"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": true,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [
+        "CWE-22"
+      ],
+      "end_column_exclusive": 85,
+      "end_line": 118,
+      "expression": "adminResolver.getResource(DEFAULT_POLICY_PATH)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "line": 118,
+      "navigation_targets": [
+        {
+          "callable_id": "entity-ddddfee0ca58a7ba400f9c12",
+          "column": 13,
+          "edge": [
+            [
+              "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+              88,
+              13
+            ],
+            [
+              "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+              114,
+              18
+            ],
+            ""
+          ],
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+          "kind": "CODEQL_DIRECT_CALL",
+          "line": 88
+        },
+        {
+          "callable_id": "entity-27e2bd103a3d3ab80d3ee8c1",
+          "column": 9,
+          "edge": [
+            [
+              "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+              111,
+              9
+            ],
+            [
+              "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+              114,
+              18
+            ],
+            ""
+          ],
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+          "kind": "CODEQL_DIRECT_CALL",
+          "line": 111
+        },
+        {
+          "callable_id": "entity-7be83bde246620230f213a7a",
+          "column": 9,
+          "edge": [
+            [
+              "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+              222,
+              9
+            ],
+            [
+              "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+              114,
+              18
+            ],
+            ""
+          ],
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+          "kind": "CODEQL_DIRECT_CALL",
+          "line": 222
+        }
+      ],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-abec514cc2397c33a50db5d9",
+            "reason": "updateDefaultHandler loads a policy through administrative resource resolution and classloader resource streams. Determine whether any selected resource path can originate from writable configuration or repository data; if so, test parent segments and absolute paths against the intended policy location before getResource or getResourceAsStream. This is a conditional traversal lead: fixed trusted paths would eliminate it."
+          },
+          "trace_index": 5
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-abec514cc2397c33a50db5d9",
+            "reason": "updateDefaultHandler loads a policy through administrative resource resolution and classloader resource streams. Determine whether any selected resource path can originate from writable configuration or repository data; if so, test parent segments and absolute paths against the intended policy location before getResource or getResourceAsStream. This is a conditional traversal lead: fixed trusted paths would eliminate it."
+          },
+          "trace_index": 8
+        }
+      ],
+      "receiver_expression": "adminResolver",
+      "receiver_type": "org.apache.sling.api.resource.ResourceResolver",
+      "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-b3f9fc4dc92d4ce210b12c2f",
+      "signature_basis": null,
+      "sink_semantics": "RESOURCE_RESOLUTION",
+      "source_evidence_ids": [
+        "bsrc-2a62160d8394820694b6da45"
+      ],
+      "source_hash": "6b79573e531594c8eaa3feb8fea50638bd5cd5641225256ba81a39d214d613ba",
+      "unresolved_evidence": [
+        "Determine resource-path operand, resolver policy and authorization.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ],
+      "web_context": null
+    }
+  ]
+}

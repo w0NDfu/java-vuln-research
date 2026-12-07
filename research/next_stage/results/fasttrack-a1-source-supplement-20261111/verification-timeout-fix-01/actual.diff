@@ -1,0 +1,292 @@
+--- previous/code/pyproject.toml
++++ fixed/code/pyproject.toml
+@@ -12,6 +12,8 @@
+ [project.optional-dependencies]
+ test = ["pytest>=8,<9"]
+ agentic = [
++    "openai>=2.37,<3",
++    "httpx>=0.28,<0.29",
+     "tree-sitter==0.25.2",
+     "tree-sitter-java==0.23.5",
+     "python-dotenv==1.2.4",
+--- previous/code/src/java_vuln_research/work1_agent/fasttrack_supplement.py
++++ fixed/code/src/java_vuln_research/work1_agent/fasttrack_supplement.py
+@@ -207,17 +207,28 @@
+         available = journal.max_tokens - journal.tokens
+         seconds_left = journal.max_seconds - (time.monotonic() - journal.started)
+         admitted = not used and cost + reserve <= available and seconds_left > 0
++        effective_timeout = min(policy.timeout, seconds_left)
+         with (directory / "admissions.jsonl").open("a", encoding="utf-8") as stream:
+             stream.write(json.dumps({"role": role, "requested_tokens": cost, "estimator": method,
+                                      "held_verification_tokens": reserve, "available_tokens": available,
++                                     "seconds_left": seconds_left, "effective_read_timeout": effective_timeout,
+                                      "admitted": admitted}) + "\n")
+         if not admitted:
+             raise BudgetExceeded("Supplement role, token, or time allowance reached.")
+         used = True
+         write_json(directory / (role + "-input.json"),
+                    {"system": policy.system_prompt, "context": context, "model": policy.model})
+-        policy.timeout = min(policy.timeout, seconds_left)
+-        return wrapped(context)
++        policy.timeout = effective_timeout
++        started = time.monotonic()
++        try:
++            return wrapped(context)
++        except Exception as error:
++            journal.append({"event": "request_failed", "role": role,
++                            "error_type": type(error).__name__, "error": str(error),
++                            "elapsed_seconds": round(time.monotonic() - started, 3),
++                            "effective_read_timeout": effective_timeout,
++                            "usage_unsettled": True, "automatic_retry": False})
++            raise
+ 
+     return call
+ 
+--- previous/code/src/java_vuln_research/work1_agent/run_dag.py
++++ fixed/code/src/java_vuln_research/work1_agent/run_dag.py
+@@ -11,7 +11,7 @@
+ 
+ from .dag_harness import AgentTeam, run_dag
+ from .harness import ACTION_PROMPT, HarnessLimits
+-from .run_harness import ChatPolicy
++from .run_harness import ChatPolicy, OpenLuxChatPolicy, OPENLUX_ENDPOINT
+ from .experiment_policy import RequestJournal, audited_policy, exclusive_run
+ 
+ 
+@@ -352,10 +352,13 @@
+     parser.add_argument("--max-tokens", type=int)
+     parser.add_argument("--max-seconds", type=float, default=1200)
+     parser.add_argument("--max-output-tokens", type=int, default=2048)
+-    parser.add_argument("--timeout", type=float, default=120)
++    parser.add_argument("--timeout", type=float,
++                        help="Read timeout; defaults to 180s for OpenLux and 120s otherwise.")
+     parser.add_argument("--request-journal", type=Path)
+     parser.add_argument("--legacy-protocol", action="store_true")
+     args = parser.parse_args(argv)
++    if args.timeout is None:
++        args.timeout = 180.0 if args.endpoint == OPENLUX_ENDPOINT else 120.0
+     if args.fasttrack and (not args.benchmark_first or not args.r12_implementation):
+         parser.error('FastTrack requires benchmark-first and a pinned r12 implementation.')
+     if args.a1_supplement and args.fasttrack != 'A1':
+@@ -422,8 +425,9 @@
+             with receipts.open("a", encoding="utf-8") as stream:
+                 stream.write(json.dumps(row) + "\n")
+ 
++        policy_class = OpenLuxChatPolicy if args.endpoint == OPENLUX_ENDPOINT else ChatPolicy
+         transport_policies = {
+-            role: ChatPolicy(
++            role: policy_class(
+                 args.endpoint, getattr(args, role + "_model") or args.model, key,
+                 system_prompt=prompt, timeout=args.timeout, max_output_tokens=args.max_output_tokens,
+                 json_mode=not args.legacy_protocol)
+@@ -431,7 +435,7 @@
+         }
+         policies = {
+             role: audited_policy(journal.wrap(policy), record, input_rate=0.000002, output_rate=0.000010,
+-                repair_in_harness=True)
++                repair_in_harness=True, max_attempts=1 if args.endpoint == OPENLUX_ENDPOINT else 3)
+             for role, policy in transport_policies.items()
+         }
+         reuse = None
+--- previous/code/src/java_vuln_research/work1_agent/run_harness.py
++++ fixed/code/src/java_vuln_research/work1_agent/run_harness.py
+@@ -6,6 +6,7 @@
+ import math
+ import os
+ import sys
++import time
+ from typing import Any, Mapping
+ from urllib.error import HTTPError, URLError
+ from urllib.parse import urlsplit
+@@ -44,7 +45,7 @@
+         self.identity = f"{url.netloc}/{model}"
+         self.opener = build_opener(_NoRedirect)
+ 
+-    def __call__(self, context: Mapping[str, Any]) -> ModelTurn:
++    def request_body(self, context: Mapping[str, Any]) -> dict[str, Any]:
+         body = {
+             "model": self.model,
+             "messages": [
+@@ -58,6 +59,10 @@
+             body.update(max_tokens=self.max_output_tokens, temperature=0)
+         if self.json_mode:
+             body["response_format"] = {"type": "json_object"}
++        return body
++
++    def __call__(self, context: Mapping[str, Any]) -> ModelTurn:
++        body = self.request_body(context)
+         headers = {"Content-Type": "application/json"}
+         if self.api_key:
+             headers["Authorization"] = f"Bearer {self.api_key}"
+@@ -70,6 +75,9 @@
+             raise PolicyError(f"Model endpoint returned HTTP {error.code}.") from error
+         except (URLError, OSError) as error:
+             raise PolicyError("Model endpoint could not be reached or timed out.") from error
++        return self.response_turn(raw)
++
++    def response_turn(self, raw: bytes) -> ModelTurn:
+         if len(raw) > 128 * 1024:
+             raise PolicyError("Model response exceeded the transport size limit.")
+         try:
+@@ -85,6 +93,44 @@
+         return ModelTurn(message, usage, {"finish_reason": payload["choices"][0].get("finish_reason"),
+                                          "returned_model": payload.get("model"),
+                                          "reported_cost": payload.get("cost")})
++
++
++OPENLUX_ENDPOINT = "https://api.openlux.ai/v1/chat/completions"
++
++
++class OpenLuxChatPolicy(ChatPolicy):
++    """Use the already verified SDK settings for every OpenLux role."""
++
++    def __call__(self, context: Mapping[str, Any]) -> ModelTurn:
++        import httpx
++        from openai import OpenAI
++
++        if self.endpoint != OPENLUX_ENDPOINT:
++            raise ValueError("OpenLux policy requires its fixed endpoint.")
++        timeout = httpx.Timeout(self.timeout, connect=min(15.0, self.timeout),
++                                write=min(30.0, self.timeout), pool=min(15.0, self.timeout))
++        started = time.monotonic()
++        try:
++            with OpenAI(api_key=self.api_key, base_url="https://api.openlux.ai/v1", max_retries=0,
++                        timeout=timeout) as client:
++                response = client.chat.completions.with_raw_response.create(
++                    **self.request_body(context), timeout=timeout)
++                raw = response.http_response.content
++                metadata = {"transport": "openai_sdk", "max_retries": 0, "timeout": timeout.as_dict(),
++                            "http_status": response.status_code,
++                            "request_id": response.headers.get("x-request-id"),
++                            "elapsed_seconds": round(time.monotonic() - started, 3)}
++        except Exception as error:
++            cause = error.__cause__ or error
++            detail = {"error_type": type(error).__name__, "cause_type": type(cause).__name__,
++                      "elapsed_seconds": round(time.monotonic() - started, 3),
++                      "timeout": timeout.as_dict(), "max_retries": 0,
++                      "http_status": getattr(error, "status_code", None),
++                      "request_id": getattr(error, "request_id", None)}
++            # Exception bodies may contain provider text. Only structured fields are logged.
++            raise PolicyError("OpenLux request failed " + json.dumps(detail, sort_keys=True)) from None
++        turn = self.response_turn(raw)
++        return ModelTurn(turn.content, turn.usage, {**turn.metadata, **metadata})
+ 
+ 
+ def main(argv: list[str] | None = None) -> int:
+--- previous/code/tests/unit/test_fasttrack_supplement.py
++++ fixed/code/tests/unit/test_fasttrack_supplement.py
+@@ -62,11 +62,12 @@
+             return ModelTurn(json.dumps(value), {"total_tokens": 100, "prompt_tokens": 90, "completion_tokens": 10})
+ 
+     monkeypatch.setattr(run_dag, "ChatPolicy", Policy)
+-
+-    def execute(name, enabled=True, candidate_cap=12):
++    monkeypatch.setattr(run_dag, "OpenLuxChatPolicy", Policy)
++
++    def execute(name, enabled=True, candidate_cap=12, endpoint="http://localhost:1/v1/chat/completions"):
+         output = tmp_path / name
+         arguments = ["--repository", str(source), "--output", str(output),
+-                     "--endpoint", "http://localhost:1/v1/chat/completions", "--model", "offline",
++                     "--endpoint", endpoint, "--model", "offline",
+                      "--benchmark-first", "--fasttrack", "A1", "--r12-implementation", str(pinned),
+                      "--max-focus", "1", "--max-candidates", str(candidate_cap),
+                      "--max-tokens", "300000", "--max-physical-requests", "28", "--max-tool-calls", "128"]
+@@ -76,6 +77,25 @@
+         return output, run_dag.main(arguments), list(calls)
+ 
+     return execute, settings, source
++
++
++def test_openlux_entry_uses_180_for_main_and_increment(fixture, monkeypatch):
++    execute, _, _ = fixture
++    settings = []
++    original = run_dag.OpenLuxChatPolicy
++
++    class Observed(original):
++        def __call__(self, context):
++            settings.append((context["role"], self.timeout))
++            return super().__call__(context)
++
++    monkeypatch.setattr(run_dag, "OpenLuxChatPolicy", Observed)
++    _, result, calls = execute("sdk-role-path", endpoint=run_dag.OPENLUX_ENDPOINT)
++    assert result == 0
++    assert [role for role, _ in settings] == [c["role"] for c in calls]
++    assert [role for role, _ in settings] == [
++        "discovery", "reasoning", "verification", "reasoning", "verification"]
++    assert all(timeout == 180.0 for _, timeout in settings)
+ 
+ 
+ def test_opt_in_keeps_main_inputs_budget_and_candidates_and_sends_one_new_window(fixture):
+@@ -187,3 +207,72 @@
+     assert result["a1_only"]["#Detected"] == 0 and result["a1_plus"]["#Detected"] == 1
+     assert len(result["new_cwe_aligned_position_hits"]) == 1
+     assert result["a1_plus"]["semantic_confirmation"]["confirmed"] == 0
++
++
++def test_openlux_sdk_effective_timeout_and_zero_retry(monkeypatch):
++    import httpx
++    import openai
++    from java_vuln_research.work1_agent.run_harness import ChatPolicy, OpenLuxChatPolicy, OPENLUX_ENDPOINT
++
++    sdk = openai.OpenAI
++    requests, clients = [], []
++
++    def response(request):
++        requests.append(request)
++        return httpx.Response(200, json={"model": "gpt-6.1-sol", "choices": [
++            {"message": {"content": '{"reviews":[]}'}, "finish_reason": "stop"}],
++            "usage": {"total_tokens": 12}})
++
++    def factory(**options):
++        clients.append(options)
++        return sdk(**options, http_client=httpx.Client(transport=httpx.MockTransport(response)))
++
++    monkeypatch.setattr(openai, "OpenAI", factory)
++    policy = OpenLuxChatPolicy(OPENLUX_ENDPOINT, "gpt-6.1-sol", "offline-key",
++                               timeout=180, max_output_tokens=4096, json_mode=True)
++    context = {"role": "verification", "candidates": []}
++    turn = policy(context)
++    assert len(requests) == 1 and clients[0]["max_retries"] == 0
++    assert requests[0].extensions["timeout"] == dict(connect=15, read=180, write=30, pool=15)
++    assert json.loads(requests[0].content) == ChatPolicy.request_body(policy, context)
++    assert turn.metadata["max_retries"] == 0 and turn.metadata["http_status"] == 200
++    policy.timeout = 7.5
++    policy(context)
++    assert requests[1].extensions["timeout"] == dict(connect=7.5, read=7.5, write=7.5, pool=7.5)
++
++
++def test_sdk_failure_logs_category_preserves_reservation_and_never_retries(tmp_path, monkeypatch):
++    import httpx
++    import openai
++    import time
++    from java_vuln_research.work1_agent.experiment_policy import RequestJournal
++    from java_vuln_research.work1_agent.run_harness import OpenLuxChatPolicy, OPENLUX_ENDPOINT
++
++    sdk = openai.OpenAI
++    requests = []
++
++    def failure(request):
++        requests.append(request)
++        raise httpx.ReadTimeout("offline-key", request=request)
++
++    monkeypatch.setattr(openai, "OpenAI", lambda **options: sdk(
++        **options, http_client=httpx.Client(transport=httpx.MockTransport(failure))))
++    journal = RequestJournal(tmp_path / "requests.jsonl", max_requests=2, max_tokens=48000,
++                             max_seconds=240, binding="offline-failure")
++    journal.started = time.monotonic() - 230
++    policy = OpenLuxChatPolicy(OPENLUX_ENDPOINT, "gpt-6.1-sol", "offline-key", timeout=180)
++    call = supplement.bounded_policy(policy, journal, tmp_path, "verification", 0)
++    with pytest.raises(PolicyError, match="ReadTimeout"):
++        call({"role": "verification", "benchmark_first": True})
++    assert len(requests) == 1
++    assert 0 < requests[0].extensions["timeout"]["read"] <= 10
++    failures = [r for r in supplement.json_rows(journal.path) if r["event"] == "request_failed"]
++    assert len(failures) == 1 and failures[0]["usage_unsettled"]
++    assert failures[0]["effective_read_timeout"] <= 10
++    assert "offline-key" not in failures[0]["error"]
++    totals = supplement.journal_totals(journal.path)
++    assert totals["physical_requests"] == totals["unsettled_requests"] == 1
++    assert totals["unsettled_reserved_tokens"] > 0
++    with pytest.raises(supplement.BudgetExceeded):
++        call({"role": "verification", "benchmark_first": True})
++    assert len(requests) == 1

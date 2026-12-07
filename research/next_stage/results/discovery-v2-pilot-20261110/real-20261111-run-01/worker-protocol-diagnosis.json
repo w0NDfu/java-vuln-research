@@ -1,0 +1,93 @@
+[
+  {
+    "worker": "CWE-79",
+    "request_key": "535c8478c4886f574604e8399a6630900e98cdf14e7f9c189c977b4f1580a052",
+    "parse_error": {
+      "message": "Expecting value",
+      "position": 0
+    },
+    "markdown_fence_present": false,
+    "json_objects_after_fence_removal": [],
+    "trailing_non_json_bytes": 1168,
+    "content_sha256": "9a9cc25233343f408fbd2b5befe74a7d0f123b0f75fa7063b1cdf50b7a10a6d3",
+    "usage": {
+      "prompt_tokens": 9060,
+      "completion_tokens": 276,
+      "total_tokens": 9336,
+      "prompt_tokens_details": {
+        "cached_tokens": 3844
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 11
+      }
+    }
+  },
+  {
+    "worker": "CWE-94",
+    "request_key": "646848f12c110386112d60ee8f213a07e4a8174db17914066a0c60239e77cc4f",
+    "parse_error": {
+      "message": "Extra data",
+      "position": 834
+    },
+    "markdown_fence_present": false,
+    "json_objects_after_fence_removal": [
+      {
+        "type": "dict",
+        "action": "tool"
+      },
+      {
+        "type": "dict",
+        "action": "tool"
+      },
+      {
+        "type": "dict",
+        "action": "tool"
+      }
+    ],
+    "trailing_non_json_bytes": 0,
+    "content_sha256": "bfe5d6d1847583ef366c3d16778af7dca50f1b5de557f744c29f7de70302ca4a",
+    "usage": {
+      "prompt_tokens": 9047,
+      "completion_tokens": 766,
+      "total_tokens": 9813,
+      "prompt_tokens_details": {
+        "cached_tokens": 3844
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 221
+      }
+    }
+  },
+  {
+    "worker": "CWE-79",
+    "request_key": "0c638e24ecf9073312ca21fe6cad053092cf1744cd429691d7ffe5dc681d2f15",
+    "parse_error": {
+      "message": "Extra data",
+      "position": 966
+    },
+    "markdown_fence_present": false,
+    "json_objects_after_fence_removal": [
+      {
+        "type": "dict",
+        "action": "tool"
+      },
+      {
+        "type": "dict",
+        "action": "tool"
+      }
+    ],
+    "trailing_non_json_bytes": 0,
+    "content_sha256": "785c3f186acd27334b7175723e1be20192248052c6670fcc3577acb7a9a51e6b",
+    "usage": {
+      "prompt_tokens": 9487,
+      "completion_tokens": 569,
+      "total_tokens": 10056,
+      "prompt_tokens_details": {
+        "cached_tokens": 3844
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 90
+      }
+    }
+  }
+]

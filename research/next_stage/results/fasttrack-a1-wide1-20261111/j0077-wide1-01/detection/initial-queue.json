@@ -1,0 +1,102 @@
+[
+  {
+    "method_id": "entity-dfc6daf202b0a27fc1d1a744",
+    "cwe": "CWE-22",
+    "reason": "readLog accepts a string log identifier/path and opens it through FileInputStream. If the controller or executor RPC boundary permits path components beyond the intended log directory, traversal or absolute-path input could read arbitrary files; the inventory shows no containment check."
+  },
+  {
+    "method_id": "entity-20a85a28747e178ba336bf51",
+    "cwe": "CWE-78",
+    "reason": "execToFile builds and runs an operating-system command while accepting command-related strings and script content from the job execution path. A caller able to influence the script command or arguments may inject shell syntax or select an unintended executable; the Runtime.exec wrapper and output-handling threads do not establish argument-level confinement."
+  },
+  {
+    "method_id": "entity-d511994373259f9cea690036",
+    "cwe": "CWE-79",
+    "reason": "resolveException copies exception text into a ModelAndView and also writes a serialized response containing getMessage/toString output. Job parameters, handler failures, or remote error text may contain HTML or script and reach an HTML response without context-specific encoding."
+  },
+  {
+    "method_id": "entity-47d4e2b128ae93fb1235ea91",
+    "cwe": "CWE-94",
+    "reason": "getCodeSourceClass accepts source-like text, hashes it, and invokes GlueFactory.parseClass. This is a dynamic code compilation/loading boundary: attacker-controlled glue source reaching this method could define executable classes unless parser restrictions and authorization are enforced before class creation."
+  },
+  {
+    "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+    "cwe": "CWE-78",
+    "reason": "The sample command handler passes the job parameter to Runtime.exec. If executor parameters are attacker-controlled through the administrative trigger/API boundary, command metacharacters or attacker-selected executables may reach process creation without an evident allowlist."
+  },
+  {
+    "method_id": "entity-82a590c846a3c15e9586c11a",
+    "cwe": "CWE-78",
+    "reason": "ScriptJobHandler derives a command from job/glue metadata and forwards it to ScriptUtil.execToFile. The indirect script-file wrapper can turn stored job parameters or glue source into executable shell input, so validation at the job model boundary may be bypassed by alternate script types or command suffixes."
+  },
+  {
+    "method_id": "entity-900e07fe26edaaf1376054f3",
+    "cwe": "CWE-78",
+    "reason": "The embedded HTTP server exposes the executor RPC boundary and dispatches requests into executor operations, including job execution. If authentication or access-token enforcement is incomplete in the surrounding handler, a network caller could reach command- or script-backed handlers indirectly rather than invoking Runtime.exec directly."
+  },
+  {
+    "method_id": "entity-80356a68191c3113b459804d",
+    "cwe": "CWE-94",
+    "reason": "GlueJobHandler.execute delegates to a dynamically loaded glue implementation. The fixed method call does not make the loaded implementation safe; source selected through job configuration can execute arbitrary Java/Groovy behavior when the handler is reachable."
+  },
+  {
+    "method_id": "entity-32bd0f6c71e73016a7178a02",
+    "cwe": "CWE-22",
+    "reason": "ExecutorBizImpl.log receives log date/time and log ID values from a remote LogParam, constructs a log filename, and reads it. Any mismatch between the filename convention and the configured log root could permit traversal or sibling-file access through crafted date or ID values."
+  },
+  {
+    "method_id": "entity-bb0b2e7f19a44a234352eb1e",
+    "cwe": "CWE-22",
+    "reason": "retryFailCallbackFile enumerates callback files, reads and deserializes their contents, then deletes files in the callback directory. If callback filenames or the directory contents can be influenced through the filesystem or callback data, weak directory/file checks may allow access to unintended files or destructive deletion outside the intended storage area."
+  },
+  {
+    "method_id": "entity-69b6e733dcb1c30c2f14eda8",
+    "cwe": "CWE-22",
+    "reason": "The ScriptJobHandler constructor scans and deletes files under the glue source path and uses a startsWith-style filename guard. A string-prefix check can accept sibling paths with the same prefix or fail to enforce a directory boundary, allowing crafted glue names to cause unintended file deletion."
+  },
+  {
+    "method_id": "entity-c31076d6c655645ec6329cb0",
+    "cwe": "CWE-22",
+    "reason": "Diverse static/boundary discovery prior."
+  },
+  {
+    "method_id": "entity-79202f8ab03097732005bcf0",
+    "cwe": "CWE-94",
+    "reason": "Diverse static/boundary discovery prior."
+  },
+  {
+    "method_id": "entity-79202f8ab03097732005bcf0",
+    "cwe": "CWE-79",
+    "reason": "Diverse static/boundary discovery prior."
+  },
+  {
+    "method_id": "entity-bfff4ec283e83f448a343deb",
+    "cwe": "CWE-94",
+    "reason": "Diverse static/boundary discovery prior."
+  },
+  {
+    "method_id": "entity-79202f8ab03097732005bcf0",
+    "cwe": "CWE-78",
+    "reason": "Diverse static/boundary discovery prior."
+  },
+  {
+    "method_id": "entity-612e11da13384e1f59a7faef",
+    "cwe": "CWE-79",
+    "reason": "Diverse static/boundary discovery prior."
+  },
+  {
+    "method_id": "entity-9e1c0d93f7849e425ce4cdc0",
+    "cwe": "CWE-94",
+    "reason": "Diverse static/boundary discovery prior."
+  },
+  {
+    "method_id": "entity-acad228e2136ad6091e03fcf",
+    "cwe": "CWE-78",
+    "reason": "Diverse static/boundary discovery prior."
+  },
+  {
+    "method_id": "entity-e17da144fafb5585a5db3e7e",
+    "cwe": "CWE-79",
+    "reason": "Diverse static/boundary discovery prior."
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "status": "available",
+  "metric": "IRIS path/method intersection, reconstructed with tree-sitter; not exact author evaluator",
+  "recall": 0,
+  "precision": 0,
+  "f1": 0,
+  "alerts": 0,
+  "paths": 0,
+  "tp_paths": 0,
+  "tp_alerts": 0,
+  "location_only_alerts": 0,
+  "targets": [
+    [
+      "src/main/java/com/google/json/JsonSanitizer.java",
+      "JsonSanitizer",
+      "sanitizeString"
+    ]
+  ],
+  "parse_error_files": [],
+  "invalid_nodes": [],
+  "details": [],
+  "note": "Unmatched alerts are not independently proved false positives; no PoC verification implied.",
+  "label_selection": "exact_slug"
+}

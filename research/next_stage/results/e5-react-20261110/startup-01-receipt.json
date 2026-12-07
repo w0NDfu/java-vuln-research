@@ -1,0 +1,56 @@
+{
+  "action": "tool",
+  "authorization_utc": "2026-11-10T12:57:36.212114+00:00",
+  "detector_manifest_sha256": "0bcced6b81aeb299a649951606bd3686a56e58f4b592af0d6cd58e8afb47157e",
+  "endpoint": "https://api.openlux.ai/v1/chat/completions",
+  "event_counts": {
+    "decision": 1,
+    "request_started": 1,
+    "response": 1,
+    "run_stopped": 1
+  },
+  "finish_reason": "stop",
+  "model": "gpt-6.1-sol",
+  "plan_sha256": "704c9a185926cff01dc7f94eeeb9b862f2d67d00da42be26d1025f62938c3f8e",
+  "receipt": {
+    "candidates": [],
+    "charged_or_reserved_tokens": 7016,
+    "exposed_methods": [],
+    "requests": 1,
+    "stop_reason": "AUTHORIZED_REQUEST_LIMIT",
+    "tool_calls": 1
+  },
+  "request_body_sha256": "eb7cd2ec12f55369bd4512462c60e9f10955bf1b4e5e46fd2b7b68329772c091",
+  "response_sha256": "8d6ed8e4b45c0466789e419eebbbcc5ea1909a0db50229363cdcfc341ecde50a",
+  "tool": "project_inventory",
+  "tool_arguments": {
+    "limit": 20,
+    "offset": 0,
+    "scope": "xxl-job-admin/src/main"
+  },
+  "tool_result_next_offset": null,
+  "tool_result_rows": 0,
+  "tool_result_status": "invalid_or_unavailable",
+  "tool_result_total": null,
+  "transport_seconds": 8.554,
+  "usage": {
+    "completion_tokens": 191,
+    "completion_tokens_details": {
+      "reasoning_tokens": 35
+    },
+    "prompt_tokens": 6825,
+    "prompt_tokens_details": {
+      "cached_tokens": 3844
+    },
+    "total_tokens": 7016
+  },
+  "verified_detector_files": 5,
+  "status": "STARTUP_COMPLETE",
+  "sample": "sample_0077",
+  "authorized_startup_requests": 1,
+  "authorized_continuation_requests": 0,
+  "continuation_requests_used": 0,
+  "tool_result_reason": "The response requested a page limit of 20. The Explorer accepts limits from 1 to 16, and the frozen project_inventory guide did not state that range.",
+  "lab_run": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-e5-react-20261110/run-03/startup-01",
+  "historical_benchmark_updated": false
+}

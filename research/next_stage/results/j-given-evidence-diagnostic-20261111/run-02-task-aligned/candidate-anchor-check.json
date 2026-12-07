@@ -1,0 +1,60 @@
+[
+  {
+    "title": "Stored XSS through job group appname/title rendered by DataTables",
+    "valid_candidate_path": false,
+    "invalid_steps": [
+      {
+        "file": "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobGroupMapper.xml",
+        "line": 9,
+        "errors": [
+          "METHOD_ID_MISMATCH",
+          "EXPRESSION_NOT_ON_CITED_LINE"
+        ]
+      },
+      {
+        "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+        "line": 34,
+        "errors": [
+          "METHOD_ID_MISMATCH"
+        ]
+      },
+      {
+        "file": "xxl-job-admin/src/main/resources/static/adminlte/bower_components/datatables.net/js/jquery.dataTables.min.js",
+        "line": 25,
+        "errors": [
+          "METHOD_ID_MISMATCH",
+          "EXPRESSION_NOT_ON_CITED_LINE"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Stored XSS through user username rendered by DataTables",
+    "valid_candidate_path": false,
+    "invalid_steps": [
+      {
+        "file": "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobUserMapper.xml",
+        "line": 8,
+        "errors": [
+          "METHOD_ID_MISMATCH",
+          "EXPRESSION_NOT_ON_CITED_LINE"
+        ]
+      },
+      {
+        "file": "xxl-job-admin/src/main/resources/static/js/user.index.1.js",
+        "line": 30,
+        "errors": [
+          "METHOD_ID_MISMATCH"
+        ]
+      },
+      {
+        "file": "xxl-job-admin/src/main/resources/static/adminlte/bower_components/datatables.net/js/jquery.dataTables.min.js",
+        "line": 25,
+        "errors": [
+          "METHOD_ID_MISMATCH",
+          "EXPRESSION_NOT_ON_CITED_LINE"
+        ]
+      }
+    ]
+  }
+]

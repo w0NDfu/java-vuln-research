@@ -1,0 +1,28 @@
+{
+  "status": "SIX_PLANNED_ATTEMPTS_ENDED_PARTIAL",
+  "automatic_extra_reruns": false,
+  "new_batch": {
+    "maximum_requests": 168,
+    "maximum_tokens": 1290000,
+    "requests": 12,
+    "responses": 6,
+    "reported_tokens": 44364,
+    "unsettled_reserved_tokens": 201348,
+    "charged_or_reserved_tokens": 245712,
+    "unsettled_requests": 6,
+    "unused_request_allowance": 156,
+    "unconsumed_tokens_after_reservations": 1044288,
+    "original_scorer_unchanged": true,
+    "scoring_statistics_revision_changed_metrics": false
+  },
+  "task_two_batches": {
+    "requests": 44,
+    "reported_tokens": 509754,
+    "unsettled_reserved_tokens": 232393,
+    "charged_or_reserved_tokens": 742147,
+    "unsettled_requests": 8
+  },
+  "historical_a0_a5_costs_included": false,
+  "offline_replay_is_new_detection": false,
+  "authoritative_results": "run-02/remote-metadata-02/batch-01/scoring-02/results.json"
+}

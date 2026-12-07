@@ -1,0 +1,500 @@
+{
+  "phase": "batch-004",
+  "status": "COMPLETE",
+  "selected": [
+    {
+      "method_id": "entity-b469b5a2115949849e89abbf",
+      "name": "com.xuxueli.executor.sample.jfinal.controller.IndexController.index",
+      "signature": "index()",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-jfinal/src/main/java/com/xuxueli/executor/sample/jfinal/controller/IndexController.java",
+      "start_line": 7,
+      "end_line": 9,
+      "calls": [
+        "renderText"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 4,
+        "CWE-94": 3
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-b469b5a2115949849e89abbf",
+      "selection_group": "CWE-94",
+      "selection_rank": 9,
+      "declaration": {
+        "method_id": "entity-b469b5a2115949849e89abbf",
+        "entity_id": "entity-b469b5a2115949849e89abbf",
+        "file": "xxl-job-executor-samples/xxl-job-executor-sample-jfinal/src/main/java/com/xuxueli/executor/sample/jfinal/controller/IndexController.java",
+        "type": "com.xuxueli.executor.sample.jfinal.controller.IndexController",
+        "name": "com.xuxueli.executor.sample.jfinal.controller.IndexController.index",
+        "signature": "index()",
+        "start_line": 7,
+        "end_line": 9
+      }
+    },
+    {
+      "method_id": "entity-fffa47042dafc5dcd6f98ad0",
+      "name": "com.xuxueli.executor.sample.nutz.jobhandler.CommandJobHandler.execute",
+      "signature": "execute(String)",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-nutz/src/main/java/com/xuxueli/executor/sample/nutz/jobhandler/CommandJobHandler.java",
+      "start_line": 18,
+      "end_line": 52,
+      "calls": [
+        "BufferedInputStream",
+        "BufferedReader",
+        "InputStreamReader",
+        "close",
+        "exec",
+        "exitValue",
+        "getCode",
+        "getInputStream",
+        "getRuntime",
+        "log",
+        "readLine",
+        "waitFor"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 8,
+        "CWE-79": 2,
+        "CWE-94": 2
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-f2efcaebd56e7917749354fd",
+      "selection_group": "CWE-78",
+      "selection_rank": 10,
+      "declaration": {
+        "method_id": "entity-f2efcaebd56e7917749354fd",
+        "entity_id": "entity-f2efcaebd56e7917749354fd",
+        "file": "xxl-job-executor-samples/xxl-job-executor-sample-nutz/src/main/java/com/xuxueli/executor/sample/nutz/jobhandler/CommandJobHandler.java",
+        "type": "com.xuxueli.executor.sample.nutz.jobhandler.CommandJobHandler",
+        "name": "com.xuxueli.executor.sample.nutz.jobhandler.CommandJobHandler.execute",
+        "signature": "execute(String)",
+        "start_line": 18,
+        "end_line": 52
+      }
+    },
+    {
+      "method_id": "entity-56edcbdbd33667d727f61636",
+      "name": "com.xxl.job.core.util.ThrowableUtil.toString",
+      "signature": "toString(Throwable)",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ThrowableUtil.java",
+      "start_line": 17,
+      "end_line": 22,
+      "calls": [
+        "PrintWriter",
+        "StringWriter",
+        "printStackTrace",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 8,
+        "CWE-94": 0
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-56edcbdbd33667d727f61636",
+      "selection_group": "CWE-79",
+      "selection_rank": 10,
+      "declaration": {
+        "method_id": "entity-56edcbdbd33667d727f61636",
+        "entity_id": "entity-56edcbdbd33667d727f61636",
+        "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ThrowableUtil.java",
+        "type": "com.xxl.job.core.util.ThrowableUtil",
+        "name": "com.xxl.job.core.util.ThrowableUtil.toString",
+        "signature": "toString(Throwable)",
+        "start_line": 17,
+        "end_line": 22
+      }
+    },
+    {
+      "method_id": "entity-e3367b56172bb0905d7dc2f8",
+      "name": "com.xxl.job.admin.core.cron.CronExpression.storeExpressionVals",
+      "signature": "storeExpressionVals(int,String,int)",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/cron/CronExpression.java",
+      "start_line": 526,
+      "end_line": 704,
+      "calls": [
+        "Exception",
+        "ParseException",
+        "addToSet",
+        "charAt",
+        "checkIncrementRange",
+        "checkNext",
+        "equals",
+        "getDayOfWeekNumber",
+        "getMonthNumber",
+        "getNumericValue",
+        "getValue",
+        "last",
+        "length",
+        "matches",
+        "parseInt",
+        "skipWhiteSpace",
+        "substring",
+        "valueOf"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 2
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-e3367b56172bb0905d7dc2f8",
+      "selection_group": "CWE-94",
+      "selection_rank": 10,
+      "declaration": {
+        "method_id": "entity-e3367b56172bb0905d7dc2f8",
+        "entity_id": "entity-e3367b56172bb0905d7dc2f8",
+        "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/cron/CronExpression.java",
+        "type": "com.xxl.job.admin.core.cron.CronExpression",
+        "name": "com.xxl.job.admin.core.cron.CronExpression.storeExpressionVals",
+        "signature": "storeExpressionVals(int,String,int)",
+        "start_line": 526,
+        "end_line": 704
+      }
+    }
+  ],
+  "detail": null,
+  "resources_total": {
+    "physical_requests": 91,
+    "reported_tokens": 1679165,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "resources_phase": {
+    "physical_requests": 12,
+    "reported_tokens": 291836,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "tool_calls_total": 160,
+  "tools_phase": 24,
+  "elapsed_seconds": 2993.078075231999,
+  "pending_queue": [],
+  "proposals": [
+    {
+      "phase": "batch-004",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Job parameters reach operating-system process execution in the sample command handler",
+        "input_reason": "The executor passes trigger-derived parameters to the selected handler at `handler.execute(triggerParamTmp.getExecutorParams())`; the focused handler receives that value as `param` and assigns it directly to `command`. Under the condition that this handler is bound for the job, the command value can be influenced by job parameters.",
+        "effect_reason": "The focused handler passes the unvalidated command string to `Runtime.getRuntime().exec(command)`, causing operating-system process execution. This establishes command/executable selection, although the supplied code does not demonstrate shell interpretation of metacharacters.",
+        "guard_analysis": "No validation, allowlist, quoting, or confinement guard is visible between the handler input and `Runtime.getRuntime().exec(command)`. `Runtime.exec(String)` is an OS process-launch boundary, but the supplied evidence does not establish shell syntax interpretation or prove that an attacker controls the upstream trigger data.",
+        "conditions": [
+          "The selected handler instance is the focused `CommandJobHandler` implementation.",
+          "A caller or job configuration can influence `triggerParam.getExecutorParams()`.",
+          "The executor reaches the `handler.execute(...)` branch shown in `JobThread.run`.",
+          "The process has permission to launch the resulting executable or command."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show the actual handler binding or confirm that this sample handler is reachable in the deployed configuration.",
+          "The upstream authorization and trust boundary for `triggerParam.getExecutorParams()` are not shown.",
+          "The focused code uses `Runtime.exec(String)`, so shell metacharacter injection is not established; the demonstrated effect is process execution with JVM command-string parsing.",
+          "No independent proof is supplied for the exact RPC, request, or persistence path that creates the trigger parameters."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 134,
+            "expression": "handler.execute(triggerParamTmp.getExecutorParams())",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-e4b6263ec6efa247926c750a",
+            "method_id": "entity-fffa47042dafc5dcd6f98ad0",
+            "line": 20,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-e4b6263ec6efa247926c750a",
+            "method_id": "entity-fffa47042dafc5dcd6f98ad0",
+            "line": 26,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 81,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-004",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Executor parameters reach Runtime.exec in the sample command handler",
+        "input_reason": "The trigger-derived executor parameter is passed across the virtual job-handler boundary and becomes the command string consumed by the command handler. Under the caller assumption that executor parameters can be selected by an insufficiently authorized job trigger, this is potentially attacker-controlled process selection and argument data.",
+        "effect_reason": "The command string reaches `Runtime.getRuntime().exec(command)`, which launches an operating-system process. This establishes process execution with input-controlled executable/arguments, although the supplied source does not establish shell metacharacter interpretation or shell invocation.",
+        "guard_analysis": "The shown paths contain no validation, allowlist, argument separation, or confinement check on `triggerParam.getExecutorParams()`, `param`, or `command` before execution. The timeout branch only controls execution timing and does not constrain the command value. `Runtime.exec(String)` should not be treated as proof of shell syntax interpretation.",
+        "conditions": [
+          "The deployed executor registers or otherwise binds the relevant command handler implementation for the virtual `handler.execute(...)` call.",
+          "An upstream caller can cause a job trigger whose `getExecutorParams()` value reaches this executor without adequate authorization or command restrictions.",
+          "The supplied Nutz sample handler is reachable in the deployed application."
+        ],
+        "uncertainties": [
+          "The concrete runtime binding for `handler` at `JobThread.run` line 152 is not supplied; the shown `GlueJobHandler` and other handler evidence do not prove that this Nutz `CommandJobHandler` is selected.",
+          "The upstream request, authorization, and binding of `TriggerParam.getExecutorParams()` are not supplied, so attacker control is conditional.",
+          "No shell executable or shell parser is shown; the finding is process execution with input-controlled executable/arguments, not a claim of shell injection."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "handler.execute(triggerParam.getExecutorParams())",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 134,
+            "expression": "handler.execute(triggerParamTmp.getExecutorParams())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-e4b6263ec6efa247926c750a",
+            "method_id": "entity-fffa47042dafc5dcd6f98ad0",
+            "line": 20,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-e4b6263ec6efa247926c750a",
+            "method_id": "entity-fffa47042dafc5dcd6f98ad0",
+            "line": 26,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 82,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-004",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Executor parameters reach Runtime.exec in the sample command handler",
+        "input_reason": "The executor parameter is passed across the virtual handler boundary and becomes the focused handler's command input. If an attacker can control or influence executor parameters and the sample handler is registered and reachable, the parameter can select the executable and its arguments.",
+        "effect_reason": "The focused handler assigns the parameter to `command` and passes it directly to `Runtime.getRuntime().exec(command)`, creating an operating-system process. This is process execution through a library boundary; the evidence does not establish shell metacharacter interpretation because `Runtime.exec(String)` is not itself a shell invocation.",
+        "guard_analysis": "`while(!toStop)` only controls the worker lifecycle. The shown execution branches select timeout behavior and do not validate, constrain, or sanitize `triggerParam.getExecutorParams()`. No command allowlist or executable confinement is visible before the handler call or sink.",
+        "conditions": [
+          "An upstream caller or job configuration can control `triggerParam.getExecutorParams()`.",
+          "The concrete handler bound to `handler` is `com.xuxueli.executor.sample.nutz.jobhandler.CommandJobHandler` or another equivalent command handler.",
+          "The Nutz sample handler is deployed and reachable in the affected executor.",
+          "The attacker-controlled value can identify an executable or arguments accepted by the target platform."
+        ],
+        "uncertainties": [
+          "The supplied source does not show the concrete binding of `handler` for this JobThread instance; registration search results indicate the sample handler is registered, but its runtime binding is not included as source evidence.",
+          "The upstream authorization and provenance of `TriggerParam.getExecutorParams()` are not shown.",
+          "The finding does not claim shell injection: shell interpretation, if any, would require an additional shell invocation not present in the supplied code.",
+          "The sample handler's deployment and exposure are not established."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "handler.execute(triggerParam.getExecutorParams())",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-e4b6263ec6efa247926c750a",
+            "method_id": "entity-fffa47042dafc5dcd6f98ad0",
+            "line": 20,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-e4b6263ec6efa247926c750a",
+            "method_id": "entity-fffa47042dafc5dcd6f98ad0",
+            "line": 26,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 83,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-004",
+      "draft": {
+        "cwe": "CWE-79",
+        "title": "Exception text may reach an HTML-formatted result without visible output encoding",
+        "input_reason": "The Throwable supplied to ThrowableUtil.toString contributes its stack-trace text to the returned string; under the caller's exception path, exception messages or nested causes may contain attacker-controlled data.",
+        "effect_reason": "runExecutor incorporates ThrowableUtil.toString(e) into ReturnT.msg and then appends that message to a string containing HTML markup such as <br>; no HTML encoding is visible before this HTML-formatted result is returned.",
+        "guard_analysis": "The flow occurs only when executorBiz.run(triggerParam) throws. The shown access-token check is in the separate embedded-server dispatch path and does not demonstrate encoding of the resulting message. Whether the returned ReturnT is rendered as HTML, and whether a later framework layer encodes it, is not shown.",
+        "conditions": [
+          "An attacker can influence the exception message, cause, or stack-trace-bearing data associated with an exception from executorBiz.run(triggerParam).",
+          "The ReturnT message produced by runExecutor is consumed by an HTML-rendering response/view without later context-appropriate output encoding.",
+          "The exception path at line 212 is reachable from an attacker-influenced executor request."
+        ],
+        "uncertainties": [
+          "The supplied source does not show the caller or response renderer for runExecutor, so the final browser HTML interpretation and any framework-level encoding are unconfirmed.",
+          "The supplied source does not establish whether triggerParam or the remote executor can cause attacker-controlled exception text.",
+          "The evidence shows HTML construction but not the ultimate HTTP response boundary."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-64fe7ff0e7d33e05146f9d29",
+            "method_id": "entity-56edcbdbd33667d727f61636",
+            "line": 19,
+            "expression": "e.printStackTrace(new PrintWriter(stringWriter));",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-64fe7ff0e7d33e05146f9d29",
+            "method_id": "entity-56edcbdbd33667d727f61636",
+            "line": 20,
+            "expression": "String errorMsg = stringWriter.toString();",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-64fe7ff0e7d33e05146f9d29",
+            "method_id": "entity-56edcbdbd33667d727f61636",
+            "line": 21,
+            "expression": "return errorMsg;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-5eb8750031d39412d7af21d7",
+            "method_id": "entity-1da8dc594fe166a17f232e43",
+            "line": 214,
+            "expression": "new ReturnT<String>(ReturnT.FAIL_CODE, ThrowableUtil.toString(e))",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-5eb8750031d39412d7af21d7",
+            "method_id": "entity-1da8dc594fe166a17f232e43",
+            "line": 220,
+            "expression": "runResultSB.append(\"<br>msg：\").append(runResult.getMsg());",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 86,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-004",
+      "draft": {
+        "cwe": "CWE-79",
+        "title": "Exception text reaches an HTML-formatted response without visible output encoding",
+        "input_reason": "The caught Throwable's rendered stack trace can contain attacker-influenced exception messages or nested input, beginning at the Throwable passed to toString.",
+        "effect_reason": "The rendered exception text is placed into ReturnT.msg and concatenated into an HTML-formatted message with no visible HTML encoding before the result is returned.",
+        "guard_analysis": "The supplied code shows no escaping or context-sensitive encoding on the exception text or message. Confirmation requires the downstream response/view behavior and an attacker-influenced path to the exception.",
+        "conditions": [
+          "An attacker can influence exception content or cause an exception whose message contains attacker-controlled markup.",
+          "runExecutor's returned ReturnT message is rendered as HTML rather than encoded as plain text.",
+          "The failure path at line 212 is reached and the returned message reaches the relevant HTTP response."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show the caller or response/view binding for runExecutor, so HTML interpretation at the final output boundary is unconfirmed.",
+          "The supplied evidence does not establish whether exception messages or stack-trace content can be controlled by an attacker in the deployed configuration.",
+          "No visible output-encoding implementation is present in the supplied steps, but downstream encoding cannot be ruled out."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-64fe7ff0e7d33e05146f9d29",
+            "method_id": "entity-56edcbdbd33667d727f61636",
+            "line": 19,
+            "expression": "e.printStackTrace(new PrintWriter(stringWriter));",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-64fe7ff0e7d33e05146f9d29",
+            "method_id": "entity-56edcbdbd33667d727f61636",
+            "line": 21,
+            "expression": "return errorMsg;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-5eb8750031d39412d7af21d7",
+            "method_id": "entity-1da8dc594fe166a17f232e43",
+            "line": 214,
+            "expression": "ThrowableUtil.toString(e)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-5eb8750031d39412d7af21d7",
+            "method_id": "entity-1da8dc594fe166a17f232e43",
+            "line": 220,
+            "expression": ".append(runResult.getMsg())",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 87,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-004",
+      "draft": {
+        "cwe": "CWE-79",
+        "title": "Exception text reaches an HTML-formatted response without visible output encoding",
+        "input_reason": "An exception object is converted to text through stack-trace rendering. If attacker-controlled request data, endpoint data, or downstream executor responses cause exception messages or stack-trace content containing HTML, that content can become response data.",
+        "effect_reason": "The resulting exception text is placed in a failure ReturnT and concatenated into an HTML-formatted message through append calls. No HTML encoding operation is visible before the message is returned.",
+        "guard_analysis": "The embedded-server process method restricts requests to POST, validates a nonempty URI, and may validate an access token. URI dispatch is limited to known endpoints, but these guards do not encode exception content. The supplied code does not show the downstream response or view binding.",
+        "conditions": [
+          "The failure path in runExecutor or the embedded-server catch path is reachable from a request or executor interaction.",
+          "Exception messages or stack traces can contain attacker-influenced data.",
+          "The returned ReturnT message is rendered as HTML rather than escaped as plain text.",
+          "No downstream framework layer applies context-appropriate HTML encoding."
+        ],
+        "uncertainties": [
+          "The supplied source does not show the caller's response serialization or view/template binding.",
+          "It is unconfirmed whether attacker-controlled values can reach the exception text on the relevant failure path.",
+          "The exact HTML rendering context and any downstream encoding are unknown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-64fe7ff0e7d33e05146f9d29",
+            "method_id": "entity-56edcbdbd33667d727f61636",
+            "line": 19,
+            "expression": "e.printStackTrace(new PrintWriter(stringWriter));",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-64fe7ff0e7d33e05146f9d29",
+            "method_id": "entity-56edcbdbd33667d727f61636",
+            "line": 21,
+            "expression": "return errorMsg;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-5eb8750031d39412d7af21d7",
+            "method_id": "entity-1da8dc594fe166a17f232e43",
+            "line": 214,
+            "expression": "ThrowableUtil.toString(e)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-5eb8750031d39412d7af21d7",
+            "method_id": "entity-1da8dc594fe166a17f232e43",
+            "line": 220,
+            "expression": "append(runResult.getMsg())",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 88,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    }
+  ],
+  "unverified_candidates": [],
+  "retained": 12,
+  "stop": null,
+  "last_error": null
+}

@@ -1,0 +1,18 @@
+{
+  "status": "COMPLETED_AND_SCORED",
+  "resources": {
+    "requests": 300,
+    "reported_tokens": 2877316,
+    "unknown_usage_reserved_tokens": 73865,
+    "ceg_attributed_tokens_estimate": 325972,
+    "verification_requests": 27,
+    "failed_requests": 4
+  },
+  "new_requests": 153,
+  "physical_request_trace": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/final-01/evidence-utilization.json",
+  "physical_request_trace_sha256": "eddc891b088543dfc0f1a85bf91107acbc40fe2ac4f4547ef863f3617735ade5",
+  "all_candidates_verified": true,
+  "max_concurrency": 8,
+  "original_unknown_reservations_preserved": true,
+  "final_score_sha256": "482c990036defa81029f45ca81668ae65627b27d262f7c757fe85ee3d5bd5ba0"
+}

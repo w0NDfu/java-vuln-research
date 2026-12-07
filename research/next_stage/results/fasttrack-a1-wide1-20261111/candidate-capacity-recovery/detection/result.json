@@ -1,0 +1,32 @@
+{
+  "status": "PARTIAL",
+  "resources": {
+    "physical_requests": 6,
+    "reported_tokens": 115069,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "elapsed_seconds": 211.4778231909986,
+  "old_candidates_unchanged": true,
+  "old_run_unchanged": true,
+  "raw_recovered_proposals": 39,
+  "unique_new_candidates": 24,
+  "retained_added": 23,
+  "retained_merged": 35,
+  "verification_incomplete": [
+    "bcand-7dd4c644128477e3335fe2dc"
+  ],
+  "proposal_states": {
+    "RETAINED_UNCONFIRMED": 23,
+    "DUPLICATE": 15,
+    "VERIFICATION_INCOMPLETE": 1
+  },
+  "error": null,
+  "stop": null,
+  "last_error": null,
+  "semantic_confirmed": 0,
+  "new_source_reads": 0,
+  "discovery_requests": 0,
+  "reasoning_requests": 0,
+  "connection_probes": 0
+}

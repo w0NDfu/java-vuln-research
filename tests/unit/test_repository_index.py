@@ -11,6 +11,8 @@ from java_vuln_research.work1_agent.repository.entity import (
     ProgramEntityKind,
 )
 from java_vuln_research.work1_agent.repository.indexer import build_repository_index
+from java_vuln_research.work1_agent.proposal.roles import validate_role
+from java_vuln_research.work1_agent.proposal.model import EntityRole, EntityRoleRef
 from java_vuln_research.work1_agent.repository.reader import (
     SourceReadError,
     inspect_entity,
@@ -21,6 +23,27 @@ from java_vuln_research.work1_agent.repository.search import search_code, search
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "tests" / "fixtures" / "work1_agent_repository"
+
+
+@pytest.mark.parametrize("arguments, expected", [
+    ("", 0),
+    ('"value"', 1),
+    ('"prefix", value', 2),
+    ("'x', value", 2),
+    ('"""\n text with fakeCall() \n """, value', 2),
+    ('"a,b", nested("c", value)', 2),
+])
+def test_literal_arguments_preserve_arity_and_valid_argument_roles(tmp_path, arguments, expected):
+    source = "class Example { void run(String value) { consume(" + arguments + "); } }\n"
+    (tmp_path / "Example.java").write_text(source, encoding="utf-8")
+    index = build_repository_index(tmp_path)
+    call = next(e for e in index.entities if e.kind == ProgramEntityKind.CALL and e.simple_name == "consume")
+    assert call.provenance["argument_count"] == expected
+    assert all(e.simple_name != "fakeCall" for e in index.entities)
+    entities = {e.entity_id: e for e in index.entities}
+    for position in range(expected):
+        assert validate_role(EntityRoleRef(call.entity_id, EntityRole.ARGUMENT, position), entities)[0]
+    assert not validate_role(EntityRoleRef(call.entity_id, EntityRole.ARGUMENT, expected), entities)[0]
 
 
 @pytest.fixture(scope="module")

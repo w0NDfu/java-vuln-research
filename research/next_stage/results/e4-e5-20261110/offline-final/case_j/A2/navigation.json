@@ -1,0 +1,339 @@
+{
+  "candidates": [],
+  "elapsed_s": 0.023608979001437547,
+  "ledger": [
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-bfb3c855871ad47f5fbc8416"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 43,
+          "entity_id": "entity-bfb3c855871ad47f5fbc8416",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/IndexController.java",
+          "method_id": "entity-bfb3c855871ad47f5fbc8416",
+          "name": "com.xxl.job.admin.controller.IndexController.index",
+          "signature": "index(Model)",
+          "start_line": 36,
+          "type": "com.xxl.job.admin.controller.IndexController"
+        },
+        "evidence": {
+          "end_line": 43,
+          "evidence_id": "expand-src-3a6af3359a49eaa58d89bb03",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/IndexController.java",
+          "method_id": "entity-bfb3c855871ad47f5fbc8416",
+          "source": "\t@RequestMapping(\"/\")\n\tpublic String index(Model model) {\n\n\t\tMap<String, Object> dashboardMap = xxlJobService.dashboardInfo();\n\t\tmodel.addAllAttributes(dashboardMap);\n\n\t\treturn \"index\";\n\t}",
+          "source_hash": "4b37d7bdfcda40afc682be30da4b0d297eb01203b46e5e5cec42a2f5bc5bfdfc",
+          "start_line": 36
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-bfb3c855871ad47f5fbc8416"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-dace99c80b9f8a7d3ba07814"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 70,
+          "entity_id": "entity-dace99c80b9f8a7d3ba07814",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobApiController.java",
+          "method_id": "entity-dace99c80b9f8a7d3ba07814",
+          "name": "com.xxl.job.admin.controller.JobApiController.api",
+          "signature": "api(HttpServletRequest,String,String)",
+          "start_line": 38,
+          "type": "com.xxl.job.admin.controller.JobApiController"
+        },
+        "evidence": {
+          "end_line": 70,
+          "evidence_id": "expand-src-fec2aa09b8978088448dfcb0",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobApiController.java",
+          "method_id": "entity-dace99c80b9f8a7d3ba07814",
+          "source": "    @RequestMapping(\"/{uri}\")\n    @ResponseBody\n    @PermissionLimit(limit=false)\n    public ReturnT<String> api(HttpServletRequest request, @PathVariable(\"uri\") String uri, @RequestBody(required = false) String data) {\n\n        // valid\n        if (!\"POST\".equalsIgnoreCase(request.getMethod())) {\n            return new ReturnT<String>(ReturnT.FAIL_CODE, \"invalid request, HttpMethod not support.\");\n        }\n        if (uri==null || uri.trim().length()==0) {\n            return new ReturnT<String>(ReturnT.FAIL_CODE, \"invalid request, uri-mapping empty.\");\n        }\n        if (XxlJobAdminConfig.getAdminConfig().getAccessToken()!=null\n                && XxlJobAdminConfig.getAdminConfig().getAccessToken().trim().length()>0\n                && !XxlJobAdminConfig.getAdminConfig().getAccessToken().equals(request.getHeader(XxlJobRemotingUtil.XXL_JOB_ACCESS_TOKEN))) {\n            return new ReturnT<String>(ReturnT.FAIL_CODE, \"The access token is wrong.\");\n        }\n\n        // services mapping\n        if (\"callback\".equals(uri)) {\n            List<HandleCallbackParam> callbackParamList = GsonTool.fromJson(data, List.class, HandleCallbackParam.class);\n            return adminBiz.callback(callbackParamList);\n        } else if (\"registry\".equals(uri)) {\n            RegistryParam registryParam = GsonTool.fromJson(data, RegistryParam.class);\n            return adminBiz.registry(registryParam);\n        } else if (\"registryRemove\".equals(uri)) {\n            RegistryParam registryParam = GsonTool.fromJson(data, RegistryParam.class);\n            return adminBiz.registryRemove(registryParam);\n        } else {\n            return new ReturnT<String>(ReturnT.FAIL_CODE, \"invalid request, uri-mapping(\"+ uri +\") not found.\");\n        }\n\n    }",
+          "source_hash": "02c8a2c59cf55c17581e26bd74107f02f114f4e825bc06b9747323edf8f2c6e3",
+          "start_line": 38
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-dace99c80b9f8a7d3ba07814"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-8bffa38683ec04aec5c4115d"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 39,
+          "entity_id": "entity-8bffa38683ec04aec5c4115d",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+          "method_id": "entity-8bffa38683ec04aec5c4115d",
+          "name": "com.xxl.job.admin.controller.JobGroupController.index",
+          "signature": "index(Model)",
+          "start_line": 36,
+          "type": "com.xxl.job.admin.controller.JobGroupController"
+        },
+        "evidence": {
+          "end_line": 39,
+          "evidence_id": "expand-src-3ca2903182a54d48ccb7fbe5",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+          "method_id": "entity-8bffa38683ec04aec5c4115d",
+          "source": "\t@RequestMapping\n\tpublic String index(Model model) {\n\t\treturn \"jobgroup/jobgroup.index\";\n\t}",
+          "source_hash": "3e5ea1f535b930986f3e3ce826c21179215ed1e86bc54895fdeac2fbfaaa8683",
+          "start_line": 36
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-8bffa38683ec04aec5c4115d"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-4e4881a2248a802fbe1c525d"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 64,
+          "entity_id": "entity-4e4881a2248a802fbe1c525d",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+          "method_id": "entity-4e4881a2248a802fbe1c525d",
+          "name": "com.xxl.job.admin.controller.JobInfoController.index",
+          "signature": "index(HttpServletRequest,Model,int)",
+          "start_line": 43,
+          "type": "com.xxl.job.admin.controller.JobInfoController"
+        },
+        "evidence": {
+          "end_line": 64,
+          "evidence_id": "expand-src-ac75861e6c4dd66acfdedff1",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+          "method_id": "entity-4e4881a2248a802fbe1c525d",
+          "source": "\t@RequestMapping\n\tpublic String index(HttpServletRequest request, Model model, @RequestParam(required = false, defaultValue = \"-1\") int jobGroup) {\n\n\t\t// 枚举-字典\n\t\tmodel.addAttribute(\"ExecutorRouteStrategyEnum\", ExecutorRouteStrategyEnum.values());\t    // 路由策略-列表\n\t\tmodel.addAttribute(\"GlueTypeEnum\", GlueTypeEnum.values());\t\t\t\t\t\t\t\t// Glue类型-字典\n\t\tmodel.addAttribute(\"ExecutorBlockStrategyEnum\", ExecutorBlockStrategyEnum.values());\t    // 阻塞处理策略-字典\n\n\t\t// 执行器列表\n\t\tList<XxlJobGroup> jobGroupList_all =  xxlJobGroupDao.findAll();\n\n\t\t// filter group\n\t\tList<XxlJobGroup> jobGroupList = filterJobGroupByRole(request, jobGroupList_all);\n\t\tif (jobGroupList==null || jobGroupList.size()==0) {\n\t\t\tthrow new XxlJobException(I18nUtil.getString(\"jobgroup_empty\"));\n\t\t}\n\n\t\tmodel.addAttribute(\"JobGroupList\", jobGroupList);\n\t\tmodel.addAttribute(\"jobGroup\", jobGroup);\n\n\t\treturn \"jobinfo/jobinfo.index\";\n\t}",
+          "source_hash": "5093c2a074476f6347854a1c50c05ca8184d97cb34fdcfa277c21cd64a1d0d59",
+          "start_line": 43
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-4e4881a2248a802fbe1c525d"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-aa06a38d2c8091eab4dc3952"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 77,
+          "entity_id": "entity-aa06a38d2c8091eab4dc3952",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobLogController.java",
+          "method_id": "entity-aa06a38d2c8091eab4dc3952",
+          "name": "com.xxl.job.admin.controller.JobLogController.index",
+          "signature": "index(HttpServletRequest,Model,Integer)",
+          "start_line": 49,
+          "type": "com.xxl.job.admin.controller.JobLogController"
+        },
+        "evidence": {
+          "end_line": 77,
+          "evidence_id": "expand-src-7be2515e007fc8f4f514fbf1",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobLogController.java",
+          "method_id": "entity-aa06a38d2c8091eab4dc3952",
+          "source": "\t@RequestMapping\n\tpublic String index(HttpServletRequest request, Model model, @RequestParam(required = false, defaultValue = \"0\") Integer jobId) {\n\n\t\t// 执行器列表\n\t\tList<XxlJobGroup> jobGroupList_all =  xxlJobGroupDao.findAll();\n\n\t\t// filter group\n\t\tList<XxlJobGroup> jobGroupList = JobInfoController.filterJobGroupByRole(request, jobGroupList_all);\n\t\tif (jobGroupList==null || jobGroupList.size()==0) {\n\t\t\tthrow new XxlJobException(I18nUtil.getString(\"jobgroup_empty\"));\n\t\t}\n\n\t\tmodel.addAttribute(\"JobGroupList\", jobGroupList);\n\n\t\t// 任务\n\t\tif (jobId > 0) {\n\t\t\tXxlJobInfo jobInfo = xxlJobInfoDao.loadById(jobId);\n\t\t\tif (jobInfo == null) {\n\t\t\t\tthrow new RuntimeException(I18nUtil.getString(\"jobinfo_field_id\") + I18nUtil.getString(\"system_unvalid\"));\n\t\t\t}\n\n\t\t\tmodel.addAttribute(\"jobInfo\", jobInfo);\n\n\t\t\t// valid permission\n\t\t\tJobInfoController.validPermission(request, jobInfo.getJobGroup());\n\t\t}\n\n\t\treturn \"joblog/joblog.index\";\n\t}",
+          "source_hash": "dbcec424cd4c4dfc2ddab2427d234bbd1216dec8fcf5469fac9196b06ea91999",
+          "start_line": 49
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-aa06a38d2c8091eab4dc3952"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-08b739fab676e09586ec15c3"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 46,
+          "entity_id": "entity-08b739fab676e09586ec15c3",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+          "method_id": "entity-08b739fab676e09586ec15c3",
+          "name": "com.xxl.job.admin.controller.UserController.index",
+          "signature": "index(Model)",
+          "start_line": 37,
+          "type": "com.xxl.job.admin.controller.UserController"
+        },
+        "evidence": {
+          "end_line": 46,
+          "evidence_id": "expand-src-fbd2fcd35e066c0ee55b9a01",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+          "method_id": "entity-08b739fab676e09586ec15c3",
+          "source": "    @RequestMapping\n    @PermissionLimit(adminuser = true)\n    public String index(Model model) {\n\n        // 执行器列表\n        List<XxlJobGroup> groupList = xxlJobGroupDao.findAll();\n        model.addAttribute(\"groupList\", groupList);\n\n        return \"user/user.index\";\n    }",
+          "source_hash": "e387e5de78d476d0844541ef3ec6316fb639194df4313b64af94b04a0c667fcc",
+          "start_line": 37
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-08b739fab676e09586ec15c3"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    }
+  ],
+  "model_usage": "Owned by the shared Harness journal; never inferred from tool turns.",
+  "status": "stopped",
+  "tool_calls": 12
+}

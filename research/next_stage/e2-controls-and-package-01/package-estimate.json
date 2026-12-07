@@ -1,0 +1,12 @@
+{
+  "original_context_estimated_tokens": 8015,
+  "package_estimated_tokens": 1083,
+  "estimated_reduction_fraction": 0.86487835308796,
+  "all_original_source_windows_preserved": true,
+  "candidate_summary_list_preserved": true,
+  "new_model_requests": 0,
+  "observed_model_token_saving": null,
+  "observed_detection_change": null,
+  "status": "OFFLINE_INPUT_SIZE_ESTIMATE_ONLY",
+  "limitation": "Recent observations and static navigation are replaced by archive references. A consumer model would need explicit on-demand retrieval and an authorized quality comparison."
+}

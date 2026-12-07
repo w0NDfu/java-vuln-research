@@ -1,0 +1,79 @@
+{
+  "current_hypothesis": {
+    "cwe": "CWE-79",
+    "method_id": "entity-603d9cf191ad53d26de33885",
+    "reason": "encodeForJSString delegates to forJavaScriptSource. Verify that this encoder's guarantees match use in an inline HTML script element: a string can be safe for JavaScript parsing yet retain an HTML closing-script sequence. Trace callers that embed the result in a quoted inline script string and test whether less-than signs or equivalent HTML delimiters remain."
+  },
+  "source_evidence": [
+    {
+      "content_sha256": "06f2b45dc4553bac6afd228b41b61276a8b3c932716c61115bbdfa2149df945f",
+      "end_line": 416,
+      "evidence_id": "bsrc-eae566f9b179eeda932a0cd2",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "method_id": "entity-603d9cf191ad53d26de33885",
+      "source": "   413 |     @Override\n   414 |     public String encodeForJSString(String source) {\n   415 |         return source == null ? null : Encode.forJavaScriptSource(source);\n   416 |     }",
+      "start_line": 413
+    },
+    {
+      "content_sha256": "30880b7b3c24078748f9e25bc975a1db55fc1413cd7d3e84eb613d996cb23f6f",
+      "end_line": 239,
+      "evidence_id": "bsrc-c28cbd1ee0e99c733a64d22c",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "method_id": "entity-87742dacfa6e52aef8d0786e",
+      "source": "   224 |     @Override\n   225 |     public String getValidJSToken(String token, String defaultValue) {\n   226 |         if (token != null && token.length() > 0) {\n   227 |             token = token.trim();\n   228 |             String q = token.substring(0, 1);\n   229 |             if (q.matches(\"['\\\"]\") && token.endsWith(q)) {\n   230 |                 String literal = token.substring(1, token.length() - 1);\n   231 |                 return q + encodeForJSString(literal) + q;\n   232 |             } else if (token.matches(\"[0-9a-zA-Z_$][0-9a-zA-Z_$.]*\")) {\n   233 |                 return token;\n   234 |             }\n   235 |         }\n   236 | \n   237 |         // fall through to default value\n   238 |         return defaultValue;\n   239 |     }",
+      "start_line": 224
+    }
+  ],
+  "existing_candidates": [
+    {
+      "candidate_path_id": "bcand-51fc66b3ef8fdcda9b80005e",
+      "cwe": "CWE-94",
+      "title": "Unvalidated fallback can supply JavaScript source through getValidJSToken"
+    },
+    {
+      "candidate_path_id": "bcand-3a2f8666a4e7b63a32a2ad96",
+      "cwe": "CWE-79",
+      "title": "Multiline comment validation preserves HTML script end tags"
+    }
+  ],
+  "confirmed_relations": [],
+  "critical_conditions": [
+    "Actual production caller and browser interpretation context must be established independently."
+  ],
+  "unresolved_questions": [
+    {
+      "dimension": "controllability",
+      "status": "unknown",
+      "question": "What observed external input can reach this callable's argument?"
+    },
+    {
+      "dimension": "value_relation",
+      "status": "unknown",
+      "question": "Which observed caller or binding carries the returned value onward?"
+    },
+    {
+      "dimension": "execution_effect",
+      "status": "unknown",
+      "question": "Which concrete consumer interprets the returned value?"
+    },
+    {
+      "dimension": "security_context",
+      "status": "unknown",
+      "question": "Which outer parser context and effective guard apply at that consumer?"
+    },
+    {
+      "dimension": "framework_contract",
+      "status": "unknown",
+      "question": "Which framework binding or versioned dependency contract supports the consumer relationship?"
+    }
+  ],
+  "evidence_references": [
+    "bsrc-eae566f9b179eeda932a0cd2",
+    "bsrc-c28cbd1ee0e99c733a64d22c"
+  ],
+  "history_binding": {
+    "original_context_sha256": "b9c18b6f44f281c42f5546069d9c0643c63d0a382869389e28fdb916195b29d3",
+    "trace_sha256": "0f6226497e718c88c28630696d50683dc142d1c058d36d124f9f48e267056aca"
+  },
+  "requires_source_request": true
+}

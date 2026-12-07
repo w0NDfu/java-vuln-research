@@ -1,0 +1,462 @@
+{
+  "status": "PARTIAL",
+  "resources": {
+    "physical_requests": 6,
+    "reported_tokens": 115069,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "elapsed_seconds": 211.4778231909986,
+  "old_candidates_unchanged": true,
+  "old_run_unchanged": true,
+  "raw_recovered_proposals": 39,
+  "unique_new_candidates": 24,
+  "retained_added": 23,
+  "retained_merged": 35,
+  "verification_incomplete": [
+    "bcand-7dd4c644128477e3335fe2dc"
+  ],
+  "proposal_states": {
+    "RETAINED_UNCONFIRMED": 23,
+    "DUPLICATE": 15,
+    "VERIFICATION_INCOMPLETE": 1
+  },
+  "error": null,
+  "stop": null,
+  "last_error": null,
+  "semantic_confirmed": 0,
+  "new_source_reads": 0,
+  "discovery_requests": 0,
+  "reasoning_requests": 0,
+  "connection_probes": 0,
+  "scores": {
+    "original": {
+      "status": "SCORED",
+      "candidates": 12,
+      "original_IRIS": {
+        "num_results": 12,
+        "num_paths": 11,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_hits": [],
+      "semantic_confirmed": 0
+    },
+    "added": {
+      "status": "SCORED_COMPLETED_SUBSET_ONLY",
+      "candidates": 23,
+      "original_IRIS": {
+        "num_results": 23,
+        "num_paths": 23,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_hits": [],
+      "semantic_confirmed": 0
+    },
+    "merged": {
+      "status": "SCORED_COMPLETED_SUBSET_ONLY",
+      "candidates": 35,
+      "original_IRIS": {
+        "num_results": 35,
+        "num_paths": 34,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_hits": [],
+      "semantic_confirmed": 0
+    }
+  },
+  "batches": [
+    {
+      "request": 1,
+      "candidate_ids": [
+        "bcand-cb68ea65c2f591f490ffdb46",
+        "bcand-c8fb5cc165dd45b4b9e42a53",
+        "bcand-c9d0dba82b292e1ed72fcd44",
+        "bcand-2353a41e742357279958c380"
+      ],
+      "source_evidence_ids": [
+        "bsrc-025e558ebb1be041b4f01d75",
+        "bsrc-25b17a94074723a18fb32111",
+        "bsrc-55022c6de96c4313e4c83e48",
+        "bsrc-88778ce317f111ca5e903b8e",
+        "bsrc-b6023b50e5f9fbf5a95f840f",
+        "bsrc-da402be0e946e7fb9c474abe",
+        "bsrc-f082575d2bd356f65d88d252"
+      ],
+      "reserve": 19612,
+      "usage": {
+        "prompt_tokens": 22502,
+        "completion_tokens": 691,
+        "total_tokens": 23193,
+        "prompt_tokens_details": {
+          "cached_tokens": 15608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 58
+        }
+      },
+      "actual_minus_reserve": 3581
+    },
+    {
+      "request": 2,
+      "candidate_ids": [
+        "bcand-a689fc4da3ff41b4fc66aee7",
+        "bcand-d639fd19183265a7053a2ce1",
+        "bcand-bdb72118f1194c49487f88a3",
+        "bcand-a73470b8c503e4e6e1e0ddf0"
+      ],
+      "source_evidence_ids": [
+        "bsrc-025e558ebb1be041b4f01d75",
+        "bsrc-402a182fa5f9bc2164dccb09",
+        "bsrc-426843a7bcc5095738d9b2c4",
+        "bsrc-55022c6de96c4313e4c83e48",
+        "bsrc-5eb8750031d39412d7af21d7",
+        "bsrc-80cb34e653a4b0d22b2fa0e6",
+        "bsrc-88778ce317f111ca5e903b8e",
+        "bsrc-c3acaa1cb1827d3daf0f50e9",
+        "bsrc-dfe817ecd81f5ff1bd632ad1",
+        "bsrc-f082575d2bd356f65d88d252"
+      ],
+      "reserve": 24007,
+      "usage": {
+        "prompt_tokens": 27260,
+        "completion_tokens": 667,
+        "total_tokens": 27927,
+        "prompt_tokens_details": {
+          "cached_tokens": 3844
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 91
+        }
+      },
+      "actual_minus_reserve": 3920
+    },
+    {
+      "request": 3,
+      "candidate_ids": [
+        "bcand-c4067f404c201e9c432f7f82",
+        "bcand-1b8a2cdffd0e499869a9fd3c",
+        "bcand-960cbc66e5cd46c8bd764eff",
+        "bcand-dfe037054d2991344eb6e03c"
+      ],
+      "source_evidence_ids": [
+        "bsrc-1a1eeb1d9179dc7883414369",
+        "bsrc-1c5bd26736eeaaa0610ced30",
+        "bsrc-7cf898f4322889640d188f43",
+        "bsrc-c3acaa1cb1827d3daf0f50e9"
+      ],
+      "reserve": 13434,
+      "usage": {
+        "prompt_tokens": 15813,
+        "completion_tokens": 526,
+        "total_tokens": 16339,
+        "prompt_tokens_details": {
+          "cached_tokens": 10949
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 66
+        }
+      },
+      "actual_minus_reserve": 2905
+    },
+    {
+      "request": 4,
+      "candidate_ids": [
+        "bcand-49c400a2d357b47ff3048590",
+        "bcand-be551142371a5a6cbf1e576e",
+        "bcand-7dd4c644128477e3335fe2dc",
+        "bcand-028ef19f0ff9d387fe4c14af"
+      ],
+      "source_evidence_ids": [
+        "bsrc-5eb8750031d39412d7af21d7",
+        "bsrc-64fe7ff0e7d33e05146f9d29",
+        "bsrc-c3acaa1cb1827d3daf0f50e9",
+        "bsrc-e4b6263ec6efa247926c750a",
+        "bsrc-f8af8bd08c683ea7005ce95a"
+      ],
+      "reserve": 14244,
+      "usage": {
+        "prompt_tokens": 16689,
+        "completion_tokens": 529,
+        "total_tokens": 17218,
+        "prompt_tokens_details": {
+          "cached_tokens": 3844
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 57
+        }
+      },
+      "actual_minus_reserve": 2974
+    },
+    {
+      "request": 5,
+      "candidate_ids": [
+        "bcand-da52e44e27b88209576bbf55",
+        "bcand-c66582a2a6f787d402c2d598",
+        "bcand-b7b8d811d8c9578aee6dc418",
+        "bcand-916c9ed9b8d1f7f79434c550"
+      ],
+      "source_evidence_ids": [
+        "bsrc-6828b8bef3918053f4ea49ae",
+        "bsrc-89f20a5bb1a7e46b5f31a56f",
+        "bsrc-d13e50c5ed4f49069953be0c"
+      ],
+      "reserve": 10898,
+      "usage": {
+        "prompt_tokens": 13068,
+        "completion_tokens": 455,
+        "total_tokens": 13523,
+        "prompt_tokens_details": {
+          "cached_tokens": 3844
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 41
+        }
+      },
+      "actual_minus_reserve": 2625
+    },
+    {
+      "request": 6,
+      "candidate_ids": [
+        "bcand-28ccdc919067bb31f9e1874b",
+        "bcand-368dacdebe89901e82e72490",
+        "bcand-bd74dd6d6248e1043bbdc67e",
+        "bcand-b37bb369f6f0d4bbc93c02b2"
+      ],
+      "source_evidence_ids": [
+        "bsrc-0cc652cbbe591c98ef999a10",
+        "bsrc-89f20a5bb1a7e46b5f31a56f",
+        "bsrc-978544a230fdf269e9d7c44e",
+        "bsrc-a2012c4a73bebd681ae2dd6c",
+        "bsrc-b75b8c14b98dc0f9f60cff1b",
+        "bsrc-e1a62f2b07f6b41833a92385"
+      ],
+      "reserve": 13970,
+      "usage": {
+        "prompt_tokens": 16392,
+        "completion_tokens": 477,
+        "total_tokens": 16869,
+        "prompt_tokens_details": {
+          "cached_tokens": 11298
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 53
+        }
+      },
+      "actual_minus_reserve": 2899
+    }
+  ],
+  "archive_count": 36,
+  "archive_per_cwe": {
+    "CWE-22": 7,
+    "CWE-94": 10,
+    "CWE-78": 13,
+    "CWE-79": 6
+  },
+  "retained_per_cwe": {
+    "CWE-22": 7,
+    "CWE-94": 10,
+    "CWE-78": 13,
+    "CWE-79": 5
+  },
+  "duplicate_of_old": 0,
+  "duplicate_of_recovered": 15,
+  "review_protocol_errors": [
+    {
+      "candidate_path_id": "bcand-7dd4c644128477e3335fe2dc",
+      "event": "review_protocol_error",
+      "reason": "Invalid review or missing source citation."
+    }
+  ],
+  "unfinished_records": [
+    {
+      "recovery_index": 22,
+      "phase": "batch-004",
+      "original_request": 86,
+      "original_request_key": "59d41cf228d24605f1a84fe6a4b25cc662a4a02665b7152133cfeab52e8429d1",
+      "original_candidate_index": 0,
+      "original_rejection": {
+        "trace_line": 436,
+        "original_request": 86,
+        "event": {
+          "cwe": "CWE-79",
+          "event": "candidate_cap"
+        },
+        "candidate_total": 12,
+        "same_cwe_total": 1,
+        "original_limits": {
+          "total": 12,
+          "per_cwe": 4
+        }
+      },
+      "original_status": "CAPACITY",
+      "draft": {
+        "cwe": "CWE-79",
+        "title": "Exception text may reach an HTML-formatted result without visible output encoding",
+        "input_reason": "The Throwable supplied to ThrowableUtil.toString contributes its stack-trace text to the returned string; under the caller's exception path, exception messages or nested causes may contain attacker-controlled data.",
+        "effect_reason": "runExecutor incorporates ThrowableUtil.toString(e) into ReturnT.msg and then appends that message to a string containing HTML markup such as <br>; no HTML encoding is visible before this HTML-formatted result is returned.",
+        "guard_analysis": "The flow occurs only when executorBiz.run(triggerParam) throws. The shown access-token check is in the separate embedded-server dispatch path and does not demonstrate encoding of the resulting message. Whether the returned ReturnT is rendered as HTML, and whether a later framework layer encodes it, is not shown.",
+        "conditions": [
+          "An attacker can influence the exception message, cause, or stack-trace-bearing data associated with an exception from executorBiz.run(triggerParam).",
+          "The ReturnT message produced by runExecutor is consumed by an HTML-rendering response/view without later context-appropriate output encoding.",
+          "The exception path at line 212 is reachable from an attacker-influenced executor request."
+        ],
+        "uncertainties": [
+          "The supplied source does not show the caller or response renderer for runExecutor, so the final browser HTML interpretation and any framework-level encoding are unconfirmed.",
+          "The supplied source does not establish whether triggerParam or the remote executor can cause attacker-controlled exception text.",
+          "The evidence shows HTML construction but not the ultimate HTTP response boundary."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-64fe7ff0e7d33e05146f9d29",
+            "method_id": "entity-56edcbdbd33667d727f61636",
+            "line": 19,
+            "expression": "e.printStackTrace(new PrintWriter(stringWriter));",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-64fe7ff0e7d33e05146f9d29",
+            "method_id": "entity-56edcbdbd33667d727f61636",
+            "line": 20,
+            "expression": "String errorMsg = stringWriter.toString();",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-64fe7ff0e7d33e05146f9d29",
+            "method_id": "entity-56edcbdbd33667d727f61636",
+            "line": 21,
+            "expression": "return errorMsg;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-5eb8750031d39412d7af21d7",
+            "method_id": "entity-1da8dc594fe166a17f232e43",
+            "line": 214,
+            "expression": "new ReturnT<String>(ReturnT.FAIL_CODE, ThrowableUtil.toString(e))",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-5eb8750031d39412d7af21d7",
+            "method_id": "entity-1da8dc594fe166a17f232e43",
+            "line": 220,
+            "expression": "runResultSB.append(\"<br>msg：\").append(runResult.getMsg());",
+            "role": "SINK"
+          }
+        ]
+      },
+      "raw_response_sha256": "768d982a72b427b6271fa19c70faeabd1fc75bd485f6e418493a2ae80fba8efe",
+      "evidence_available_at_original_response": [
+        "bsrc-025e558ebb1be041b4f01d75",
+        "bsrc-0807b9fb79fd54f0daf66fde",
+        "bsrc-09432b94386a0ea1a3120c09",
+        "bsrc-0c9a8bfee2ce1d25a2174038",
+        "bsrc-10657a2fc61db8cfed9e3f7a",
+        "bsrc-1a1eeb1d9179dc7883414369",
+        "bsrc-1c5bd26736eeaaa0610ced30",
+        "bsrc-1d4d6ca7691d002078b33de4",
+        "bsrc-1e0e4773f5fa3231630ed69a",
+        "bsrc-2040f9ac1119e4e483df7b5f",
+        "bsrc-21f7dd92806defe81bece279",
+        "bsrc-25b17a94074723a18fb32111",
+        "bsrc-28eab9cffbcda8e1221e6530",
+        "bsrc-2b8c172e25028ce5a081d0cb",
+        "bsrc-2eca8217bc52eca94c79f0cc",
+        "bsrc-37ec61d1b1c8a9ddf5ea997e",
+        "bsrc-3f7e183e5f7b9e95090bf626",
+        "bsrc-402a182fa5f9bc2164dccb09",
+        "bsrc-41adfb0527309a673a82e48b",
+        "bsrc-426843a7bcc5095738d9b2c4",
+        "bsrc-42a2a07eb7227fd030924ac1",
+        "bsrc-4598d7627922b9409ed74ff4",
+        "bsrc-499421856ecb21f0e087b4e1",
+        "bsrc-4c637ba816fa368ed9bf6b44",
+        "bsrc-55022c6de96c4313e4c83e48",
+        "bsrc-5d816c23afccda8f11037df2",
+        "bsrc-5eb8750031d39412d7af21d7",
+        "bsrc-6365149b3161027ca830201a",
+        "bsrc-63d3f30f1740ff8dc58e3ee4",
+        "bsrc-64fe7ff0e7d33e05146f9d29",
+        "bsrc-6a4ea453f52d25468a568d7a",
+        "bsrc-6f83fcd0d04b935d7c7f4131",
+        "bsrc-70f48f9c9b36047673adb24d",
+        "bsrc-73b8f6395fe9f5f72742e1f7",
+        "bsrc-76ec99ec040dbe3b1d4cc381",
+        "bsrc-782c1d968bc8e2497a27eb5e",
+        "bsrc-7968055a04e1eb9549f04460",
+        "bsrc-7cf898f4322889640d188f43",
+        "bsrc-7d76ff777a630411485a5375",
+        "bsrc-7fad8c83a7bcaa2322e404b0",
+        "bsrc-80cb34e653a4b0d22b2fa0e6",
+        "bsrc-88778ce317f111ca5e903b8e",
+        "bsrc-8ac1abd1a838dca6c655d363",
+        "bsrc-8d40256d8bd070999e618c60",
+        "bsrc-8fab39c6e63a391cfed638c5",
+        "bsrc-a1b05c11c922e11c5ccf6fbb",
+        "bsrc-a2012c4a73bebd681ae2dd6c",
+        "bsrc-a75bcfdf5c86ab9640829324",
+        "bsrc-a95b31f9217aa5ced4a6c43d",
+        "bsrc-b10289eb9905584360372bec",
+        "bsrc-b12af1aecaa93bbef19a5c4f",
+        "bsrc-b38abca43130b4cbfbb0be08",
+        "bsrc-b54f1a5cfcc69e16bccc1bce",
+        "bsrc-b6023b50e5f9fbf5a95f840f",
+        "bsrc-b75b8c14b98dc0f9f60cff1b",
+        "bsrc-bcd5736b9986c32e8f43c40d",
+        "bsrc-c3acaa1cb1827d3daf0f50e9",
+        "bsrc-c3db21daf605ff37b0f92f0a",
+        "bsrc-c4b61e9d96cbc010d795ad96",
+        "bsrc-cb4567cf3df573c61085752a",
+        "bsrc-d499803399c45507661a13ee",
+        "bsrc-da402be0e946e7fb9c474abe",
+        "bsrc-dba115e78606fc5c1c712406",
+        "bsrc-de51f45df313e59cca2a9366",
+        "bsrc-df99052575c675e371a42d27",
+        "bsrc-dfe817ecd81f5ff1bd632ad1",
+        "bsrc-e179fb9ac6cbecdf6ce73e73",
+        "bsrc-e4b6263ec6efa247926c750a",
+        "bsrc-e74ac08ce364ca3d7dbaa919",
+        "bsrc-e85be77b189fbf54842712ec",
+        "bsrc-e8a2c02127342aa5a7085d72",
+        "bsrc-f082575d2bd356f65d88d252",
+        "bsrc-f2e7470388eb8bcc5e0004ee",
+        "bsrc-f42b178bbf328f5d077c8b68",
+        "bsrc-fa5bf2eba765299800d2d77b",
+        "bsrc-fba17b579059b7ca5b71afe2"
+      ],
+      "candidate_id": "bcand-7dd4c644128477e3335fe2dc",
+      "status": "VERIFICATION_INCOMPLETE"
+    }
+  ],
+  "new_capacity_rejections": 0,
+  "checkpoint_archive_count": 36,
+  "old_run_manifest_sha256": "71ab449a6024760dccb3ecc25124f5c4c9a62bb3dc911a1b5288f684591c62e3",
+  "code_manifest_sha256": "e09752d6538724469220b31f48a2cb013b21f60c5838c2307d37474a949ca028",
+  "recovery_manifest_sha256": "2f65891f4e4f1eaf5701f1b0e242dbe6822defdc49382f8e636eba02093d9008",
+  "scoring_manifest_sha256": "7512ba17cd17079dbb6d6bef00ab241dee11e368edd4beee717992108aeaa688"
+}

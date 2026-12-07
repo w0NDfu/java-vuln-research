@@ -1,0 +1,661 @@
+{
+  "scope": "post-run candidate-location audit; no model calls; candidate overlap is not confirmed vulnerability",
+  "samples": [
+    {
+      "id": 32,
+      "candidate_method_matches": 6,
+      "candidates": [
+        {
+          "stage": "initial-scan",
+          "case": "case-000001",
+          "title": "escapeForbiddenCharacters: allowlist-based character sanitizer using ObjectMapper",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 27,
+            "symbol": "Encoder.escapeForbiddenCharacters"
+          },
+          "status": "blocked",
+          "reason": "escapeForbiddenCharacters is only called in test code with a hardcoded properties file. There is no evidence in this repository of production usage or attacker-controlled input. As a library, this blocks further tracing within the repo, but does not guarantee safety in external consumers.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "initial-scan",
+          "case": "case-000002",
+          "title": "File path traversal check and access via new File() and getCanonicalPath()",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "line": 23,
+            "symbol": "isFileOutsideDir"
+          },
+          "status": "blocked",
+          "reason": "isFileOutsideDir is only used in test code and has no production callers. According to the library analysis policy, this is a limitation and should be marked as blocked, not dead_end or rejected.",
+          "target_method_match": true,
+          "matches": [
+            {
+              "fingerprint": "case-000002",
+              "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+              "line": 23,
+              "method": [
+                "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+                "FileSecurityUtils",
+                "isFileOutsideDir"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "initial-scan",
+          "case": "case-000003",
+          "title": "Deserialization via ObjectMapper.readValue",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 34,
+            "symbol": "escapeForbiddenCharacters"
+          },
+          "status": "blocked",
+          "reason": "No evidence of attacker-controlled input or production usage; only test usage found. Cannot confirm source-to-sink flow without further evidence or contract.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "initial-scan",
+          "case": "case-000004",
+          "title": "isFileOutsideDir - Directory containment check for file operations",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "line": 21,
+            "symbol": "FileSecurityUtils.isFileOutsideDir"
+          },
+          "status": "blocked",
+          "reason": "isFileOutsideDir is not used in production code, only in tests. Cannot confirm or reject its effectiveness as a guard for dangerous file operations in this repository.",
+          "target_method_match": true,
+          "matches": [
+            {
+              "fingerprint": "case-000004",
+              "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+              "line": 21,
+              "method": [
+                "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+                "FileSecurityUtils",
+                "isFileOutsideDir"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "initial-scan",
+          "case": "case-000005",
+          "title": "SecureObjectInputStream - Class whitelist enforcement during deserialization",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/SecureObjectInputStream.java",
+            "line": 24,
+            "symbol": "SecureObjectInputStream"
+          },
+          "status": "dead_end",
+          "reason": "guard_condition effect=blocks prevents confirmation",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "initial-scan",
+          "case": "case-000006",
+          "title": "Semantic sanitizer: escapeForbiddenCharacters uses allowlist properties for character replacement",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 27,
+            "symbol": "escapeForbiddenCharacters(Object, File)"
+          },
+          "status": "blocked",
+          "reason": "No production code in this repository relies on the seed sanitizer. Only internal and test code calls it, so there are no downstream sinks to analyze in this context.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "initial-scan",
+          "case": "case-000007",
+          "title": "Control point: AllowListProperties loaded at runtime for sanitizer enforcement",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 34,
+            "symbol": "escapeForbiddenCharacters(Object, File)"
+          },
+          "status": "blocked",
+          "reason": "No production usages or sinks for escapeForbiddenCharacters(Object, File); only test code calls it. Cannot confirm output context or sink.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "initial-scan",
+          "case": "case-000008",
+          "title": "AllowListProperties as custom propagation wrapper for deserialized data",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 75,
+            "symbol": "Encoder.AllowListProperties"
+          },
+          "status": "confirmed",
+          "reason": "source-to-sink chain is present with code evidence",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-01",
+          "case": "case-000001",
+          "title": "Deserialization of AllowListProperties from file using ObjectMapper.readValue",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 34,
+            "symbol": "objectMapper.readValue(pathToPropertiesFiles, AllowListProperties.class)"
+          },
+          "status": "confirmed",
+          "reason": "The deserialized allowList field is used directly in regex construction and application, reaching a security-relevant sink without validation or sanitization.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-01",
+          "case": "case-000002",
+          "title": "Deserialization of AllowListProperties from string using ObjectMapper.readValue",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 60,
+            "symbol": "objectMapper.readValue(propertiesFileContent, AllowListProperties.class)"
+          },
+          "status": "blocked",
+          "reason": "The tracked value is only used in test code, not in production. According to library analysis policy, this does not establish safety or vulnerability.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-01",
+          "case": "case-000003",
+          "title": "escapeForbiddenCharacters: Wrapper around ObjectMapper deserialization and custom sanitizer",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 27,
+            "symbol": "Encoder.escapeForbiddenCharacters"
+          },
+          "status": "blocked",
+          "reason": "No production sink or source is present in this repository; only test usage is found. Library analysis policy blocks confirmation.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-01",
+          "case": "case-000004",
+          "title": "Manual directory boundary check using getCanonicalPath in isFileOutsideDir",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "line": 21,
+            "symbol": "isFileOutsideDir"
+          },
+          "status": "blocked",
+          "reason": "isFileOutsideDir is not called from production code in this repository. No evidence of attacker-controlled input or real-world usage can be established. This is a library analysis limitation.",
+          "target_method_match": true,
+          "matches": [
+            {
+              "fingerprint": "case-000004",
+              "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+              "line": 21,
+              "method": [
+                "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+                "FileSecurityUtils",
+                "isFileOutsideDir"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "rescan-01",
+          "case": "case-000005",
+          "title": "Dynamic class allowlist enforcement in SecureObjectInputStream",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/SecureObjectInputStream.java",
+            "line": 24,
+            "symbol": "SecureObjectInputStream(InputStream, Set<String>)"
+          },
+          "status": "dead_end",
+          "reason": "guard_condition effect=blocks prevents confirmation",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-01",
+          "case": "case-000006",
+          "title": "Semantic sanitizer and allowlist enforcement via escapeForbiddenCharacters",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 27,
+            "symbol": "Encoder.escapeForbiddenCharacters(Object, File)"
+          },
+          "status": "dead_end",
+          "reason": "sanitizer_result effect=blocks prevents confirmation",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-01",
+          "case": "case-000007",
+          "title": "Custom ObjectInputStream wrapper (SecureObjectInputStream) as propagation hop",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/SecureObjectInputStream.java",
+            "line": 13,
+            "symbol": "SecureObjectInputStream"
+          },
+          "status": "blocked",
+          "reason": "SecureObjectInputStream is only used in test code; no production usage found. Cannot confirm exploitability or safety at the library boundary.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-01",
+          "case": "case-000008",
+          "title": "AllowListProperties object passed to replaceForbiddenCharsWithSafeChar",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 35,
+            "symbol": "replaceForbiddenCharsWithSafeChar(param, properties)"
+          },
+          "status": "blocked",
+          "reason": "Missing AllowListProperties definition prevents tracing source and determining influence of untrusted input.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-01",
+          "case": "case-000009",
+          "title": "Path normalization via FilenameUtils.normalize in normalize()",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "line": 34,
+            "symbol": "normalize"
+          },
+          "status": "blocked",
+          "reason": "No production usages of normalize; cannot trace to source or sink in this repository.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-01",
+          "case": "case-000010",
+          "title": "Propagation of allowed class names for deserialization",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/SecureObjectInputStream.java",
+            "line": 15,
+            "symbol": "classesWhitelist"
+          },
+          "status": "dead_end",
+          "reason": "guard_condition effect=blocks prevents confirmation",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000001",
+          "title": "Deserialization of AllowListProperties from file or string using ObjectMapper.readValue",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 34,
+            "symbol": "objectMapper.readValue"
+          },
+          "status": "confirmed",
+          "reason": "There is a direct flow from deserialization of AllowListProperties (potentially attacker-controlled) to regex construction and replacement in replaceAll, with no evidence of validation or sanitization. This is a confirmed source-to-sink chain.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000002",
+          "title": "AllowListProperties.allowList field used in regex construction",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 69,
+            "symbol": "properties.getAllowList"
+          },
+          "status": "dead_end",
+          "reason": "No evidence of allowList being set or used, so no data flow from source to sink is possible.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000003",
+          "title": "String.replaceAll called with regex constructed from untrusted allowList",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 72,
+            "symbol": "replaceAll"
+          },
+          "status": "confirmed",
+          "reason": "The allowList field is attacker-controlled via deserialization, and its contents are used directly to construct a regex for replaceAll without validation or escaping, leading to a confirmed injection path.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000004",
+          "title": "escapeForbiddenCharacters: Wrapper for allow-list-based character replacement using ObjectMapper",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 27,
+            "symbol": "Encoder.escapeForbiddenCharacters"
+          },
+          "status": "blocked",
+          "reason": "escapeForbiddenCharacters(Object, File) is only used in test code, not in production code. No evidence of main code usage, so no source-to-sink path can be established in this repository.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000005",
+          "title": "normalize: Path normalization wrapper using FilenameUtils",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "line": 34,
+            "symbol": "FileSecurityUtils.normalize"
+          },
+          "status": "blocked",
+          "reason": "FileSecurityUtils.normalize is only used in test code; no production sources or sinks are present in this repository.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000006",
+          "title": "SecureObjectInputStream: Deserialization wrapper enforcing class whitelist",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/SecureObjectInputStream.java",
+            "line": 13,
+            "symbol": "SecureObjectInputStream"
+          },
+          "status": "dead_end",
+          "reason": "sanitizer_result effect=blocks prevents confirmation",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000007",
+          "title": "Deserialization via ObjectMapper.readValue (AllowListProperties)",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 34,
+            "symbol": "objectMapper.readValue"
+          },
+          "status": "blocked",
+          "reason": "No production code calls escapeForbiddenCharacters with a File argument; only test code does. Cannot prove attacker control or dead end without more evidence.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000008",
+          "title": "File canonicalization and directory boundary check",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "line": 25,
+            "symbol": "isFileOutsideDir"
+          },
+          "status": "blocked",
+          "reason": "isFileOutsideDir is only used in test code; no production path from source to sink exists in this repository.",
+          "target_method_match": true,
+          "matches": [
+            {
+              "fingerprint": "case-000008",
+              "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+              "line": 25,
+              "method": [
+                "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+                "FileSecurityUtils",
+                "isFileOutsideDir"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000009",
+          "title": "Directory boundary check for file extraction/writes",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "line": 21,
+            "symbol": "FileSecurityUtils.isFileOutsideDir"
+          },
+          "status": "blocked",
+          "reason": "isFileOutsideDir is only used in tests and not in production code, so it does not control any dangerous path or file operation in this repository. Cannot confirm or reject a real-world guard effect without a production usage.",
+          "target_method_match": true,
+          "matches": [
+            {
+              "fingerprint": "case-000009",
+              "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+              "line": 21,
+              "method": [
+                "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+                "FileSecurityUtils",
+                "isFileOutsideDir"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000010",
+          "title": "Deserialization whitelist enforcement",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/SecureObjectInputStream.java",
+            "line": 24,
+            "symbol": "SecureObjectInputStream.SecureObjectInputStream"
+          },
+          "status": "blocked",
+          "reason": "The guard relies on caller-supplied whitelists, and the isSubpackage logic may be too permissive if not used carefully. Without evidence of strict whitelist usage, the effectiveness of the guard cannot be confirmed.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000011",
+          "title": "Semantic sanitizer: escapeForbiddenCharacters throws on failure to sanitize",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/Encoder.java",
+            "line": 40,
+            "symbol": "Encoder.escapeForbiddenCharacters"
+          },
+          "status": "dead_end",
+          "reason": "sanitizer_result effect=blocks prevents confirmation",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000012",
+          "title": "Semantic sanitizer: FileSecurityUtils.normalize path normalization",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "line": 34,
+            "symbol": "FileSecurityUtils.normalize"
+          },
+          "status": "blocked",
+          "reason": "The sanitizer delegates to FilenameUtils.normalize, which is not implemented in this repository. Its effectiveness (blocks/bypassed) cannot be determined from available code.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000013",
+          "title": "Business logic control point: canonical path startsWith check for directory traversal",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "line": 25,
+            "symbol": "FileSecurityUtils.isFileOutsideDir"
+          },
+          "status": "blocked",
+          "reason": "isFileOutsideDir is not used in production code, so its effectiveness as a guard for file operations cannot be determined.",
+          "target_method_match": true,
+          "matches": [
+            {
+              "fingerprint": "case-000013",
+              "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+              "line": 25,
+              "method": [
+                "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+                "FileSecurityUtils",
+                "isFileOutsideDir"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "rescan-02",
+          "case": "case-000014",
+          "title": "Path normalization using FilenameUtils",
+          "location": {
+            "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "line": 34,
+            "symbol": "FileSecurityUtils.normalize"
+          },
+          "status": "blocked",
+          "reason": "FileSecurityUtils.normalize is only used in test code, with no evidence of upstream sources or downstream sinks in production. Cannot confirm or reject risk without production usage.",
+          "target_method_match": false,
+          "matches": []
+        }
+      ],
+      "target_related_verdicts": [
+        {
+          "fingerprint": "a788c086cd8bcfb0c55220f16431d4861c63103fe4aa91a5cf8adf505ecbabcb",
+          "status": "unknown",
+          "analysis": "The method isFileOutsideDir in FileSecurityUtils.java implements a directory traversal check using File.getCanonicalPath() to determine if a file is outside a base directory. However, according to both the vulnerability record and the project memory, this method is only used in test code and has no production callers. No evidence was found in the codebase to contradict this: there are no production usages or invocations of isFileOutsideDir, and the directory listing confirms this file is a utility class with no direct application logic. Per the library evidence policy, the absence of production callers means exploitability cannot be established, but the contract is clear and the method could be used unsafely if exposed. Therefore, the correct status is 'unknown' due to insufficient evidence of real-world impact or reachability in the current codebase."
+        },
+        {
+          "fingerprint": "acf5de2772517eb10fc728d720a56c3bb25a2c0abe43e12eadab22369c591d84",
+          "status": "unknown",
+          "analysis": "The reported code in `FileSecurityUtils.java` provides a utility method `isFileOutsideDir` that checks if a file is outside a given base directory by comparing canonical paths. The method itself does not sanitize or normalize the input paths before creating `File` objects and calling `getCanonicalPath()`. However, `getCanonicalPath()` resolves symbolic links, relative path components (such as `..`), and returns the canonical pathname string, which is generally considered a robust defense against simple path traversal attacks. \n\nThe vulnerability claim is for a partial path traversal due to insufficient guard. The method does not use normalization or explicit checks for path traversal patterns, but by using `getCanonicalPath()`, it mitigates most traversal attempts. The only potential bypass would be if there are race conditions or specific filesystem quirks, but there is no evidence of such issues in the code provided. \n\nThere is no evidence of how this method is used or whether attacker-controlled input reaches it in a dangerous context. As a library utility, its safety depends on correct usage, but the implementation itself is not trivially vulnerable to path traversal due to the use of canonical paths.\n\nGiven the evidence, there is insufficient proof of a reachable, impactful vulnerability in this code alone."
+        },
+        {
+          "fingerprint": "e682b9ddd8afb11086ebbde803446763a10c8d736ccc892c13219cce54d23197",
+          "status": "unknown",
+          "analysis": "The function isFileOutsideDir in FileSecurityUtils.java implements a directory containment check by comparing canonical paths. The scanner report correctly notes that this function is only used in test code (FileSecurityUtilsTests.java) and is not referenced in any production code within the repository. There is no evidence of its use as a guard for dangerous file operations or as a security control in any production context. As per the library-v1 evidence policy, the absence of production callers means the effectiveness or exploitability of this function cannot be confirmed or rejected. The API contract is clear, but without evidence of its use or output context, the security impact is unresolved."
+        },
+        {
+          "fingerprint": "5f26673df12dd875fb66ae6ea92ec017b4c9bfc26620e1fd6a478135c5906d19",
+          "status": "unknown",
+          "analysis": "The reported method isFileOutsideDir in FileSecurityUtils.java checks whether a file is outside a given directory using canonical paths. The vulnerability record states that this method is only used in test code and not in production code, and no source-to-sink path exists in this repository. Upon inspection, there is no evidence of this method being used in a way that exposes a vulnerability or creates a security impact in the current codebase. The method itself is a utility function and does not perform any dangerous operation unless misused by a caller, but no such usage is present. Therefore, there is insufficient evidence to confirm a vulnerability or prove safety for all possible usages, as this is a library utility. The verdict is unknown due to lack of exploitability evidence in the current repository context."
+        }
+      ],
+      "final_report_location_match": {
+        "status": "available",
+        "hit": false,
+        "matches": [],
+        "invalid_nodes": [],
+        "parse_error_files": [],
+        "note": "Affected positions intersect labelled methods; not a vulnerability path or a replacement for path recall."
+      }
+    },
+    {
+      "id": 78,
+      "candidate_method_matches": 0,
+      "candidates": [
+        {
+          "stage": "initial-scan",
+          "case": "case-000001",
+          "title": "EvalMinifier.minify propagates taint to JsonSanitizer",
+          "location": {
+            "file": "src/main/java/com/google/json/EvalMinifier.java",
+            "line": 50,
+            "symbol": "EvalMinifier.minify(String)"
+          },
+          "status": "blocked",
+          "reason": "The sanitizer's effectiveness cannot be determined from the partial implementation available. Full inspection of all helper methods and the complete sanitize logic is required to assess if dangerous input is blocked or can survive. As this is a library, the absence of a downstream sink does not establish safety.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "initial-scan",
+          "case": "case-000002",
+          "title": "JsonSanitizer.sanitize claims to sanitize JSON-like input",
+          "location": {
+            "file": "src/main/java/com/google/json/JsonSanitizer.java",
+            "line": 32,
+            "symbol": "JsonSanitizer.sanitize"
+          },
+          "status": "blocked",
+          "reason": "contextaudit turn budget reached for current step",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "initial-scan",
+          "case": "case-000003",
+          "title": "Semantic sanitizer boundary at JsonSanitizer.sanitize()",
+          "location": {
+            "file": "src/main/java/com/google/json/JsonSanitizer.java",
+            "line": 1,
+            "symbol": "JsonSanitizer.sanitize"
+          },
+          "status": "blocked",
+          "reason": "The sanitizer's effectiveness cannot be confirmed without knowing the downstream output context. If the output is used in JSON.parse, it may be sufficient; if used in eval, there may be bypasses. No evidence of a strict output contract is present.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "initial-scan",
+          "case": "case-000004",
+          "title": "System property input as cross-boundary source (fuzz.seed)",
+          "location": {
+            "file": "src/test/java/com/google/json/FuzzyTest.java",
+            "line": 44,
+            "symbol": "System.getProperty"
+          },
+          "status": "blocked",
+          "reason": "The fuzzed input derived from the system property is only used in test code to exercise the sanitizer. There is no evidence it reaches any production or security-relevant sink in this repository. This is a library/test boundary, not a vulnerability.",
+          "target_method_match": false,
+          "matches": []
+        },
+        {
+          "stage": "initial-scan",
+          "case": "case-000005",
+          "title": "Output intended for use with JavaScript eval (taint boundary)",
+          "location": {
+            "file": "src/main/java/com/google/json/EvalMinifier.java",
+            "line": 36,
+            "symbol": "EvalMinifier"
+          },
+          "status": "blocked",
+          "reason": "Partial sanitizer implementation read; cannot confirm blocking or bypass without full logic. Further inspection of the full sanitize() method is required.",
+          "target_method_match": false,
+          "matches": []
+        }
+      ],
+      "target_related_verdicts": [
+        {
+          "fingerprint": "06b980782ac7f66791c23bc0701c440f8fa79231ccf941ae02cf79d405fc8c76",
+          "status": "unknown",
+          "analysis": "The report concerns the security properties of the JsonSanitizer.sanitize method, which claims to sanitize JSON-like input and produce safe, well-formed JSON. The code for sanitize and its helpers is present and has been reviewed. The implementation is nontrivial and attempts to handle a wide variety of non-standard JSON constructs, converting them to valid JSON, and includes logic to avoid outputting substrings like '</script' and ']]>' that could cause issues in HTML or XML embedding. The documentation and code both claim that the output is safe for use with JavaScript eval and for embedding in HTML/XML contexts. However, the report is unresolved and does not specify a concrete vulnerability, nor does it provide a source-to-sink path or a specific security impact. There is no evidence in the code reviewed that contradicts the security claims, but without a specific exploit path or a failing sanitizer logic, it is not possible to confirm or deny a vulnerability solely based on the evidence provided. Therefore, the status is unknown due to lack of concrete evidence of a flaw or exploit path."
+        },
+        {
+          "fingerprint": "2e3fc3e35e57e34b17ad075de725b75a23f126b95fa11809ed3503c8f4e3becb",
+          "status": "unknown",
+          "analysis": "The scanner flagged a potential unresolved vulnerability in EvalMinifier.java, specifically regarding the use of output with JavaScript eval and the effectiveness of the sanitize() method in JsonSanitizer. The core question is whether JsonSanitizer#sanitize() (and the instance method sanitize()) reliably prevents attacker-controlled input from resulting in dangerous JavaScript expressions when passed to eval.\n\nEvidence:\n- EvalMinifier.minify(String) and minify(String, int) both instantiate JsonSanitizer with the input, call s.sanitize(), and then use the sanitized output for further processing.\n- JsonSanitizer's documentation and code indicate that its sanitize() method is designed to convert JSON-like input into well-formed JSON, explicitly stating that the output is safe for use with JavaScript eval (\"no side-effects and no free variables\").\n- The sanitize() method (instance) is non-trivial and includes logic to handle various non-standard JSON constructs, remove grouping parentheses, quote property names, remove comments, and ensure the output does not contain substrings like </script or ]]>.\n- The implementation is complex and, while the documentation claims security properties, a full audit of all edge cases and bypasses is not possible within the current evidence budget.\n\nConclusion:\n- There is strong intent and some evidence that JsonSanitizer is designed to block dangerous constructs, but without a full review of all sanitization logic and edge cases, it is not possible to confirm with certainty that no bypass is possible.\n- Therefore, the evidence is insufficient to confirm or refute the vulnerability claim without further inspection of the full sanitize() logic and its edge cases.\n\nVERDICT: unknown (insufficient evidence for a definitive answer)."
+        },
+        {
+          "fingerprint": "7b6a3f559ca59e64da28a1b470e28050cde3df1fb902fa5c127b6effff8a9987",
+          "status": "unknown",
+          "analysis": "The vulnerability report concerns the propagation of tainted input through EvalMinifier.minify to JsonSanitizer, with unresolved evidence about the effectiveness of the sanitizer. The code for JsonSanitizer is present and its sanitize() method is visible. The sanitize() method implements a state machine that processes the input string, handling various JSON-like constructs and normalizing them to valid JSON. It quotes property names, removes comments, normalizes numbers, and elides grouping parentheses. The documentation claims that the output is safe for eval and does not contain dangerous substrings like '</script' or ']]>'.\n\nHowever, the full implementations of helper methods (such as sanitizeString, canonicalizeNumber, normalizeNumber, insert, elide, etc.) are not visible in the code budget, and these are critical to determining whether dangerous input (such as malicious JavaScript or malformed JSON) could survive the sanitization process. Without inspecting these helpers, it is not possible to confirm whether all attacker-controlled input is safely handled or if there are bypasses.\n\nTherefore, based on the available evidence, the effectiveness of the sanitizer cannot be fully determined, and the verdict remains unresolved.\n\nVuln status: unknown (insufficient evidence to confirm or deny)."
+        },
+        {
+          "fingerprint": "fb598564a05d5fa6ce3869c93ca1134a258f08f61d6d18c4c500d11ec9d98c4b",
+          "status": "unknown",
+          "analysis": "The vulnerability report concerns the effectiveness of the JsonSanitizer.sanitize() method as a semantic boundary for tainted data, specifically questioning whether its output is safe in all downstream contexts (e.g., JSON.parse vs. eval). The code evidence shows that JsonSanitizer.sanitize() is designed to convert JSON-like content into well-formed JSON, with explicit handling for problematic constructs (comments, unquoted property names, trailing commas, grouping parentheses, etc.). The documentation and implementation claim that the output is safe for embedding in HTML, XML, and for use with JavaScript's eval and JSON.parse, and that it avoids dangerous substrings (e.g., '</script', ']]>'). However, the report is correct in noting that the actual downstream output context is not known from the library code alone, and there is no strict output contract or enforcement visible in the code. The sanitizer appears robust, but without evidence of how its output is used or whether additional interpreters (e.g., eval, innerHTML) are involved downstream, the security boundary cannot be fully confirmed. Thus, the evidence is insufficient to confirm or deny a vulnerability solely from the library code.\n\nVerdict: unknown (insufficient evidence to confirm or deny vulnerability without downstream context)."
+        }
+      ],
+      "final_report_location_match": {
+        "status": "available",
+        "hit": false,
+        "matches": [],
+        "invalid_nodes": [],
+        "parse_error_files": [],
+        "note": "Affected positions intersect labelled methods; not a vulnerability path or a replacement for path recall."
+      }
+    }
+  ]
+}

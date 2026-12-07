@@ -1,0 +1,217 @@
+{
+  "sample": "pool_0114",
+  "status": "COMPLETE",
+  "error": null,
+  "result": {
+    "stage": "R12_BENCHMARK_FIRST",
+    "benchmark_first": true,
+    "limits": {
+      "max_focus": 12,
+      "calls_per_focus": 2,
+      "max_candidates": null,
+      "per_cwe": null,
+      "inventory_size": 360,
+      "light_review": true
+    },
+    "stop_reason": "BENCHMARK_BUDGET_COMPLETE",
+    "model_calls": 22,
+    "tool_calls": 47,
+    "reported_usage": {
+      "prompt_tokens": 217117,
+      "completion_tokens": 25875,
+      "total_tokens": 242992
+    },
+    "candidate_paths": 5,
+    "benchmark_candidates": 5,
+    "verifier_supported": 0,
+    "strict_verified": 0,
+    "protection_rejected": 0,
+    "protocol_failures": {
+      "reasoning": 1
+    },
+    "protocol_failed_nodes": [],
+    "source_windows": 34,
+    "source_methods": 34,
+    "focuses_explored": [
+      {
+        "method_id": "entity-02664d36f08832855a2300aa",
+        "cwe": "CWE-22"
+      },
+      {
+        "method_id": "entity-743c92bff2bdbc57a50787be",
+        "cwe": "CWE-22"
+      },
+      {
+        "method_id": "entity-8590745b352fc745580da55a",
+        "cwe": "CWE-78"
+      },
+      {
+        "method_id": "entity-8737449ab3a6236ae8692924",
+        "cwe": "CWE-94"
+      },
+      {
+        "method_id": "entity-9cb5869bb404a5e70bf9b325",
+        "cwe": "CWE-79"
+      },
+      {
+        "method_id": "entity-a446012a39368298e6990879",
+        "cwe": "CWE-78"
+      },
+      {
+        "method_id": "entity-a6e5f5102a6ad28cba72879d",
+        "cwe": "CWE-22"
+      },
+      {
+        "method_id": "entity-d3c4ca0c60a41c954f24db0f",
+        "cwe": "CWE-78"
+      },
+      {
+        "method_id": "entity-e2c4f2e451a953e7e3bb2a08",
+        "cwe": "CWE-94"
+      },
+      {
+        "method_id": "entity-e37216cd2aacd882f70fd495",
+        "cwe": "CWE-22"
+      },
+      {
+        "method_id": "entity-f6f8f8af3aaf63bffeff5803",
+        "cwe": "CWE-78"
+      }
+    ],
+    "cwe_scan_scope": [
+      "CWE-22",
+      "CWE-78",
+      "CWE-79",
+      "CWE-94"
+    ],
+    "queued_unexplored": 9,
+    "inventory_total": 1649,
+    "inventory_visible": 360,
+    "codeql_graph": {
+      "sha256": "ca146a17e75b788408570fa55e1729cb672ce70b4b4717eceacd4cfd80301119",
+      "rows": 106632,
+      "mapped": 100082,
+      "unmapped": 6550
+    },
+    "static_report_sha256": "0177dfb422877f72f99e14e3d05282a77f75ffd1e3f61ebb0f807cca429f7feb",
+    "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+  },
+  "elapsed_seconds": 245.4228713439952,
+  "recovery_elapsed_seconds": 173.30191123500117,
+  "ledger": {
+    "requests": 25,
+    "reported_tokens": 255988,
+    "unknown_usage_reserved_tokens": 14669,
+    "ceg_attributed_tokens_estimate": 26237,
+    "ceg_unknown_reserve": 2596,
+    "verification_requests": 2,
+    "reported_cost_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "failed_requests": 1
+  },
+  "new_ledger": {
+    "requests": 20,
+    "reported_tokens": 184289,
+    "unknown_usage_reserved_tokens": 0,
+    "ceg_attributed_tokens_estimate": 24074,
+    "ceg_unknown_reserve": 0,
+    "verification_requests": 0,
+    "reported_cost_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "failed_requests": 0
+  },
+  "original_ledger": {
+    "requests": 3,
+    "reported_tokens": 58703,
+    "unknown_usage_reserved_tokens": 14669,
+    "ceg_attributed_tokens_estimate": 2163,
+    "ceg_unknown_reserve": 2596,
+    "verification_requests": 0,
+    "reported_cost_values": [
+      null,
+      null
+    ],
+    "failed_requests": 1
+  },
+  "cached_response_hits": 2,
+  "first_new_request": {
+    "request_key": "de70579f22dabee92e0ed333f6053ea9cb07a3785dc6203815349dc7f6526e20",
+    "role": "reasoning",
+    "retry_of_interrupted_request": false
+  },
+  "reused_review_ids": [],
+  "selective_stats": {
+    "catalog_queries": 0,
+    "fact_requests": 0,
+    "path_requests": 0,
+    "record_requests": 0,
+    "returned_full_facts": 0,
+    "returned_native_paths": 0,
+    "duplicate_requests": 0,
+    "rejected_requests": 0,
+    "raw_proposals": 8,
+    "accepted_proposals": 5,
+    "duplicate_candidates": 3,
+    "source_requests_after_facts": 0
+  },
+  "fact_refs": [],
+  "verification_incomplete": 0,
+  "verification_completion_ledger": {
+    "requests": 2,
+    "reported_tokens": 12996,
+    "unknown_usage_reserved_tokens": 0,
+    "ceg_attributed_tokens_estimate": 0,
+    "ceg_unknown_reserve": 0,
+    "verification_requests": 2,
+    "reported_cost_values": [
+      null,
+      null
+    ],
+    "failed_requests": 0
+  },
+  "source_recovery_seal_sha256": "c63d6359cc4102d5ba2ce08ddc1d827e522ee8a279304b2817af53f8e2a63b39"
+}

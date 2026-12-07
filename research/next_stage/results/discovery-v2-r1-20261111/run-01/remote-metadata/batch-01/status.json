@@ -1,0 +1,8 @@
+{
+  "status": "SHARED_DEFECT_PAUSE",
+  "reason": "SERVER_RESTART_AND_EMPTY_FREEZE_MANIFEST",
+  "trusted_completed_runs": 2,
+  "attempted_runs": 4,
+  "planned_runs": 6,
+  "automatic_restart": false
+}

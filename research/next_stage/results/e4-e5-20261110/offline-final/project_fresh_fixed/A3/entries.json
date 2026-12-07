@@ -1,0 +1,1813 @@
+{
+  "entries": [
+    {
+      "evidence": {
+        "declaration": "    protected abstract SCMSourceCriteria getSCMSourceCriteria(SCMSource source);\n\n    @Override public WorkflowJob newInstance(Branch branch) {\n        WorkflowJob job = new WorkflowJob(getOwner(), branch.getEncodedName());\n        setBranch(job, branch);",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+        "line": 53,
+        "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-13ddee99b51542700d0b0783",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "public abstract class AbstractWorkflowMultiBranchProjectFactory extends MultiBranchProjectFactory.BySCMSourceCriteria {\n\n    @NonNull\n    @Override protected final WorkflowMultiBranchProject doCreateProject(@NonNull ItemGroup<?> parent, @NonNull String name, @NonNull Map<String,Object> attributes) throws IOException, InterruptedException {\n        WorkflowMultiBranchProject project = new WorkflowMultiBranchProject(parent, name);",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+        "line": 48,
+        "source_hash": "a7940df3c479a48391eaa713a3266e5925942a550fb021462e07748eee2f7265"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-0e57d4e4c26ebe13b596a194",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @NonNull\n    @Override public ACL decorateACL(@NonNull final ACL acl) {\n        return new ACL() {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+        "line": 64,
+        "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-cb30bf5ca8524ca62c803380",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "\n    /** No-op impl because we only care about the actual BranchProperty attached. */\n    @Override\n    public final <P extends Job<P, B>, B extends Run<P, B>> JobDecorator<P, B> jobDecorator(Class<P> clazz) {\n        return null;",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+        "line": 51,
+        "source_hash": "ebe50ad635eabd9870468b4fc219c3f0d04194a10f40efa4800db2cfd6f39014"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-fc2a7785d03784a44fb06286",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "loadClass",
+        "argument_positions": [],
+        "callable_end_line": 208,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.DescriptorImpl.newInstance",
+        "callable_start_line": 180,
+        "canonical_callable_id": "entity-21a5ea38e3ed9532b747b698",
+        "column": 36,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [
+            "java.lang.Class<?>",
+            "java.lang.ClassLoader"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 59,
+        "end_line": 195,
+        "expression": "cl.loadClass(className)",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+        "line": 195,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "cl",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-2f768bc1423b96058f866007",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "858a2d0329f852d9b9c3d7217eed426b9b55b63636b1705cc8d3c104fa0a31da",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-21a5ea38e3ed9532b747b698",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @Override\n    public String toString() {\n        return \"JobPropertyTrackerAction[jobPropertyDescriptors:\" + jobPropertyDescriptors + \"]\";",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyTrackerAction.java",
+        "line": 33,
+        "source_hash": "6bd6c5ce602d11899799dc1f416cd48db1cdd91eaec022b0079f93f0e9eaab7d"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-cef1acd5349da6bf3b690671",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "child",
+        "argument_positions": [],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 51,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 70,
+        "end_line": 105,
+        "expression": "fs.child(step.path)",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 105,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "fs",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-422c71ff696a7e98b6f5b8ab",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "     * {@inheritDoc}\n     */\n    @Override\n    public StepExecution start(StepContext context) throws Exception {\n        return new Execution(context, this);",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+        "line": 139,
+        "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-a76f10b290e7bdeec1098dcf",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "child",
+        "argument_positions": [],
+        "callable_end_line": 146,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+        "callable_start_line": 79,
+        "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+        "column": 34,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 54,
+        "end_line": 110,
+        "expression": "fs.child(scriptPath)",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+        "line": 110,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "fs",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-4fbd3071785fc203e93475b0",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "@Extension public class SCMVar extends GlobalVariable {\n\n    @NonNull\n    @Override public String getName() {\n        return \"scm\";",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+        "line": 61,
+        "source_hash": "5882c097bba9249b7a4f526ae7ae6669d0d41845435cb46d6d487ec306e52e78"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-9d98a644a1863051bbed79fd",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @Override protected FlowDefinition createDefinition() {\n        return new SCMBinder(scriptPath);\n    }",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+        "line": 68,
+        "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-06af5964d11187017fd1ae2f",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @NonNull\n    @Override protected BranchProjectFactory<WorkflowJob,WorkflowRun> newProjectFactory() {\n        return new WorkflowBranchProjectFactory();",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+        "line": 73,
+        "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-dc43ff0df0253e1062efcd53",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @DataBoundConstructor public WorkflowMultiBranchProjectFactory() { }\n\n    @Override protected SCMSourceCriteria getSCMSourceCriteria(@NonNull SCMSource source) {\n        return newProjectFactory().getSCMSourceCriteria(source);\n    }",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+        "line": 64,
+        "source_hash": "31e8e4d1ed652b40838d7a5815c3e9a3032ee64c72f2aca6ce9bc937aa01e5c9"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-5dfcfd179effd9b72c853c36",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @NonNull\n    @Override public Branch getBranch(@NonNull WorkflowJob project) {\n        return project.getProperty(BranchJobProperty.class).getBranch();",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+        "line": 59,
+        "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-bdf87ac786c0e0b4a1c92815",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @Override public final void updateExistingProject(@NonNull MultiBranchProject<?, ?> project, @NonNull Map<String, Object> attributes, @NonNull TaskListener listener) throws IOException, InterruptedException {\n        if (project instanceof WorkflowMultiBranchProject) {\n            customize((WorkflowMultiBranchProject) project);",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+        "line": 55,
+        "source_hash": "a7940df3c479a48391eaa713a3266e5925942a550fb021462e07748eee2f7265"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-247508b4c508f2f6570ed092",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Override public ACL decorateACL(@NonNull final ACL acl) {\n        return new ACL() {\n            @Override public boolean hasPermission(@NonNull Authentication a, @NonNull Permission permission) {\n                // This project is managed by its parent and may not be directly configured or deleted by users.\n                // Note that Item.EXTENDED_READ may still be granted, so you can still see Snippet Generator, etc.",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+        "line": 67,
+        "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-f1155b6743340e851a142ae6",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Extension\n    public static class DescriptorImpl extends BranchPropertyDescriptor implements DurabilityHintProvider {\n        @NonNull\n        @Override\n        public String getDisplayName() {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+        "line": 59,
+        "source_hash": "ebe50ad635eabd9870468b4fc219c3f0d04194a10f40efa4800db2cfd6f39014"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-f015ae943493e132fce73ce1",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        @StepContextParameter transient TaskListener l;\n\n        @SuppressWarnings(\"unchecked\") // untypable\n        @Override protected Void run() throws Exception {\n            Job<?,?> job = build.getParent();",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+        "line": 97,
+        "source_hash": "858a2d0329f852d9b9c3d7217eed426b9b55b63636b1705cc8d3c104fa0a31da"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-58b8de654e3a052ea23a8d4e",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "println",
+        "argument_positions": [],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 37,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [
+            "hudson.model.TaskListener",
+            "java.io.PrintStream"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 126,
+        "end_line": 106,
+        "expression": "listener.getLogger().println(\"Obtained \" + step.path + \" from \" + standaloneSCM.getKey())",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 106,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "listener.getLogger()",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-9a6979b71e9f6b96d3b3b483",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "     * {@inheritDoc}\n     */\n    @Override\n    public String toString() {\n        return \"ResolveScmStep{\" +",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+        "line": 147,
+        "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-70648ca5702413a0d9a4666d",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "println",
+        "argument_positions": [],
+        "callable_end_line": 146,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+        "callable_start_line": 79,
+        "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+        "column": 25,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [
+            "hudson.model.TaskListener",
+            "java.io.PrintStream"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 96,
+        "end_line": 111,
+        "expression": "listener.getLogger().println(\"Obtained \" + scriptPath + \" from \" + rev)",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+        "line": 111,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "listener.getLogger()",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-f70f1801bb262ec490a82f71",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @NonNull\n    @Override public SCM getValue(@NonNull CpsScript script) throws Exception {\n        Run<?,?> build = script.$build();",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+        "line": 66,
+        "source_hash": "5882c097bba9249b7a4f526ae7ae6669d0d41845435cb46d6d487ec306e52e78"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-7cc0ca1bd2a6866200be7eb7",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @Override protected SCMSourceCriteria getSCMSourceCriteria(SCMSource source) {\n        return new SCMSourceCriteria() {\n            @Override public boolean isHead(@NonNull SCMSourceCriteria.Probe probe, @NonNull TaskListener listener) throws IOException {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+        "line": 72,
+        "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-07c567221df58427283c0aa4",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @Override public SCMSourceCriteria getSCMSourceCriteria(@NonNull SCMSource source) {\n        return ((AbstractWorkflowBranchProjectFactory) getProjectFactory()).getSCMSourceCriteria(source);\n    }",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+        "line": 78,
+        "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-696392e404ac5398afa95daf",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Extension public static class DescriptorImpl extends MultiBranchProjectFactoryDescriptor {\n\n        @Override public MultiBranchProjectFactory newInstance() {\n            return new WorkflowMultiBranchProjectFactory();\n        }",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+        "line": 76,
+        "source_hash": "31e8e4d1ed652b40838d7a5815c3e9a3032ee64c72f2aca6ce9bc937aa01e5c9"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-72c961d3d21c857d781f5d64",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @NonNull\n    @Override public WorkflowJob setBranch(@NonNull WorkflowJob project, @NonNull Branch branch) {\n        project.setDefinition(createDefinition());",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+        "line": 64,
+        "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-91b97084a2afefd88a1d085d",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Extension public static class PerFolderAdder extends TransientActionFactory<OrganizationFolder> {\n\n        @Override public Class<OrganizationFolder> type() {\n            return OrganizationFolder.class;\n        }",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+        "line": 65,
+        "source_hash": "a7940df3c479a48391eaa713a3266e5925942a550fb021462e07748eee2f7265"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-24c3fdd4ccd8d971f4853145",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @Override public Boolean isBuildable() {\n        if (branch instanceof Branch.Dead) {\n            return false;",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+        "line": 84,
+        "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-56c77ad101f729d9bdfb1373",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "\n        /** Lower ordinal than {@link DurabilityHintJobProperty} so those can override. */\n        @Override\n        public int ordinal() {\n            return 200;",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+        "line": 74,
+        "source_hash": "ebe50ad635eabd9870468b4fc219c3f0d04194a10f40efa4800db2cfd6f39014"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-0da58e73f84d56a87da732c8",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @Override public String getFunctionName() {\n            return \"properties\";\n        }",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+        "line": 171,
+        "source_hash": "858a2d0329f852d9b9c3d7217eed426b9b55b63636b1705cc8d3c104fa0a31da"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-02498590d87eb594410ad473",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "println",
+        "argument_positions": [],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 37,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [
+            "hudson.model.TaskListener",
+            "java.io.PrintWriter"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 161,
+        "end_line": 109,
+        "expression": "listener.error(\"Could not do lightweight checkout, falling back to heavyweight\").println(Functions.printThrowable(x).trim())",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 109,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "listener.error(\"Could not do lightweight checkout, falling back to heavyweight\")",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-7dc9d6ac4cf992f68b389884",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "         * {@inheritDoc}\n         */\n        @Override\n        public Set<Class<?>> getRequiredContext() {\n            return Collections.singleton(TaskListener.class);",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+        "line": 165,
+        "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-be545551134b53f04a5d6b72",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "println",
+        "argument_positions": [],
+        "callable_end_line": 146,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+        "callable_start_line": 79,
+        "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+        "column": 25,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [
+            "hudson.model.TaskListener",
+            "java.io.PrintWriter"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 149,
+        "end_line": 113,
+        "expression": "listener.error(\"Could not do lightweight checkout, falling back to heavyweight\").println(Functions.printThrowable(x).trim())",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+        "line": 113,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "listener.error(\"Could not do lightweight checkout, falling back to heavyweight\")",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-9e23c945d766340b50b18dd4",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Extension public static class Pickler extends SingleTypedPickleFactory<SCM> {\n\n        @NonNull\n        @Override protected Pickle pickle(@NonNull SCM scm) {\n            return new XStreamPickle(scm);",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+        "line": 123,
+        "source_hash": "5882c097bba9249b7a4f526ae7ae6669d0d41845435cb46d6d487ec306e52e78"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-d035acab73f9257f484c6a51",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Override protected SCMSourceCriteria getSCMSourceCriteria(SCMSource source) {\n        return new SCMSourceCriteria() {\n            @Override public boolean isHead(@NonNull SCMSourceCriteria.Probe probe, @NonNull TaskListener listener) throws IOException {\n                SCMProbeStat stat = probe.stat(scriptPath);\n                switch (stat.getType()) {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+        "line": 74,
+        "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-b1890024465226d73ee01c87",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @Override\n    public void onLoad(ItemGroup<? extends Item> parent, String name) throws IOException {\n        super.onLoad(parent, name);",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+        "line": 82,
+        "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-e85fd852299ec96652d73960",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @NonNull\n        @Override public String getDisplayName() {\n            return \"Pipeline \" + WorkflowBranchProjectFactory.SCRIPT;",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+        "line": 80,
+        "source_hash": "31e8e4d1ed652b40838d7a5815c3e9a3032ee64c72f2aca6ce9bc937aa01e5c9"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-a3901ffbefe6731d5988ae96",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @Override public boolean isProject(Item item) {\n        return item instanceof WorkflowJob && ((WorkflowJob) item).getProperty(BranchJobProperty.class) != null;\n    }",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+        "line": 81,
+        "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-626b5ed67c58fc41b6d90a96",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @NonNull\n        @Override public Collection<? extends Action> createFor(@NonNull OrganizationFolder target) {\n            if (target.getProjectFactories().get(AbstractWorkflowMultiBranchProjectFactory.class) != null && target.hasPermission(Item.EXTENDED_READ)) {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+        "line": 69,
+        "source_hash": "a7940df3c479a48391eaa713a3266e5925942a550fb021462e07748eee2f7265"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-4fbbb0d09d8dbb8197a7bd47",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Extension public static class DescriptorImpl extends JobPropertyDescriptor {\n\n        @NonNull\n        @Override public String getDisplayName() {\n            return \"Based on branch\";",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+        "line": 93,
+        "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-60a7be5fdc02c98f4241d62d",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "         * @see <a href=\"https://issues.jenkins-ci.org/browse/JENKINS-48826\">JENKINS-48826</a>\n         */\n        @CheckForNull\n        @Override\n        public FlowDurabilityHint suggestFor(@NonNull Item x) {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+        "line": 83,
+        "source_hash": "ebe50ad635eabd9870468b4fc219c3f0d04194a10f40efa4800db2cfd6f39014"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-3e023fe29ff3b1186650663b",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @NonNull\n        @Override public String getDisplayName() {\n            return \"Set job properties\";",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+        "line": 175,
+        "source_hash": "858a2d0329f852d9b9c3d7217eed426b9b55b63636b1705cc8d3c104fa0a31da"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-ee962fe667382f6696ff809d",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "println",
+        "argument_positions": [],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 33,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [
+            "hudson.model.TaskListener",
+            "java.io.PrintStream"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 122,
+        "end_line": 112,
+        "expression": "listener.getLogger().println(\"No lightweight checkout support in this SCM configuration\")",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 112,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "listener.getLogger()",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-be1dbbbd5bd0741911b9ea01",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "         * {@inheritDoc}\n         */\n        @Override\n        public String getFunctionName() {\n            return \"resolveScm\";",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+        "line": 173,
+        "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-954bc79b0f1477b80b618d4d",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "child",
+        "argument_positions": [],
+        "callable_end_line": 146,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+        "callable_start_line": 79,
+        "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+        "column": 49,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 72,
+        "end_line": 124,
+        "expression": "tipFS.child(scriptPath)",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+        "line": 124,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "tipFS",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-7e61e677e0f80398d433697a",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "            }\n\n            @Override\n            public int hashCode() {\n                return getClass().hashCode();",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+        "line": 94,
+        "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-47b53e5127af852189f7053b",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Extension public static class DescriptorImpl extends MultiBranchProjectDescriptor implements IconSpec {\n\n        @NonNull\n        @Override public String getDisplayName() {\n            return Messages.WorkflowMultiBranchProject_DisplayName();",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+        "line": 138,
+        "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-859aa0592e4027faf7d37ec9",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @Override\n    protected void customize(WorkflowMultiBranchProject project) throws IOException, InterruptedException {\n        project.setProjectFactory(newProjectFactory());",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+        "line": 87,
+        "source_hash": "31e8e4d1ed652b40838d7a5815c3e9a3032ee64c72f2aca6ce9bc937aa01e5c9"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-983b35244ce8fcef5aa5dff8",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    protected static abstract class AbstractWorkflowBranchProjectFactoryDescriptor extends BranchProjectFactoryDescriptor {\n\n        @SuppressWarnings(\"rawtypes\")\n        @Override public boolean isApplicable(Class<? extends MultiBranchProject> clazz) {\n            return WorkflowMultiBranchProject.class.isAssignableFrom(clazz);",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+        "line": 87,
+        "source_hash": "7b0e109525780d67fb5b75f44faeabdd4e3b1d8195b2a2bf6a59995eb9f70ac0"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-cacd9fcb2590100ddcae0edb",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    public static class AlternativeUiTextProviderImpl extends AlternativeUiTextProvider {\n\n        @Override\n        public <T> String getText(Message<T> text, T context) {\n            if (text == AbstractItem.PRONOUN && context instanceof WorkflowJob) {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+        "line": 103,
+        "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-a2e865f9727f228452fcead2",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @Override public Step newInstance(@NonNull StaplerRequest req, @NonNull JSONObject formData) throws FormException {\n            if (req == null) { // should not happen\n                return super.newInstance(null, formData);",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+        "line": 180,
+        "source_hash": "858a2d0329f852d9b9c3d7217eed426b9b55b63636b1705cc8d3c104fa0a31da"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-21a5ea38e3ed9532b747b698",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "child",
+        "argument_positions": [
+          {
+            "column": 39,
+            "constant": false,
+            "expression": "step.path",
+            "index": 0,
+            "line": 135,
+            "local_inbound_edges": []
+          }
+        ],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 29,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 1,
+          "codeql_owners_at_coordinate": [
+            "hudson.FilePath"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": true,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [
+          "CWE-22"
+        ],
+        "end_column_exclusive": 49,
+        "end_line": 135,
+        "expression": "dir.child(step.path)",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 135,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "dir",
+        "receiver_type": "hudson.FilePath",
+        "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+        "resolved_api_signature": "hudson.FilePath#child(java.lang.String)",
+        "risk_site_id": "risk-c8ff455f7e4da200e9ff6d1e",
+        "signature_basis": "KNOWN_OWNER_API_AND_ARITY",
+        "sink_semantics": "PATH_RESOLUTION",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Follow the derived FilePath to its use.",
+          "Untrusted input control and feasible exploit context are unverified."
+        ],
+        "web_context": null
+      },
+      "kind": "risk_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Follow the derived FilePath to its use.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "         * {@inheritDoc}\n         */\n        @NonNull\n        @Override\n        public String getDisplayName() {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+        "line": 181,
+        "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-3e708e33cacb88a15b8671e6",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "println",
+        "argument_positions": [],
+        "callable_end_line": 146,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+        "callable_start_line": 79,
+        "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+        "column": 37,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [
+            "hudson.model.TaskListener",
+            "java.io.PrintWriter"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 157,
+        "end_line": 126,
+        "expression": "listener.error(\"Could not compare lightweight checkout of trusted revision\").println(Functions.printThrowable(x).trim())",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+        "line": 126,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "listener.error(\"Could not compare lightweight checkout of trusted revision\")",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-bbb15f0377d361ad9b2ec836",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "            }\n\n            @Override\n            public boolean equals(Object obj) {\n                return getClass().isInstance(obj);",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+        "line": 99,
+        "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-ad8427b05d1ba8232a5bb03c",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @NonNull\n        @Override public String getDescription() {\n            return Messages.WorkflowMultiBranchProject_Description();",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+        "line": 143,
+        "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-1ba366864962a1657e2d816a",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Extension public static class HideSuperfluousBranchProperties extends DescriptorVisibilityFilter {\n\n        @Override public boolean filter(Object context, @NonNull Descriptor descriptor) {\n            if (context instanceof WorkflowMultiBranchProject && (descriptor.clazz == RateLimitBranchProperty.class || descriptor.clazz == BuildRetentionBranchProperty.class)) {\n                // These are both adequately handled by declarative job properties.",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+        "line": 225,
+        "source_hash": "858a2d0329f852d9b9c3d7217eed426b9b55b63636b1705cc8d3c104fa0a31da"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-bc17dae5e9c589a191b2802e",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "readToString",
+        "argument_positions": [],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 28,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 1,
+          "codeql_owners_at_coordinate": [
+            "hudson.FilePath"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": true,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [
+          "CWE-22"
+        ],
+        "end_column_exclusive": 47,
+        "end_line": 152,
+        "expression": "file.readToString()",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 152,
+        "navigation_targets": [],
+        "observed_arity": 0,
+        "reasoning_deliveries": [],
+        "receiver_expression": "file",
+        "receiver_type": "hudson.FilePath",
+        "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-185ca6d1ffd7f3df7b54957e",
+        "signature_basis": null,
+        "sink_semantics": "FILE_RESOURCE_ACCESS",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Trace the receiver path and applicable containment checks.",
+          "Untrusted input control and feasible exploit context are unverified."
+        ],
+        "web_context": null
+      },
+      "kind": "risk_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Trace the receiver path and applicable containment checks.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @Override\n        public Step newInstance(@CheckForNull StaplerRequest req, @NonNull JSONObject formData)\n                throws FormException {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+        "line": 187,
+        "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-5171ed68e8b72a685b631c03",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "println",
+        "argument_positions": [],
+        "callable_end_line": 146,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+        "callable_start_line": 79,
+        "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+        "column": 37,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [
+            "hudson.model.TaskListener",
+            "java.io.PrintStream"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 144,
+        "end_line": 130,
+        "expression": "listener.getLogger().println(Messages.ReadTrustedStep__has_been_modified_in_an_untrusted_revis(scriptPath))",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+        "line": 130,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "listener.getLogger()",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-d29bf1230e057278dc9dfe7b",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Extension public static class DescriptorImpl extends AbstractWorkflowBranchProjectFactoryDescriptor {\n\n        @NonNull\n        @Override public String getDisplayName() {\n            return \"by \" + SCRIPT;",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+        "line": 108,
+        "source_hash": "f8c2366c05488ff6e70239211dc52922032638716bc074d184e50d7b62830fb2"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-cb4c90ba1c65ab879da71211",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @Override public String getIconFilePathPattern() {\n            return \"plugin/workflow-multibranch/images/pipelinemultibranchproject.svg\";\n        }",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+        "line": 148,
+        "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-b13ccd7e0c4ad4404fcd0ded",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "child",
+        "argument_positions": [],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 41,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 63,
+        "end_line": 184,
+        "expression": "tipFS.child(step.path)",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 184,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "tipFS",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-9f7fc52f3492f4db15ac1556",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "         * {@inheritDoc}\n         */\n        @Override\n        protected SCM run() throws Exception {\n            StepContext context = getContext();",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+        "line": 267,
+        "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-82ec465f5ca960f462ca4a6b",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    }\n\n    @SuppressFBWarnings(value=\"RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE\", justification=\"FB thinks fs is known to be nonnull, but this seems like a FB bug\")\n    @Override public FlowExecution create(FlowExecutionOwner handle, TaskListener listener, List<? extends Action> actions) throws Exception {\n        Queue.Executable exec = handle.getExecutable();",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+        "line": 79,
+        "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @Override\n        public String getIconClassName() {\n            return \"icon-pipeline-multibranch-project\";",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+        "line": 152,
+        "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-ff7c81db3d196893f3a2a304",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "child",
+        "argument_positions": [],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 31,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 57,
+        "end_line": 186,
+        "expression": "trustedFS.child(step.path)",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 186,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "trustedFS",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-b81484648b7b36b5198dada4",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "         * {@inheritDoc}\n         */\n        @Override\n        public void observe(@NonNull SCMHead head, @NonNull SCMRevision revision) {\n            if (this.revision.containsKey(head.getName())) {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+        "line": 330,
+        "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-76e075b0f352177b2d50ead8",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Extension public static class DescriptorImpl extends FlowDefinitionDescriptor {\n\n        @NonNull\n        @Override public String getDisplayName() {\n            return \"Pipeline from multibranch configuration\";",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+        "line": 150,
+        "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-b09cd201832115b0ba229084",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @Override public TopLevelItem newInstance(ItemGroup parent, String name) {\n            return new WorkflowMultiBranchProject(parent, name);\n        }",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+        "line": 157,
+        "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-cdebba9c2c552a8b523287bf",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "println",
+        "argument_positions": [],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 21,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [
+            "hudson.model.TaskListener",
+            "java.io.PrintStream"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 95,
+        "end_line": 187,
+        "expression": "listener.getLogger().println(\"Obtained \" + step.path + \" from \" + trusted)",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 187,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "listener.getLogger()",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-4d4f9eb540544ee632d50fd0",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "         * {@inheritDoc}\n         */\n        @Override\n        public boolean isObserving() {\n            return revision.values().iterator().next() == null;",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+        "line": 340,
+        "source_hash": "e0f2692a2944972228aa7180840d328276561ddef4fbd74a736ecccb89875d2c"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-d7d9ef51208d6b44baf1c9d4",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Extension public static class HideMeElsewhere extends DescriptorVisibilityFilter {\n\n        @SuppressWarnings(\"rawtypes\")\n        @Override public boolean filter(Object context, @NonNull Descriptor descriptor) {\n            if (descriptor instanceof DescriptorImpl) {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+        "line": 160,
+        "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-0136f1479dc79349af6afd83",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @Override public boolean isApplicable(Descriptor descriptor) {\n            if (descriptor instanceof SCMDescriptor) {\n                SCMDescriptor d = (SCMDescriptor) descriptor;",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+        "line": 161,
+        "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-dbd2955421ac2c471fc1d6f7",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "println",
+        "argument_positions": [],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 21,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 2,
+          "codeql_owners_at_coordinate": [
+            "hudson.model.TaskListener",
+            "java.io.PrintStream"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 109,
+        "end_line": 189,
+        "expression": "listener.getLogger().println(\"Checking out \" + head.getName() + \" to read \" + step.path)",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 189,
+        "navigation_targets": [],
+        "observed_arity": 1,
+        "reasoning_deliveries": [],
+        "receiver_expression": "listener.getLogger()",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-c787d548c9d3b5bfb96dd853",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    public static class WarningNote extends ConsoleNote {\n\n        @Override public ConsoleAnnotator annotate(Object context, MarkupText text, int charPos) {\n            text.addMarkup(0, text.length(), \"<span class='warning-inline'>\", \"</span>\");\n            return null;",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+        "line": 174,
+        "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-d70a1c6002d82d1fa180a5dc",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "    @Extension public static class PerFolderAdder extends TransientActionFactory<WorkflowMultiBranchProject> {\n\n        @Override public Class<WorkflowMultiBranchProject> type() {\n            return WorkflowMultiBranchProject.class;\n        }",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+        "line": 198,
+        "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-569439600533c77f129d839b",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "readToString",
+        "argument_positions": [],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 45,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 1,
+          "codeql_owners_at_coordinate": [
+            "hudson.FilePath"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": true,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [
+          "CWE-22"
+        ],
+        "end_column_exclusive": 64,
+        "end_line": 199,
+        "expression": "file.readToString()",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 199,
+        "navigation_targets": [],
+        "observed_arity": 0,
+        "reasoning_deliveries": [],
+        "receiver_expression": "file",
+        "receiver_type": "hudson.FilePath",
+        "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-7fde9eee54f1e07e5801c3d9",
+        "signature_basis": null,
+        "sink_semantics": "FILE_RESOURCE_ACCESS",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Trace the receiver path and applicable containment checks.",
+          "Untrusted input control and feasible exploit context are unverified."
+        ],
+        "web_context": null
+      },
+      "kind": "risk_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Trace the receiver path and applicable containment checks.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "\n        @Extension public static final class DescriptorImpl extends ConsoleAnnotationDescriptor {\n            @NonNull\n            @Override public String getDisplayName() {\n                return \"Multibranch warnings\";",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+        "line": 180,
+        "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-49bed5abf1b3730e90e482c6",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @NonNull\n        @Override public Collection<? extends Action> createFor(@NonNull WorkflowMultiBranchProject target) {\n            if (target.hasPermission(Item.EXTENDED_READ)) {",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+        "line": 202,
+        "source_hash": "4e379779838aa1d426359fd93aae56fe26ee6cad05a923df3e9b77d34fbb854b"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-7faca522f94e2fee789a9c4d",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "api_name": "readToString",
+        "argument_positions": [],
+        "callable_end_line": 216,
+        "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+        "callable_start_line": 89,
+        "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+        "column": 35,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 1,
+          "codeql_owners_at_coordinate": [
+            "hudson.FilePath"
+          ],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": true,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [
+          "CWE-22"
+        ],
+        "end_column_exclusive": 54,
+        "end_line": 208,
+        "expression": "file.readToString()",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 208,
+        "navigation_targets": [],
+        "observed_arity": 0,
+        "reasoning_deliveries": [],
+        "receiver_expression": "file",
+        "receiver_type": "hudson.FilePath",
+        "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-84179cdd5bdd07f447e2f4d0",
+        "signature_basis": null,
+        "sink_semantics": "FILE_RESOURCE_ACCESS",
+        "source_evidence_ids": [],
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+        "unresolved_evidence": [
+          "Trace the receiver path and applicable containment checks.",
+          "Untrusted input control and feasible exploit context are unverified."
+        ],
+        "web_context": null
+      },
+      "kind": "risk_operation",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Trace the receiver path and applicable containment checks.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        @StepContextParameter private transient TaskListener listener;\n\n        @SuppressFBWarnings(value=\"RCN_REDUNDANT_NULLCHECK_OF_NULL_VALUE\", justification=\"FB thinks standaloneSCM is known to be null, but this seems like a FB bug\")\n        @Override protected String run() throws Exception {\n            Job<?, ?> job = build.getParent();",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 89,
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @Override public String getFunctionName() {\n            return \"readTrusted\";\n        }",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 236,
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-a265c8d5a9fd5200024d785d",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    },
+    {
+      "evidence": {
+        "declaration": "        }\n\n        @NonNull\n        @Override public String getDisplayName() {\n            return \"Read trusted file from SCM\";",
+        "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+        "line": 240,
+        "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26"
+      },
+      "kind": "framework_declaration",
+      "method_id": "entity-b983723d3bdfcbcc3c5f89f4",
+      "unresolved": [
+        "Actual framework binding and input operands"
+      ]
+    }
+  ],
+  "receipt": {
+    "native_alert_required": false,
+    "risk_census": {
+      "callable_ast_calls": 427,
+      "resolved_callable_ast_calls": 160
+    },
+    "unknown_operations_are_navigation_only": true
+  }
+}

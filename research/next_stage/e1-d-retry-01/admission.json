@@ -1,0 +1,14 @@
+{
+  "arm": "D",
+  "endpoint": "https://api.openlux.ai/v1/chat/completions",
+  "model": "gpt-6.1-sol",
+  "max_new_requests": 1,
+  "token_admission_cap": 20119,
+  "timeout_seconds": 120,
+  "authorization": "User said 继续跑跑 after the D timeout; interpreted as one bounded retry of D.",
+  "original_failure_preserved_sha256": "3f73ee05c7fa659883654a718a6869976371e01c8d811a6535ac459fb2af31d5",
+  "body_sha256": "9475c600ae5717faf1d6bddeea1e73e135551b6fbd812c61145c5948ff996b92",
+  "runner_sha256": "1c411ea3676713b6dd39d8e9a638635ee64c7ed93628752dcf17aed676f93736",
+  "original_failure_possible_charge_tokens": 20119,
+  "automatic_retries": 0
+}

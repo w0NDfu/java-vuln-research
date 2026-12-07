@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "sample_identity": {
+    "slug": "OWASP__json-sanitizer_CVE-2020-13973_1.2.0",
+    "commit": "bb41f80ad575cb90ea6535976d7c17accb4b4c87"
+  },
+  "finished_at": "2026-10-19T07:31:47.468248+00:00",
+  "evaluation": {
+    "status": "available",
+    "metric": "IRIS path/method intersection, reconstructed with tree-sitter; not exact author evaluator",
+    "recall": 0,
+    "precision": 0,
+    "f1": 0,
+    "alerts": 0,
+    "paths": 0,
+    "tp_paths": 0,
+    "tp_alerts": 0,
+    "location_only_alerts": 0,
+    "targets": [
+      [
+        "src/main/java/com/google/json/JsonSanitizer.java",
+        "JsonSanitizer",
+        "sanitizeString"
+      ]
+    ],
+    "parse_error_files": [],
+    "invalid_nodes": [],
+    "location_match": {
+      "status": "available",
+      "hit": false,
+      "matches": [],
+      "invalid_nodes": [],
+      "parse_error_files": [],
+      "note": "Affected positions intersect labelled methods; not a vulnerability path or a replacement for path recall."
+    },
+    "details": [],
+    "note": "Unmatched alerts are not independently proved false positives; no PoC verification implied.",
+    "label_selection": "exact_slug"
+  },
+  "stop_reason": "no_actionable_guidance",
+  "unknown_verdicts": 4,
+  "rounds": [
+    {
+      "round": 0,
+      "new_candidates": 4,
+      "accepted_total": 0,
+      "judged_total": 4
+    }
+  ],
+  "scan_coverage": {
+    "initial-scan": {
+      "case_total": 5,
+      "statuses": {
+        "blocked": 5
+      },
+      "unresolved_candidates_for_judge": 5
+    }
+  },
+  "coverage_note": "Blocked cases reached reasoning/tool limits; workflow completion does not mean exhaustive vulnerability inspection."
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "ceg-full-facts-20261112/run-01",
+  "server_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-full-facts-20261112/run-01",
+  "supervisor_pid": 1973295,
+  "checked_unix": 1794462443.2681522,
+  "scheduled_arms": 24,
+  "arm_directories": 11,
+  "finished_arms": 3,
+  "requests_started": 61,
+  "provider_responses": 53,
+  "returned_models": [
+    "gpt-6-luna"
+  ],
+  "reported_tokens": 1128446,
+  "full_fact_packets_started": 12,
+  "max_facts_dispatched": 207,
+  "full_fact_packets_not_admitted": 3,
+  "failed_requests": 0,
+  "batch_stop": false,
+  "batch_summary_exists": false
+}

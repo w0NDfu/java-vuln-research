@@ -1,0 +1,17 @@
+{
+  "status": "FAILED",
+  "error": "AttributeError",
+  "inputs_unchanged": true,
+  "sample": "pool_0030",
+  "split": "comparison",
+  "ledger": {
+    "physical_requests": 0,
+    "reported_tokens": 0,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "elapsed_seconds": 3.235,
+  "candidates": 0,
+  "reviews": 0,
+  "original_iris": "NOT_SCORED"
+}

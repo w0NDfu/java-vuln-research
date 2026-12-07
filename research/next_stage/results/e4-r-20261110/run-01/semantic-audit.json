@@ -1,0 +1,82 @@
+{
+  "candidate_path_id": "bcand-d16dd01b59223354b5505762",
+  "assessment_type": "OFFLINE_SOURCE_REVIEW_NOT_A_MODEL_VERDICT_OR_BENCHMARK_SCORE",
+  "exact_source_anchors": [
+    {
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "line": 225,
+      "expression": "String token",
+      "role": "SOURCE",
+      "source_file_sha256": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29",
+      "evidence_id": "bsrc-c28cbd1ee0e99c733a64d22c",
+      "anchor_exact": true
+    },
+    {
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "line": 230,
+      "expression": "String literal = token.substring(1, token.length() - 1);",
+      "role": "PROPAGATION",
+      "source_file_sha256": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29",
+      "evidence_id": "bsrc-c28cbd1ee0e99c733a64d22c",
+      "anchor_exact": true
+    },
+    {
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "line": 231,
+      "expression": "encodeForJSString(literal)",
+      "role": "PROPAGATION",
+      "source_file_sha256": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29",
+      "evidence_id": "bsrc-c28cbd1ee0e99c733a64d22c",
+      "anchor_exact": true
+    },
+    {
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "line": 415,
+      "expression": "Encode.forJavaScriptSource(source)",
+      "role": "SINK",
+      "source_file_sha256": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29",
+      "evidence_id": "bsrc-eae566f9b179eeda932a0cd2",
+      "anchor_exact": true
+    }
+  ],
+  "project_call_edges": [
+    {
+      "kind": "CODEQL_CALL",
+      "source": [
+        "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+        "231",
+        "28"
+      ],
+      "target": [
+        "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+        "414",
+        "19"
+      ],
+      "detail": ""
+    }
+  ],
+  "graph_sha256": "e8a02813455f23058a7c4f4af896c23aeda2b0b94cae8e076da1adaf7227945e",
+  "contract_evidence_id": "contract-6f077a748c7c5e8fb99d9a58",
+  "contract_source_usage": "Explicit API/documentation and SOURCE-versus-script-block slash behavior in effect_reason.",
+  "formal_contract_id_in_candidate_refs": false,
+  "source_vs_block": "Correct on the stated HTML delimiter boundary; not a claim about every possible context.",
+  "html_parser_vs_js_string": "Distinguishes an inline HTML script element delimiter from JavaScript string quoting.",
+  "input_controllability": "UNKNOWN; public parameter existence does not establish untrusted input.",
+  "production_consumer": "UNKNOWN; no actual HTML rendering consumer was supplied.",
+  "local_value_relations": "Parameter use, substring and project call have source/static support, conditional on the quoted-literal branch.",
+  "unverified_edges": [
+    "External attacker-controlled input to the public parameter",
+    "Encoded return value to an actual inline HTML script consumer and browser interpretation"
+  ],
+  "sink_role_limitation": "The final SINK anchor is an encoding transformation, not an observed Web output operation.",
+  "cwe_assessment": "CWE-79 is consistent with the stated conditional HTML-effect hypothesis; actual CWE correctness is UNCONFIRMED without a consumer.",
+  "status": "UNCONFIRMED",
+  "semantic_TP": false,
+  "benchmark_scored": false,
+  "tools_dispatched": 0,
+  "runtime_dependency_mediation": "UNKNOWN; declared/pinned 1.1.1 is not proof of deployment classpath.",
+  "admission_estimate": 17654,
+  "provider_actual_tokens": 21278,
+  "estimate_undercount_tokens": 3624,
+  "actual_under_explicit_40000_cap": true
+}

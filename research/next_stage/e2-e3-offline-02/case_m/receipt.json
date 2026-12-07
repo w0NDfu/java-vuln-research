@@ -1,0 +1,359 @@
+{
+  "key": "case_m",
+  "source_sha256": "b5947500e8e1592af05174c990614f83877ea34c8da94c5c7403ff9335dd97d5",
+  "graph_sha256": "ca146a17e75b788408570fa55e1729cb672ce70b4b4717eceacd4cfd80301119",
+  "query_count": 114,
+  "status_counts": {
+    "supported": 38,
+    "unknown": 76
+  },
+  "relations_by_type": {
+    "security_contract": 16,
+    "ordinary_call": 77,
+    "local_value_flow": 4,
+    "field_state_association": 5,
+    "possible_call": 4
+  },
+  "new_unread_methods": [
+    {
+      "method_id": "entity-0367f9465869a271655c1434",
+      "entity_id": "entity-0367f9465869a271655c1434",
+      "file": "src/main/java/org/sqlite/core/DB.java",
+      "type": "org.sqlite.core.DB",
+      "name": "org.sqlite.core.DB.getConfig",
+      "signature": "getConfig()",
+      "start_line": 77,
+      "end_line": 79
+    },
+    {
+      "method_id": "entity-03e60e9eaa504fdd70947332",
+      "entity_id": "entity-03e60e9eaa504fdd70947332",
+      "file": "src/main/java/org/sqlite/core/CoreDatabaseMetaData.java",
+      "type": "org.sqlite.core.CoreDatabaseMetaData",
+      "name": "org.sqlite.core.CoreDatabaseMetaData.quote",
+      "signature": "quote(String)",
+      "start_line": 158,
+      "end_line": 164
+    },
+    {
+      "method_id": "entity-24fbd2b228afa68f3a583ed2",
+      "entity_id": "entity-24fbd2b228afa68f3a583ed2",
+      "file": "src/main/java/org/sqlite/core/DB.java",
+      "type": "org.sqlite.core.DB",
+      "name": "org.sqlite.core.DB.enable_load_extension",
+      "signature": "enable_load_extension(boolean)",
+      "start_line": 176,
+      "end_line": 176
+    },
+    {
+      "method_id": "entity-2d63c753544c92765877b47e",
+      "entity_id": "entity-2d63c753544c92765877b47e",
+      "file": "src/main/java/org/sqlite/jdbc3/JDBC3DatabaseMetaData.java",
+      "type": "org.sqlite.jdbc3.JDBC3DatabaseMetaData",
+      "name": "org.sqlite.jdbc3.JDBC3DatabaseMetaData.getSearchStringEscape",
+      "signature": "getSearchStringEscape()",
+      "start_line": 254,
+      "end_line": 256
+    },
+    {
+      "method_id": "entity-4b653e10d13f7a4cec222b72",
+      "entity_id": "entity-4b653e10d13f7a4cec222b72",
+      "file": "src/main/java/org/sqlite/core/NativeDB.java",
+      "type": "org.sqlite.core.NativeDB",
+      "name": "org.sqlite.core.NativeDB._open",
+      "signature": "_open(String,int)",
+      "start_line": 77,
+      "end_line": 80
+    },
+    {
+      "method_id": "entity-5452517a251a6a3fd3e5f388",
+      "entity_id": "entity-5452517a251a6a3fd3e5f388",
+      "file": "src/main/java/org/sqlite/core/DB.java",
+      "type": "org.sqlite.core.DB",
+      "name": "org.sqlite.core.DB._open",
+      "signature": "_open(String,int)",
+      "start_line": 299,
+      "end_line": 299
+    },
+    {
+      "method_id": "entity-6c763eb7852d57c3e51f6c7b",
+      "entity_id": "entity-6c763eb7852d57c3e51f6c7b",
+      "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+      "type": "org.sqlite.SQLiteConfig",
+      "name": "org.sqlite.SQLiteConfig.getOpenModeFlags",
+      "signature": "getOpenModeFlags()",
+      "start_line": 298,
+      "end_line": 300
+    },
+    {
+      "method_id": "entity-7068a7eff522056bbc2d77ff",
+      "entity_id": "entity-7068a7eff522056bbc2d77ff",
+      "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+      "type": "org.sqlite.SQLiteConfig",
+      "name": "org.sqlite.SQLiteConfig.isEnabledLoadExtension",
+      "signature": "isEnabledLoadExtension()",
+      "start_line": 293,
+      "end_line": 295
+    },
+    {
+      "method_id": "entity-73446f9c684593202003e396",
+      "entity_id": "entity-73446f9c684593202003e396",
+      "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+      "type": "org.sqlite.SQLiteConfig",
+      "name": "org.sqlite.SQLiteConfig.setBusyTimeout",
+      "signature": "setBusyTimeout(int)",
+      "start_line": 1177,
+      "end_line": 1180
+    },
+    {
+      "method_id": "entity-78376e340221ee437fa35f71",
+      "entity_id": "entity-78376e340221ee437fa35f71",
+      "file": "src/main/java/org/sqlite/core/DB.java",
+      "type": "org.sqlite.core.DB",
+      "name": "org.sqlite.core.DB.busy_timeout",
+      "signature": "busy_timeout(int)",
+      "start_line": 101,
+      "end_line": 101
+    },
+    {
+      "method_id": "entity-78bd37787500c47480123c0c",
+      "entity_id": "entity-78bd37787500c47480123c0c",
+      "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+      "type": "org.sqlite.SQLiteConfig",
+      "name": "org.sqlite.SQLiteConfig.getTransactionMode",
+      "signature": "getTransactionMode()",
+      "start_line": 1129,
+      "end_line": 1131
+    },
+    {
+      "method_id": "entity-8243f649e2787c02ef839991",
+      "entity_id": "entity-8243f649e2787c02ef839991",
+      "file": "src/main/java/org/sqlite/core/NativeDB.java",
+      "type": "org.sqlite.core.NativeDB",
+      "name": "org.sqlite.core.NativeDB.load",
+      "signature": "load()",
+      "start_line": 63,
+      "end_line": 72
+    },
+    {
+      "method_id": "entity-830106566d688d1b659e5364",
+      "entity_id": "entity-830106566d688d1b659e5364",
+      "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+      "type": "org.sqlite.SQLiteConfig",
+      "name": "org.sqlite.SQLiteConfig.setSharedCache",
+      "signature": "setSharedCache(boolean)",
+      "start_line": 593,
+      "end_line": 595
+    },
+    {
+      "method_id": "entity-8b1ad689d2a0f2ed34d64c20",
+      "entity_id": "entity-8b1ad689d2a0f2ed34d64c20",
+      "file": "src/main/java/org/sqlite/util/OSInfo.java",
+      "type": "org.sqlite.util.OSInfo",
+      "name": "org.sqlite.util.OSInfo.getNativeLibFolderPathForCurrentOS",
+      "signature": "getNativeLibFolderPathForCurrentOS()",
+      "start_line": 105,
+      "end_line": 107
+    },
+    {
+      "method_id": "entity-91413f70ab218d911c665f61",
+      "entity_id": "entity-91413f70ab218d911c665f61",
+      "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+      "type": "org.sqlite.SQLiteConfig",
+      "name": "org.sqlite.SQLiteConfig.getBusyTimeout",
+      "signature": "getBusyTimeout()",
+      "start_line": 1182,
+      "end_line": 1184
+    },
+    {
+      "method_id": "entity-931a7ee5de0e8e16be3cf7d2",
+      "entity_id": "entity-931a7ee5de0e8e16be3cf7d2",
+      "file": "src/main/java/org/sqlite/javax/SQLitePooledConnection.java",
+      "type": "org.sqlite.javax.SQLitePooledConnectionHandle",
+      "name": "org.sqlite.javax.SQLitePooledConnectionHandle.createStatement",
+      "signature": "createStatement()",
+      "start_line": 184,
+      "end_line": 187
+    },
+    {
+      "method_id": "entity-9cb3af4ed1c238422d1ec01f",
+      "entity_id": "entity-9cb3af4ed1c238422d1ec01f",
+      "file": "src/main/java/org/sqlite/jdbc3/JDBC3Statement.java",
+      "type": "org.sqlite.jdbc3.JDBC3Statement",
+      "name": "org.sqlite.jdbc3.JDBC3Statement.executeQuery",
+      "signature": "executeQuery(String,boolean)",
+      "start_line": 68,
+      "end_line": 72
+    },
+    {
+      "method_id": "entity-9e4aa67ac5986ed51befe7ee",
+      "entity_id": "entity-9e4aa67ac5986ed51befe7ee",
+      "file": "src/main/java/org/sqlite/util/OSInfo.java",
+      "type": "org.sqlite.util.OSInfo",
+      "name": "org.sqlite.util.OSInfo.isAndroid",
+      "signature": "isAndroid()",
+      "start_line": 113,
+      "end_line": 115
+    },
+    {
+      "method_id": "entity-a2590cff8d43efc096c3e40f",
+      "entity_id": "entity-a2590cff8d43efc096c3e40f",
+      "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+      "type": "org.sqlite.SQLiteConfig",
+      "name": "org.sqlite.SQLiteConfig.newConnectionConfig",
+      "signature": "newConnectionConfig()",
+      "start_line": 98,
+      "end_line": 100
+    },
+    {
+      "method_id": "entity-a4cebf26bd546767a8e09632",
+      "entity_id": "entity-a4cebf26bd546767a8e09632",
+      "file": "src/main/java/org/sqlite/util/OSInfo.java",
+      "type": "org.sqlite.util.OSInfo",
+      "name": "org.sqlite.util.OSInfo.getOSName",
+      "signature": "getOSName()",
+      "start_line": 109,
+      "end_line": 111
+    },
+    {
+      "method_id": "entity-ab92e19afa7405660eb44f2d",
+      "entity_id": "entity-ab92e19afa7405660eb44f2d",
+      "file": "src/main/java/org/sqlite/core/NativeDB.java",
+      "type": "org.sqlite.core.NativeDB",
+      "name": "org.sqlite.core.NativeDB.NativeDB",
+      "signature": "NativeDB(String,String,SQLiteConfig)",
+      "start_line": 54,
+      "end_line": 56
+    },
+    {
+      "method_id": "entity-ac8f73eef70cc3dcb6314261",
+      "entity_id": "entity-ac8f73eef70cc3dcb6314261",
+      "file": "src/main/java/org/sqlite/SQLiteConnectionConfig.java",
+      "type": "org.sqlite.SQLiteConnectionConfig",
+      "name": "org.sqlite.SQLiteConnectionConfig.fromPragmaTable",
+      "signature": "fromPragmaTable(Properties)",
+      "start_line": 23,
+      "end_line": 42
+    },
+    {
+      "method_id": "entity-b277a56ada47cf30810c4ca7",
+      "entity_id": "entity-b277a56ada47cf30810c4ca7",
+      "file": "src/main/java/org/sqlite/core/CoreStatement.java",
+      "type": "org.sqlite.core.CoreStatement",
+      "name": "org.sqlite.core.CoreStatement.executeQuery",
+      "signature": "executeQuery(String,boolean)",
+      "start_line": 142,
+      "end_line": 142
+    },
+    {
+      "method_id": "entity-b94a4ba06e843ff7a0e17877",
+      "entity_id": "entity-b94a4ba06e843ff7a0e17877",
+      "file": "src/main/java/org/sqlite/SQLiteJDBCLoader.java",
+      "type": "org.sqlite.SQLiteJDBCLoader",
+      "name": "org.sqlite.SQLiteJDBCLoader.contentsEquals",
+      "signature": "contentsEquals(InputStream,InputStream)",
+      "start_line": 165,
+      "end_line": 183
+    },
+    {
+      "method_id": "entity-c40a9e69ba87d68d5dc2fc5f",
+      "entity_id": "entity-c40a9e69ba87d68d5dc2fc5f",
+      "file": "src/main/java/org/sqlite/util/OSInfo.java",
+      "type": "org.sqlite.util.OSInfo",
+      "name": "org.sqlite.util.OSInfo.translateArchNameToFolderName",
+      "signature": "translateArchNameToFolderName(String)",
+      "start_line": 268,
+      "end_line": 270
+    },
+    {
+      "method_id": "entity-cb56f75e7923a8d39500c1f1",
+      "entity_id": "entity-cb56f75e7923a8d39500c1f1",
+      "file": "src/main/java/org/sqlite/jdbc3/JDBC3Connection.java",
+      "type": "org.sqlite.jdbc3.JDBC3Connection",
+      "name": "org.sqlite.jdbc3.JDBC3Connection.createStatement",
+      "signature": "createStatement()",
+      "start_line": 169,
+      "end_line": 174
+    },
+    {
+      "method_id": "entity-db837b3b0646c0c1e9a5a734",
+      "entity_id": "entity-db837b3b0646c0c1e9a5a734",
+      "file": "src/main/java/org/sqlite/core/CoreDatabaseMetaData.java",
+      "type": "org.sqlite.core.CoreDatabaseMetaData",
+      "name": "org.sqlite.core.CoreDatabaseMetaData.checkOpen",
+      "signature": "checkOpen()",
+      "start_line": 61,
+      "end_line": 65
+    },
+    {
+      "method_id": "entity-e37a7b25d60f693eff7b3aec",
+      "entity_id": "entity-e37a7b25d60f693eff7b3aec",
+      "file": "src/main/java/org/sqlite/core/DB.java",
+      "type": "org.sqlite.core.DB",
+      "name": "org.sqlite.core.DB.shared_cache",
+      "signature": "shared_cache(boolean)",
+      "start_line": 165,
+      "end_line": 165
+    },
+    {
+      "method_id": "entity-e3dfbde5d6d44d43ac0f29ff",
+      "entity_id": "entity-e3dfbde5d6d44d43ac0f29ff",
+      "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+      "type": "org.sqlite.SQLiteConfig",
+      "name": "org.sqlite.SQLiteConfig.parseLimitPragma",
+      "signature": "parseLimitPragma(Pragma,int)",
+      "start_line": 267,
+      "end_line": 277
+    },
+    {
+      "method_id": "entity-ed5f2f3e438435704babfc86",
+      "entity_id": "entity-ed5f2f3e438435704babfc86",
+      "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+      "type": "org.sqlite.SQLiteConfig",
+      "name": "org.sqlite.SQLiteConfig.setOpenMode",
+      "signature": "setOpenMode(SQLiteOpenMode)",
+      "start_line": 570,
+      "end_line": 572
+    },
+    {
+      "method_id": "entity-eeb8f61bb36495b95aa7e165",
+      "entity_id": "entity-eeb8f61bb36495b95aa7e165",
+      "file": "src/main/java/org/sqlite/SQLiteJDBCLoader.java",
+      "type": "org.sqlite.SQLiteJDBCLoader",
+      "name": "org.sqlite.SQLiteJDBCLoader.hasResource",
+      "signature": "hasResource(String)",
+      "start_line": 382,
+      "end_line": 384
+    },
+    {
+      "method_id": "entity-f0761df3ff5bc7f26bafee73",
+      "entity_id": "entity-f0761df3ff5bc7f26bafee73",
+      "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+      "type": "org.sqlite.SQLiteConfig",
+      "name": "org.sqlite.SQLiteConfig.isEnabledSharedCache",
+      "signature": "isEnabledSharedCache()",
+      "start_line": 284,
+      "end_line": 286
+    },
+    {
+      "method_id": "entity-fd149936db909aa8002bdf1f",
+      "entity_id": "entity-fd149936db909aa8002bdf1f",
+      "file": "src/main/java/org/sqlite/core/DB.java",
+      "type": "org.sqlite.core.DB",
+      "name": "org.sqlite.core.DB.close",
+      "signature": "close()",
+      "start_line": 235,
+      "end_line": 247
+    }
+  ],
+  "cache_off_executions": 228,
+  "cache_on_executions": 114,
+  "cache_hits": 114,
+  "cache_outputs_exactly_equal": true,
+  "method_queries_derived_from": "frozen source windows, not benchmark targets",
+  "candidate_file_sha256_before_and_after": "cdd9c456b971e02758971c128eea70d544ba806f8d81c2f217af6b506a890bbb",
+  "candidate_pool_changed": false,
+  "model_requests": 0,
+  "model_tokens": 0,
+  "elapsed_seconds": 22.942
+}

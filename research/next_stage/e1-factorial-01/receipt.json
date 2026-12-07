@@ -1,0 +1,23 @@
+{
+  "source_tree_sha256": "89b170ec4955d4b292b4016b5065a0672d77bb5f8eb2dd445d14dfc3a8dc6b7b",
+  "graph_sha256": "e8a02813455f23058a7c4f4af896c23aeda2b0b94cae8e076da1adaf7227945e",
+  "graph_query_sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3",
+  "native_sarif_sha256": "2459331285ef044c9bdda3611bb4c89ef883d672437464ec529d9443d04ef3ef",
+  "native_alerts": 0,
+  "trace_sha256": "0f6226497e718c88c28630696d50683dc142d1c058d36d124f9f48e267056aca",
+  "journal_sha256": "02ac2b018ef7ce80fead7c074f7e54127f269cd708bc9a4345665a70d744436a",
+  "historical_candidate_sha256": "6bfa5c202979363a7d33cd9c62a512e80b4380acb5945ddb09aacef7567459c9",
+  "candidate_count": 3,
+  "candidate_states_count": 4,
+  "trace_index": 71,
+  "historical_request_key": "0244db8ce1b97836a535f1a4b98c3967e45fc7f3e224ebf213c1947ee197c857",
+  "historical_context_sha256": "b9c18b6f44f281c42f5546069d9c0643c63d0a382869389e28fdb916195b29d3",
+  "model": "gpt-6.1-sol",
+  "binary_probe_reproduced": true,
+  "source_and_dependency_checks_passed": true,
+  "model_requests": 0,
+  "model_tokens": 0,
+  "A": "EXACT_HISTORICAL_CONTROL",
+  "B_C_D": "SEALED_PENDING_AUTHORIZATION",
+  "supplement_scope": "Conditional dependency/context mechanism only"
+}

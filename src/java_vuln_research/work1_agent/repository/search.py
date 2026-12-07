@@ -135,6 +135,7 @@ def search_symbols(
     kind: ProgramEntityKind | str | None = None,
     max_hits: int = DEFAULT_MAX_HITS,
     case_sensitive: bool = False,
+    prefer_declarations: bool = False,
 ) -> list[dict[str, Any]]:
     """Search indexed names/signatures without assigning security meaning."""
 
@@ -143,7 +144,15 @@ def search_symbols(
     resolved_kind = ProgramEntityKind(kind) if kind is not None else None
     compared_needle = needle if case_sensitive else needle.casefold()
     results: list[dict[str, Any]] = []
-    for entity in index.sorted_entities():
+    entities = index.sorted_entities()
+    if prefer_declarations:
+        declarations = {ProgramEntityKind.METHOD, ProgramEntityKind.CONSTRUCTOR, ProgramEntityKind.TYPE}
+        entities = sorted(entities, key=lambda entity: (
+            entity.kind not in declarations,
+            (entity.simple_name if case_sensitive else entity.simple_name.casefold()) != compared_needle,
+            "/test/" in f"/{entity.repository_relative_path}",
+        ))
+    for entity in entities:
         if resolved_kind is not None and entity.kind != resolved_kind:
             continue
         haystack = "\n".join(

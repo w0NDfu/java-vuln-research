@@ -1,0 +1,46 @@
+[
+  {
+    "hypothesis_id": "bcand-51fc66b3ef8fdcda9b80005e",
+    "type": "type_unresolved",
+    "effect_tested": "unneutralized_web_context",
+    "unknown_dimensions": [
+      "controllability",
+      "execution_effect"
+    ],
+    "action": "diagnostic_only",
+    "candidate_filtering": false
+  },
+  {
+    "hypothesis_id": "bcand-3a2f8666a4e7b63a32a2ad96",
+    "type": "type_unresolved",
+    "effect_tested": "unneutralized_web_context",
+    "unknown_dimensions": [
+      "controllability",
+      "execution_effect"
+    ],
+    "action": "diagnostic_only",
+    "candidate_filtering": false
+  },
+  {
+    "hypothesis_id": "bcand-bd585dfc0d11ad68a3abc510",
+    "type": "type_unresolved",
+    "effect_tested": "unneutralized_web_context",
+    "unknown_dimensions": [
+      "controllability",
+      "execution_effect"
+    ],
+    "action": "diagnostic_only",
+    "candidate_filtering": false
+  },
+  {
+    "hypothesis_id": "encoder-quoted-token-mechanism",
+    "type": "type_unresolved",
+    "effect_tested": "unneutralized_web_context",
+    "unknown_dimensions": [
+      "controllability",
+      "execution_effect"
+    ],
+    "action": "diagnostic_only",
+    "candidate_filtering": false
+  }
+]

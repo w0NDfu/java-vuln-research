@@ -1,0 +1,7 @@
+{
+  "branch": "R2_EXPLORER_HECV",
+  "source_snapshot": "static-review-navigation-20261127",
+  "validation": "CODE_PLACEMENT_ONLY_NOT_END_TO_END_ACCEPTANCE",
+  "model_operation": "BLOCKED_FOR_HUMAN_REVIEW",
+  "model_requests_this_task": 0
+}

@@ -1,0 +1,9 @@
+{
+  "status": "SHARED_ARTIFACT_INTEGRITY_PAUSE",
+  "reason": "K/BASE output metadata and its freeze manifest are empty; the verifier accepts an empty manifest.",
+  "original_supervisor_pid_present": false,
+  "stopped_processes": [],
+  "time_unix": 1794368969.129398,
+  "configuration_modified": false,
+  "automatic_restart": false
+}

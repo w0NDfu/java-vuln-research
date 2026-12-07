@@ -1,0 +1,44 @@
+{
+  "authorized_to_launch": false,
+  "blockers": {
+    "missing_finalized_static": [
+      "pool_0061"
+    ],
+    "native_vs_graph_database_provenance": [
+      "pool_0055",
+      "pool_0062"
+    ]
+  },
+  "checks": {
+    "arm_config_difference": [
+      "ceg_enabled"
+    ],
+    "buggy_source_archives_matching": 12,
+    "dataset_cases": 120,
+    "detector_manifest_has_no_slugs_or_cve_fields": true,
+    "fix_table_slug_matches_after_lock": 12,
+    "planned_arms": 24,
+    "runtime_files_verified": 104,
+    "samples_with_existing_static_bindings": 11,
+    "selected_projects": 12
+  },
+  "checks_scope": "Offline identity, artifact and configuration checks. No paired detector execution or composed runner launch.",
+  "execution": {
+    "codeql_runs": 0,
+    "detector_runs": 0,
+    "live_model_requests": 0,
+    "scoring_runs": 0
+  },
+  "sha256": {
+    "codeql-evidence-manifest.json": "1b2e25a2c7951d6abfbdb30725f0185e9260c35435b24946ab21167cc68b5d1a",
+    "dataset-receipt.json": "f290c06acb5366d23d897398fbd7f7d2ab1669f43630c7937e13d3a6bdce2ffb",
+    "detector-inputs.json": "fc233415809f1fe30339891d6f27724bfddd2bb2755b85270e4cdd829fc5a2bc",
+    "input-audit.json": "29367d7c1c7c904114f78ef2773211cf281030d12782c2e328b90a415e96de53",
+    "pair-config.json": "d176c96fd1ca22d344f0c130bad1f634e400cc54c49bf35b86e408168d4a353a",
+    "runtime-files.json": "1b0e0805ce84230248af5e27de074bbf9bfc59b65112fe220448f10006206c20",
+    "samples.json": "5f486e718ebd87b8052caa88991cf9b44845bd0973b807f717e0758e6eeb5e88",
+    "selection.sha256": "7ce201788d795b20fe45a9c7dca8f9a4a7008d60807afec931234ce0f89b0552",
+    "system-prompts.json": "a48839026212da48d0f8a912ddfbb041ea5bf69cde0c232c4f9e97d98f4b54a4"
+  },
+  "status": "BLOCKED_STATIC_INPUTS"
+}

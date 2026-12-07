@@ -1,0 +1,905 @@
+{
+  "pool_0003": {
+    "native_package_metadata": {
+      "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/qlpack.yml",
+      "bytes": 436,
+      "sha256": "86a8e7de63e876997358b7d018465a2d6c62fb3a271ff3284a35aa8798a4cd3c"
+    },
+    "native_package_metadata_excerpt": [
+      "---",
+      "library: false",
+      "warnOnImplicitThis: true",
+      "name: codeql/java-queries",
+      "version: 1.11.9",
+      "buildMetadata:",
+      "  sha: 1d123a2caa0e4e6256a49d963bfcbd51a01617e8",
+      "  cliVersion: 2.26.4",
+      "dependencies:",
+      "  codeql/java-all: 9.2.4",
+      "  codeql/suite-helpers: 1.0.56",
+      "  codeql/util: 2.0.43"
+    ],
+    "native_bqrs_cache": [
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-022/TaintedPath.bqrs",
+        "bytes": 27066,
+        "sha256": "c1c688fac74cf3622dc104238fdd1d1edfb19b68c7026712a3ab1d8c1f6ba2ac"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-022/ZipSlip.bqrs",
+        "bytes": 800,
+        "sha256": "6e0c0fa98430eca2d4b84ab0df43db0428bb7284698d695afc5df4ccf04e5a5b"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecRelative.bqrs",
+        "bytes": 578,
+        "sha256": "12abbe128df51e0ed0c3b3f0c74bd017c1ce015b17796ad9e92c2ce1043d100b"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecTainted.bqrs",
+        "bytes": 688,
+        "sha256": "9b714a05a9ce571fc6aa722b0dcd517c9a928abe99f3f899605b596848d17c46"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecTaintedEnvironment.bqrs",
+        "bytes": 816,
+        "sha256": "33bfd197f0cf09c1f996af1afa205749e5de119b82916244cd01411ad5192230"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecUnescaped.bqrs",
+        "bytes": 600,
+        "sha256": "219959ae3ec8db03900eba127573bccde1edd9ae27c414c41c10296b8248fc55"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.bqrs",
+        "bytes": 590,
+        "sha256": "f57bf85cad087ec30ce247a60fa39750df86a546f96a7b83b2e4b83e1e384f5b"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.bqrs",
+        "bytes": 535,
+        "sha256": "36ccfff19cb609cf43eb7c68f3c9fa573a35e2b2c2ed2f1589c175a9f38515e5"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-079/XSS.bqrs",
+        "bytes": 603,
+        "sha256": "a8f224e7236c628a7d2b0db656340f139883b3a97b8e8d0d591a5292d37b65c4"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-094/ArbitraryApkInstallation.bqrs",
+        "bytes": 659,
+        "sha256": "27c9c1014c4e75be65bed4a081d289005f353ef386c44d9ce78ce0c2d1a2344b"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-094/GroovyInjection.bqrs",
+        "bytes": 626,
+        "sha256": "f22518fe29c093e22ef7312d0c806480479289c4b6c4868012fa831e4901b8d5"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-094/InsecureBeanValidation.bqrs",
+        "bytes": 646,
+        "sha256": "e584614eec0bff04f634a161e194388af2a9ca8292a94b0bd45b80c17e5d2ba0"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-094/JexlInjection.bqrs",
+        "bytes": 646,
+        "sha256": "3a9a8be32281df37012cdb41e254534db55f40fd6f22a369cf077dd91b7235aa"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-094/MvelInjection.bqrs",
+        "bytes": 643,
+        "sha256": "5a05fd09a95594d1a53fbd37028ffaa75dd0b5b100d915fd8c168ffc7baa84bb"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-094/SpelInjection.bqrs",
+        "bytes": 674,
+        "sha256": "285b2b99924e350555b29fea7f7c9c17c397cb008a0bc9ce934f7e0fc530c4aa"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/Security/CWE/CWE-094/TemplateInjection.bqrs",
+        "bytes": 648,
+        "sha256": "dc81fa004a8eca48f4e4ee2ece1afa9a1eef1527a740eb5717e4311e4919c0c1"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.bqrs",
+        "bytes": 855,
+        "sha256": "edb578e5b47ca06f6af7c9a60703a684164baf3140ab397622421a49c62a0c52"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.bqrs",
+        "bytes": 883,
+        "sha256": "d212b76cd9f0378ff1e720a93c3f093ec0b17f632e5731fd8f115b5b65734241"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/ExecTainted.bqrs",
+        "bytes": 791,
+        "sha256": "6041ca36efaa6b22699698c6125b9fde3b81b5432f8570338f804ba5311b8de9"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/BeanShellInjection.bqrs",
+        "bytes": 680,
+        "sha256": "8c11fc059e4b8d15b2e61e300c24273bb7902d1e34a191637d28f1ab0ddef432"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/InsecureDexLoading.bqrs",
+        "bytes": 737,
+        "sha256": "60e7a527f5aad9c42390f5e66d6c0b54e36ee1890b396be980db88e383c10116"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JShellInjection.bqrs",
+        "bytes": 668,
+        "sha256": "0b0c307ebd27ff50b92272429661e3c80ffcaa0cebb4e0dfe4f1036a0c08485e"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.bqrs",
+        "bytes": 704,
+        "sha256": "318fdbf65093ac2cab761fa6408f9657825fac2649aad3ac9e13cfc6f2eaf786"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JythonInjection.bqrs",
+        "bytes": 730,
+        "sha256": "cf23688f1371ca799a8559808e6628cb6114c73117f495c250a9ea00770bba9d"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/ScriptInjection.bqrs",
+        "bytes": 689,
+        "sha256": "5411ff729d1ac75f5484475ffeed99490977c95e35b641103ac07106df743348"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.bqrs",
+        "bytes": 504,
+        "sha256": "55d20e7428fb60af0fdf2f22f49d21b31ada00d6ff1729aaa0e8e7dcd0dcedf5"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/SpringViewManipulation.bqrs",
+        "bytes": 628,
+        "sha256": "9aa16e954409140ea5aa565d6bda5006a327c94e52033e64564f2da11fce4818"
+      }
+    ],
+    "standalone_bindable_artifacts": [
+      "database.log",
+      "graph.bqrs",
+      "graph.csv",
+      "native-receipt.json",
+      "native.canonical.json",
+      "native.log",
+      "native.sarif",
+      "query.log",
+      "receipt.json"
+    ]
+  },
+  "pool_0019": {
+    "native_package_metadata": {
+      "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/qlpack.yml",
+      "bytes": 436,
+      "sha256": "86a8e7de63e876997358b7d018465a2d6c62fb3a271ff3284a35aa8798a4cd3c"
+    },
+    "native_package_metadata_excerpt": [
+      "---",
+      "library: false",
+      "warnOnImplicitThis: true",
+      "name: codeql/java-queries",
+      "version: 1.11.9",
+      "buildMetadata:",
+      "  sha: 1d123a2caa0e4e6256a49d963bfcbd51a01617e8",
+      "  cliVersion: 2.26.4",
+      "dependencies:",
+      "  codeql/java-all: 9.2.4",
+      "  codeql/suite-helpers: 1.0.56",
+      "  codeql/util: 2.0.43"
+    ],
+    "native_bqrs_cache": [
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-022/TaintedPath.bqrs",
+        "bytes": 717,
+        "sha256": "0efdfa413ee089b42aa31bf60b0a5ba2bfe806dcdb27933f6b34362c10fac07f"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-022/ZipSlip.bqrs",
+        "bytes": 800,
+        "sha256": "6956caebe9d89ce788f0da0dc79e25998ae3c9cc276d8013c6c558e8d26c412d"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecRelative.bqrs",
+        "bytes": 902,
+        "sha256": "3925ef5df620d6568fb02a96b5c0c2834c65775e27545bd7ddbdd4002e122e4c"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecTainted.bqrs",
+        "bytes": 688,
+        "sha256": "ffacfbb1124792a0cad53e1add29f518ccc96c80e53bd09fce6f86e6fa29503e"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecTaintedEnvironment.bqrs",
+        "bytes": 816,
+        "sha256": "2fb739192b9e60c35b6eac2765563bd7a5d2cc74cf9c0f65be2988d29a6cdcc0"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecUnescaped.bqrs",
+        "bytes": 875,
+        "sha256": "d8aa73155f96571753aa7d2e40d68374e2ab5cc4bc77681517a1bd18e19a6cf5"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.bqrs",
+        "bytes": 590,
+        "sha256": "1bfbebac0a3f50aa79927abbf503c7518fc426674a164956480ecb8a34ee33f7"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.bqrs",
+        "bytes": 535,
+        "sha256": "b61d08f7e28f7ebdc199b9d1af9d7f04c289bbf5c3c87c15ae717e4143aa0d4e"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-079/XSS.bqrs",
+        "bytes": 603,
+        "sha256": "fa02c75d736d1b7c183559b9ae3f684243653d6d0db83d9d81506a6c4401aadc"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-094/ArbitraryApkInstallation.bqrs",
+        "bytes": 659,
+        "sha256": "b2f325730473817de734b1665c61ae1aa3f6a57d20c3a7f7aa4f4f33b483a4f2"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-094/GroovyInjection.bqrs",
+        "bytes": 626,
+        "sha256": "ca518860973cd3cbba560f4f12f14f8eef86a0ee73687d429fc5c7d0518d69f2"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-094/InsecureBeanValidation.bqrs",
+        "bytes": 646,
+        "sha256": "80163857f61cbef33be37af41b784b4616db892b61ce170d705f38bfb99e69b9"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-094/JexlInjection.bqrs",
+        "bytes": 646,
+        "sha256": "c75a7687e145ee2b1df650a748a392fdfd6d5a68b3fb9de03a3f533b447b0287"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-094/MvelInjection.bqrs",
+        "bytes": 643,
+        "sha256": "6aa3fa26eb39b2be4280f2ed23fbfb4ed17ba26922af2198afdd9950d44e6388"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-094/SpelInjection.bqrs",
+        "bytes": 674,
+        "sha256": "d8506f3cfe46c69cddf1727e6d61e1901b9dbf831065b8c78de6c5c60fde8782"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/Security/CWE/CWE-094/TemplateInjection.bqrs",
+        "bytes": 648,
+        "sha256": "8071cc4aab4ac4a302d07b1acb624c8d810acb322ee684a4afa95cd5a05dc0ec"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.bqrs",
+        "bytes": 855,
+        "sha256": "4b70eed623cf1b5551c8d83856b778e3ccb08c63f36620284376758c97e72c56"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.bqrs",
+        "bytes": 883,
+        "sha256": "82292a1daf2146d9a74e69f1da217ac4a4cdf9c3341aad0f1a47736d29bb38b0"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/ExecTainted.bqrs",
+        "bytes": 791,
+        "sha256": "f666d2ca4bfe78b5925aab051ee582aaba3883619422eaaa980cf2337945be87"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/BeanShellInjection.bqrs",
+        "bytes": 680,
+        "sha256": "98d94a6627fa8e276f2f07f9137a99a7b3e1292f3d695a5618691044a99fd68e"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/InsecureDexLoading.bqrs",
+        "bytes": 737,
+        "sha256": "0dea39b98c30098255721f51a979dea0f4ed9876dad996b524c68be021555630"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JShellInjection.bqrs",
+        "bytes": 668,
+        "sha256": "3ff1bc2ae43dbae44b44fe05b721b82bc87015ba69bf313814d21933ff46dbc3"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.bqrs",
+        "bytes": 704,
+        "sha256": "05802fd749f2578dbe4f81ab5ed8959028a6ad12e1f0aebe66095f5f7267c7f1"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JythonInjection.bqrs",
+        "bytes": 730,
+        "sha256": "c0bc86f9a36e198cf948cfa6f6b286817c2716b199adfba1b93e22ccbb2f8013"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/ScriptInjection.bqrs",
+        "bytes": 689,
+        "sha256": "23ef60c2391eb65a3f90e80a47a986650918e8f2fc6e376de5f69326aff31d8e"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.bqrs",
+        "bytes": 504,
+        "sha256": "93bb2ad4d10f3e330567a5325a336f272333c0cd534cc970166f9eeca57f859b"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/SpringViewManipulation.bqrs",
+        "bytes": 628,
+        "sha256": "2e3dad14c8050d619353ab9e1b073510703d0b090ab828b382bf1c9a42a2ab02"
+      }
+    ],
+    "standalone_bindable_artifacts": [
+      "database.log",
+      "graph.bqrs",
+      "graph.csv",
+      "native-receipt.json",
+      "native.canonical.json",
+      "native.log",
+      "native.sarif",
+      "query.log",
+      "receipt.json"
+    ]
+  },
+  "pool_0026": {
+    "native_package_metadata": {
+      "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/qlpack.yml",
+      "bytes": 436,
+      "sha256": "86a8e7de63e876997358b7d018465a2d6c62fb3a271ff3284a35aa8798a4cd3c"
+    },
+    "native_package_metadata_excerpt": [
+      "---",
+      "library: false",
+      "warnOnImplicitThis: true",
+      "name: codeql/java-queries",
+      "version: 1.11.9",
+      "buildMetadata:",
+      "  sha: 1d123a2caa0e4e6256a49d963bfcbd51a01617e8",
+      "  cliVersion: 2.26.4",
+      "dependencies:",
+      "  codeql/java-all: 9.2.4",
+      "  codeql/suite-helpers: 1.0.56",
+      "  codeql/util: 2.0.43"
+    ],
+    "native_bqrs_cache": [
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-022/TaintedPath.bqrs",
+        "bytes": 717,
+        "sha256": "31638feba2311d5fb05821aaa9ff8a22fd11aec1e3553f66038ebcc6bee27d74"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-022/ZipSlip.bqrs",
+        "bytes": 1527,
+        "sha256": "a587d41a2aeac496a83e89ad986f3fdcde03e3ef6220ca7970408161f4c861e3"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecRelative.bqrs",
+        "bytes": 578,
+        "sha256": "e27b6c35b07477da1e1b60ab155af0b95b5a78580f03a08debefef5e4d0ed0a6"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecTainted.bqrs",
+        "bytes": 688,
+        "sha256": "673ac556c6684adfda5e2e40cbca4fc3987b0b8757ec30fc31dde2bc380505b3"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecTaintedEnvironment.bqrs",
+        "bytes": 816,
+        "sha256": "ac05d09601395496c3747e6acab410b713554edc9705988c89d56a68d059cc30"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecUnescaped.bqrs",
+        "bytes": 600,
+        "sha256": "b1ed0273286799ac7dbc95919801726452811ed683b21b7f3ebac6cf373f6291"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.bqrs",
+        "bytes": 590,
+        "sha256": "5f5bb4a08011189ff280ff2ee26a3546eab2437bbac26df944e0a5c1e3ffc13d"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.bqrs",
+        "bytes": 535,
+        "sha256": "a3ed68e402d61c4be06cefe4bb87c564c0f917de6d43f9270d9105c0250284ff"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-079/XSS.bqrs",
+        "bytes": 603,
+        "sha256": "77eff14b73a14b89b724a06b0f626ca87584cf7ae33e7356ef475f37603951b9"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-094/ArbitraryApkInstallation.bqrs",
+        "bytes": 659,
+        "sha256": "2730745b2ffe3a26530c19c32dc5fe41f96ba82cbbda0c56e1900e485f976867"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-094/GroovyInjection.bqrs",
+        "bytes": 626,
+        "sha256": "46c6aadffc44c0c5a96354b16c9610eed0d8a4a8d950a862806d0b6c0f0f2eb6"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-094/InsecureBeanValidation.bqrs",
+        "bytes": 646,
+        "sha256": "b3a615c4b08e1747c4d9cbe9075fca3e1ee569dc21b8d22220665bbfb13e8f5c"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-094/JexlInjection.bqrs",
+        "bytes": 646,
+        "sha256": "b9bd9a52e2a67a421b282778a140c23fd6352888b3fb2d95e9c5fd5c882f5f88"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-094/MvelInjection.bqrs",
+        "bytes": 643,
+        "sha256": "777ffcf23981be998a7b9441f2b75c6efb6c9d0ed7b5b9272495a7e854026f5e"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-094/SpelInjection.bqrs",
+        "bytes": 674,
+        "sha256": "8c6adb4254b9ec9f3ce472d901bc01d96781eb0c4635e0d0502e83e900c3d447"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/Security/CWE/CWE-094/TemplateInjection.bqrs",
+        "bytes": 648,
+        "sha256": "809547d6fb64876c7179fe23c218d75128933703efe13c2acf0362554e717336"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.bqrs",
+        "bytes": 855,
+        "sha256": "c053fb507b869f7f0d76e82baa1f937715a8508fd6dbd56dc03ea766636ae79a"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.bqrs",
+        "bytes": 883,
+        "sha256": "fed9d447a916659ff0b9bd87d8eea0a9073b748189767b442f3d2eccf4028574"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/ExecTainted.bqrs",
+        "bytes": 791,
+        "sha256": "f74cbb017178b1d2a91e9f3bff36d68fa82d6ec16edc0e2f9c92aa062b4cd868"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/BeanShellInjection.bqrs",
+        "bytes": 680,
+        "sha256": "35bc4ca37c160cecea5df7c7dfe1ef7893e969e29c300d4872023f556a02ac26"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/InsecureDexLoading.bqrs",
+        "bytes": 737,
+        "sha256": "34874a1eb4319be44e89d1b47136a1a6ced0841df82cda648bcf70de3de5aaa0"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JShellInjection.bqrs",
+        "bytes": 668,
+        "sha256": "159522fc0ee34da96473af12dc9967bb7c5297f9952a24a0c4f424db6a8d75c9"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.bqrs",
+        "bytes": 704,
+        "sha256": "62e40a77a4a397758f0edde441ce4e5a6c033335b86b3218e134c14efda65400"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JythonInjection.bqrs",
+        "bytes": 730,
+        "sha256": "019cc55b2f63c9edc6bf3da716881fcac8ca5e3fd9428d7011ed8a4d3d1a62ad"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/ScriptInjection.bqrs",
+        "bytes": 689,
+        "sha256": "94b0bc5a4e1b9de08033d0aad9edc54120882035fcc88381da156e0834967cdf"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.bqrs",
+        "bytes": 504,
+        "sha256": "155466ec60e595328a88d488cdff28c7df2b68ae1408b53c695be464c31f02f1"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/SpringViewManipulation.bqrs",
+        "bytes": 628,
+        "sha256": "3eec7d9b1d641482ddba5c0600417b8d275ffe261c70d6645f43559c36570861"
+      }
+    ],
+    "standalone_bindable_artifacts": [
+      "database.log",
+      "graph.bqrs",
+      "graph.csv",
+      "native-receipt.json",
+      "native.canonical.json",
+      "native.log",
+      "native.sarif",
+      "query.log",
+      "receipt.json"
+    ]
+  },
+  "pool_0030": {
+    "native_package_metadata": {
+      "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/qlpack.yml",
+      "bytes": 436,
+      "sha256": "86a8e7de63e876997358b7d018465a2d6c62fb3a271ff3284a35aa8798a4cd3c"
+    },
+    "native_package_metadata_excerpt": [
+      "---",
+      "library: false",
+      "warnOnImplicitThis: true",
+      "name: codeql/java-queries",
+      "version: 1.11.9",
+      "buildMetadata:",
+      "  sha: 1d123a2caa0e4e6256a49d963bfcbd51a01617e8",
+      "  cliVersion: 2.26.4",
+      "dependencies:",
+      "  codeql/java-all: 9.2.4",
+      "  codeql/suite-helpers: 1.0.56",
+      "  codeql/util: 2.0.43"
+    ],
+    "native_bqrs_cache": [
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-022/TaintedPath.bqrs",
+        "bytes": 717,
+        "sha256": "6c4078382ad864497c5ddd5b721aba1fb42165b0ecd94d0ab368ae5261c44990"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-022/ZipSlip.bqrs",
+        "bytes": 800,
+        "sha256": "1eb0560c57a66b57d6199166665fbfe75f801e2200a199bb2db338cb12e88d73"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecRelative.bqrs",
+        "bytes": 897,
+        "sha256": "bd98b7f715f416ad52ca6611d3c13958d2491d61f9dd7bbe9dcfecb69a3eaab3"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecTainted.bqrs",
+        "bytes": 688,
+        "sha256": "b7958a01e67fc9bf94e86df42ef79c994a267dc83dfe90978421e3de38b53fa4"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecTaintedEnvironment.bqrs",
+        "bytes": 816,
+        "sha256": "626bf77213829d7aac9a437a2872c3c7b437b68ea59bb74d089a32f9873cad78"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecUnescaped.bqrs",
+        "bytes": 918,
+        "sha256": "81dfc7d9517bc80e622b85b7b71b51562f79e4bab753a30494bb90148497a50e"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.bqrs",
+        "bytes": 590,
+        "sha256": "c6e873b5bf024c06a96ec612afc836677f7e6cf4b303bd34d910b67089cf6037"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.bqrs",
+        "bytes": 535,
+        "sha256": "8dd7ff2bf3c3c0369640301c3967fd2741519d10117d3534bd7149ed00e12ac7"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-079/XSS.bqrs",
+        "bytes": 603,
+        "sha256": "1a7f8dd2660544ba0bef9ce3f2973533968943186b9075ef2db0319cbc5c4018"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-094/ArbitraryApkInstallation.bqrs",
+        "bytes": 659,
+        "sha256": "f1fbc117429ecb7fda2c450cf94e00682680c5d95cf7261caf4eaf904df8b878"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-094/GroovyInjection.bqrs",
+        "bytes": 626,
+        "sha256": "d17932f6b51a3b49ebf574f009283c6edb3ba442b3f0f334b2fd6d3a6c9bca4e"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-094/InsecureBeanValidation.bqrs",
+        "bytes": 646,
+        "sha256": "40d08fbf37587f626226df102cbf26c3dd6ad8d2630d41e84d29c205da54d0b1"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-094/JexlInjection.bqrs",
+        "bytes": 646,
+        "sha256": "eb05f915c574b47ab57846d261c42c6cfe7d3901776cadad9175a80bd882d4d3"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-094/MvelInjection.bqrs",
+        "bytes": 643,
+        "sha256": "39bfbecfc26e139dd9c6b51ef5c8a6504e6f4bf2009ff09a8cda45e7cad45281"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-094/SpelInjection.bqrs",
+        "bytes": 674,
+        "sha256": "22716a93ef4d96dd6d3e38d29eb4aea717557934fc97cabc7156a310ac6692da"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/Security/CWE/CWE-094/TemplateInjection.bqrs",
+        "bytes": 648,
+        "sha256": "1e0c301f1ec860ed4b37217edb67f2694a18a08f09f0a7a5fa26e1d492b0f474"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.bqrs",
+        "bytes": 855,
+        "sha256": "b15112acef571c34e1bf471957c5dbd7453da5d0ba382b23e22ed221012ec5c6"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.bqrs",
+        "bytes": 883,
+        "sha256": "23918b01152e27b42a5f12fab84f7f91ff8fe81e4c7dc895ad93055be3bc0e28"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/ExecTainted.bqrs",
+        "bytes": 791,
+        "sha256": "b3f0a3f78915d5e34e6dd7e057b9df8fcf32bec420536708dc9ed59d3a1800e0"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/BeanShellInjection.bqrs",
+        "bytes": 680,
+        "sha256": "1a742cac33d4f3c5fb1a7b3eed5ff0d4387f3ccfd7c70e27ac97bd24dc77e307"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/InsecureDexLoading.bqrs",
+        "bytes": 737,
+        "sha256": "a6f0a104e53e99b266a323d93d4eee08634936fe51b4da12783979d55209d566"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JShellInjection.bqrs",
+        "bytes": 668,
+        "sha256": "49946d011f4f4f79534a61f3fd18ad2cad543b01be7481ad5d0a23e047dbb40a"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.bqrs",
+        "bytes": 704,
+        "sha256": "c1524452284e721a92eab0381b11b4575067d681a302ce82de692d9cb23e82b0"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JythonInjection.bqrs",
+        "bytes": 730,
+        "sha256": "8ba65be8ead2816c7792ee8e48eb768b0ba903e7abb5535afac6c2e7475d8e84"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/ScriptInjection.bqrs",
+        "bytes": 689,
+        "sha256": "c20ae7ca451e07ee2141b6a45d5c34cd0cd0edd7ba2e1f712ae4b0da43dca298"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.bqrs",
+        "bytes": 504,
+        "sha256": "2fc9eacf015f53101d1c6274cb24876f660dcdc2cd4ab61406345f78f24bb4e0"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/SpringViewManipulation.bqrs",
+        "bytes": 628,
+        "sha256": "30e08d6dbf5d17597bc7d22072117d097d5a54a69e49bdc0333c0b9788ae13cd"
+      }
+    ],
+    "standalone_bindable_artifacts": [
+      "database.log",
+      "graph.bqrs",
+      "graph.csv",
+      "native-receipt.json",
+      "native.canonical.json",
+      "native.log",
+      "native.sarif",
+      "query.log",
+      "receipt.json"
+    ]
+  },
+  "pool_0077": {
+    "native_package_metadata": {
+      "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/qlpack.yml",
+      "bytes": 436,
+      "sha256": "86a8e7de63e876997358b7d018465a2d6c62fb3a271ff3284a35aa8798a4cd3c"
+    },
+    "native_package_metadata_excerpt": [
+      "---",
+      "library: false",
+      "warnOnImplicitThis: true",
+      "name: codeql/java-queries",
+      "version: 1.11.9",
+      "buildMetadata:",
+      "  sha: 1d123a2caa0e4e6256a49d963bfcbd51a01617e8",
+      "  cliVersion: 2.26.4",
+      "dependencies:",
+      "  codeql/java-all: 9.2.4",
+      "  codeql/suite-helpers: 1.0.56",
+      "  codeql/util: 2.0.43"
+    ],
+    "native_bqrs_cache": [
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-022/TaintedPath.bqrs",
+        "bytes": 717,
+        "sha256": "ae5e3d4a382e66701b44c94fe74bd626da1ee4a49bb65e96664a2ccfd1610426"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-022/ZipSlip.bqrs",
+        "bytes": 800,
+        "sha256": "186b334f39c3ee6804405401bd9ebc764d79309bbf160426f7edc0de65da894c"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecRelative.bqrs",
+        "bytes": 578,
+        "sha256": "12b8e6a14f756a93eee09acbcb724b90756ce9cd848284c79138dcd37465f5be"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecTainted.bqrs",
+        "bytes": 688,
+        "sha256": "69bfc90a7cafbed37e8d4f6d6f6c0c8e0db47c1e317db6eb274b5b5fc121a7c7"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecTaintedEnvironment.bqrs",
+        "bytes": 816,
+        "sha256": "98f48c811cb9c97a4be99bfa4a714a10787e74b9faee6662fea91ea7287ec1e2"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-078/ExecUnescaped.bqrs",
+        "bytes": 600,
+        "sha256": "969a9117b9d2d638d0e1b846afdccebb03206c77cb6af043c7a1be08a27c1778"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.bqrs",
+        "bytes": 590,
+        "sha256": "ce0245d3cda9c5ea893ad816b8751737127f91f18e7bcee8aa061a3e7948c996"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.bqrs",
+        "bytes": 535,
+        "sha256": "ff8bc0a728345d42cf98ce54e9b1e571a8b3e1f0c1cb2fbc635f5a4c15c40ddf"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-079/XSS.bqrs",
+        "bytes": 603,
+        "sha256": "178679aa046f52f4f1c8cc1a9ac4b548959c18e23d9b64b34eb61549475b6150"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-094/ArbitraryApkInstallation.bqrs",
+        "bytes": 659,
+        "sha256": "b05c98099b9bd48f1ec7f9b8b21a334166899b08ea1baea751b290dcfcf431bd"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-094/GroovyInjection.bqrs",
+        "bytes": 626,
+        "sha256": "948f0e1dd719bfd48151cff6001d42ed88cf27a68dd26084aae979362878fd07"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-094/InsecureBeanValidation.bqrs",
+        "bytes": 646,
+        "sha256": "a365537a3f3d7e08271c778992cb1345698cc64e148d0d925faed5f347c7d842"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-094/JexlInjection.bqrs",
+        "bytes": 646,
+        "sha256": "4efbec88b056a862a2a86fda208d02c6af7f2253817dc33a6cf2b670ebae10dc"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-094/MvelInjection.bqrs",
+        "bytes": 643,
+        "sha256": "ed24519be863621672bfd224b296ff0d0d131596f1235e562fb2d2acf4e8a6f3"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-094/SpelInjection.bqrs",
+        "bytes": 674,
+        "sha256": "62636788fd037e5212e40267370516e2fdc160cb128717bc23f6c13b94bb7161"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/Security/CWE/CWE-094/TemplateInjection.bqrs",
+        "bytes": 648,
+        "sha256": "c2f9ca8d60a9660db1e3f504f0aa84a1454a3a4b06e0f8387f05ad0787f2fac3"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.bqrs",
+        "bytes": 855,
+        "sha256": "eab6e810be9fe1cce3ffd9b91480f78b84b75291d36274a4f2ae70467779ad9e"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.bqrs",
+        "bytes": 4716,
+        "sha256": "8e9e1be5380b77046f9d593ee3f6c9b577fe542544cdb1b13ddb310f04bf4aa1"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/experimental/Security/CWE/CWE-078/ExecTainted.bqrs",
+        "bytes": 791,
+        "sha256": "35ae6fd82d681128c5ff79f17bca8520cc852757e3e6c6e8d50febb1655524c1"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/BeanShellInjection.bqrs",
+        "bytes": 680,
+        "sha256": "e87000cdf93244ef06b8e6808294a243e5112ac3d3809ef679c96a6fa3c9033f"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/InsecureDexLoading.bqrs",
+        "bytes": 737,
+        "sha256": "7419ec1d03efa4e8d6a0661121129d034a8f3f5b009c671c1c8eee58f215bf76"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JShellInjection.bqrs",
+        "bytes": 668,
+        "sha256": "9cc7c4fc3075df1f4ed0c61bdd87bec9f269f629073c5d745b03079c53ef227d"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.bqrs",
+        "bytes": 704,
+        "sha256": "eebe15fc6994394f6015c9b0ec0eb219ba7ee1cac8ce209616a2f028b2092862"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/JythonInjection.bqrs",
+        "bytes": 730,
+        "sha256": "8f6f3b5acc6f9d5ae9402cb14503d5ccc2fa1cd727c3a0235ec2475efb7b06ac"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/ScriptInjection.bqrs",
+        "bytes": 689,
+        "sha256": "f5d24de9e04f73048a5d19e6957973cf6693850183a227ef0a5079ff694802d3"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.bqrs",
+        "bytes": 504,
+        "sha256": "3f575b23db0edd321a8995321baaa6b2c6448bef28a87b267555df58745d6350"
+      },
+      {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/results/codeql/java-queries/experimental/Security/CWE/CWE-094/SpringViewManipulation.bqrs",
+        "bytes": 628,
+        "sha256": "43e6b16d5e883aea0c79284660f7d2e3f3fcf64eaf22ba49ee06bf0cb26fc34c"
+      }
+    ],
+    "standalone_bindable_artifacts": [
+      "database.log",
+      "graph.bqrs",
+      "graph.csv",
+      "native-receipt.json",
+      "native.canonical.json",
+      "native.log",
+      "native.sarif",
+      "query.log",
+      "receipt.json"
+    ]
+  },
+  "wide1_wire_and_exposure_check": {
+    "requests": 115,
+    "transport_inputs": {
+      "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-wide1-20261111/j0077-wide1-01/detection/transport-inputs.jsonl",
+      "bytes": 4559926,
+      "sha256": "9f8a48d03270fa0cfd8784d2c3e164baec08b30272f6297743095af3f656c868"
+    },
+    "source_exposure": {
+      "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-wide1-20261111/j0077-wide1-01/detection/source-exposure.jsonl",
+      "bytes": 144412,
+      "sha256": "43a3089295ed527ea55029b63fcc6d49e952c1507fa039b57ffa422cc8c40746"
+    },
+    "checks": "Exact request-key match plus each top-level source window present in the existing source-exposure receipt."
+  },
+  "query_sources_only": [
+    {
+      "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/work1_agent/CallGraph.ql",
+      "bytes": 1199,
+      "sha256": "162f8ad097bd665e967a33538854a926da011e55f9f5d9f3bc126c5c18df74a2"
+    },
+    {
+      "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/work1_agent/CfgNeighbors.ql",
+      "bytes": 1143,
+      "sha256": "920f31c46df8d277c6b9b0625e71147df0afa0b70aa8b19f7b54cab6a4fd4ad4"
+    },
+    {
+      "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/work1_agent/DataFlowNeighbors.ql",
+      "bytes": 1430,
+      "sha256": "ed843a3fe0c336b7c4d2bb66cff9714d176450af064341aa40025b3b3bc8afc6"
+    },
+    {
+      "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/work1_agent/EntityFacts.ql",
+      "bytes": 8879,
+      "sha256": "5e1c65c8ea5039d1dc5808690ca79c96b42913234b729fd60f5a88e2388d0c9b"
+    },
+    {
+      "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/work1_agent/LocalFlow.ql",
+      "bytes": 1743,
+      "sha256": "8ff10eeed658d6a72321dd283a94cfcae137a8553e13482ae2e19119f95e8588"
+    },
+    {
+      "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/work1_agent/ValueBridges.ql",
+      "bytes": 13955,
+      "sha256": "e3915327b7980abbe55eb2e530b157aadb96f0023c46b90047da9e05b40d2056"
+    }
+  ],
+  "legacy_examples_not_bound_to_current_five": [
+    {
+      "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r9-layered/static/project_1/value-bridges.csv",
+      "bytes": 5416770,
+      "sha256": "72803075d5e2be07dd7e919f4935dbbd5de760f6faf41a1ef3ad9aa8b50975cc"
+    },
+    {
+      "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r9-layered/static/project_fresh_fixed/value-bridges.csv",
+      "bytes": 2342847,
+      "sha256": "3d7c0bcae02d29d6e7e93cfa72875925aa3e54a8c21b34f9f9f7f2d05f3e820e"
+    }
+  ]
+}

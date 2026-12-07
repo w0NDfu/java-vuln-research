@@ -1,0 +1,296 @@
+{
+  "phase": "batch-003",
+  "status": "COMPLETE",
+  "selected": [
+    {
+      "method_id": "entity-40e18bcb11a5e60a90a13196",
+      "name": "com.xxl.job.admin.service.impl.XxlJobServiceImpl.remove",
+      "signature": "remove(int)",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/service/impl/XxlJobServiceImpl.java",
+      "start_line": 234,
+      "end_line": 245,
+      "calls": [
+        "delete",
+        "deleteByJobId",
+        "loadById"
+      ],
+      "scores": {
+        "CWE-22": 6,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-08cdf22a769ff29884c4df7e",
+      "selection_group": "CWE-22",
+      "selection_rank": 8,
+      "declaration": {
+        "method_id": "entity-08cdf22a769ff29884c4df7e",
+        "entity_id": "entity-08cdf22a769ff29884c4df7e",
+        "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/service/impl/XxlJobServiceImpl.java",
+        "type": "com.xxl.job.admin.service.impl.XxlJobServiceImpl",
+        "name": "com.xxl.job.admin.service.impl.XxlJobServiceImpl.remove",
+        "signature": "remove(int)",
+        "start_line": 234,
+        "end_line": 245
+      }
+    },
+    {
+      "method_id": "entity-9b01d5d16bb44cf7ac4a823b",
+      "name": "com.xuxueli.executor.sample.jfinal.jobhandler.CommandJobHandler.execute",
+      "signature": "execute(String)",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-jfinal/src/main/java/com/xuxueli/executor/sample/jfinal/jobhandler/CommandJobHandler.java",
+      "start_line": 18,
+      "end_line": 52,
+      "calls": [
+        "BufferedInputStream",
+        "BufferedReader",
+        "InputStreamReader",
+        "close",
+        "exec",
+        "exitValue",
+        "getCode",
+        "getInputStream",
+        "getRuntime",
+        "log",
+        "readLine",
+        "waitFor"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 8,
+        "CWE-79": 2,
+        "CWE-94": 2
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-cd95848b58a077b9a8d14ef8",
+      "selection_group": "CWE-78",
+      "selection_rank": 8,
+      "declaration": {
+        "method_id": "entity-cd95848b58a077b9a8d14ef8",
+        "entity_id": "entity-cd95848b58a077b9a8d14ef8",
+        "file": "xxl-job-executor-samples/xxl-job-executor-sample-jfinal/src/main/java/com/xuxueli/executor/sample/jfinal/jobhandler/CommandJobHandler.java",
+        "type": "com.xuxueli.executor.sample.jfinal.jobhandler.CommandJobHandler",
+        "name": "com.xuxueli.executor.sample.jfinal.jobhandler.CommandJobHandler.execute",
+        "signature": "execute(String)",
+        "start_line": 18,
+        "end_line": 52
+      }
+    },
+    {
+      "method_id": "entity-7d51402b9dd301c08a2fdbb4",
+      "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.httpJobHandler",
+      "signature": "httpJobHandler(String)",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-springboot/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+      "start_line": 121,
+      "end_line": 218,
+      "calls": [
+        "BufferedReader",
+        "DataOutputStream",
+        "InputStreamReader",
+        "RuntimeException",
+        "StringBuilder",
+        "URL",
+        "append",
+        "asList",
+        "close",
+        "connect",
+        "contains",
+        "disconnect",
+        "flush",
+        "getBytes",
+        "getInputStream",
+        "getOutputStream",
+        "getResponseCode",
+        "indexOf",
+        "length",
+        "log",
+        "openConnection",
+        "readLine",
+        "setConnectTimeout",
+        "setDoInput"
+      ],
+      "scores": {
+        "CWE-22": 6,
+        "CWE-78": 5,
+        "CWE-79": 9,
+        "CWE-94": 2
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-496eb01ee73a3477cb23f487",
+      "selection_group": "CWE-79",
+      "selection_rank": 8,
+      "declaration": {
+        "method_id": "entity-496eb01ee73a3477cb23f487",
+        "entity_id": "entity-496eb01ee73a3477cb23f487",
+        "file": "xxl-job-executor-samples/xxl-job-executor-sample-springboot/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+        "type": "com.xxl.job.executor.service.jobhandler.SampleXxlJob",
+        "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.httpJobHandler",
+        "signature": "httpJobHandler(String)",
+        "start_line": 121,
+        "end_line": 218
+      }
+    },
+    {
+      "method_id": "entity-8783985c6dbc97db17482952",
+      "name": "com.xuxueli.executor.sample.jboot.controller.IndexController.index",
+      "signature": "index()",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-jboot/src/main/java/com/xuxueli/executor/sample/jboot/controller/IndexController.java",
+      "start_line": 10,
+      "end_line": 12,
+      "calls": [
+        "renderText"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 4,
+        "CWE-94": 3
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-8783985c6dbc97db17482952",
+      "selection_group": "CWE-94",
+      "selection_rank": 8,
+      "declaration": {
+        "method_id": "entity-8783985c6dbc97db17482952",
+        "entity_id": "entity-8783985c6dbc97db17482952",
+        "file": "xxl-job-executor-samples/xxl-job-executor-sample-jboot/src/main/java/com/xuxueli/executor/sample/jboot/controller/IndexController.java",
+        "type": "com.xuxueli.executor.sample.jboot.controller.IndexController",
+        "name": "com.xuxueli.executor.sample.jboot.controller.IndexController.index",
+        "signature": "index()",
+        "start_line": 10,
+        "end_line": 12
+      }
+    }
+  ],
+  "detail": null,
+  "resources_total": {
+    "physical_requests": 79,
+    "reported_tokens": 1387329,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "resources_phase": {
+    "physical_requests": 7,
+    "reported_tokens": 133202,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "tool_calls_total": 136,
+  "tools_phase": 12,
+  "elapsed_seconds": 2430.736247181001,
+  "pending_queue": [],
+  "proposals": [
+    {
+      "phase": "batch-003",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Job parameters may select the executable and arguments launched by the JFinal command handler",
+        "input_reason": "JobThread passes triggerParam.getExecutorParams() to handler.execute. If this handler resolves to the supplied JFinal CommandJobHandler, the parameter becomes the entire command string without transformation. This is potentially unsafe if a less-trusted caller can control executor parameters and invoke this handler.",
+        "effect_reason": "Runtime.getRuntime().exec(command) launches a process using the parameter-derived executable and arguments. Runtime.exec(String) does not implicitly interpret shell metacharacters; the concern is control of the executable and its arguments, including potentially selecting an available interpreter.",
+        "guard_analysis": "CommandJobHandler contains no executable allowlist or argument restriction before process creation. JobThread checks for a non-null trigger and branches on execution timeout, but both timeout branches pass executor parameters to handler.execute unchanged. Timeout handling, exception logging, and the exit-value check do not restrict which command is launched.",
+        "conditions": [
+          "The JFinal sample command handler is registered and selected for the triggered job.",
+          "A caller outside the intended command-execution trust boundary can supply executor parameters for that job.",
+          "The selected executable is available and runnable under the executor service account."
+        ],
+        "uncertainties": [
+          "The supplied source does not establish the concrete registration and dispatch binding from JobThread.handler to this JFinal CommandJobHandler.",
+          "The origin of executor parameters and upstream authentication, authorization, or command restrictions are not shown.",
+          "Command execution appears to be intentional sample functionality; a vulnerability depends on whether caller privileges are appropriately restricted.",
+          "No shell interpretation or successful execution of a particular attacker-selected command is established."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "triggerParam.getExecutorParams()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "handler.execute(triggerParam.getExecutorParams())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-1a1eeb1d9179dc7883414369",
+            "method_id": "entity-9b01d5d16bb44cf7ac4a823b",
+            "line": 20,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-1a1eeb1d9179dc7883414369",
+            "method_id": "entity-9b01d5d16bb44cf7ac4a823b",
+            "line": 26,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 74,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-003",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Job parameters may select the executable and arguments launched by the JFinal sample command handler",
+        "input_reason": "JobThread passes triggerParam.getExecutorParams() directly to handler.execute. If this dispatch resolves to the focused CommandJobHandler, its param argument supplies the entire command string, including executable selection.",
+        "effect_reason": "CommandJobHandler assigns param to command and passes command unchanged to Runtime.getRuntime().exec(command), launching a process with caller-selected executable and arguments. Runtime.exec(String) does not implicitly invoke a shell; this hypothesis concerns control of the command itself, not shell metacharacter interpretation.",
+        "guard_analysis": "The focused method contains no executable allowlist or command validation before process creation. JobThread's timeout branch also forwards executor parameters unchanged; its timeout controls waiting rather than command selection. Exception handling and exit-status checks occur after the process launch. Upstream authorization and parameter restrictions are not established by the supplied source.",
+        "conditions": [
+          "The JFinal sample command handler is registered and selected as the JobThread handler.",
+          "A caller outside the intended command-execution trust boundary can influence executorParams.",
+          "The selected executable is available and permitted under the executor process's operating-system privileges."
+        ],
+        "uncertainties": [
+          "The supplied source evidence does not establish the exact registration and dispatch binding from this JobThread instance to the JFinal CommandJobHandler.",
+          "The origin of trigger parameters and the authentication, authorization, and validation applied before queueing them are not shown.",
+          "This is intentional command functionality; whether it constitutes a vulnerability depends on whether callers controlling parameters are authorized to execute arbitrary operating-system commands."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "triggerParam.getExecutorParams()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "handler.execute(triggerParam.getExecutorParams())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-1a1eeb1d9179dc7883414369",
+            "method_id": "entity-9b01d5d16bb44cf7ac4a823b",
+            "line": 20,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-1a1eeb1d9179dc7883414369",
+            "method_id": "entity-9b01d5d16bb44cf7ac4a823b",
+            "line": 26,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 75,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    }
+  ],
+  "unverified_candidates": [],
+  "retained": 12,
+  "stop": null,
+  "last_error": null
+}

@@ -1,0 +1,1258 @@
+{
+  "pair_sha256": "38ef68a3c329e8b56eee56de98150fb479393ea6dd8801e8e7941b180ae25cfc",
+  "batch_status": "HALTED_INTEGRITY",
+  "cases": {
+    "pool_0003": {
+      "split": "comparison",
+      "interface_only": {
+        "status": "COMPLETE",
+        "stop_reason": "BENCHMARK_BUDGET_COMPLETE",
+        "ledger": {
+          "physical_requests": 15,
+          "reported_tokens": 284421,
+          "unsettled_reserved_tokens": 0,
+          "unsettled_requests": 0
+        },
+        "elapsed_seconds": 1102.257,
+        "reported_model_cost": null,
+        "prompt_tokens_reported": 257488,
+        "completion_tokens_reported": 26933,
+        "tool_calls": 33,
+        "resource_exposure": {
+          "sample": "pool_0003",
+          "split": "comparison",
+          "status": "INTERFACE_ONLY",
+          "roots": {},
+          "delivered": {},
+          "repeated_sends": 0,
+          "unconfirmed_sends": 0,
+          "integrity_reads": 0,
+          "reads": {}
+        },
+        "resource_deliveries": [],
+        "resource_candidates": [],
+        "retained_resource_candidates": [],
+        "accepted": 10,
+        "retained": 10,
+        "candidate_validation_failures": 1,
+        "reviews": {
+          "REJECTED": 0,
+          "RETAIN_UNCONFIRMED": 0
+        },
+        "unreviewed": 10,
+        "semantic_confirmed": 0,
+        "score": {
+          "original_iris": {
+            "num_results": 10,
+            "num_paths": 10,
+            "recall_file": true,
+            "num_tp_paths_file": 10,
+            "num_tp_results_file": 10,
+            "recall_method": true,
+            "num_tp_paths_method": 10,
+            "num_tp_results_method": 10
+          },
+          "#Detected": 1,
+          "FDR": 0.0,
+          "F1": 1.0,
+          "scored_paths": 10,
+          "position_hits": [
+            {
+              "candidate_id": "bcand-8ace9d0684512378e4b6ec2c",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+              ]
+            },
+            {
+              "candidate_id": "bcand-642e73c0ee76823ed5ff1da1",
+              "matched_methods": [
+                "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource",
+                "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+              ]
+            },
+            {
+              "candidate_id": "bcand-4938730880e9fa9882c77158",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-f7eb92d7b7c39e1fb85ca0b8",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-b3d5ce6be578f19736fe703f",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-b227ccfd8be78f100255260b",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-b743a23a27fdb1e7b99a449e",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+              ]
+            },
+            {
+              "candidate_id": "bcand-845c4c982801a9eded4d49d7",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-d104091e575966693add9f0b",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-a076f787d8a7e84417ade8a9",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            }
+          ],
+          "cwe_aligned_hits": [
+            {
+              "candidate_id": "bcand-8ace9d0684512378e4b6ec2c",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+              ]
+            },
+            {
+              "candidate_id": "bcand-642e73c0ee76823ed5ff1da1",
+              "matched_methods": [
+                "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource",
+                "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+              ]
+            },
+            {
+              "candidate_id": "bcand-4938730880e9fa9882c77158",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-f7eb92d7b7c39e1fb85ca0b8",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-b3d5ce6be578f19736fe703f",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-b227ccfd8be78f100255260b",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-b743a23a27fdb1e7b99a449e",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+              ]
+            },
+            {
+              "candidate_id": "bcand-845c4c982801a9eded4d49d7",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-d104091e575966693add9f0b",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-a076f787d8a7e84417ade8a9",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            }
+          ],
+          "semantic_confirmed": 0,
+          "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+        }
+      },
+      "automatic_resources": {
+        "status": "COMPLETE",
+        "stop_reason": "BENCHMARK_BUDGET_COMPLETE",
+        "ledger": {
+          "physical_requests": 15,
+          "reported_tokens": 287521,
+          "unsettled_reserved_tokens": 0,
+          "unsettled_requests": 0
+        },
+        "elapsed_seconds": 761.518,
+        "reported_model_cost": null,
+        "prompt_tokens_reported": 270882,
+        "completion_tokens_reported": 16639,
+        "tool_calls": 35,
+        "resource_exposure": {
+          "sample": "pool_0003",
+          "split": "comparison",
+          "status": "NO_RESOURCE_EXPOSURE",
+          "roots": {
+            "entity-f13ba0107024a666fd308fc9": {
+              "focus": {
+                "method_id": "entity-f13ba0107024a666fd308fc9",
+                "cwe": "CWE-22",
+                "reason": "HTTP request path components flow through servlet path/path-info concatenation into resource lookup; traversal or encoded-separator variants may bypass addPaths normalization and expose files outside the configured root."
+              },
+              "packages": [
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+                      "method_id": "entity-f13ba0107024a666fd308fc9",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 40,
+                      "end_line": 60
+                    },
+                    {
+                      "evidence_id": "bsrc-93c5967d973dd024238a1b5e",
+                      "method_id": "entity-6e9b64ef81cb69e238949cb9",
+                      "file": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+                      "start_line": 80,
+                      "end_line": 101
+                    },
+                    {
+                      "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+                      "method_id": "entity-94d21fcee5c839e42fb7c48e",
+                      "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+                      "start_line": 59,
+                      "end_line": 88
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 3,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+                      "method_id": "entity-f13ba0107024a666fd308fc9",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 40,
+                      "end_line": 60
+                    },
+                    {
+                      "evidence_id": "bsrc-93c5967d973dd024238a1b5e",
+                      "method_id": "entity-6e9b64ef81cb69e238949cb9",
+                      "file": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+                      "start_line": 80,
+                      "end_line": 101
+                    },
+                    {
+                      "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+                      "method_id": "entity-94d21fcee5c839e42fb7c48e",
+                      "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+                      "start_line": 59,
+                      "end_line": 88
+                    },
+                    {
+                      "evidence_id": "bsrc-a2b3d2528f66ed3f41eee2a3",
+                      "method_id": "entity-40507fb43084394efd081428",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 80,
+                      "end_line": 122
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                }
+              ]
+            },
+            "entity-40507fb43084394efd081428": {
+              "focus": {
+                "method_id": "entity-40507fb43084394efd081428",
+                "cwe": "CWE-78",
+                "reason": "Generic API/boundary recall fallback."
+              },
+              "packages": [
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-a2b3d2528f66ed3f41eee2a3",
+                      "method_id": "entity-40507fb43084394efd081428",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 80,
+                      "end_line": 122
+                    },
+                    {
+                      "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+                      "method_id": "entity-94d21fcee5c839e42fb7c48e",
+                      "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+                      "start_line": 59,
+                      "end_line": 88
+                    },
+                    {
+                      "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+                      "method_id": "entity-675a976f88f3e7021e673241",
+                      "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+                      "start_line": 58,
+                      "end_line": 87
+                    },
+                    {
+                      "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+                      "method_id": "entity-f13ba0107024a666fd308fc9",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 40,
+                      "end_line": 60
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 1,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-a2b3d2528f66ed3f41eee2a3",
+                      "method_id": "entity-40507fb43084394efd081428",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 80,
+                      "end_line": 122
+                    },
+                    {
+                      "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+                      "method_id": "entity-94d21fcee5c839e42fb7c48e",
+                      "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+                      "start_line": 59,
+                      "end_line": 88
+                    },
+                    {
+                      "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+                      "method_id": "entity-675a976f88f3e7021e673241",
+                      "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+                      "start_line": 58,
+                      "end_line": 87
+                    },
+                    {
+                      "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+                      "method_id": "entity-f13ba0107024a666fd308fc9",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 40,
+                      "end_line": 60
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                }
+              ]
+            },
+            "entity-82f2228818fb072122073fe0": {
+              "focus": {
+                "method_id": "entity-82f2228818fb072122073fe0",
+                "cwe": "CWE-22",
+                "reason": "Inspect ExternalResource construction and cleanPath behavior to determine whether filesystem resolution enforces containment."
+              },
+              "packages": [
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-7c40daf9572e2a59211ac1ff",
+                      "method_id": "entity-82f2228818fb072122073fe0",
+                      "file": "src/main/java/spark/resource/ExternalResource.java",
+                      "start_line": 39,
+                      "end_line": 41
+                    },
+                    {
+                      "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+                      "method_id": "entity-675a976f88f3e7021e673241",
+                      "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+                      "start_line": 58,
+                      "end_line": 87
+                    },
+                    {
+                      "evidence_id": "bsrc-6733654f033b7ec99c40279b",
+                      "method_id": "entity-8018d7a22318d875aa497d3b",
+                      "file": "src/main/java/spark/resource/ExternalResource.java",
+                      "start_line": 65,
+                      "end_line": 68
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 1,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-7c40daf9572e2a59211ac1ff",
+                      "method_id": "entity-82f2228818fb072122073fe0",
+                      "file": "src/main/java/spark/resource/ExternalResource.java",
+                      "start_line": 39,
+                      "end_line": 41
+                    },
+                    {
+                      "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+                      "method_id": "entity-675a976f88f3e7021e673241",
+                      "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+                      "start_line": 58,
+                      "end_line": 87
+                    },
+                    {
+                      "evidence_id": "bsrc-6733654f033b7ec99c40279b",
+                      "method_id": "entity-8018d7a22318d875aa497d3b",
+                      "file": "src/main/java/spark/resource/ExternalResource.java",
+                      "start_line": 65,
+                      "end_line": 68
+                    },
+                    {
+                      "evidence_id": "bsrc-27f778300d90bd753259b575",
+                      "method_id": "entity-ac7d9d4bf48fa8dee0f49abd",
+                      "file": "src/main/java/spark/utils/StringUtils.java",
+                      "start_line": 218,
+                      "end_line": 267
+                    },
+                    {
+                      "evidence_id": "bsrc-f3a134cc2f63f4e8eebc2a07",
+                      "method_id": "entity-b2b92b651e30dbca648d30fe",
+                      "file": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+                      "start_line": 207,
+                      "end_line": 229
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 1,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                }
+              ]
+            },
+            "entity-ac7d9d4bf48fa8dee0f49abd": {
+              "focus": {
+                "method_id": "entity-ac7d9d4bf48fa8dee0f49abd",
+                "cwe": "CWE-22",
+                "reason": "Determine whether cleanPath only normalizes path syntax or also prevents traversal and absolute-path escape."
+              },
+              "packages": [
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-27f778300d90bd753259b575",
+                      "method_id": "entity-ac7d9d4bf48fa8dee0f49abd",
+                      "file": "src/main/java/spark/utils/StringUtils.java",
+                      "start_line": 218,
+                      "end_line": 267
+                    },
+                    {
+                      "evidence_id": "bsrc-7c40daf9572e2a59211ac1ff",
+                      "method_id": "entity-82f2228818fb072122073fe0",
+                      "file": "src/main/java/spark/resource/ExternalResource.java",
+                      "start_line": 39,
+                      "end_line": 41
+                    },
+                    {
+                      "evidence_id": "bsrc-2ca945515b17ef283fa1a9d7",
+                      "method_id": "entity-ebde87cf6600726f8dc22a12",
+                      "file": "src/main/java/spark/resource/ClassPathResource.java",
+                      "start_line": 75,
+                      "end_line": 83
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 1,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-27f778300d90bd753259b575",
+                      "method_id": "entity-ac7d9d4bf48fa8dee0f49abd",
+                      "file": "src/main/java/spark/utils/StringUtils.java",
+                      "start_line": 218,
+                      "end_line": 267
+                    },
+                    {
+                      "evidence_id": "bsrc-7c40daf9572e2a59211ac1ff",
+                      "method_id": "entity-82f2228818fb072122073fe0",
+                      "file": "src/main/java/spark/resource/ExternalResource.java",
+                      "start_line": 39,
+                      "end_line": 41
+                    },
+                    {
+                      "evidence_id": "bsrc-2ca945515b17ef283fa1a9d7",
+                      "method_id": "entity-ebde87cf6600726f8dc22a12",
+                      "file": "src/main/java/spark/resource/ClassPathResource.java",
+                      "start_line": 75,
+                      "end_line": 83
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                }
+              ]
+            },
+            "entity-9063dc7ccffeb7b2ac624661": {
+              "focus": {
+                "method_id": "entity-9063dc7ccffeb7b2ac624661",
+                "cwe": "CWE-94",
+                "reason": "Accepts a class name, resolves it with a class loader, and instantiates it; if the name is influenced by servlet configuration or another untrusted boundary, attacker-selected classes with constructor side effects become reachable."
+              },
+              "packages": [
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-40936e5214d76a591970227b",
+                      "method_id": "entity-9063dc7ccffeb7b2ac624661",
+                      "file": "src/main/java/spark/utils/ClassUtils.java",
+                      "start_line": 164,
+                      "end_line": 214
+                    },
+                    {
+                      "evidence_id": "bsrc-d904cc816669ebf61c768802",
+                      "method_id": "entity-62b8feedb0308b22a2982c89",
+                      "file": "src/main/java/spark/utils/ClassUtils.java",
+                      "start_line": 136,
+                      "end_line": 148
+                    },
+                    {
+                      "evidence_id": "bsrc-fc5b4a1bc6ffe91511e4ac61",
+                      "method_id": "entity-f71bf59383edc7195a952140",
+                      "file": "src/main/java/spark/utils/Assert.java",
+                      "start_line": 65,
+                      "end_line": 69
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 2,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-40936e5214d76a591970227b",
+                      "method_id": "entity-9063dc7ccffeb7b2ac624661",
+                      "file": "src/main/java/spark/utils/ClassUtils.java",
+                      "start_line": 164,
+                      "end_line": 214
+                    },
+                    {
+                      "evidence_id": "bsrc-d904cc816669ebf61c768802",
+                      "method_id": "entity-62b8feedb0308b22a2982c89",
+                      "file": "src/main/java/spark/utils/ClassUtils.java",
+                      "start_line": 136,
+                      "end_line": 148
+                    },
+                    {
+                      "evidence_id": "bsrc-fc5b4a1bc6ffe91511e4ac61",
+                      "method_id": "entity-f71bf59383edc7195a952140",
+                      "file": "src/main/java/spark/utils/Assert.java",
+                      "start_line": 65,
+                      "end_line": 69
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-40936e5214d76a591970227b",
+                      "method_id": "entity-9063dc7ccffeb7b2ac624661",
+                      "file": "src/main/java/spark/utils/ClassUtils.java",
+                      "start_line": 164,
+                      "end_line": 214
+                    },
+                    {
+                      "evidence_id": "bsrc-d904cc816669ebf61c768802",
+                      "method_id": "entity-62b8feedb0308b22a2982c89",
+                      "file": "src/main/java/spark/utils/ClassUtils.java",
+                      "start_line": 136,
+                      "end_line": 148
+                    },
+                    {
+                      "evidence_id": "bsrc-fc5b4a1bc6ffe91511e4ac61",
+                      "method_id": "entity-f71bf59383edc7195a952140",
+                      "file": "src/main/java/spark/utils/Assert.java",
+                      "start_line": 65,
+                      "end_line": 69
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                }
+              ]
+            },
+            "entity-94d21fcee5c839e42fb7c48e": {
+              "focus": {
+                "method_id": "entity-94d21fcee5c839e42fb7c48e",
+                "cwe": "CWE-22",
+                "reason": "Resolves request-derived resource names through addPaths, canonical paths, and file existence checks; a weak prefix containment check or normalization mismatch could permit sibling-directory or traversal access."
+              },
+              "packages": [
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+                      "method_id": "entity-94d21fcee5c839e42fb7c48e",
+                      "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+                      "start_line": 59,
+                      "end_line": 88
+                    },
+                    {
+                      "evidence_id": "bsrc-b9e56690796e7ed44025fbf6",
+                      "method_id": "entity-312a994ae9c192ede24a2856",
+                      "file": "src/main/java/spark/resource/UriPath.java",
+                      "start_line": 32,
+                      "end_line": 131
+                    },
+                    {
+                      "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+                      "method_id": "entity-f13ba0107024a666fd308fc9",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 40,
+                      "end_line": 60
+                    },
+                    {
+                      "evidence_id": "bsrc-a2b3d2528f66ed3f41eee2a3",
+                      "method_id": "entity-40507fb43084394efd081428",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 80,
+                      "end_line": 122
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 1,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+                      "method_id": "entity-94d21fcee5c839e42fb7c48e",
+                      "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+                      "start_line": 59,
+                      "end_line": 88
+                    },
+                    {
+                      "evidence_id": "bsrc-b9e56690796e7ed44025fbf6",
+                      "method_id": "entity-312a994ae9c192ede24a2856",
+                      "file": "src/main/java/spark/resource/UriPath.java",
+                      "start_line": 32,
+                      "end_line": 131
+                    },
+                    {
+                      "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+                      "method_id": "entity-f13ba0107024a666fd308fc9",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 40,
+                      "end_line": 60
+                    },
+                    {
+                      "evidence_id": "bsrc-a2b3d2528f66ed3f41eee2a3",
+                      "method_id": "entity-40507fb43084394efd081428",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 80,
+                      "end_line": 122
+                    },
+                    {
+                      "evidence_id": "bsrc-6158264b7318f95a7435bf2d",
+                      "method_id": "entity-312a994ae9c192ede24a2856",
+                      "file": "src/main/java/spark/resource/UriPath.java",
+                      "start_line": 130,
+                      "end_line": 165
+                    },
+                    {
+                      "evidence_id": "bsrc-a74d71b4bb86a2e28f605357",
+                      "method_id": "entity-36afb187c85630f0ba971b4f",
+                      "file": "src/main/java/spark/resource/ClassPathResource.java",
+                      "start_line": 61,
+                      "end_line": 63
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+                      "method_id": "entity-94d21fcee5c839e42fb7c48e",
+                      "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+                      "start_line": 59,
+                      "end_line": 88
+                    },
+                    {
+                      "evidence_id": "bsrc-b9e56690796e7ed44025fbf6",
+                      "method_id": "entity-312a994ae9c192ede24a2856",
+                      "file": "src/main/java/spark/resource/UriPath.java",
+                      "start_line": 32,
+                      "end_line": 131
+                    },
+                    {
+                      "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+                      "method_id": "entity-f13ba0107024a666fd308fc9",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 40,
+                      "end_line": 60
+                    },
+                    {
+                      "evidence_id": "bsrc-a2b3d2528f66ed3f41eee2a3",
+                      "method_id": "entity-40507fb43084394efd081428",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 80,
+                      "end_line": 122
+                    },
+                    {
+                      "evidence_id": "bsrc-6158264b7318f95a7435bf2d",
+                      "method_id": "entity-312a994ae9c192ede24a2856",
+                      "file": "src/main/java/spark/resource/UriPath.java",
+                      "start_line": 130,
+                      "end_line": 165
+                    },
+                    {
+                      "evidence_id": "bsrc-a74d71b4bb86a2e28f605357",
+                      "method_id": "entity-36afb187c85630f0ba971b4f",
+                      "file": "src/main/java/spark/resource/ClassPathResource.java",
+                      "start_line": 61,
+                      "end_line": 63
+                    },
+                    {
+                      "evidence_id": "bsrc-4ce8970f21bf1afc1e47f610",
+                      "method_id": "entity-4429e6d016bf53b48af23ac5",
+                      "file": "src/main/java/spark/resource/AbstractFileResolvingResource.java",
+                      "start_line": 43,
+                      "end_line": 47
+                    },
+                    {
+                      "evidence_id": "bsrc-68247e2465f0552a3954eb24",
+                      "method_id": "entity-0c9cf93eb6b7a8b05a5571c1",
+                      "file": "src/main/java/spark/resource/ClassPathResource.java",
+                      "start_line": 116,
+                      "end_line": 125
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 1,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                }
+              ]
+            },
+            "entity-675a976f88f3e7021e673241": {
+              "focus": {
+                "method_id": "entity-675a976f88f3e7021e673241",
+                "cwe": "CWE-22",
+                "reason": "External resource paths are assembled from request-derived names and checked with canonical/prefix logic before filesystem access; absolute paths, encoded traversal, or a sibling path sharing the prefix could escape the configured directory."
+              },
+              "packages": [
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+                      "method_id": "entity-675a976f88f3e7021e673241",
+                      "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+                      "start_line": 58,
+                      "end_line": 87
+                    },
+                    {
+                      "evidence_id": "bsrc-7c40daf9572e2a59211ac1ff",
+                      "method_id": "entity-82f2228818fb072122073fe0",
+                      "file": "src/main/java/spark/resource/ExternalResource.java",
+                      "start_line": 39,
+                      "end_line": 41
+                    },
+                    {
+                      "evidence_id": "bsrc-b9e56690796e7ed44025fbf6",
+                      "method_id": "entity-312a994ae9c192ede24a2856",
+                      "file": "src/main/java/spark/resource/UriPath.java",
+                      "start_line": 32,
+                      "end_line": 131
+                    },
+                    {
+                      "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+                      "method_id": "entity-f13ba0107024a666fd308fc9",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 40,
+                      "end_line": 60
+                    },
+                    {
+                      "evidence_id": "bsrc-a2b3d2528f66ed3f41eee2a3",
+                      "method_id": "entity-40507fb43084394efd081428",
+                      "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+                      "start_line": 80,
+                      "end_line": 122
+                    },
+                    {
+                      "evidence_id": "bsrc-6158264b7318f95a7435bf2d",
+                      "method_id": "entity-312a994ae9c192ede24a2856",
+                      "file": "src/main/java/spark/resource/UriPath.java",
+                      "start_line": 130,
+                      "end_line": 165
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                }
+              ]
+            }
+          },
+          "delivered": {},
+          "repeated_sends": 0,
+          "unconfirmed_sends": 0,
+          "integrity_reads": 0,
+          "reads": {
+            "file_reads": 11,
+            "file_cache_hits": 0,
+            "window_reads": 0,
+            "window_cache_hits": 0
+          }
+        },
+        "resource_deliveries": [],
+        "resource_candidates": [],
+        "retained_resource_candidates": [],
+        "accepted": 8,
+        "retained": 8,
+        "candidate_validation_failures": 0,
+        "reviews": {
+          "REJECTED": 0,
+          "RETAIN_UNCONFIRMED": 0
+        },
+        "unreviewed": 8,
+        "semantic_confirmed": 0,
+        "score": {
+          "original_iris": {
+            "num_results": 8,
+            "num_paths": 8,
+            "recall_file": true,
+            "num_tp_paths_file": 8,
+            "num_tp_results_file": 8,
+            "recall_method": true,
+            "num_tp_paths_method": 7,
+            "num_tp_results_method": 7
+          },
+          "#Detected": 1,
+          "FDR": 0.125,
+          "F1": 0.9333333333333333,
+          "scored_paths": 8,
+          "position_hits": [
+            {
+              "candidate_id": "bcand-8ace9d0684512378e4b6ec2c",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+              ]
+            },
+            {
+              "candidate_id": "bcand-642e73c0ee76823ed5ff1da1",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+              ]
+            },
+            {
+              "candidate_id": "bcand-4432f386652dd09ddbe205ac",
+              "matched_methods": [
+                "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-e6a25e18b2a39347ac326645",
+              "matched_methods": [
+                "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-e2c1550abd9bbe85c7e38a33",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-589115c4a39834e1376ea29f",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-6b44c40fc96a7d7fc5208d3d",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            }
+          ],
+          "cwe_aligned_hits": [
+            {
+              "candidate_id": "bcand-8ace9d0684512378e4b6ec2c",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+              ]
+            },
+            {
+              "candidate_id": "bcand-642e73c0ee76823ed5ff1da1",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+              ]
+            },
+            {
+              "candidate_id": "bcand-4432f386652dd09ddbe205ac",
+              "matched_methods": [
+                "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-e6a25e18b2a39347ac326645",
+              "matched_methods": [
+                "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-e2c1550abd9bbe85c7e38a33",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-589115c4a39834e1376ea29f",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            },
+            {
+              "candidate_id": "bcand-6b44c40fc96a7d7fc5208d3d",
+              "matched_methods": [
+                "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+              ]
+            }
+          ],
+          "semantic_confirmed": 0,
+          "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+        }
+      },
+      "metric_delta": {
+        "#Detected": 0,
+        "FDR": 0.125,
+        "F1": -0.06666666666666665
+      }
+    },
+    "pool_0019": {
+      "split": "comparison",
+      "interface_only": {
+        "status": "FAILED",
+        "stop_reason": "ValueError",
+        "ledger": {
+          "physical_requests": 0,
+          "reported_tokens": 0,
+          "unsettled_reserved_tokens": 0,
+          "unsettled_requests": 0
+        },
+        "elapsed_seconds": 9.403,
+        "reported_model_cost": 0,
+        "prompt_tokens_reported": 0,
+        "completion_tokens_reported": 0,
+        "tool_calls": null,
+        "resource_exposure": {
+          "sample": "pool_0019",
+          "split": "comparison",
+          "status": "INTERFACE_ONLY"
+        },
+        "resource_deliveries": [],
+        "resource_candidates": [],
+        "retained_resource_candidates": [],
+        "accepted": null,
+        "retained": null,
+        "candidate_validation_failures": 0,
+        "reviews": {
+          "REJECTED": 0,
+          "RETAIN_UNCONFIRMED": 0
+        },
+        "unreviewed": null,
+        "semantic_confirmed": null,
+        "score": null
+      },
+      "automatic_resources": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      }
+    },
+    "pool_0026": {
+      "split": "comparison",
+      "interface_only": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      },
+      "automatic_resources": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      }
+    },
+    "pool_0030": {
+      "split": "comparison",
+      "interface_only": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      },
+      "automatic_resources": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      }
+    },
+    "J-0077": {
+      "split": "development",
+      "interface_only": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      },
+      "automatic_resources": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      }
+    }
+  },
+  "comparison_groups": {
+    "gained": [],
+    "lost": [],
+    "same": [
+      "pool_0003"
+    ],
+    "not_paired": [
+      "pool_0019",
+      "pool_0026",
+      "pool_0030"
+    ]
+  }
+}

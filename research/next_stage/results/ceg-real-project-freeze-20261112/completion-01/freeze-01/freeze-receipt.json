@@ -1,0 +1,532 @@
+{
+  "status": "FROZEN_AWAITING_AUTHORIZATION",
+  "authorized_to_launch": false,
+  "blockers": [],
+  "sample_count": 12,
+  "planned_arms": 24,
+  "roster_sha256": "5f486e718ebd87b8052caa88991cf9b44845bd0973b807f717e0758e6eeb5e88",
+  "arm_configuration_difference": [
+    "ceg_enabled"
+  ],
+  "readiness_scope": "Hash checks, CodeQL evidence provider load, and offline arm construction. No detector execution.",
+  "offline_arm_checks": {
+    "pool_0030": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    },
+    "pool_0032": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    },
+    "pool_0055": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    },
+    "pool_0062": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    },
+    "pool_0064": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    },
+    "pool_0077": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    },
+    "pool_0081": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    },
+    "pool_0087": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    },
+    "pool_0106": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    },
+    "pool_0111": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    },
+    "pool_0114": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    },
+    "pool_0061": {
+      "arms_constructed": 2,
+      "initial_inventory_equal": true,
+      "provider_stats": {
+        "csv_reads": 1,
+        "sarif_reads": 1
+      }
+    }
+  },
+  "live_model_requests": 0,
+  "detector_runs": 0,
+  "scoring_runs": 0,
+  "recovered_inputs": {
+    "pool_0055": {
+      "status": "complete",
+      "alerts": 1,
+      "native_path_results": 1,
+      "source_tree_sha256": "6a422e48fe9764f0de96c388558d87d78d2d4b0d6d7fa9b411c9239b1c76cfa1",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0055/database",
+      "query_pack": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9",
+      "queries": [
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/TaintedPath.ql",
+          "sha256": "66da9f57532282d12b257f645f284bf7a357e9752f9b31bea6a27a6ba38fc1a1"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/ZipSlip.ql",
+          "sha256": "ce1af262386b72e666861b07c1f28fe9e77aaee978592abac890d0c79f2f41a0"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecRelative.ql",
+          "sha256": "211f380959a89497c46ea06f9fdd0c1d369d391cffce5d2057bd758609e8b389"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTainted.ql",
+          "sha256": "bf864db0fc65b41e18b07e251076fbb7805e8ce4c584bba955b3fbb4d7b5c2a0"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "sha256": "e485ce269c1d474a9e526a48da610f2d463a3617d757a2a8749c10a4ead5931d"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecUnescaped.ql",
+          "sha256": "55822bb97e1ca378b2761b8307c8b2a9a77c84e621e101cf1333e935df7ae1b2"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "sha256": "fafe60b8a7b3bdd384f788433105109c488f56f0842cb18254a469bba086eeb4"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "sha256": "1e5adf20e88de8667c1ce7f365f89dc8665a9e5860eb61162a4805ce6e0b37fc"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/XSS.ql",
+          "sha256": "db8ba1eeaf40cf74cf7a853c32bf264045d6c62fb87d8992c70ab07a947f2105"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "sha256": "716c5b8ad37421e7bcb03c152acc9da3aab6f845574e3b4b73a67e3569723e27"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/GroovyInjection.ql",
+          "sha256": "96c0b53292a3a1d3c5bde9d1c3f6138f08f75c536e042c809018a6ab12cbfa93"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "sha256": "f880692ade381fee3c94a51270281a049faf04eea33b03660136edbd3f10456c"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/JexlInjection.ql",
+          "sha256": "27bb3ffa1b4610ddd4cf487c3003756a0e9e57696e07116fa46858592970b6be"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/MvelInjection.ql",
+          "sha256": "12c2941d1e70421e000c2e94e0906956209ec4812f5b0a03a9914bdfeeec98a4"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/SpelInjection.ql",
+          "sha256": "80331ce6bdb702138f87e7790ea11d936888c25b06d2ce7fb0402d87209da955"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/TemplateInjection.ql",
+          "sha256": "608cb0de8fdbc085004d2b331164b491e99a9d2ba258836b5d915b18fcf81950"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "sha256": "780b74d2a5c9f30216d18953bd42043cdc5b18275b2ebcdaacbc1c06d727f70d"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "sha256": "0279a79f5dfcc86a36f3e773f1f9db0beb6bbca348e04bc66da2333c2cc38f72"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "sha256": "c80a5f0461e431312f264890295901f11ea32fa81bbbd4f9c7a0e76cdda75702"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "sha256": "cba5b5efda7b358f3cdff13b260174e8dea5c1e1f335b7db9ddd3d8a02876bcc"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "sha256": "6b6c1c18ad7da6fbab839e7db46cc25e63fdd46cba5d37bc3e8bd7dba6229bbd"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "sha256": "aa22e67fa53efb92c772c91d36f548abd38201cab8ed42b6572f6f24a1277271"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "sha256": "8047fa0ffbd338d2eecbcbfe1faae481c13e3f850aa0df3b6fc3527f16b52d80"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "sha256": "9568a283dbf5273d42fe1270dbd51cca9b02a5cccf67fe622451936a9faa5058"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "sha256": "f59ca1a40dee752f38922a13176e94e52f0f03081c9a91f0647c55455f10e883"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "sha256": "60c2ca6b39553d237466ac94ca452c95410e26b52c248eb910caa84c1c2993f5"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "sha256": "739c4ceb2502b0d3b9164b45bc8660c38fe50bc0eac4ee4ca7acc94e30d8e92d"
+        }
+      ],
+      "report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0055/native.canonical.json",
+      "report_sha256": "8bdaeb64ad3f5bf705d11a2ed82d8085e5fa3e289538f9a65f5a4bd3d9dcaba9",
+      "sarif": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0055/native.sarif",
+      "sarif_sha256": "1ee0dd204e0730e9a1ac632ba7fcf02c4fbd7e0a7b4d4c6397a2971c2751fa6c",
+      "native_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0055/native.log",
+        "sha256": "03e511063bcd8d8d96d027a3511cfbc93a07ae2ea2cc8381a5f57f236473098f",
+        "bytes": 16714
+      },
+      "database_extracted_identity": {
+        "table_sha256": "2c34725f2e3e31839f2d29f9d93d705984aaf558c948e7700852a3ffc2bdf79e",
+        "metadata_sha256": "17adb44a800ab08700fba9217429f5f751681ed80832d1159dff1d81bcaf1077",
+        "source_zip_sha256": "505045363ed10640218fed7d6477fbf0b9a9f8a32117b318bfc217211581e544"
+      },
+      "database_final_identity": {
+        "table_sha256": "4d7613073b872adf3da385b431e0f3c4284cf51b3f975767d1daef3c89beddb7",
+        "metadata_sha256": "17adb44a800ab08700fba9217429f5f751681ed80832d1159dff1d81bcaf1077",
+        "source_zip_sha256": "505045363ed10640218fed7d6477fbf0b9a9f8a32117b318bfc217211581e544"
+      },
+      "graph_rows": 45422,
+      "reran_during_finalization": false
+    },
+    "pool_0062": {
+      "status": "complete",
+      "alerts": 1,
+      "native_path_results": 0,
+      "source_tree_sha256": "fe7f5eecf1381539c80ba81a3b38ceb34c35e23e748286ab4f0c4eba483f5645",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0062/database",
+      "query_pack": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9",
+      "queries": [
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/TaintedPath.ql",
+          "sha256": "66da9f57532282d12b257f645f284bf7a357e9752f9b31bea6a27a6ba38fc1a1"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/ZipSlip.ql",
+          "sha256": "ce1af262386b72e666861b07c1f28fe9e77aaee978592abac890d0c79f2f41a0"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecRelative.ql",
+          "sha256": "211f380959a89497c46ea06f9fdd0c1d369d391cffce5d2057bd758609e8b389"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTainted.ql",
+          "sha256": "bf864db0fc65b41e18b07e251076fbb7805e8ce4c584bba955b3fbb4d7b5c2a0"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "sha256": "e485ce269c1d474a9e526a48da610f2d463a3617d757a2a8749c10a4ead5931d"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecUnescaped.ql",
+          "sha256": "55822bb97e1ca378b2761b8307c8b2a9a77c84e621e101cf1333e935df7ae1b2"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "sha256": "fafe60b8a7b3bdd384f788433105109c488f56f0842cb18254a469bba086eeb4"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "sha256": "1e5adf20e88de8667c1ce7f365f89dc8665a9e5860eb61162a4805ce6e0b37fc"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/XSS.ql",
+          "sha256": "db8ba1eeaf40cf74cf7a853c32bf264045d6c62fb87d8992c70ab07a947f2105"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "sha256": "716c5b8ad37421e7bcb03c152acc9da3aab6f845574e3b4b73a67e3569723e27"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/GroovyInjection.ql",
+          "sha256": "96c0b53292a3a1d3c5bde9d1c3f6138f08f75c536e042c809018a6ab12cbfa93"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "sha256": "f880692ade381fee3c94a51270281a049faf04eea33b03660136edbd3f10456c"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/JexlInjection.ql",
+          "sha256": "27bb3ffa1b4610ddd4cf487c3003756a0e9e57696e07116fa46858592970b6be"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/MvelInjection.ql",
+          "sha256": "12c2941d1e70421e000c2e94e0906956209ec4812f5b0a03a9914bdfeeec98a4"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/SpelInjection.ql",
+          "sha256": "80331ce6bdb702138f87e7790ea11d936888c25b06d2ce7fb0402d87209da955"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/TemplateInjection.ql",
+          "sha256": "608cb0de8fdbc085004d2b331164b491e99a9d2ba258836b5d915b18fcf81950"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "sha256": "780b74d2a5c9f30216d18953bd42043cdc5b18275b2ebcdaacbc1c06d727f70d"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "sha256": "0279a79f5dfcc86a36f3e773f1f9db0beb6bbca348e04bc66da2333c2cc38f72"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "sha256": "c80a5f0461e431312f264890295901f11ea32fa81bbbd4f9c7a0e76cdda75702"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "sha256": "cba5b5efda7b358f3cdff13b260174e8dea5c1e1f335b7db9ddd3d8a02876bcc"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "sha256": "6b6c1c18ad7da6fbab839e7db46cc25e63fdd46cba5d37bc3e8bd7dba6229bbd"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "sha256": "aa22e67fa53efb92c772c91d36f548abd38201cab8ed42b6572f6f24a1277271"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "sha256": "8047fa0ffbd338d2eecbcbfe1faae481c13e3f850aa0df3b6fc3527f16b52d80"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "sha256": "9568a283dbf5273d42fe1270dbd51cca9b02a5cccf67fe622451936a9faa5058"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "sha256": "f59ca1a40dee752f38922a13176e94e52f0f03081c9a91f0647c55455f10e883"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "sha256": "60c2ca6b39553d237466ac94ca452c95410e26b52c248eb910caa84c1c2993f5"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "sha256": "739c4ceb2502b0d3b9164b45bc8660c38fe50bc0eac4ee4ca7acc94e30d8e92d"
+        }
+      ],
+      "report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0062/native.canonical.json",
+      "report_sha256": "116cbbfe6d0995ceb8fd137ddd06c408a14f4ec4c0fc3e3c0fb55bc590d36490",
+      "sarif": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0062/native.sarif",
+      "sarif_sha256": "274cc34f8316bd3ab774935df1e6ba8a448a5b13d9fffc9116b4f8c15c366ad9",
+      "native_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-01/static/pool_0062/native.log",
+        "sha256": "71f0b93fd9a1eec08eab6df5139c4b84b53b7cc247ff54b4a15e25d062cfdaa7",
+        "bytes": 17268
+      },
+      "database_extracted_identity": {
+        "table_sha256": "4c25f19e9efe8b63bcdf5bf28dbb2d6abd252b03865d411486780ab68bccf49e",
+        "metadata_sha256": "fbbb0fde6b4dd05dd691a4095a6d50106a1d852f3f02d673e3d1d43133d43e4a",
+        "source_zip_sha256": "761c6c5dacde31a773e08220959ea3822fe25529ef8b818ab035e3ec457e9e40"
+      },
+      "database_final_identity": {
+        "table_sha256": "6958f89e1ee1a298d66b1feba16c03bae4a8fd1ed1ef39d7ac196d2d2925710f",
+        "metadata_sha256": "fbbb0fde6b4dd05dd691a4095a6d50106a1d852f3f02d673e3d1d43133d43e4a",
+        "source_zip_sha256": "761c6c5dacde31a773e08220959ea3822fe25529ef8b818ab035e3ec457e9e40"
+      },
+      "graph_rows": 18004,
+      "reran_during_finalization": false
+    },
+    "pool_0061": {
+      "status": "complete",
+      "alerts": 1,
+      "native_path_results": 1,
+      "source_tree_sha256": "65c38c4f61469778b05f9cd81ef4bb59cf2f29f9c2c674704638992bce50ee2f",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-02/static/pool_0061/database",
+      "query_pack": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9",
+      "queries": [
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/TaintedPath.ql",
+          "sha256": "66da9f57532282d12b257f645f284bf7a357e9752f9b31bea6a27a6ba38fc1a1"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/ZipSlip.ql",
+          "sha256": "ce1af262386b72e666861b07c1f28fe9e77aaee978592abac890d0c79f2f41a0"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecRelative.ql",
+          "sha256": "211f380959a89497c46ea06f9fdd0c1d369d391cffce5d2057bd758609e8b389"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTainted.ql",
+          "sha256": "bf864db0fc65b41e18b07e251076fbb7805e8ce4c584bba955b3fbb4d7b5c2a0"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "sha256": "e485ce269c1d474a9e526a48da610f2d463a3617d757a2a8749c10a4ead5931d"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecUnescaped.ql",
+          "sha256": "55822bb97e1ca378b2761b8307c8b2a9a77c84e621e101cf1333e935df7ae1b2"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "sha256": "fafe60b8a7b3bdd384f788433105109c488f56f0842cb18254a469bba086eeb4"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "sha256": "1e5adf20e88de8667c1ce7f365f89dc8665a9e5860eb61162a4805ce6e0b37fc"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/XSS.ql",
+          "sha256": "db8ba1eeaf40cf74cf7a853c32bf264045d6c62fb87d8992c70ab07a947f2105"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "sha256": "716c5b8ad37421e7bcb03c152acc9da3aab6f845574e3b4b73a67e3569723e27"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/GroovyInjection.ql",
+          "sha256": "96c0b53292a3a1d3c5bde9d1c3f6138f08f75c536e042c809018a6ab12cbfa93"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "sha256": "f880692ade381fee3c94a51270281a049faf04eea33b03660136edbd3f10456c"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/JexlInjection.ql",
+          "sha256": "27bb3ffa1b4610ddd4cf487c3003756a0e9e57696e07116fa46858592970b6be"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/MvelInjection.ql",
+          "sha256": "12c2941d1e70421e000c2e94e0906956209ec4812f5b0a03a9914bdfeeec98a4"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/SpelInjection.ql",
+          "sha256": "80331ce6bdb702138f87e7790ea11d936888c25b06d2ce7fb0402d87209da955"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/TemplateInjection.ql",
+          "sha256": "608cb0de8fdbc085004d2b331164b491e99a9d2ba258836b5d915b18fcf81950"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "sha256": "780b74d2a5c9f30216d18953bd42043cdc5b18275b2ebcdaacbc1c06d727f70d"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "sha256": "0279a79f5dfcc86a36f3e773f1f9db0beb6bbca348e04bc66da2333c2cc38f72"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "sha256": "c80a5f0461e431312f264890295901f11ea32fa81bbbd4f9c7a0e76cdda75702"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "sha256": "cba5b5efda7b358f3cdff13b260174e8dea5c1e1f335b7db9ddd3d8a02876bcc"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "sha256": "6b6c1c18ad7da6fbab839e7db46cc25e63fdd46cba5d37bc3e8bd7dba6229bbd"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "sha256": "aa22e67fa53efb92c772c91d36f548abd38201cab8ed42b6572f6f24a1277271"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "sha256": "8047fa0ffbd338d2eecbcbfe1faae481c13e3f850aa0df3b6fc3527f16b52d80"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "sha256": "9568a283dbf5273d42fe1270dbd51cca9b02a5cccf67fe622451936a9faa5058"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "sha256": "f59ca1a40dee752f38922a13176e94e52f0f03081c9a91f0647c55455f10e883"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "sha256": "60c2ca6b39553d237466ac94ca452c95410e26b52c248eb910caa84c1c2993f5"
+        },
+        {
+          "path": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "sha256": "739c4ceb2502b0d3b9164b45bc8660c38fe50bc0eac4ee4ca7acc94e30d8e92d"
+        }
+      ],
+      "report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-02/static/pool_0061/native.canonical.json",
+      "report_sha256": "c8664f6b3178a59dcf33e7ba694ea360e70f621243204e029f88f724f07f23ac",
+      "sarif": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-02/static/pool_0061/native.sarif",
+      "sarif_sha256": "82fd877d947460fa16fe986fa36a670b10dac9a73636262577b3115f353f3423",
+      "native_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-real-project-freeze-20261112/static-completion-02/static/pool_0061/native.log",
+        "sha256": "323724b4981cdeed3c46f1568d4515cf2f69f46bf28671467a45973edb41f293",
+        "bytes": 16714
+      },
+      "database_extracted_identity": {
+        "table_sha256": "c87aba1f5e628bb4e0d2a0995841c0073fc62805dc7fae2a3ddd3ddc007610bd",
+        "metadata_sha256": "b9394084e57a26db11779b7f51d47fbc2aefb03a8e6d1ca9b91dc97379c64202",
+        "source_zip_sha256": "5ed66e45f8386b8a6d38eaa40655e9b15c9b73af5a18584dd3a74e7490368486"
+      },
+      "database_final_identity": {
+        "table_sha256": "cbc3b5835632eb7bd5d473cf75601e9187f7b9d41101727e444a8fabf2863950",
+        "metadata_sha256": "b9394084e57a26db11779b7f51d47fbc2aefb03a8e6d1ca9b91dc97379c64202",
+        "source_zip_sha256": "5ed66e45f8386b8a6d38eaa40655e9b15c9b73af5a18584dd3a74e7490368486"
+      },
+      "graph_rows": 26295,
+      "reran_during_finalization": false
+    }
+  }
+}

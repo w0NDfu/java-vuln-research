@@ -1,0 +1,2399 @@
+{
+  "projects": [
+    {
+      "pool_id": "pool_0030",
+      "project": "codehaus-plexus/plexus-archiver",
+      "project_slug": "codehaus-plexus__plexus-archiver_CVE-2018-1002200_3.5",
+      "version": "3.5",
+      "split": "main",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 22,
+        "reported_tokens": 275502,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27109,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 3,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "seconds": 239.98580953499186,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 20,
+        "accepted_proposals": 9,
+        "duplicate_candidates": 10,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 11,
+          "num_paths": 11,
+          "recall_file": true,
+          "num_tp_paths_file": 5,
+          "num_tp_results_file": 5,
+          "recall_method": true,
+          "num_tp_paths_method": 5,
+          "num_tp_results_method": 5
+        },
+        "#Detected": 1,
+        "FDR": 0.5454545454545454,
+        "F1": 0.625,
+        "scored_paths": 11,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-46af47e5b499876a631dd2eb",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-49b377ce40564160fbeeca69",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-98c78cb87596de69b89e2ece",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-95ed040a5b31b81543178141",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-e9c5da1dd5c5f6633911eb5b",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-46af47e5b499876a631dd2eb",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-49b377ce40564160fbeeca69",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-98c78cb87596de69b89e2ece",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-95ed040a5b31b81543178141",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-e9c5da1dd5c5f6633911eb5b",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 1,
+          "num_paths": 1,
+          "recall_file": true,
+          "num_tp_paths_file": 1,
+          "num_tp_results_file": 1,
+          "recall_method": true,
+          "num_tp_paths_method": 1,
+          "num_tp_results_method": 1
+        },
+        "#Detected": 1,
+        "FDR": 0.0,
+        "F1": 1.0,
+        "scored_paths": 1,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-49b377ce40564160fbeeca69",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-49b377ce40564160fbeeca69",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 9,
+          "num_paths": 9,
+          "recall_file": true,
+          "num_tp_paths_file": 6,
+          "num_tp_results_file": 6,
+          "recall_method": true,
+          "num_tp_paths_method": 6,
+          "num_tp_results_method": 6
+        },
+        "#Detected": 1,
+        "FDR": 0.33333333333333337,
+        "F1": 0.8,
+        "scored_paths": 9,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-49b377ce40564160fbeeca69",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-87c17bf9e3727e6d7adcb47f",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-72e1dc18e7436a4ff4e8c6b2",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-8da38bf53596e09f2d0df47c",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-6e5a50fad84d76cc9131bb09",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-00ecba9fe311194ab38c4630",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-49b377ce40564160fbeeca69",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-87c17bf9e3727e6d7adcb47f",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-72e1dc18e7436a4ff4e8c6b2",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-8da38bf53596e09f2d0df47c",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-6e5a50fad84d76cc9131bb09",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          },
+          {
+            "candidate_id": "bcand-00ecba9fe311194ab38c4630",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java:AbstractUnArchiver:extractFile"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 19,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 0,
+        "RETAIN_UNCONFIRMED": 9
+      },
+      "accepted_candidates": 9,
+      "retained_candidates": 9,
+      "scheduling_events": [
+        {
+          "event": "selective_ceg_closed",
+          "reason": "CEG_SUBBUDGET_EXHAUSTED"
+        },
+        {
+          "event": "selective_exploration_closed",
+          "focus": "entity-b98abdb5430f3491e3eacfa3",
+          "reason": "PROTECT_VERIFICATION_OR_RESOURCE_BUDGET"
+        }
+      ],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 7,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    },
+    {
+      "pool_id": "pool_0032",
+      "project": "whitesource/CureKit",
+      "project_slug": "whitesource__curekit_CVE-2022-23082_1.1.3",
+      "version": "1.1.3",
+      "split": "main",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 27,
+        "reported_tokens": 173734,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 28930,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "seconds": 181.16377180699783,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 6,
+        "accepted_proposals": 4,
+        "duplicate_candidates": 2,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 2,
+          "num_paths": 2,
+          "recall_file": true,
+          "num_tp_paths_file": 1,
+          "num_tp_results_file": 1,
+          "recall_method": true,
+          "num_tp_paths_method": 1,
+          "num_tp_results_method": 1
+        },
+        "#Detected": 1,
+        "FDR": 0.5,
+        "F1": 0.6666666666666666,
+        "scored_paths": 2,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-4eebdabe900992701fad9369",
+            "matched_methods": [
+              "src/main/java/io/whitesource/cure/FileSecurityUtils.java:FileSecurityUtils:isFileOutsideDir"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-4eebdabe900992701fad9369",
+            "matched_methods": [
+              "src/main/java/io/whitesource/cure/FileSecurityUtils.java:FileSecurityUtils:isFileOutsideDir"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 0,
+          "num_paths": 0,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": null,
+        "F1": 0,
+        "scored_paths": 0,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 4,
+          "num_paths": 3,
+          "recall_file": true,
+          "num_tp_paths_file": 1,
+          "num_tp_results_file": 1,
+          "recall_method": true,
+          "num_tp_paths_method": 1,
+          "num_tp_results_method": 1
+        },
+        "#Detected": 1,
+        "FDR": 0.6666666666666667,
+        "F1": 0.5,
+        "scored_paths": 3,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-4eebdabe900992701fad9369",
+            "matched_methods": [
+              "src/main/java/io/whitesource/cure/FileSecurityUtils.java:FileSecurityUtils:isFileOutsideDir"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-4eebdabe900992701fad9369",
+            "matched_methods": [
+              "src/main/java/io/whitesource/cure/FileSecurityUtils.java:FileSecurityUtils:isFileOutsideDir"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 25,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 0,
+        "RETAIN_UNCONFIRMED": 4
+      },
+      "accepted_candidates": 4,
+      "retained_candidates": 4,
+      "scheduling_events": [
+        {
+          "event": "selective_ceg_closed",
+          "reason": "CEG_SUBBUDGET_EXHAUSTED"
+        }
+      ],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 12,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    },
+    {
+      "pool_id": "pool_0055",
+      "project": "apache/sling-org-apache-sling-servlets-resolver",
+      "project_slug": "apache__sling-org-apache-sling-servlets-resolver_CVE-2024-23673_2.10.0",
+      "version": "2.10.0",
+      "split": "main",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 21,
+        "reported_tokens": 280096,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 29145,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "seconds": 206.87692568899365,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 9,
+        "accepted_proposals": 6,
+        "duplicate_candidates": 3,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 7,
+          "num_paths": 7,
+          "recall_file": true,
+          "num_tp_paths_file": 1,
+          "num_tp_results_file": 1,
+          "recall_method": true,
+          "num_tp_paths_method": 1,
+          "num_tp_results_method": 1
+        },
+        "#Detected": 1,
+        "FDR": 0.8571428571428572,
+        "F1": 0.25,
+        "scored_paths": 7,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-fca1b93d0cd6a887771c2695",
+            "matched_methods": [
+              "src/main/java/org/apache/sling/servlets/resolver/internal/SlingServletResolver.java:SlingServletResolver:resolveServletInternal"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-fca1b93d0cd6a887771c2695",
+            "matched_methods": [
+              "src/main/java/org/apache/sling/servlets/resolver/internal/SlingServletResolver.java:SlingServletResolver:resolveServletInternal"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 0,
+          "num_paths": 0,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": null,
+        "F1": 0,
+        "scored_paths": 0,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 6,
+          "num_paths": 6,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 6,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 19,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 0,
+        "RETAIN_UNCONFIRMED": 6
+      },
+      "accepted_candidates": 6,
+      "retained_candidates": 6,
+      "scheduling_events": [
+        {
+          "event": "selective_ceg_closed",
+          "reason": "CEG_SUBBUDGET_EXHAUSTED"
+        },
+        {
+          "event": "selective_exploration_closed",
+          "focus": "entity-2d93834f19886796caa34083",
+          "reason": "PROTECT_VERIFICATION_OR_RESOURCE_BUDGET"
+        }
+      ],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 6,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    },
+    {
+      "pool_id": "pool_0061",
+      "project": "jenkinsci/workflow-cps-global-lib-plugin",
+      "project_slug": "jenkinsci__workflow-cps-global-lib-plugin_CVE-2022-25174_544.vff04fa68714d",
+      "version": "544.vff04fa68714d",
+      "split": "main",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 27,
+        "reported_tokens": 227416,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27960,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 3,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "seconds": 241.30342346799443,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 11,
+        "accepted_proposals": 8,
+        "duplicate_candidates": 2,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 8,
+          "num_paths": 8,
+          "recall_file": true,
+          "num_tp_paths_file": 5,
+          "num_tp_results_file": 5,
+          "recall_method": true,
+          "num_tp_paths_method": 3,
+          "num_tp_results_method": 3
+        },
+        "#Detected": 1,
+        "FDR": 0.625,
+        "F1": 0.5454545454545454,
+        "scored_paths": 8,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-864a53e02b3974a7ea8521ae",
+            "matched_methods": [
+              "src/main/java/org/jenkinsci/plugins/workflow/libs/LibraryAdder.java:LibraryAdder:findResources"
+            ]
+          },
+          {
+            "candidate_id": "bcand-381e566ce41c65fee9e4e595",
+            "matched_methods": [
+              "src/main/java/org/jenkinsci/plugins/workflow/libs/LibraryAdder.java:LibraryAdder:findResources"
+            ]
+          },
+          {
+            "candidate_id": "bcand-ff3cd1ec1c02c70179c74bd0",
+            "matched_methods": [
+              "src/main/java/org/jenkinsci/plugins/workflow/libs/LibraryAdder.java:LibraryAdder:retrieve",
+              "src/main/java/org/jenkinsci/plugins/workflow/libs/LibraryStep.java:Execution:run"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 0,
+          "num_paths": 0,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": null,
+        "F1": 0,
+        "scored_paths": 0,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 7,
+          "num_paths": 7,
+          "recall_file": true,
+          "num_tp_paths_file": 4,
+          "num_tp_results_file": 4,
+          "recall_method": true,
+          "num_tp_paths_method": 4,
+          "num_tp_results_method": 4
+        },
+        "#Detected": 1,
+        "FDR": 0.4285714285714286,
+        "F1": 0.7272727272727273,
+        "scored_paths": 7,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-ec1300e0e88775bd69c45b3a",
+            "matched_methods": [
+              "src/main/java/org/jenkinsci/plugins/workflow/libs/LibraryAdder.java:LibraryAdder:add",
+              "src/main/java/org/jenkinsci/plugins/workflow/libs/LibraryAdder.java:LibraryAdder:retrieve"
+            ]
+          },
+          {
+            "candidate_id": "bcand-712fc25b92b8bbfdbc6b1dfe",
+            "matched_methods": [
+              "src/main/java/org/jenkinsci/plugins/workflow/libs/LibraryAdder.java:LibraryAdder:add",
+              "src/main/java/org/jenkinsci/plugins/workflow/libs/LibraryAdder.java:LibraryAdder:retrieve"
+            ]
+          },
+          {
+            "candidate_id": "bcand-864a53e02b3974a7ea8521ae",
+            "matched_methods": [
+              "src/main/java/org/jenkinsci/plugins/workflow/libs/LibraryAdder.java:LibraryAdder:findResources"
+            ]
+          },
+          {
+            "candidate_id": "bcand-e7e2018d7c4062559dec8a91",
+            "matched_methods": [
+              "src/main/java/org/jenkinsci/plugins/workflow/libs/LibraryAdder.java:LibraryAdder:retrieve"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 24,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 1,
+        "RETAIN_UNCONFIRMED": 7
+      },
+      "accepted_candidates": 8,
+      "retained_candidates": 7,
+      "scheduling_events": [
+        {
+          "event": "selective_ceg_closed",
+          "reason": "CEG_SUBBUDGET_EXHAUSTED"
+        },
+        {
+          "event": "selective_exploration_closed",
+          "focus": "entity-22d2742d1605c162771fa042",
+          "reason": "PROTECT_VERIFICATION_OR_RESOURCE_BUDGET"
+        }
+      ],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 11,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    },
+    {
+      "pool_id": "pool_0062",
+      "project": "jenkinsci/workflow-multibranch-plugin",
+      "project_slug": "jenkinsci__workflow-multibranch-plugin_CVE-2022-25175_706.vd43c65dec013",
+      "version": "706.vd43c65dec013",
+      "split": "main",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 27,
+        "reported_tokens": 174204,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27995,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "seconds": 176.9005128239951,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 4,
+        "accepted_proposals": 3,
+        "duplicate_candidates": 1,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 2,
+          "num_paths": 2,
+          "recall_file": true,
+          "num_tp_paths_file": 1,
+          "num_tp_results_file": 1,
+          "recall_method": true,
+          "num_tp_paths_method": 1,
+          "num_tp_results_method": 1
+        },
+        "#Detected": 1,
+        "FDR": 0.5,
+        "F1": 0.6666666666666666,
+        "scored_paths": 2,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-149dbbc562d3469c2dd84285",
+            "matched_methods": [
+              "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java:Execution:getFilePathSuffix"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 2,
+          "num_paths": 2,
+          "recall_file": true,
+          "num_tp_paths_file": 2,
+          "num_tp_results_file": 2,
+          "recall_method": true,
+          "num_tp_paths_method": 2,
+          "num_tp_results_method": 2
+        },
+        "#Detected": 1,
+        "FDR": 0.0,
+        "F1": 1.0,
+        "scored_paths": 2,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-fdf632d439031af51e49d88c",
+            "matched_methods": [
+              "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java:Execution:run"
+            ]
+          },
+          {
+            "candidate_id": "bcand-deab5d02feb3bf659a8fc87f",
+            "matched_methods": [
+              "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java:Execution:run"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 3,
+          "num_paths": 3,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 3,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 25,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 0,
+        "RETAIN_UNCONFIRMED": 3
+      },
+      "accepted_candidates": 3,
+      "retained_candidates": 3,
+      "scheduling_events": [
+        {
+          "event": "selective_ceg_closed",
+          "reason": "CEG_SUBBUDGET_EXHAUSTED"
+        },
+        {
+          "event": "selective_exploration_closed",
+          "focus": "entity-7cc0ca1bd2a6866200be7eb7",
+          "reason": "PROTECT_VERIFICATION_OR_RESOURCE_BUDGET"
+        }
+      ],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 12,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    },
+    {
+      "pool_id": "pool_0064",
+      "project": "codehaus-plexus/plexus-utils",
+      "project_slug": "codehaus-plexus__plexus-utils_CVE-2017-1000487_3.0.15",
+      "version": "3.0.15",
+      "split": "main",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 24,
+        "reported_tokens": 274711,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27008,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 3,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "seconds": 267.44234143098583,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 14,
+        "accepted_proposals": 6,
+        "duplicate_candidates": 6,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 9,
+          "num_paths": 7,
+          "recall_file": true,
+          "num_tp_paths_file": 5,
+          "num_tp_results_file": 5,
+          "recall_method": true,
+          "num_tp_paths_method": 5,
+          "num_tp_results_method": 5
+        },
+        "#Detected": 1,
+        "FDR": 0.2857142857142857,
+        "F1": 0.8333333333333333,
+        "scored_paths": 7,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-cf4d1d01b8f304b9b91ce502",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:execute",
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:getShellCommandline"
+            ]
+          },
+          {
+            "candidate_id": "bcand-d42b10233b817b510ecca4b0",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:execute"
+            ]
+          },
+          {
+            "candidate_id": "bcand-6cf31bf63742e5c1d18d8d72",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:execute",
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:getShellCommandline"
+            ]
+          },
+          {
+            "candidate_id": "bcand-06374c1ac90c73309e0a5f6d",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:Commandline",
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:execute",
+              "src/main/java/org/codehaus/plexus/util/cli/shell/Shell.java:Shell:getRawCommandLine"
+            ]
+          },
+          {
+            "candidate_id": "bcand-addeea505454850a66ee7c26",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:Commandline"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-cf4d1d01b8f304b9b91ce502",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:execute",
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:getShellCommandline"
+            ]
+          },
+          {
+            "candidate_id": "bcand-d42b10233b817b510ecca4b0",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:execute"
+            ]
+          },
+          {
+            "candidate_id": "bcand-6cf31bf63742e5c1d18d8d72",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:execute",
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:getShellCommandline"
+            ]
+          },
+          {
+            "candidate_id": "bcand-06374c1ac90c73309e0a5f6d",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:Commandline",
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:execute",
+              "src/main/java/org/codehaus/plexus/util/cli/shell/Shell.java:Shell:getRawCommandLine"
+            ]
+          },
+          {
+            "candidate_id": "bcand-addeea505454850a66ee7c26",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:Commandline"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 1,
+          "num_paths": 1,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 1,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 6,
+          "num_paths": 4,
+          "recall_file": true,
+          "num_tp_paths_file": 1,
+          "num_tp_results_file": 1,
+          "recall_method": true,
+          "num_tp_paths_method": 1,
+          "num_tp_results_method": 1
+        },
+        "#Detected": 1,
+        "FDR": 0.75,
+        "F1": 0.4,
+        "scored_paths": 4,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-e454af10a83fd02e5c5bdb6c",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:execute",
+              "src/main/java/org/codehaus/plexus/util/cli/shell/Shell.java:Shell:getRawCommandLine"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-e454af10a83fd02e5c5bdb6c",
+            "matched_methods": [
+              "src/main/java/org/codehaus/plexus/util/cli/Commandline.java:Commandline:execute",
+              "src/main/java/org/codehaus/plexus/util/cli/shell/Shell.java:Shell:getRawCommandLine"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 21,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 0,
+        "RETAIN_UNCONFIRMED": 6
+      },
+      "accepted_candidates": 6,
+      "retained_candidates": 6,
+      "scheduling_events": [
+        {
+          "event": "selective_ceg_closed",
+          "reason": "CEG_SUBBUDGET_EXHAUSTED"
+        },
+        {
+          "event": "selective_exploration_closed",
+          "focus": "entity-5f7f3b94b2656a60785491f7",
+          "reason": "PROTECT_VERIFICATION_OR_RESOURCE_BUDGET"
+        }
+      ],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 9,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    },
+    {
+      "pool_id": "pool_0077",
+      "project": "xuxueli/xxl-job",
+      "project_slug": "xuxueli__xxl-job_CVE-2020-29204_2.2.0",
+      "version": "2.2.0",
+      "split": "development",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 26,
+        "reported_tokens": 276476,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 26945,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "seconds": 247.40087165200384,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 11,
+        "accepted_proposals": 7,
+        "duplicate_candidates": 3,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 12,
+          "num_paths": 10,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 10,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 2,
+          "num_paths": 2,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 2,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 7,
+          "num_paths": 6,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 6,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 24,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 0,
+        "RETAIN_UNCONFIRMED": 7
+      },
+      "accepted_candidates": 7,
+      "retained_candidates": 7,
+      "scheduling_events": [
+        {
+          "event": "selective_ceg_closed",
+          "reason": "CEG_SUBBUDGET_EXHAUSTED"
+        },
+        {
+          "event": "selective_exploration_closed",
+          "focus": "entity-75747235203faa2de746684f",
+          "reason": "PROTECT_VERIFICATION_OR_RESOURCE_BUDGET"
+        }
+      ],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 12,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    },
+    {
+      "pool_id": "pool_0081",
+      "project": "nahsra/antisamy",
+      "project_slug": "nahsra__antisamy_CVE-2022-28367_1.6.5",
+      "version": "1.6.5",
+      "split": "main",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 27,
+        "reported_tokens": 250838,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 27785,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 3,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "seconds": 237.56201118099852,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 12,
+        "accepted_proposals": 8,
+        "duplicate_candidates": 3,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 5,
+          "num_paths": 4,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 4,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 2,
+          "num_paths": 2,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 2,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 8,
+          "num_paths": 7,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 7,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 22,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 0,
+        "RETAIN_UNCONFIRMED": 8
+      },
+      "accepted_candidates": 8,
+      "retained_candidates": 8,
+      "scheduling_events": [
+        {
+          "event": "selective_ceg_closed",
+          "reason": "CEG_SUBBUDGET_EXHAUSTED"
+        },
+        {
+          "event": "selective_exploration_closed",
+          "focus": "entity-0e9a09634d369384b43d3ee0",
+          "reason": "PROTECT_VERIFICATION_OR_RESOURCE_BUDGET"
+        }
+      ],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 11,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    },
+    {
+      "pool_id": "pool_0087",
+      "project": "apache/sling-org-apache-sling-xss",
+      "project_slug": "apache__sling-org-apache-sling-xss_CVE-2016-5394_1.0.8",
+      "version": "1.0.8",
+      "split": "main",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 27,
+        "reported_tokens": 201630,
+        "unknown_usage_reserved_tokens": 20892,
+        "ceg_attributed_tokens_estimate": 26279,
+        "ceg_unknown_reserve": 2868,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "seconds": 209.97061553299136,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 6,
+        "accepted_proposals": 2,
+        "duplicate_candidates": 4,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 3,
+          "num_paths": 3,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 3,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 0,
+          "num_paths": 0,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": null,
+        "F1": 0,
+        "scored_paths": 0,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 2,
+          "num_paths": 2,
+          "recall_file": true,
+          "num_tp_paths_file": 1,
+          "num_tp_results_file": 1,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 2,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 25,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 0,
+        "RETAIN_UNCONFIRMED": 2
+      },
+      "accepted_candidates": 2,
+      "retained_candidates": 2,
+      "scheduling_events": [
+        {
+          "event": "selective_ceg_closed",
+          "reason": "CEG_SUBBUDGET_EXHAUSTED"
+        },
+        {
+          "event": "selective_exploration_closed",
+          "focus": "entity-67ae6042b458173787164fbb",
+          "reason": "PROTECT_VERIFICATION_OR_RESOURCE_BUDGET"
+        }
+      ],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 15,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    },
+    {
+      "pool_id": "pool_0106",
+      "project": "spring-cloud/spring-cloud-gateway",
+      "project_slug": "spring-cloud__spring-cloud-gateway_CVE-2022-22947_3.0.6",
+      "version": "3.0.6",
+      "split": "main",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 25,
+        "reported_tokens": 241749,
+        "unknown_usage_reserved_tokens": 19918,
+        "ceg_attributed_tokens_estimate": 24973,
+        "ceg_unknown_reserve": 3051,
+        "verification_requests": 1,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "seconds": 220.73978437999904,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 7,
+        "accepted_proposals": 4,
+        "duplicate_candidates": 3,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 7,
+          "num_paths": 7,
+          "recall_file": true,
+          "num_tp_paths_file": 1,
+          "num_tp_results_file": 1,
+          "recall_method": true,
+          "num_tp_paths_method": 1,
+          "num_tp_results_method": 1
+        },
+        "#Detected": 1,
+        "FDR": 0.8571428571428572,
+        "F1": 0.25,
+        "scored_paths": 7,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-7de9090ace52c43b6e1b96bf",
+            "matched_methods": [
+              "spring-cloud-gateway-server/src/main/java/org/springframework/cloud/gateway/support/ShortcutConfigurable.java:ShortcutConfigurable:getValue"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-7de9090ace52c43b6e1b96bf",
+            "matched_methods": [
+              "spring-cloud-gateway-server/src/main/java/org/springframework/cloud/gateway/support/ShortcutConfigurable.java:ShortcutConfigurable:getValue"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 1,
+          "num_paths": 1,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 1,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 4,
+          "num_paths": 4,
+          "recall_file": true,
+          "num_tp_paths_file": 1,
+          "num_tp_results_file": 1,
+          "recall_method": true,
+          "num_tp_paths_method": 1,
+          "num_tp_results_method": 1
+        },
+        "#Detected": 1,
+        "FDR": 0.75,
+        "F1": 0.4,
+        "scored_paths": 4,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-7de9090ace52c43b6e1b96bf",
+            "matched_methods": [
+              "spring-cloud-gateway-server/src/main/java/org/springframework/cloud/gateway/support/ShortcutConfigurable.java:ShortcutConfigurable:getValue"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-7de9090ace52c43b6e1b96bf",
+            "matched_methods": [
+              "spring-cloud-gateway-server/src/main/java/org/springframework/cloud/gateway/support/ShortcutConfigurable.java:ShortcutConfigurable:getValue"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 22,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 0,
+        "RETAIN_UNCONFIRMED": 4
+      },
+      "accepted_candidates": 4,
+      "retained_candidates": 4,
+      "scheduling_events": [
+        {
+          "event": "selective_ceg_closed",
+          "reason": "CEG_SUBBUDGET_EXHAUSTED"
+        }
+      ],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 17,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    },
+    {
+      "pool_id": "pool_0111",
+      "project": "apache/commons-text",
+      "project_slug": "asf__commons-text_CVE-2022-42889_1.9",
+      "version": "1.9",
+      "split": "main",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 22,
+        "reported_tokens": 244972,
+        "unknown_usage_reserved_tokens": 18386,
+        "ceg_attributed_tokens_estimate": 25606,
+        "ceg_unknown_reserve": 2816,
+        "verification_requests": 4,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "seconds": 252.07338476300356,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 17,
+        "accepted_proposals": 15,
+        "duplicate_candidates": 2,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 13,
+          "num_paths": 10,
+          "recall_file": true,
+          "num_tp_paths_file": 2,
+          "num_tp_results_file": 2,
+          "recall_method": true,
+          "num_tp_paths_method": 2,
+          "num_tp_results_method": 2
+        },
+        "#Detected": 1,
+        "FDR": 0.8,
+        "F1": 0.33333333333333337,
+        "scored_paths": 10,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-21864e1d6180faf581f3fa54",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          },
+          {
+            "candidate_id": "bcand-07d82cf24ffece089ef4c1b1",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-21864e1d6180faf581f3fa54",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 1,
+          "num_paths": 1,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 1,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 15,
+          "num_paths": 13,
+          "recall_file": true,
+          "num_tp_paths_file": 8,
+          "num_tp_results_file": 8,
+          "recall_method": true,
+          "num_tp_paths_method": 8,
+          "num_tp_results_method": 8
+        },
+        "#Detected": 1,
+        "FDR": 0.3846153846153846,
+        "F1": 0.761904761904762,
+        "scored_paths": 13,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-c448a3b434f693a0eafcf612",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          },
+          {
+            "candidate_id": "bcand-21864e1d6180faf581f3fa54",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          },
+          {
+            "candidate_id": "bcand-ea3351eb8904684ceff9a019",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          },
+          {
+            "candidate_id": "bcand-269f10d0591f2a8c0a526f9e",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          },
+          {
+            "candidate_id": "bcand-6dfd7ac896b18264785bf0cd",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          },
+          {
+            "candidate_id": "bcand-c233dcf2a53df416e8467c3e",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          },
+          {
+            "candidate_id": "bcand-61b1176c2204dd6e9ff24b16",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          },
+          {
+            "candidate_id": "bcand-d5200f7f8694b7c097747510",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-c448a3b434f693a0eafcf612",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          },
+          {
+            "candidate_id": "bcand-21864e1d6180faf581f3fa54",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          },
+          {
+            "candidate_id": "bcand-c233dcf2a53df416e8467c3e",
+            "matched_methods": [
+              "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java:InterpolatorStringLookup:lookup"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 17,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 0,
+        "RETAIN_UNCONFIRMED": 15
+      },
+      "accepted_candidates": 15,
+      "retained_candidates": 15,
+      "scheduling_events": [
+        {
+          "event": "selective_ceg_closed",
+          "reason": "CEG_SUBBUDGET_EXHAUSTED"
+        },
+        {
+          "event": "selective_exploration_closed",
+          "focus": "entity-57b53736c498d7c71a655d5b",
+          "reason": "PROTECT_VERIFICATION_OR_RESOURCE_BUDGET"
+        }
+      ],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 19,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    },
+    {
+      "pool_id": "pool_0114",
+      "project": "xerial/sqlite-jdbc",
+      "project_slug": "xerial__sqlite-jdbc_CVE-2023-32697_3.41.2.1",
+      "version": "3.41.2.1",
+      "split": "main",
+      "status": "COMPLETE",
+      "ledger": {
+        "requests": 25,
+        "reported_tokens": 255988,
+        "unknown_usage_reserved_tokens": 14669,
+        "ceg_attributed_tokens_estimate": 26237,
+        "ceg_unknown_reserve": 2596,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 1
+      },
+      "seconds": 245.4228713439952,
+      "selective": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 8,
+        "accepted_proposals": 5,
+        "duplicate_candidates": 3,
+        "source_requests_after_facts": 0
+      },
+      "verification_incomplete": 0,
+      "history_A1": {
+        "original_iris": {
+          "num_results": 9,
+          "num_paths": 9,
+          "recall_file": true,
+          "num_tp_paths_file": 4,
+          "num_tp_results_file": 4,
+          "recall_method": true,
+          "num_tp_paths_method": 4,
+          "num_tp_results_method": 4
+        },
+        "#Detected": 1,
+        "FDR": 0.5555555555555556,
+        "F1": 0.6153846153846153,
+        "scored_paths": 9,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-07c1f510dc2089a817c89b4b",
+            "matched_methods": [
+              "src/main/java/org/sqlite/SQLiteConnection.java:SQLiteConnection:extractResource",
+              "src/main/java/org/sqlite/SQLiteConnection.java:SQLiteConnection:open"
+            ]
+          },
+          {
+            "candidate_id": "bcand-4063d7c97440c27e0d109203",
+            "matched_methods": [
+              "src/main/java/org/sqlite/SQLiteConnection.java:SQLiteConnection:extractResource",
+              "src/main/java/org/sqlite/SQLiteConnection.java:SQLiteConnection:open"
+            ]
+          },
+          {
+            "candidate_id": "bcand-fba7fc4ffb855e565a3153d6",
+            "matched_methods": [
+              "src/main/java/org/sqlite/SQLiteConnection.java:SQLiteConnection:extractResource",
+              "src/main/java/org/sqlite/SQLiteConnection.java:SQLiteConnection:open"
+            ]
+          },
+          {
+            "candidate_id": "bcand-113d6b23ad0fd1858cf66ec3",
+            "matched_methods": [
+              "src/main/java/org/sqlite/SQLiteConnection.java:SQLiteConnection:open"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "history_Full_Facts": {
+        "original_iris": {
+          "num_results": 2,
+          "num_paths": 2,
+          "recall_file": true,
+          "num_tp_paths_file": 2,
+          "num_tp_results_file": 2,
+          "recall_method": true,
+          "num_tp_paths_method": 2,
+          "num_tp_results_method": 2
+        },
+        "#Detected": 1,
+        "FDR": 0.0,
+        "F1": 1.0,
+        "scored_paths": 2,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-4063d7c97440c27e0d109203",
+            "matched_methods": [
+              "src/main/java/org/sqlite/SQLiteConnection.java:SQLiteConnection:extractResource",
+              "src/main/java/org/sqlite/SQLiteConnection.java:SQLiteConnection:open"
+            ]
+          },
+          {
+            "candidate_id": "bcand-d2c0fbb8a22c301bfdea97d0",
+            "matched_methods": [
+              "src/main/java/org/sqlite/SQLiteConnection.java:SQLiteConnection:extractResource",
+              "src/main/java/org/sqlite/SQLiteConnection.java:SQLiteConnection:open"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "Selective_CEG": {
+        "original_iris": {
+          "num_results": 5,
+          "num_paths": 5,
+          "recall_file": true,
+          "num_tp_paths_file": 1,
+          "num_tp_results_file": 1,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 5,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "directory_exposures": 0,
+      "explicit_fact_deliveries_attempted": 0,
+      "facts_in_successful_requests": {},
+      "fact_ref_candidates": 0,
+      "fact_refs": 0,
+      "reference_rejections": 0,
+      "review_verdicts": {
+        "REJECTED": 0,
+        "RETAIN_UNCONFIRMED": 5
+      },
+      "accepted_candidates": 5,
+      "retained_candidates": 5,
+      "scheduling_events": [],
+      "reported_cost": null,
+      "cost_coverage": {
+        "responses": 2,
+        "priced_responses": 0
+      },
+      "native_paths_delivered": 0,
+      "native_paths_referenced": 0
+    }
+  ],
+  "aggregates": {
+    "main": {
+      "history_A1": {
+        "scored_projects": 11,
+        "#Detected": 9,
+        "macro_F1": 0.4350762873490146,
+        "macro_FDR_defined_only": 0.6841827364554638,
+        "FDR_denominator": 11,
+        "paths": 70,
+        "CWE_consistent_projects": 6
+      },
+      "history_Full_Facts": {
+        "scored_projects": 11,
+        "#Detected": 3,
+        "macro_F1": 0.2727272727272727,
+        "macro_FDR_defined_only": 0.5714285714285714,
+        "FDR_denominator": 7,
+        "paths": 10,
+        "CWE_consistent_projects": 1
+      },
+      "Selective_CEG": {
+        "scored_projects": 11,
+        "#Detected": 6,
+        "macro_F1": 0.326288862652499,
+        "macro_FDR_defined_only": 0.7557442557442557,
+        "FDR_denominator": 11,
+        "paths": 63,
+        "CWE_consistent_projects": 5
+      }
+    },
+    "all_12": {
+      "history_A1": {
+        "scored_projects": 12,
+        "#Detected": 9,
+        "macro_F1": 0.39881993006993005,
+        "macro_FDR_defined_only": 0.7105008417508417,
+        "FDR_denominator": 12,
+        "paths": 80,
+        "CWE_consistent_projects": 6
+      },
+      "history_Full_Facts": {
+        "scored_projects": 12,
+        "#Detected": 3,
+        "macro_F1": 0.25,
+        "macro_FDR_defined_only": 0.625,
+        "FDR_denominator": 8,
+        "paths": 12,
+        "CWE_consistent_projects": 1
+      },
+      "Selective_CEG": {
+        "scored_projects": 12,
+        "#Detected": 6,
+        "macro_F1": 0.2990981240981241,
+        "macro_FDR_defined_only": 0.7760989010989011,
+        "FDR_denominator": 12,
+        "paths": 69,
+        "CWE_consistent_projects": 5
+      }
+    },
+    "development": {
+      "history_A1": {
+        "scored_projects": 1,
+        "#Detected": 0,
+        "macro_F1": 0,
+        "macro_FDR_defined_only": 1.0,
+        "FDR_denominator": 1,
+        "paths": 10,
+        "CWE_consistent_projects": 0
+      },
+      "history_Full_Facts": {
+        "scored_projects": 1,
+        "#Detected": 0,
+        "macro_F1": 0,
+        "macro_FDR_defined_only": 1.0,
+        "FDR_denominator": 1,
+        "paths": 2,
+        "CWE_consistent_projects": 0
+      },
+      "Selective_CEG": {
+        "scored_projects": 1,
+        "#Detected": 0,
+        "macro_F1": 0,
+        "macro_FDR_defined_only": 1.0,
+        "FDR_denominator": 1,
+        "paths": 6,
+        "CWE_consistent_projects": 0
+      }
+    }
+  },
+  "comparison": {
+    "gained": [],
+    "lost": [
+      "apache/sling-org-apache-sling-servlets-resolver",
+      "jenkinsci/workflow-multibranch-plugin",
+      "xerial/sqlite-jdbc"
+    ],
+    "both_hit": [
+      "codehaus-plexus/plexus-archiver",
+      "whitesource/CureKit",
+      "jenkinsci/workflow-cps-global-lib-plugin",
+      "codehaus-plexus/plexus-utils",
+      "spring-cloud/spring-cloud-gateway",
+      "apache/commons-text"
+    ],
+    "both_missed": [
+      "xuxueli/xxl-job",
+      "nahsra/antisamy",
+      "apache/sling-org-apache-sling-xss"
+    ],
+    "unscored": []
+  },
+  "historical_scores_sha256": "4dab6d9eab4c559dd7299bfce95f4862c91ba6b489bb9faccef380b43e2cddd4",
+  "original_iris_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+  "historical_baseline_is_reused": true,
+  "no_full_facts_supplements_in_comparison": true
+}

@@ -1,0 +1,491 @@
+{
+  "benchmark_first": true,
+  "evidence_catalog": [
+    {
+      "end_line": 106,
+      "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+      "method_id": "entity-c31076d6c655645ec6329cb0",
+      "start_line": 30
+    },
+    {
+      "end_line": 82,
+      "evidence_id": "bsrc-df99052575c675e371a42d27",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+      "method_id": "entity-9c80aafcd8d0d49387eb3562",
+      "start_line": 65
+    },
+    {
+      "end_line": 122,
+      "evidence_id": "bsrc-1e0e4773f5fa3231630ed69a",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+      "method_id": "entity-feb5a6df381728428b44fb57",
+      "start_line": 108
+    },
+    {
+      "end_line": 39,
+      "evidence_id": "bsrc-42f7bb212afbe6ab345603c0",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+      "method_id": "entity-20d7f27e0bc285f226c9c39c",
+      "start_line": 26
+    },
+    {
+      "end_line": 56,
+      "evidence_id": "bsrc-e89a6cb8990fdd9857d1d006",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      "method_id": "entity-75747235203faa2de746684f",
+      "start_line": 38
+    },
+    {
+      "end_line": 111,
+      "evidence_id": "bsrc-6828b8bef3918053f4ea49ae",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-springboot/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+      "method_id": "entity-892e50c4c3dd86d83a2a2db2",
+      "start_line": 77
+    },
+    {
+      "end_line": 62,
+      "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+      "method_id": "entity-d511994373259f9cea690036",
+      "start_line": 27
+    },
+    {
+      "end_line": 47,
+      "evidence_id": "bsrc-2b8c172e25028ce5a081d0cb",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+      "method_id": "entity-2e37c9deba843de3bc1bb2f6",
+      "start_line": 36
+    },
+    {
+      "end_line": 94,
+      "evidence_id": "bsrc-c03ddd4ba42f353cca1ad180",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+      "method_id": "entity-5e172aad1b1b42bd46251e0e",
+      "start_line": 56
+    },
+    {
+      "end_line": 45,
+      "evidence_id": "bsrc-048e289bf036db56c7078f18",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+      "method_id": "entity-e73fc29c503ac6b571083e2f",
+      "start_line": 43
+    },
+    {
+      "end_line": 89,
+      "evidence_id": "bsrc-0a1f60cafe6396024038526b",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+      "method_id": "entity-5728c508ffc62a553487640a",
+      "start_line": 87
+    },
+    {
+      "end_line": 91,
+      "evidence_id": "bsrc-6761a063946045a928302a6d",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+      "method_id": "entity-0fb64ad27318c24222201d3f",
+      "start_line": 86
+    },
+    {
+      "end_line": 57,
+      "evidence_id": "bsrc-3fde9a1b3f6763221cbf7ba2",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+      "method_id": "entity-dd493ba616b3dfcf973a9c9f",
+      "start_line": 26
+    },
+    {
+      "end_line": 104,
+      "evidence_id": "bsrc-b4a821a2451bf24fcaafcb54",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/service/LoginService.java",
+      "method_id": "entity-88c55f0c1a6b912c4e15de0a",
+      "start_line": 85
+    },
+    {
+      "end_line": 42,
+      "evidence_id": "bsrc-acd3fed8fb99df38eefa7c9a",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      "method_id": "entity-cd4fa8d362a6ffa38fd56387",
+      "start_line": 40
+    }
+  ],
+  "existing_candidates": [
+    {
+      "candidate_path_id": "bcand-029e5fdba374227122a284e0",
+      "cwe": "CWE-22",
+      "title": "Log cleanup may traverse a date-named symbolic link and delete files outside the log directory"
+    },
+    {
+      "candidate_path_id": "bcand-e69d3e4cbe11fa856b5e767a",
+      "cwe": "CWE-22",
+      "title": "Log cleanup follows directory symbolic links and may delete files outside the log root"
+    },
+    {
+      "candidate_path_id": "bcand-da52e44e27b88209576bbf55",
+      "cwe": "CWE-78",
+      "title": "Command job handler executes a caller-supplied executable and arguments"
+    },
+    {
+      "candidate_path_id": "bcand-94d150868a04a84b9d5ce418",
+      "cwe": "CWE-79",
+      "title": "Exception text may reach the HTML error view without contextual escaping"
+    },
+    {
+      "candidate_path_id": "bcand-9627883b6438b0ebccf3a8b3",
+      "cwe": "CWE-79",
+      "title": "Exception text may reach the HTML error view without contextual escaping"
+    }
+  ],
+  "feedback": [],
+  "final_for_focus": false,
+  "focus": {
+    "cwe": "CWE-94",
+    "method_id": "entity-dd493ba616b3dfcf973a9c9f",
+    "reason": "Deferred targeted read from previous focus."
+  },
+  "focuses_left": 7,
+  "recent_observations": [
+    {
+      "cwe": "CWE-78",
+      "finding_or_gap": "Finalized one conditional CWE-78 candidate using the supplied parameter-to-process source flow. This refines the existing command-handler hypothesis; it does not establish shell-metacharacter injection or a complete trigger-to-executor path. Caller permissions, queue transfer, and handler binding remain explicit confirmation gaps.",
+      "method_id": "entity-892e50c4c3dd86d83a2a2db2"
+    },
+    {
+      "cwe": "CWE-79",
+      "finding_or_gap": "One conditional HTML-view CWE-79 candidate is grounded in the exception-to-model flow. Inspect template rendering and exception construction to determine whether attacker-controlled text reaches an unescaped HTML context. The JSON branch explicitly declares application/json and does not independently support an XSS finding in the supplied evidence.",
+      "method_id": "entity-d511994373259f9cea690036"
+    },
+    {
+      "cwe": "CWE-79",
+      "finding_or_gap": "Finalized one conditional CWE-79 hypothesis, refining the existing exception-view candidate. The exception-to-view transfer is grounded in the supplied source; attacker-controlled exception construction and unescaped template rendering remain unconfirmed. The application/json response branch does not independently establish XSS.",
+      "method_id": "entity-d511994373259f9cea690036"
+    },
+    {
+      "cwe": "CWE-94",
+      "finding_or_gap": "The supplied save method accepts a job ID and glue source, loads the selected job, and passes the modified object directly to the DAO update. Its visible guards check only remark presence and length and job existence; no group authorization check appears in this method. This supports investigating unauthorized executable-source replacement, but persistence alone does not establish CWE-94. Inspect the controller's surrounding annotations and index authorization, interceptor enforcement, permission implementation, and actual compilation boundary before deciding whether to submit a candidate. Request binding, DAO persistence behavior, and transfer from stored glue source to execution remain unverified.",
+      "method_id": "entity-5e172aad1b1b42bd46251e0e"
+    },
+    {
+      "cwe": "CWE-94",
+      "finding_or_gap": "The supplied save method supports a source-replacement concern: it accepts id and glueSource at line 58, loads the selected job with xxlJobInfoDao.loadById(id) at line 66, assigns exists_jobInfo.setGlueSource(glueSource) at line 72, and passes the modified object to xxlJobInfoDao.update(exists_jobInfo) at line 77. Its visible guards validate only remark presence, remark length, and job existence. However, the available source evidence does not establish whether surrounding controller or interceptor authorization prevents cross-group updates, or whether this persisted value reaches a code-compilation or execution boundary. The parseClass search hits identify a relevant inspection target but do not supply an evidenced transfer from this update. No CWE-94 candidate is submitted on persistence alone. The requested reads would resolve the immediate authorization and compilation questions; DAO",
+      "method_id": "entity-5e172aad1b1b42bd46251e0e"
+    },
+    {
+      "cwe": "CWE-94",
+      "finding_or_gap": "Unresolved executable-source replacement concern; no CWE-94 candidate can presently be grounded beyond persistence. In bsrc-c03ddd4ba42f353cca1ad180, save accepts id and glueSource at line 58, selects a job through xxlJobInfoDao.loadById(id) at line 66, assigns exists_jobInfo.setGlueSource(glueSource) at line 72, and calls xxlJobInfoDao.update(exists_jobInfo) at line 77. The complete supplied method checks remark presence, remark length, and job existence, but contains no job-group permission check. The separately supplied validPermission implementation checks the logged-in user's permission for a job group, but no supplied source establishes its application to save. The previous controller and interceptor retrievals returned ambiguous entity selections, and the GlueFactory retrieval returned an invalid window; none supplied the requested implementations. The corrected requests target th",
+      "method_id": "entity-5e172aad1b1b42bd46251e0e"
+    }
+  ],
+  "related_methods": [
+    {
+      "calls": [
+        "equals",
+        "getPassword",
+        "getUsername",
+        "getValue",
+        "loadByUserName",
+        "logout",
+        "parseToken"
+      ],
+      "codeql_alert": false,
+      "end_line": 104,
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/service/LoginService.java",
+      "line": 85,
+      "method_id": "entity-88c55f0c1a6b912c4e15de0a",
+      "name": "com.xxl.job.admin.service.LoginService.ifLogin",
+      "relation": "CODEQL_CALL",
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "signature": "ifLogin(HttpServletRequest,HttpServletResponse)",
+      "start_line": 85
+    },
+    {
+      "calls": [],
+      "codeql_alert": false,
+      "end_line": 42,
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      "line": 40,
+      "method_id": "entity-cd4fa8d362a6ffa38fd56387",
+      "name": "com.xxl.job.admin.core.model.XxlJobUser.getRole",
+      "relation": "CODEQL_CALL",
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "signature": "getRole()",
+      "start_line": 40
+    },
+    {
+      "calls": [
+        "getProperty",
+        "loadI18nProp"
+      ],
+      "codeql_alert": false,
+      "end_line": 53,
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/I18nUtil.java",
+      "line": 51,
+      "method_id": "entity-ca126a40e4ff02b29fd55137",
+      "name": "com.xxl.job.admin.core.util.I18nUtil.getString",
+      "relation": "CODEQL_DIRECT_CALL",
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "signature": "getString(String)",
+      "start_line": 51
+    }
+  ],
+  "retrieval_results": [],
+  "role": "reasoning",
+  "source_evidence": [
+    {
+      "content_sha256": "c0c750c682241d2a3f46292cba9395d9046fb23808029820cb2110a0f4b4da36",
+      "end_line": 57,
+      "evidence_id": "bsrc-3fde9a1b3f6763221cbf7ba2",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+      "method_id": "entity-dd493ba616b3dfcf973a9c9f",
+      "source": "    26 | \t@Override\n    27 | \tpublic boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {\n    28 | \t\t\n    29 | \t\tif (!(handler instanceof HandlerMethod)) {\n    30 | \t\t\treturn super.preHandle(request, response, handler);\n    31 | \t\t}\n    32 | \n    33 | \t\t// if need login\n    34 | \t\tboolean needLogin = true;\n    35 | \t\tboolean needAdminuser = false;\n    36 | \t\tHandlerMethod method = (HandlerMethod)handler;\n    37 | \t\tPermissionLimit permission = method.getMethodAnnotation(PermissionLimit.class);\n    38 | \t\tif (permission!=null) {\n    39 | \t\t\tneedLogin = permission.limit();\n    40 | \t\t\tneedAdminuser = permission.adminuser();\n    41 | \t\t}\n    42 | \n    43 | \t\tif (needLogin) {\n    44 | \t\t\tXxlJobUser loginUser = loginService.ifLogin(request, response);\n    45 | \t\t\tif (loginUser == null) {\n    46 | \t\t\t\tresponse.sendRedirect(request.getContextPath() + \"/toLogin\");\n    47 | \t\t\t\t//request.getRequestDispatcher(\"/toLogin\").forward(request, response);\n    48 | \t\t\t\treturn false;\n    49 | \t\t\t}\n    50 | \t\t\tif (needAdminuser && loginUser.getRole()!=1) {\n    51 | \t\t\t\tthrow new RuntimeException(I18nUtil.getString(\"system_permission_limit\"));\n    52 | \t\t\t}\n    53 | \t\t\trequest.setAttribute(LoginService.LOGIN_IDENTITY_KEY, loginUser);\n    54 | \t\t}\n    55 | \n    56 | \t\treturn super.preHandle(request, response, handler);\n    57 | \t}",
+      "start_line": 26
+    },
+    {
+      "content_sha256": "7311d5dc28bb87c5c81f8934829c78d95d2c651a24e52c625c0dde00ae9656a6",
+      "end_line": 104,
+      "evidence_id": "bsrc-b4a821a2451bf24fcaafcb54",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/service/LoginService.java",
+      "method_id": "entity-88c55f0c1a6b912c4e15de0a",
+      "source": "    85 |     public XxlJobUser ifLogin(HttpServletRequest request, HttpServletResponse response){\n    86 |         String cookieToken = CookieUtil.getValue(request, LOGIN_IDENTITY_KEY);\n    87 |         if (cookieToken != null) {\n    88 |             XxlJobUser cookieUser = null;\n    89 |             try {\n    90 |                 cookieUser = parseToken(cookieToken);\n    91 |             } catch (Exception e) {\n    92 |                 logout(request, response);\n    93 |             }\n    94 |             if (cookieUser != null) {\n    95 |                 XxlJobUser dbUser = xxlJobUserDao.loadByUserName(cookieUser.getUsername());\n    96 |                 if (dbUser != null) {\n    97 |                     if (cookieUser.getPassword().equals(dbUser.getPassword())) {\n    98 |                         return dbUser;\n    99 |                     }\n   100 |                 }\n   101 |             }\n   102 |         }\n   103 |         return null;\n   104 |     }",
+      "start_line": 85
+    },
+    {
+      "content_sha256": "c561a07285a508df6e27c71fedfb9099e40eeebdf47ddd61d939feee46c20125",
+      "end_line": 42,
+      "evidence_id": "bsrc-acd3fed8fb99df38eefa7c9a",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      "method_id": "entity-cd4fa8d362a6ffa38fd56387",
+      "source": "    40 | \tpublic int getRole() {\n    41 | \t\treturn role;\n    42 | \t}",
+      "start_line": 40
+    },
+    {
+      "evidence_id": "bsrc-72239a21ad5dcf72fe68409c",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/WebMvcConfig.java",
+      "start_line": 22,
+      "end_line": 26,
+      "source": "    22 |     @Override\n    23 |     public void addInterceptors(InterceptorRegistry registry) {\n    24 |         registry.addInterceptor(permissionInterceptor).addPathPatterns(\"/**\");\n    25 |         registry.addInterceptor(cookieInterceptor).addPathPatterns(\"/**\");\n    26 |     }",
+      "content_sha256": "b7adb901d398afaccca0a1bda1b586fbc2157b025f6977b832baeb3a6370ec5e",
+      "method_id": "entity-c8ea448f7aaa6a05b8141bc9"
+    },
+    {
+      "evidence_id": "bsrc-9e7a314e6f93d58ef494b148",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+      "start_line": 25,
+      "end_line": 39,
+      "source": "    25 | @Controller\n    26 | @RequestMapping(\"/jobgroup\")\n    27 | public class JobGroupController {\n    28 | \n    29 | \t@Resource\n    30 | \tpublic XxlJobInfoDao xxlJobInfoDao;\n    31 | \t@Resource\n    32 | \tpublic XxlJobGroupDao xxlJobGroupDao;\n    33 | \t@Resource\n    34 | \tprivate XxlJobRegistryDao xxlJobRegistryDao;\n    35 | \n    36 | \t@RequestMapping\n    37 | \tpublic String index(Model model) {\n    38 | \t\treturn \"jobgroup/jobgroup.index\";\n    39 | \t}",
+      "content_sha256": "e64866b2bea551579f5ad6a2123a3adbdaede26a7719c661687da4936de236a0"
+    },
+    {
+      "evidence_id": "bsrc-9c0fb1413f4c96921df32c2f",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+      "start_line": 41,
+      "end_line": 58,
+      "source": "    41 | \t@RequestMapping(\"/pageList\")\n    42 | \t@ResponseBody\n    43 | \tpublic Map<String, Object> pageList(HttpServletRequest request,\n    44 | \t\t\t\t\t\t\t\t\t\t@RequestParam(required = false, defaultValue = \"0\") int start,\n    45 | \t\t\t\t\t\t\t\t\t\t@RequestParam(required = false, defaultValue = \"10\") int length,\n    46 | \t\t\t\t\t\t\t\t\t\tString appname, String title) {\n    47 | \n    48 | \t\t// page query\n    49 | \t\tList<XxlJobGroup> list = xxlJobGroupDao.pageList(start, length, appname, title);\n    50 | \t\tint list_count = xxlJobGroupDao.pageListCount(start, length, appname, title);\n    51 | \n    52 | \t\t// package result\n    53 | \t\tMap<String, Object> maps = new HashMap<String, Object>();\n    54 | \t\tmaps.put(\"recordsTotal\", list_count);\t\t// 总记录数\n    55 | \t\tmaps.put(\"recordsFiltered\", list_count);\t// 过滤后的总记录数\n    56 | \t\tmaps.put(\"data\", list);  \t\t\t\t\t// 分页列表\n    57 | \t\treturn maps;\n    58 | \t}",
+      "content_sha256": "307b0f6dac79ec2b515ff2e940cb6a2045373f4b74d32fd7113d5023dbc67353",
+      "method_id": "entity-bbb7caa1effb9632709c554e"
+    },
+    {
+      "evidence_id": "bsrc-fd8cd1a702e9bb6def633db5",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+      "start_line": 60,
+      "end_line": 88,
+      "source": "    60 | \t@RequestMapping(\"/save\")\n    61 | \t@ResponseBody\n    62 | \tpublic ReturnT<String> save(XxlJobGroup xxlJobGroup){\n    63 | \n    64 | \t\t// valid\n    65 | \t\tif (xxlJobGroup.getAppname()==null || xxlJobGroup.getAppname().trim().length()==0) {\n    66 | \t\t\treturn new ReturnT<String>(500, (I18nUtil.getString(\"system_please_input\")+\"AppName\") );\n    67 | \t\t}\n    68 | \t\tif (xxlJobGroup.getAppname().length()<4 || xxlJobGroup.getAppname().length()>64) {\n    69 | \t\t\treturn new ReturnT<String>(500, I18nUtil.getString(\"jobgroup_field_appname_length\") );\n    70 | \t\t}\n    71 | \t\tif (xxlJobGroup.getTitle()==null || xxlJobGroup.getTitle().trim().length()==0) {\n    72 | \t\t\treturn new ReturnT<String>(500, (I18nUtil.getString(\"system_please_input\") + I18nUtil.getString(\"jobgroup_field_title\")) );\n    73 | \t\t}\n    74 | \t\tif (xxlJobGroup.getAddressType()!=0) {\n    75 | \t\t\tif (xxlJobGroup.getAddressList()==null || xxlJobGroup.getAddressList().trim().length()==0) {\n    76 | \t\t\t\treturn new ReturnT<String>(500, I18nUtil.getString(\"jobgroup_field_addressType_limit\") );\n    77 | \t\t\t}\n    78 | \t\t\tString[] addresss = xxlJobGroup.getAddressList().split(\",\");\n    79 | \t\t\tfor (String item: addresss) {\n    80 | \t\t\t\tif (item==null || item.trim().length()==0) {\n    81 | \t\t\t\t\treturn new ReturnT<String>(500, I18nUtil.getString(\"jobgroup_field_registryList_unvalid\") );\n    82 | \t\t\t\t}\n    83 | \t\t\t}\n    84 | \t\t}\n    85 | \n    86 | \t\tint ret = xxlJobGroupDao.save(xxlJobGroup);\n    87 | \t\treturn (ret>0)?ReturnT.SUCCESS:ReturnT.FAIL;\n    88 | \t}",
+      "content_sha256": "c24b3a42824824911f81299efcc6a5276a60005566c873f7d047fbc444c8e899",
+      "method_id": "entity-4602f8ba5cf16bafa9dabad6"
+    },
+    {
+      "evidence_id": "bsrc-3a3f5d613f2c46845de48acd",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobGroup.java",
+      "start_line": 43,
+      "end_line": 45,
+      "source": "    43 |     public String getTitle() {\n    44 |         return title;\n    45 |     }",
+      "content_sha256": "1410e2f86cc6697a7ec127afd18a83033a72a7b13c518c71477aa96e813b0a8f",
+      "method_id": "entity-65abdf77851c9e6893bbb545"
+    },
+    {
+      "evidence_id": "bsrc-1962a68ab8adf97ec1fdd9eb",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobGroup.java",
+      "start_line": 47,
+      "end_line": 49,
+      "source": "    47 |     public void setTitle(String title) {\n    48 |         this.title = title;\n    49 |     }",
+      "content_sha256": "a1c6e52ab0fb829cfb3ab66b8bc382e64181108f398f8545502d6767a9db3994",
+      "method_id": "entity-3d86d6992a5f3ddcc58c13b5"
+    },
+    {
+      "evidence_id": "bsrc-5320d863ccaad16ff471bd79",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+      "start_line": 28,
+      "end_line": 46,
+      "source": "    28 | @Controller\n    29 | @RequestMapping(\"/user\")\n    30 | public class UserController {\n    31 | \n    32 |     @Resource\n    33 |     private XxlJobUserDao xxlJobUserDao;\n    34 |     @Resource\n    35 |     private XxlJobGroupDao xxlJobGroupDao;\n    36 | \n    37 |     @RequestMapping\n    38 |     @PermissionLimit(adminuser = true)\n    39 |     public String index(Model model) {\n    40 | \n    41 |         // 执行器列表\n    42 |         List<XxlJobGroup> groupList = xxlJobGroupDao.findAll();\n    43 |         model.addAttribute(\"groupList\", groupList);\n    44 | \n    45 |         return \"user/user.index\";\n    46 |     }",
+      "content_sha256": "6a644c381757c35ce35eca623d410725dc11f10986a379c84f2b218934ac811b"
+    },
+    {
+      "evidence_id": "bsrc-8eb8c8227149578d7ac5b88e",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+      "start_line": 48,
+      "end_line": 65,
+      "source": "    48 |     @RequestMapping(\"/pageList\")\n    49 |     @ResponseBody\n    50 |     @PermissionLimit(adminuser = true)\n    51 |     public Map<String, Object> pageList(@RequestParam(required = false, defaultValue = \"0\") int start,\n    52 |                                         @RequestParam(required = false, defaultValue = \"10\") int length,\n    53 |                                         String username, int role) {\n    54 | \n    55 |         // page list\n    56 |         List<XxlJobUser> list = xxlJobUserDao.pageList(start, length, username, role);\n    57 |         int list_count = xxlJobUserDao.pageListCount(start, length, username, role);\n    58 | \n    59 |         // package result\n    60 |         Map<String, Object> maps = new HashMap<String, Object>();\n    61 |         maps.put(\"recordsTotal\", list_count);\t\t// 总记录数\n    62 |         maps.put(\"recordsFiltered\", list_count);\t// 过滤后的总记录数\n    63 |         maps.put(\"data\", list);  \t\t\t\t\t// 分页列表\n    64 |         return maps;\n    65 |     }",
+      "content_sha256": "efd8eac948d859e1c81bb184aa340f156c661c33d6c8b1387a631fea13764be0",
+      "method_id": "entity-c144691a42162ab6f5abf0a8"
+    },
+    {
+      "evidence_id": "bsrc-a48350ea8fcf7c16f68958c9",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+      "start_line": 67,
+      "end_line": 100,
+      "source": "    67 |     @RequestMapping(\"/add\")\n    68 |     @ResponseBody\n    69 |     @PermissionLimit(adminuser = true)\n    70 |     public ReturnT<String> add(XxlJobUser xxlJobUser) {\n    71 | \n    72 |         // valid username\n    73 |         if (!StringUtils.hasText(xxlJobUser.getUsername())) {\n    74 |             return new ReturnT<String>(ReturnT.FAIL_CODE, I18nUtil.getString(\"system_please_input\")+I18nUtil.getString(\"user_username\") );\n    75 |         }\n    76 |         xxlJobUser.setUsername(xxlJobUser.getUsername().trim());\n    77 |         if (!(xxlJobUser.getUsername().length()>=4 && xxlJobUser.getUsername().length()<=20)) {\n    78 |             return new ReturnT<String>(ReturnT.FAIL_CODE, I18nUtil.getString(\"system_lengh_limit\")+\"[4-20]\" );\n    79 |         }\n    80 |         // valid password\n    81 |         if (!StringUtils.hasText(xxlJobUser.getPassword())) {\n    82 |             return new ReturnT<String>(ReturnT.FAIL_CODE, I18nUtil.getString(\"system_please_input\")+I18nUtil.getString(\"user_password\") );\n    83 |         }\n    84 |         xxlJobUser.setPassword(xxlJobUser.getPassword().trim());\n    85 |         if (!(xxlJobUser.getPassword().length()>=4 && xxlJobUser.getPassword().length()<=20)) {\n    86 |             return new ReturnT<String>(ReturnT.FAIL_CODE, I18nUtil.getString(\"system_lengh_limit\")+\"[4-20]\" );\n    87 |         }\n    88 |         // md5 password\n    89 |         xxlJobUser.setPassword(DigestUtils.md5DigestAsHex(xxlJobUser.getPassword().getBytes()));\n    90 | \n    91 |         // check repeat\n    92 |         XxlJobUser existUser = xxlJobUserDao.loadByUserName(xxlJobUser.getUsername());\n    93 |         if (existUser != null) {\n    94 |             return new ReturnT<String>(ReturnT.FAIL_CODE, I18nUtil.getString(\"user_username_repeat\") );\n    95 |         }\n    96 | \n    97 |         // write\n    98 |         xxlJobUserDao.save(xxlJobUser);\n    99 |         return ReturnT.SUCCESS;\n   100 |     }",
+      "content_sha256": "e9d21d259b5d7d953d6caf79550794bbab4ad135f31c840d8d8e0e52fae1c8e2",
+      "method_id": "entity-8b7ed55da0d4fde46bd40a92"
+    },
+    {
+      "evidence_id": "bsrc-e6789a7760233622c30cfc44",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      "start_line": 24,
+      "end_line": 26,
+      "source": "    24 | \tpublic String getUsername() {\n    25 | \t\treturn username;\n    26 | \t}",
+      "content_sha256": "058f156c18898dd618a410e9dde71de331ce4159e3b44e0441211f97fe0a3cd5",
+      "method_id": "entity-ef5f0bc759f66426765b6d46"
+    },
+    {
+      "evidence_id": "bsrc-5b86ec3295940c6232de3e5e",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      "start_line": 28,
+      "end_line": 30,
+      "source": "    28 | \tpublic void setUsername(String username) {\n    29 | \t\tthis.username = username;\n    30 | \t}",
+      "content_sha256": "1347b834cd5efaaaf819f183369cdb2df957c0c16bd10928e1b96d8a57158b0d",
+      "method_id": "entity-c5545a4229e527979fd35c1e"
+    },
+    {
+      "evidence_id": "bsrc-da1aada4dd36e34f040f3eda",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/dao/XxlJobGroupDao.java",
+      "start_line": 1,
+      "end_line": 37,
+      "source": "     1 | package com.xxl.job.admin.dao;\n     2 | \n     3 | import com.xxl.job.admin.core.model.XxlJobGroup;\n     4 | import org.apache.ibatis.annotations.Mapper;\n     5 | import org.apache.ibatis.annotations.Param;\n     6 | \n     7 | import java.util.List;\n     8 | \n     9 | /**\n    10 |  * Created by xuxueli on 16/9/30.\n    11 |  */\n    12 | @Mapper\n    13 | public interface XxlJobGroupDao {\n    14 | \n    15 |     public List<XxlJobGroup> findAll();\n    16 | \n    17 |     public List<XxlJobGroup> findByAddressType(@Param(\"addressType\") int addressType);\n    18 | \n    19 |     public int save(XxlJobGroup xxlJobGroup);\n    20 | \n    21 |     public int update(XxlJobGroup xxlJobGroup);\n    22 | \n    23 |     public int remove(@Param(\"id\") int id);\n    24 | \n    25 |     public XxlJobGroup load(@Param(\"id\") int id);\n    26 | \n    27 |     public List<XxlJobGroup> pageList(@Param(\"offset\") int offset,\n    28 |                                       @Param(\"pagesize\") int pagesize,\n    29 |                                       @Param(\"appname\") String appname,\n    30 |                                       @Param(\"title\") String title);\n    31 | \n    32 |     public int pageListCount(@Param(\"offset\") int offset,\n    33 |                              @Param(\"pagesize\") int pagesize,\n    34 |                              @Param(\"appname\") String appname,\n    35 |                              @Param(\"title\") String title);\n    36 | \n    37 | }",
+      "content_sha256": "afd08026cf15a57fdef0e7d7e0b4229af8746fe36f55dcd32148db50cfee0a82"
+    },
+    {
+      "evidence_id": "bsrc-87a70a1a3bba1b5fe64f82d6",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/dao/XxlJobUserDao.java",
+      "start_line": 1,
+      "end_line": 31,
+      "source": "     1 | package com.xxl.job.admin.dao;\n     2 | \n     3 | import com.xxl.job.admin.core.model.XxlJobUser;\n     4 | import org.apache.ibatis.annotations.Mapper;\n     5 | import org.apache.ibatis.annotations.Param;\n     6 | import java.util.List;\n     7 | \n     8 | /**\n     9 |  * @author xuxueli 2019-05-04 16:44:59\n    10 |  */\n    11 | @Mapper\n    12 | public interface XxlJobUserDao {\n    13 | \n    14 | \tpublic List<XxlJobUser> pageList(@Param(\"offset\") int offset,\n    15 |                                      @Param(\"pagesize\") int pagesize,\n    16 |                                      @Param(\"username\") String username,\n    17 | \t\t\t\t\t\t\t\t\t @Param(\"role\") int role);\n    18 | \tpublic int pageListCount(@Param(\"offset\") int offset,\n    19 | \t\t\t\t\t\t\t @Param(\"pagesize\") int pagesize,\n    20 | \t\t\t\t\t\t\t @Param(\"username\") String username,\n    21 | \t\t\t\t\t\t\t @Param(\"role\") int role);\n    22 | \n    23 | \tpublic XxlJobUser loadByUserName(@Param(\"username\") String username);\n    24 | \n    25 | \tpublic int save(XxlJobUser xxlJobUser);\n    26 | \n    27 | \tpublic int update(XxlJobUser xxlJobUser);\n    28 | \t\n    29 | \tpublic int delete(@Param(\"id\") int id);\n    30 | \n    31 | }",
+      "content_sha256": "064e53f2fc4e47b1a74551312ea0859f01963216773f73cd0abd8fcaa1c188c7"
+    },
+    {
+      "evidence_id": "bsrc-a6f4138992f29274991d5fe9",
+      "file": "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobGroupMapper.xml",
+      "start_line": 1,
+      "end_line": 38,
+      "source": "     1 | <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n     2 | <!DOCTYPE mapper PUBLIC \"-//mybatis.org//DTD Mapper 3.0//EN\" \n     3 | \t\"http://mybatis.org/dtd/mybatis-3-mapper.dtd\">\n     4 | <mapper namespace=\"com.xxl.job.admin.dao.XxlJobGroupDao\">\n     5 | \t\n     6 | \t<resultMap id=\"XxlJobGroup\" type=\"com.xxl.job.admin.core.model.XxlJobGroup\" >\n     7 | \t\t<result column=\"id\" property=\"id\" />\n     8 | \t    <result column=\"app_name\" property=\"appname\" />\n     9 | \t    <result column=\"title\" property=\"title\" />\n    10 | \t\t<result column=\"address_type\" property=\"addressType\" />\n    11 | \t\t<result column=\"address_list\" property=\"addressList\" />\n    12 | \t</resultMap>\n    13 | \n    14 | \t<sql id=\"Base_Column_List\">\n    15 | \t\tt.id,\n    16 | \t\tt.app_name,\n    17 | \t\tt.title,\n    18 | \t\tt.address_type,\n    19 | \t\tt.address_list\n    20 | \t</sql>\n    21 | \n    22 | \t<select id=\"findAll\" resultMap=\"XxlJobGroup\">\n    23 | \t\tSELECT <include refid=\"Base_Column_List\" />\n    24 | \t\tFROM xxl_job_group AS t\n    25 | \t\tORDER BY t.app_name, t.title, t.id ASC\n    26 | \t</select>\n    27 | \n    28 | \t<select id=\"findByAddressType\" parameterType=\"java.lang.Integer\" resultMap=\"XxlJobGroup\">\n    29 | \t\tSELECT <include refid=\"Base_Column_List\" />\n    30 | \t\tFROM xxl_job_group AS t\n    31 | \t\tWHERE t.address_type = #{addressType}\n    32 | \t\tORDER BY t.app_name, t.title, t.id ASC\n    33 | \t</select>\n    34 | \n    35 | \t<insert id=\"save\" parameterType=\"com.xxl.job.admin.core.model.XxlJobGroup\" useGeneratedKeys=\"true\" keyProperty=\"id\" >\n    36 | \t\tINSERT INTO xxl_job_group ( `app_name`, `title`, `address_type`, `address_list`)\n    37 | \t\tvalues ( #{appname}, #{title}, #{addressType}, #{addressList});\n    38 | \t</insert>",
+      "content_sha256": "f86833970917defd5a79c75ddc267850ac25fcc1858fc5d296a98de5517918d7"
+    },
+    {
+      "evidence_id": "bsrc-6c7ac58d118dd1a4137ad74b",
+      "file": "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobGroupMapper.xml",
+      "start_line": 60,
+      "end_line": 73,
+      "source": "    60 | \t<select id=\"pageList\" parameterType=\"java.util.HashMap\" resultMap=\"XxlJobGroup\">\n    61 | \t\tSELECT <include refid=\"Base_Column_List\" />\n    62 | \t\tFROM xxl_job_group AS t\n    63 | \t\t<trim prefix=\"WHERE\" prefixOverrides=\"AND | OR\" >\n    64 | \t\t\t<if test=\"appname != null and appname != ''\">\n    65 | \t\t\t\tAND t.app_name like CONCAT(CONCAT('%', #{appname}), '%')\n    66 | \t\t\t</if>\n    67 | \t\t\t<if test=\"title != null and title != ''\">\n    68 | \t\t\t\tAND t.title like CONCAT(CONCAT('%', #{title}), '%')\n    69 | \t\t\t</if>\n    70 | \t\t</trim>\n    71 | \t\tORDER BY t.app_name, t.title, t.id ASC\n    72 | \t\tLIMIT #{offset}, #{pagesize}\n    73 | \t</select>",
+      "content_sha256": "0b9f1e5e0b24e2eaa4790975f536e563cf6c097d243a3d34b98255f72f47ef02"
+    },
+    {
+      "evidence_id": "bsrc-1e327cda8d2d1b334e0116fe",
+      "file": "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobUserMapper.xml",
+      "start_line": 1,
+      "end_line": 35,
+      "source": "     1 | <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n     2 | <!DOCTYPE mapper PUBLIC \"-//mybatis.org//DTD Mapper 3.0//EN\"\n     3 | \t\"http://mybatis.org/dtd/mybatis-3-mapper.dtd\">\n     4 | <mapper namespace=\"com.xxl.job.admin.dao.XxlJobUserDao\">\n     5 | \n     6 | \t<resultMap id=\"XxlJobUser\" type=\"com.xxl.job.admin.core.model.XxlJobUser\" >\n     7 | \t\t<result column=\"id\" property=\"id\" />\n     8 | \t\t<result column=\"username\" property=\"username\" />\n     9 | \t    <result column=\"password\" property=\"password\" />\n    10 | \t    <result column=\"role\" property=\"role\" />\n    11 | \t    <result column=\"permission\" property=\"permission\" />\n    12 | \t</resultMap>\n    13 | \n    14 | \t<sql id=\"Base_Column_List\">\n    15 | \t\tt.id,\n    16 | \t\tt.username,\n    17 | \t\tt.password,\n    18 | \t\tt.role,\n    19 | \t\tt.permission\n    20 | \t</sql>\n    21 | \n    22 | \t<select id=\"pageList\" parameterType=\"java.util.HashMap\" resultMap=\"XxlJobUser\">\n    23 | \t\tSELECT <include refid=\"Base_Column_List\" />\n    24 | \t\tFROM xxl_job_user AS t\n    25 | \t\t<trim prefix=\"WHERE\" prefixOverrides=\"AND | OR\" >\n    26 | \t\t\t<if test=\"username != null and username != ''\">\n    27 | \t\t\t\tAND t.username like CONCAT(CONCAT('%', #{username}), '%')\n    28 | \t\t\t</if>\n    29 | \t\t\t<if test=\"role gt -1\">\n    30 | \t\t\t\tAND t.role = #{role}\n    31 | \t\t\t</if>\n    32 | \t\t</trim>\n    33 | \t\tORDER BY username ASC\n    34 | \t\tLIMIT #{offset}, #{pagesize}\n    35 | \t</select>",
+      "content_sha256": "f257e65ee63eabafa8867bf3997085eda309419dce93a7850882b56afee7a170"
+    },
+    {
+      "evidence_id": "bsrc-ce1e20c3ba000f227d399d11",
+      "file": "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobUserMapper.xml",
+      "start_line": 56,
+      "end_line": 68,
+      "source": "    56 | \t<insert id=\"save\" parameterType=\"com.xxl.job.admin.core.model.XxlJobUser\" useGeneratedKeys=\"true\" keyProperty=\"id\" >\n    57 | \t\tINSERT INTO xxl_job_user (\n    58 | \t\t\tusername,\n    59 | \t\t\tpassword,\n    60 | \t\t\trole,\n    61 | \t\t\tpermission\n    62 | \t\t) VALUES (\n    63 | \t\t\t#{username},\n    64 | \t\t\t#{password},\n    65 | \t\t\t#{role},\n    66 | \t\t\t#{permission}\n    67 | \t\t);\n    68 | \t</insert>",
+      "content_sha256": "91c27559a7917cbed67cfdc987d0710ab51b0f7cb2f9848f3ed77f7894e6e781"
+    },
+    {
+      "evidence_id": "bsrc-7fadbbe39b0dfe7ed18bedd2",
+      "file": "xxl-job-admin/src/main/resources/application.properties",
+      "start_line": 14,
+      "end_line": 23,
+      "source": "    14 | ### freemarker\n    15 | spring.freemarker.templateLoaderPath=classpath:/templates/\n    16 | spring.freemarker.suffix=.ftl\n    17 | spring.freemarker.charset=UTF-8\n    18 | spring.freemarker.request-context-attribute=request\n    19 | spring.freemarker.settings.number_format=0.##########\n    20 | \n    21 | ### mybatis\n    22 | mybatis.mapper-locations=classpath:/mybatis-mapper/*Mapper.xml\n    23 | #mybatis.type-aliases-package=com.xxl.job.admin.core.model",
+      "content_sha256": "a3238239254ed3dbabdb3a2c5dfa5bbbb1e0c84bc56f49937c36330d91b8c46c"
+    },
+    {
+      "evidence_id": "bsrc-c5e7069c483c42cff03bdeaa",
+      "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+      "start_line": 1,
+      "end_line": 111,
+      "source": "     1 | $(function() {\n     2 | \n     3 | \t// init date tables\n     4 | \tvar jobGroupTable = $(\"#jobgroup_list\").dataTable({\n     5 | \t\t\"deferRender\": true,\n     6 | \t\t\"processing\" : true,\n     7 | \t\t\"serverSide\": true,\n     8 | \t\t\"ajax\": {\n     9 | \t\t\turl: base_url + \"/jobgroup/pageList\",\n    10 | \t\t\ttype:\"post\",\n    11 | \t\t\tdata : function ( d ) {\n    12 | \t\t\t\tvar obj = {};\n    13 | \t\t\t\tobj.appname = $('#appname').val();\n    14 | \t\t\t\tobj.title = $('#title').val();\n    15 | \t\t\t\tobj.start = d.start;\n    16 | \t\t\t\tobj.length = d.length;\n    17 | \t\t\t\treturn obj;\n    18 | \t\t\t}\n    19 | \t\t},\n    20 | \t\t\"searching\": false,\n    21 | \t\t\"ordering\": false,\n    22 | \t\t//\"scrollX\": true,\t// scroll x，close self-adaption\n    23 | \t\t\"columns\": [\n    24 | \t\t\t{\n    25 | \t\t\t\t\"data\": 'id',\n    26 | \t\t\t\t\"visible\" : false\n    27 | \t\t\t},\n    28 | \t\t\t{\n    29 | \t\t\t\t\"data\": 'appname',\n    30 | \t\t\t\t\"visible\" : true,\n    31 | \t\t\t\t\"width\":'30%'\n    32 | \t\t\t},\n    33 | \t\t\t{\n    34 | \t\t\t\t\"data\": 'title',\n    35 | \t\t\t\t\"visible\" : true,\n    36 | \t\t\t\t\"width\":'30%'\n    37 | \t\t\t},\n    38 | \t\t\t{\n    39 | \t\t\t\t\"data\": 'addressType',\n    40 | \t\t\t\t\"width\":'10%',\n    41 | \t\t\t\t\"visible\" : true,\n    42 | \t\t\t\t\"render\": function ( data, type, row ) {\n    43 | \t\t\t\t\tif (row.addressType == 0) {\n    44 | \t\t\t\t\t\treturn I18n.jobgroup_field_addressType_0;\n    45 | \t\t\t\t\t} else {\n    46 | \t\t\t\t\t\treturn I18n.jobgroup_field_addressType_1;\n    47 | \t\t\t\t\t}\n    48 | \t\t\t\t}\n    49 | \t\t\t},\n    50 | \t\t\t{\n    51 | \t\t\t\t\"data\": 'registryList',\n    52 | \t\t\t\t\"width\":'15%',\n    53 | \t\t\t\t\"visible\" : true,\n    54 | \t\t\t\t\"render\": function ( data, type, row ) {\n    55 | \t\t\t\t\treturn row.registryList\n    56 | \t\t\t\t\t\t?'<a class=\"show_registryList\" href=\"javascript:;\" _id=\"'+ row.id +'\" >'\n    57 | \t\t\t\t\t\t\t+ I18n.system_show +' ( ' + row.registryList.length+ ' ）</a>'\n    58 | \t\t\t\t\t\t:I18n.system_empty;\n    59 | \t\t\t\t}\n    60 | \t\t\t},\n    61 | \t\t\t{\n    62 | \t\t\t\t\"data\": I18n.system_opt ,\n    63 | \t\t\t\t\"width\":'15%',\n    64 | \t\t\t\t\"render\": function ( data, type, row ) {\n    65 | \t\t\t\t\treturn function(){\n    66 | \t\t\t\t\t\t// data\n    67 | \t\t\t\t\t\ttableData['key'+row.id] = row;\n    68 | \n    69 | \t\t\t\t\t\t// opt\n    70 | \t\t\t\t\t\tvar html = '<div class=\"btn-group\">\\n' +\n    71 | \t\t\t\t\t\t\t'     <button type=\"button\" class=\"btn btn-primary btn-sm\">'+ I18n.system_opt +'</button>\\n' +\n    72 | \t\t\t\t\t\t\t'     <button type=\"button\" class=\"btn btn-primary btn-sm dropdown-toggle\" data-toggle=\"dropdown\">\\n' +\n    73 | \t\t\t\t\t\t\t'       <span class=\"caret\"></span>\\n' +\n    74 | \t\t\t\t\t\t\t'       <span class=\"sr-only\">Toggle Dropdown</span>\\n' +\n    75 | \t\t\t\t\t\t\t'     </button>\\n' +\n    76 | \t\t\t\t\t\t\t'     <ul class=\"dropdown-menu\" role=\"menu\" _id=\"'+ row.id +'\" >\\n' +\n    77 | \t\t\t\t\t\t\t'       <li><a href=\"javascript:void(0);\" class=\"opt_edit\" >'+ I18n.system_opt_edit +'</a></li>\\n' +\n    78 | \t\t\t\t\t\t\t'       <li><a href=\"javascript:void(0);\" class=\"opt_del\" >'+ I18n.system_opt_del +'</a></li>\\n' +\n    79 | \t\t\t\t\t\t\t'     </ul>\\n' +\n    80 | \t\t\t\t\t\t\t'   </div>';\n    81 | \n    82 | \t\t\t\t\t\treturn html;\n    83 | \t\t\t\t\t};\n    84 | \t\t\t\t}\n    85 | \t\t\t}\n    86 | \t\t],\n    87 | \t\t\"language\" : {\n    88 | \t\t\t\"sProcessing\" : I18n.dataTable_sProcessing ,\n    89 | \t\t\t\"sLengthMenu\" : I18n.dataTable_sLengthMenu ,\n    90 | \t\t\t\"sZeroRecords\" : I18n.dataTable_sZeroRecords ,\n    91 | \t\t\t\"sInfo\" : I18n.dataTable_sInfo ,\n    92 | \t\t\t\"sInfoEmpty\" : I18n.dataTable_sInfoEmpty ,\n    93 | \t\t\t\"sInfoFiltered\" : I18n.dataTable_sInfoFiltered ,\n    94 | \t\t\t\"sInfoPostFix\" : \"\",\n    95 | \t\t\t\"sSearch\" : I18n.dataTable_sSearch ,\n    96 | \t\t\t\"sUrl\" : \"\",\n    97 | \t\t\t\"sEmptyTable\" : I18n.dataTable_sEmptyTable ,\n    98 | \t\t\t\"sLoadingRecords\" : I18n.dataTable_sLoadingRecords ,\n    99 | \t\t\t\"sInfoThousands\" : \",\",\n   100 | \t\t\t\"oPaginate\" : {\n   101 | \t\t\t\t\"sFirst\" : I18n.dataTable_sFirst ,\n   102 | \t\t\t\t\"sPrevious\" : I18n.dataTable_sPrevious ,\n   103 | \t\t\t\t\"sNext\" : I18n.dataTable_sNext ,\n   104 | \t\t\t\t\"sLast\" : I18n.dataTable_sLast\n   105 | \t\t\t},\n   106 | \t\t\t\"oAria\" : {\n   107 | \t\t\t\t\"sSortAscending\" : I18n.dataTable_sSortAscending ,\n   108 | \t\t\t\t\"sSortDescending\" : I18n.dataTable_sSortDescending\n   109 | \t\t\t}\n   110 | \t\t}\n   111 | \t});",
+      "content_sha256": "593fe7dd8489b34eae085510c28a8808e09002edff2957e02c868ee8ab9927c5"
+    },
+    {
+      "evidence_id": "bsrc-9136ce7d00e9d09671611ab0",
+      "file": "xxl-job-admin/src/main/resources/static/js/user.index.1.js",
+      "start_line": 1,
+      "end_line": 100,
+      "source": "     1 | $(function() {\n     2 | \n     3 | \t// init date tables\n     4 | \tvar userListTable = $(\"#user_list\").dataTable({\n     5 | \t\t\"deferRender\": true,\n     6 | \t\t\"processing\" : true, \n     7 | \t    \"serverSide\": true,\n     8 | \t\t\"ajax\": {\n     9 | \t\t\turl: base_url + \"/user/pageList\",\n    10 | \t\t\ttype:\"post\",\n    11 | \t        data : function ( d ) {\n    12 | \t        \tvar obj = {};\n    13 |                 obj.username = $('#username').val();\n    14 |                 obj.role = $('#role').val();\n    15 | \t        \tobj.start = d.start;\n    16 | \t        \tobj.length = d.length;\n    17 |                 return obj;\n    18 |             }\n    19 | \t    },\n    20 | \t    \"searching\": false,\n    21 | \t    \"ordering\": false,\n    22 | \t    //\"scrollX\": true,\t// scroll x，close self-adaption\n    23 | \t    \"columns\": [\n    24 | \t                {\n    25 | \t                \t\"data\": 'id',\n    26 | \t\t\t\t\t\t\"visible\" : false,\n    27 | \t\t\t\t\t\t\"width\":'10%'\n    28 | \t\t\t\t\t},\n    29 | \t                {\n    30 | \t                \t\"data\": 'username',\n    31 | \t\t\t\t\t\t\"visible\" : true,\n    32 | \t\t\t\t\t\t\"width\":'20%'\n    33 | \t\t\t\t\t},\n    34 | \t                {\n    35 | \t                \t\"data\": 'password',\n    36 | \t\t\t\t\t\t\"visible\" : true,\n    37 |                         \"width\":'20%',\n    38 |                         \"render\": function ( data, type, row ) {\n    39 |                             return '*********';\n    40 |                         }\n    41 | \t\t\t\t\t},\n    42 | \t\t\t\t\t{\n    43 | \t\t\t\t\t\t\"data\": 'role',\n    44 | \t\t\t\t\t\t\"visible\" : true,\n    45 | \t\t\t\t\t\t\"width\":'10%',\n    46 |                         \"render\": function ( data, type, row ) {\n    47 |                             if (data == 1) {\n    48 |                                 return I18n.user_role_admin\n    49 |                             } else {\n    50 |                                 return I18n.user_role_normal\n    51 |                             }\n    52 |                         }\n    53 | \t\t\t\t\t},\n    54 | \t                {\n    55 | \t                \t\"data\": 'permission',\n    56 | \t\t\t\t\t\t\"width\":'10%',\n    57 | \t                \t\"visible\" : false\n    58 | \t                },\n    59 | \t                {\n    60 | \t\t\t\t\t\t\"data\": I18n.system_opt ,\n    61 | \t\t\t\t\t\t\"width\":'15%',\n    62 | \t                \t\"render\": function ( data, type, row ) {\n    63 | \t                \t\treturn function(){\n    64 | \t\t\t\t\t\t\t\t// html\n    65 |                                 tableData['key'+row.id] = row;\n    66 | \t\t\t\t\t\t\t\tvar html = '<p id=\"'+ row.id +'\" >'+\n    67 | \t\t\t\t\t\t\t\t\t'<button class=\"btn btn-warning btn-xs update\" type=\"button\">'+ I18n.system_opt_edit +'</button>  '+\n    68 | \t\t\t\t\t\t\t\t\t'<button class=\"btn btn-danger btn-xs delete\" type=\"button\">'+ I18n.system_opt_del +'</button>  '+\n    69 | \t\t\t\t\t\t\t\t\t'</p>';\n    70 | \n    71 | \t                \t\t\treturn html;\n    72 | \t\t\t\t\t\t\t};\n    73 | \t                \t}\n    74 | \t                }\n    75 | \t            ],\n    76 | \t\t\"language\" : {\n    77 | \t\t\t\"sProcessing\" : I18n.dataTable_sProcessing ,\n    78 | \t\t\t\"sLengthMenu\" : I18n.dataTable_sLengthMenu ,\n    79 | \t\t\t\"sZeroRecords\" : I18n.dataTable_sZeroRecords ,\n    80 | \t\t\t\"sInfo\" : I18n.dataTable_sInfo ,\n    81 | \t\t\t\"sInfoEmpty\" : I18n.dataTable_sInfoEmpty ,\n    82 | \t\t\t\"sInfoFiltered\" : I18n.dataTable_sInfoFiltered ,\n    83 | \t\t\t\"sInfoPostFix\" : \"\",\n    84 | \t\t\t\"sSearch\" : I18n.dataTable_sSearch ,\n    85 | \t\t\t\"sUrl\" : \"\",\n    86 | \t\t\t\"sEmptyTable\" : I18n.dataTable_sEmptyTable ,\n    87 | \t\t\t\"sLoadingRecords\" : I18n.dataTable_sLoadingRecords ,\n    88 | \t\t\t\"sInfoThousands\" : \",\",\n    89 | \t\t\t\"oPaginate\" : {\n    90 | \t\t\t\t\"sFirst\" : I18n.dataTable_sFirst ,\n    91 | \t\t\t\t\"sPrevious\" : I18n.dataTable_sPrevious ,\n    92 | \t\t\t\t\"sNext\" : I18n.dataTable_sNext ,\n    93 | \t\t\t\t\"sLast\" : I18n.dataTable_sLast\n    94 | \t\t\t},\n    95 | \t\t\t\"oAria\" : {\n    96 | \t\t\t\t\"sSortAscending\" : I18n.dataTable_sSortAscending ,\n    97 | \t\t\t\t\"sSortDescending\" : I18n.dataTable_sSortDescending\n    98 | \t\t\t}\n    99 | \t\t}\n   100 | \t});",
+      "content_sha256": "237c94f7b93135954c50b385dca393f6466b209722a02abce4dee199e22e2b52"
+    },
+    {
+      "evidence_id": "bsrc-89bb9eda49408ceaf58c680c",
+      "file": "xxl-job-admin/src/main/resources/templates/jobgroup/jobgroup.index.ftl",
+      "start_line": 166,
+      "end_line": 170,
+      "source": "   166 | <@netCommon.commonScript />\n   167 | <!-- DataTables -->\n   168 | <script src=\"${request.contextPath}/static/adminlte/bower_components/datatables.net/js/jquery.dataTables.min.js\"></script>\n   169 | <script src=\"${request.contextPath}/static/adminlte/bower_components/datatables.net-bs/js/dataTables.bootstrap.min.js\"></script>\n   170 | <script src=\"${request.contextPath}/static/js/jobgroup.index.1.js\"></script>",
+      "content_sha256": "f2d4c8e3987f66b482069b866f27486ea90c8b7e43ba166d2dab911d2c9330ce"
+    },
+    {
+      "evidence_id": "bsrc-3aa2371a34c74c93d19078a1",
+      "file": "xxl-job-admin/src/main/resources/templates/user/user.index.ftl",
+      "start_line": 182,
+      "end_line": 186,
+      "source": "   182 | <@netCommon.commonScript />\n   183 | <!-- DataTables -->\n   184 | <script src=\"${request.contextPath}/static/adminlte/bower_components/datatables.net/js/jquery.dataTables.min.js\"></script>\n   185 | <script src=\"${request.contextPath}/static/adminlte/bower_components/datatables.net-bs/js/dataTables.bootstrap.min.js\"></script>\n   186 | <script src=\"${request.contextPath}/static/js/user.index.1.js\"></script>",
+      "content_sha256": "dc67c621dc3d3df71bfe816e067365ec8d4e1ffaf15060e34611190435b895be"
+    },
+    {
+      "evidence_id": "bsrc-d82704091caaa754871d2f22",
+      "file": "xxl-job-admin/src/main/resources/static/adminlte/bower_components/datatables.net/js/jquery.dataTables.min.js",
+      "start_line": 1,
+      "end_line": 25,
+      "source": "     1 | /*!\n     2 |  DataTables 1.10.19\n     3 |  ©2008-2018 SpryMedia Ltd - datatables.net/license\n     4 | */\n     5 | (function(h){\"function\"===typeof define&&define.amd?define([\"jquery\"],function(E){return h(E,window,document)}):\"object\"===typeof exports?module.exports=function(E,H){E||(E=window);H||(H=\"undefined\"!==typeof window?require(\"jquery\"):require(\"jquery\")(E));return h(H,E,E.document)}:h(jQuery,window,document)})(function(h,E,H,k){function Z(a){var b,c,d={};h.each(a,function(e){if((b=e.match(/^([^A-Z]+?)([A-Z])/))&&-1!==\"a aa ai ao as b fn i m o s \".indexOf(b[1]+\" \"))c=e.replace(b[0],b[2].toLowerCase()),\n     6 | d[c]=e,\"o\"===b[1]&&Z(a[e])});a._hungarianMap=d}function J(a,b,c){a._hungarianMap||Z(a);var d;h.each(b,function(e){d=a._hungarianMap[e];if(d!==k&&(c||b[d]===k))\"o\"===d.charAt(0)?(b[d]||(b[d]={}),h.extend(!0,b[d],b[e]),J(a[d],b[d],c)):b[d]=b[e]})}function Ca(a){var b=n.defaults.oLanguage,c=b.sDecimal;c&&Da(c);if(a){var d=a.sZeroRecords;!a.sEmptyTable&&(d&&\"No data available in table\"===b.sEmptyTable)&&F(a,a,\"sZeroRecords\",\"sEmptyTable\");!a.sLoadingRecords&&(d&&\"Loading...\"===b.sLoadingRecords)&&F(a,\n     7 | a,\"sZeroRecords\",\"sLoadingRecords\");a.sInfoThousands&&(a.sThousands=a.sInfoThousands);(a=a.sDecimal)&&c!==a&&Da(a)}}function fb(a){A(a,\"ordering\",\"bSort\");A(a,\"orderMulti\",\"bSortMulti\");A(a,\"orderClasses\",\"bSortClasses\");A(a,\"orderCellsTop\",\"bSortCellsTop\");A(a,\"order\",\"aaSorting\");A(a,\"orderFixed\",\"aaSortingFixed\");A(a,\"paging\",\"bPaginate\");A(a,\"pagingType\",\"sPaginationType\");A(a,\"pageLength\",\"iDisplayLength\");A(a,\"searching\",\"bFilter\");\"boolean\"===typeof a.sScrollX&&(a.sScrollX=a.sScrollX?\"100%\":\n     8 | \"\");\"boolean\"===typeof a.scrollX&&(a.scrollX=a.scrollX?\"100%\":\"\");if(a=a.aoSearchCols)for(var b=0,c=a.length;b<c;b++)a[b]&&J(n.models.oSearch,a[b])}function gb(a){A(a,\"orderable\",\"bSortable\");A(a,\"orderData\",\"aDataSort\");A(a,\"orderSequence\",\"asSorting\");A(a,\"orderDataType\",\"sortDataType\");var b=a.aDataSort;\"number\"===typeof b&&!h.isArray(b)&&(a.aDataSort=[b])}function hb(a){if(!n.__browser){var b={};n.__browser=b;var c=h(\"<div/>\").css({position:\"fixed\",top:0,left:-1*h(E).scrollLeft(),height:1,width:1,\n     9 | overflow:\"hidden\"}).append(h(\"<div/>\").css({position:\"absolute\",top:1,left:1,width:100,overflow:\"scroll\"}).append(h(\"<div/>\").css({width:\"100%\",height:10}))).appendTo(\"body\"),d=c.children(),e=d.children();b.barWidth=d[0].offsetWidth-d[0].clientWidth;b.bScrollOversize=100===e[0].offsetWidth&&100!==d[0].clientWidth;b.bScrollbarLeft=1!==Math.round(e.offset().left);b.bBounding=c[0].getBoundingClientRect().width?!0:!1;c.remove()}h.extend(a.oBrowser,n.__browser);a.oScroll.iBarWidth=n.__browser.barWidth}\n    10 | function ib(a,b,c,d,e,f){var g,j=!1;c!==k&&(g=c,j=!0);for(;d!==e;)a.hasOwnProperty(d)&&(g=j?b(g,a[d],d,a):a[d],j=!0,d+=f);return g}function Ea(a,b){var c=n.defaults.column,d=a.aoColumns.length,c=h.extend({},n.models.oColumn,c,{nTh:b?b:H.createElement(\"th\"),sTitle:c.sTitle?c.sTitle:b?b.innerHTML:\"\",aDataSort:c.aDataSort?c.aDataSort:[d],mData:c.mData?c.mData:d,idx:d});a.aoColumns.push(c);c=a.aoPreSearchCols;c[d]=h.extend({},n.models.oSearch,c[d]);ka(a,d,h(b).data())}function ka(a,b,c){var b=a.aoColumns[b],\n    11 | d=a.oClasses,e=h(b.nTh);if(!b.sWidthOrig){b.sWidthOrig=e.attr(\"width\")||null;var f=(e.attr(\"style\")||\"\").match(/width:\\s*(\\d+[pxem%]+)/);f&&(b.sWidthOrig=f[1])}c!==k&&null!==c&&(gb(c),J(n.defaults.column,c),c.mDataProp!==k&&!c.mData&&(c.mData=c.mDataProp),c.sType&&(b._sManualType=c.sType),c.className&&!c.sClass&&(c.sClass=c.className),c.sClass&&e.addClass(c.sClass),h.extend(b,c),F(b,c,\"sWidth\",\"sWidthOrig\"),c.iDataSort!==k&&(b.aDataSort=[c.iDataSort]),F(b,c,\"aDataSort\"));var g=b.mData,j=S(g),i=b.mRender?\n    12 | S(b.mRender):null,c=function(a){return\"string\"===typeof a&&-1!==a.indexOf(\"@\")};b._bAttrSrc=h.isPlainObject(g)&&(c(g.sort)||c(g.type)||c(g.filter));b._setter=null;b.fnGetData=function(a,b,c){var d=j(a,b,k,c);return i&&b?i(d,b,a,c):d};b.fnSetData=function(a,b,c){return N(g)(a,b,c)};\"number\"!==typeof g&&(a._rowReadObject=!0);a.oFeatures.bSort||(b.bSortable=!1,e.addClass(d.sSortableNone));a=-1!==h.inArray(\"asc\",b.asSorting);c=-1!==h.inArray(\"desc\",b.asSorting);!b.bSortable||!a&&!c?(b.sSortingClass=d.sSortableNone,\n    13 | b.sSortingClassJUI=\"\"):a&&!c?(b.sSortingClass=d.sSortableAsc,b.sSortingClassJUI=d.sSortJUIAscAllowed):!a&&c?(b.sSortingClass=d.sSortableDesc,b.sSortingClassJUI=d.sSortJUIDescAllowed):(b.sSortingClass=d.sSortable,b.sSortingClassJUI=d.sSortJUI)}function $(a){if(!1!==a.oFeatures.bAutoWidth){var b=a.aoColumns;Fa(a);for(var c=0,d=b.length;c<d;c++)b[c].nTh.style.width=b[c].sWidth}b=a.oScroll;(\"\"!==b.sY||\"\"!==b.sX)&&la(a);r(a,null,\"column-sizing\",[a])}function aa(a,b){var c=ma(a,\"bVisible\");return\"number\"===\n    14 | typeof c[b]?c[b]:null}function ba(a,b){var c=ma(a,\"bVisible\"),c=h.inArray(b,c);return-1!==c?c:null}function V(a){var b=0;h.each(a.aoColumns,function(a,d){d.bVisible&&\"none\"!==h(d.nTh).css(\"display\")&&b++});return b}function ma(a,b){var c=[];h.map(a.aoColumns,function(a,e){a[b]&&c.push(e)});return c}function Ga(a){var b=a.aoColumns,c=a.aoData,d=n.ext.type.detect,e,f,g,j,i,h,l,q,t;e=0;for(f=b.length;e<f;e++)if(l=b[e],t=[],!l.sType&&l._sManualType)l.sType=l._sManualType;else if(!l.sType){g=0;for(j=d.length;g<\n    15 | j;g++){i=0;for(h=c.length;i<h;i++){t[i]===k&&(t[i]=B(a,i,e,\"type\"));q=d[g](t[i],a);if(!q&&g!==d.length-1)break;if(\"html\"===q)break}if(q){l.sType=q;break}}l.sType||(l.sType=\"string\")}}function jb(a,b,c,d){var e,f,g,j,i,m,l=a.aoColumns;if(b)for(e=b.length-1;0<=e;e--){m=b[e];var q=m.targets!==k?m.targets:m.aTargets;h.isArray(q)||(q=[q]);f=0;for(g=q.length;f<g;f++)if(\"number\"===typeof q[f]&&0<=q[f]){for(;l.length<=q[f];)Ea(a);d(q[f],m)}else if(\"number\"===typeof q[f]&&0>q[f])d(l.length+q[f],m);else if(\"string\"===\n    16 | typeof q[f]){j=0;for(i=l.length;j<i;j++)(\"_all\"==q[f]||h(l[j].nTh).hasClass(q[f]))&&d(j,m)}}if(c){e=0;for(a=c.length;e<a;e++)d(e,c[e])}}function O(a,b,c,d){var e=a.aoData.length,f=h.extend(!0,{},n.models.oRow,{src:c?\"dom\":\"data\",idx:e});f._aData=b;a.aoData.push(f);for(var g=a.aoColumns,j=0,i=g.length;j<i;j++)g[j].sType=null;a.aiDisplayMaster.push(e);b=a.rowIdFn(b);b!==k&&(a.aIds[b]=f);(c||!a.oFeatures.bDeferRender)&&Ha(a,e,c,d);return e}function na(a,b){var c;b instanceof h||(b=h(b));return b.map(function(b,\n    17 | e){c=Ia(a,e);return O(a,c.data,e,c.cells)})}function B(a,b,c,d){var e=a.iDraw,f=a.aoColumns[c],g=a.aoData[b]._aData,j=f.sDefaultContent,i=f.fnGetData(g,d,{settings:a,row:b,col:c});if(i===k)return a.iDrawError!=e&&null===j&&(K(a,0,\"Requested unknown parameter \"+(\"function\"==typeof f.mData?\"{function}\":\"'\"+f.mData+\"'\")+\" for row \"+b+\", column \"+c,4),a.iDrawError=e),j;if((i===g||null===i)&&null!==j&&d!==k)i=j;else if(\"function\"===typeof i)return i.call(g);return null===i&&\"display\"==d?\"\":i}function kb(a,\n    18 | b,c,d){a.aoColumns[c].fnSetData(a.aoData[b]._aData,d,{settings:a,row:b,col:c})}function Ja(a){return h.map(a.match(/(\\\\.|[^\\.])+/g)||[\"\"],function(a){return a.replace(/\\\\\\./g,\".\")})}function S(a){if(h.isPlainObject(a)){var b={};h.each(a,function(a,c){c&&(b[a]=S(c))});return function(a,c,f,g){var j=b[c]||b._;return j!==k?j(a,c,f,g):a}}if(null===a)return function(a){return a};if(\"function\"===typeof a)return function(b,c,f,g){return a(b,c,f,g)};if(\"string\"===typeof a&&(-1!==a.indexOf(\".\")||-1!==a.indexOf(\"[\")||\n    19 | -1!==a.indexOf(\"(\"))){var c=function(a,b,f){var g,j;if(\"\"!==f){j=Ja(f);for(var i=0,m=j.length;i<m;i++){f=j[i].match(ca);g=j[i].match(W);if(f){j[i]=j[i].replace(ca,\"\");\"\"!==j[i]&&(a=a[j[i]]);g=[];j.splice(0,i+1);j=j.join(\".\");if(h.isArray(a)){i=0;for(m=a.length;i<m;i++)g.push(c(a[i],b,j))}a=f[0].substring(1,f[0].length-1);a=\"\"===a?g:g.join(a);break}else if(g){j[i]=j[i].replace(W,\"\");a=a[j[i]]();continue}if(null===a||a[j[i]]===k)return k;a=a[j[i]]}}return a};return function(b,e){return c(b,e,a)}}return function(b){return b[a]}}\n    20 | function N(a){if(h.isPlainObject(a))return N(a._);if(null===a)return function(){};if(\"function\"===typeof a)return function(b,d,e){a(b,\"set\",d,e)};if(\"string\"===typeof a&&(-1!==a.indexOf(\".\")||-1!==a.indexOf(\"[\")||-1!==a.indexOf(\"(\"))){var b=function(a,d,e){var e=Ja(e),f;f=e[e.length-1];for(var g,j,i=0,m=e.length-1;i<m;i++){g=e[i].match(ca);j=e[i].match(W);if(g){e[i]=e[i].replace(ca,\"\");a[e[i]]=[];f=e.slice();f.splice(0,i+1);g=f.join(\".\");if(h.isArray(d)){j=0;for(m=d.length;j<m;j++)f={},b(f,d[j],g),\n    21 | a[e[i]].push(f)}else a[e[i]]=d;return}j&&(e[i]=e[i].replace(W,\"\"),a=a[e[i]](d));if(null===a[e[i]]||a[e[i]]===k)a[e[i]]={};a=a[e[i]]}if(f.match(W))a[f.replace(W,\"\")](d);else a[f.replace(ca,\"\")]=d};return function(c,d){return b(c,d,a)}}return function(b,d){b[a]=d}}function Ka(a){return D(a.aoData,\"_aData\")}function oa(a){a.aoData.length=0;a.aiDisplayMaster.length=0;a.aiDisplay.length=0;a.aIds={}}function pa(a,b,c){for(var d=-1,e=0,f=a.length;e<f;e++)a[e]==b?d=e:a[e]>b&&a[e]--; -1!=d&&c===k&&a.splice(d,\n    22 | 1)}function da(a,b,c,d){var e=a.aoData[b],f,g=function(c,d){for(;c.childNodes.length;)c.removeChild(c.firstChild);c.innerHTML=B(a,b,d,\"display\")};if(\"dom\"===c||(!c||\"auto\"===c)&&\"dom\"===e.src)e._aData=Ia(a,e,d,d===k?k:e._aData).data;else{var j=e.anCells;if(j)if(d!==k)g(j[d],d);else{c=0;for(f=j.length;c<f;c++)g(j[c],c)}}e._aSortData=null;e._aFilterData=null;g=a.aoColumns;if(d!==k)g[d].sType=null;else{c=0;for(f=g.length;c<f;c++)g[c].sType=null;La(a,e)}}function Ia(a,b,c,d){var e=[],f=b.firstChild,g,\n    23 | j,i=0,m,l=a.aoColumns,q=a._rowReadObject,d=d!==k?d:q?{}:[],t=function(a,b){if(\"string\"===typeof a){var c=a.indexOf(\"@\");-1!==c&&(c=a.substring(c+1),N(a)(d,b.getAttribute(c)))}},G=function(a){if(c===k||c===i)j=l[i],m=h.trim(a.innerHTML),j&&j._bAttrSrc?(N(j.mData._)(d,m),t(j.mData.sort,a),t(j.mData.type,a),t(j.mData.filter,a)):q?(j._setter||(j._setter=N(j.mData)),j._setter(d,m)):d[i]=m;i++};if(f)for(;f;){g=f.nodeName.toUpperCase();if(\"TD\"==g||\"TH\"==g)G(f),e.push(f);f=f.nextSibling}else{e=b.anCells;\n    24 | f=0;for(g=e.length;f<g;f++)G(e[f])}if(b=b.firstChild?b:b.nTr)(b=b.getAttribute(\"id\"))&&N(a.rowId)(d,b);return{data:d,cells:e}}function Ha(a,b,c,d){var e=a.aoData[b],f=e._aData,g=[],j,i,m,l,q;if(null===e.nTr){j=c||H.createElement(\"tr\");e.nTr=j;e.anCells=g;j._DT_RowIndex=b;La(a,e);l=0;for(q=a.aoColumns.length;l<q;l++){m=a.aoColumns[l];i=c?d[l]:H.createElement(m.sCellType);i._DT_CellIndex={row:b,column:l};g.push(i);if((!c||m.mRender||m.mData!==l)&&(!h.isPlainObject(m.mData)||m.mData._!==l+\".display\"))i.innerHTML=\n    25 | B(a,b,l,\"display\");m.sClass&&(i.className+=\" \"+m.sClass);m.bVisible&&!c?j.appendChild(i):!m.bVisible&&c&&i.parentNode.removeChild(i);m.fnCreatedCell&&m.fnCreatedCell.call(a.oInstance,i,B(a,b,l),f,b,l)}r(a,\"aoRowCreatedCallback\",null,[j,f,b,g])}e.nTr.setAttribute(\"role\",\"row\")}function La(a,b){var c=b.nTr,d=b._aData;if(c){var e=a.rowIdFn(d);e&&(c.id=e);d.DT_RowClass&&(e=d.DT_RowClass.split(\" \"),b.__rowc=b.__rowc?qa(b.__rowc.concat(e)):e,h(c).removeClass(b.__rowc.join(\" \")).addClass(d.DT_RowClass));",
+      "content_sha256": "c731b99597704e00aaff8adaa121de5e94a361328d3139bf60c63de2dc306f74"
+    },
+    {
+      "evidence_id": "bsrc-ad93d23975080dd98e842304",
+      "file": "xxl-job-admin/src/main/resources/static/adminlte/bower_components/datatables.net/js/jquery.dataTables.min.js",
+      "start_line": 38,
+      "end_line": 40,
+      "source": "    38 | i);var G={draw:a.iDraw,columns:[],order:[],start:g,length:i,search:{value:e.sSearch,regex:e.bRegex}};for(g=0;g<c;g++)m=b[g],l=f[g],i=\"function\"==typeof m.mData?\"function\":m.mData,G.columns.push({data:i,name:m.sName,searchable:m.bSearchable,orderable:m.bSortable,search:{value:l.sSearch,regex:l.bRegex}}),t(\"mDataProp_\"+g,i),d.bFilter&&(t(\"sSearch_\"+g,l.sSearch),t(\"bRegex_\"+g,l.bRegex),t(\"bSearchable_\"+g,m.bSearchable)),d.bSort&&t(\"bSortable_\"+g,m.bSortable);d.bFilter&&(t(\"sSearch\",e.sSearch),t(\"bRegex\",\n    39 | e.bRegex));d.bSort&&(h.each(k,function(a,b){G.order.push({column:b.col,dir:b.dir});t(\"iSortCol_\"+a,b.col);t(\"sSortDir_\"+a,b.dir)}),t(\"iSortingCols\",k.length));b=n.ext.legacy.ajax;return null===b?a.sAjaxSource?j:G:b?j:G}function wb(a,b){var c=ta(a,b),d=b.sEcho!==k?b.sEcho:b.draw,e=b.iTotalRecords!==k?b.iTotalRecords:b.recordsTotal,f=b.iTotalDisplayRecords!==k?b.iTotalDisplayRecords:b.recordsFiltered;if(d){if(1*d<a.iDraw)return;a.iDraw=1*d}oa(a);a._iRecordsTotal=parseInt(e,10);a._iRecordsDisplay=parseInt(f,\n    40 | 10);d=0;for(e=c.length;d<e;d++)O(a,c[d]);a.aiDisplay=a.aiDisplayMaster.slice();a.bAjaxDataGet=!1;P(a);a._bInitComplete||ua(a,b);a.bAjaxDataGet=!0;C(a,!1)}function ta(a,b){var c=h.isPlainObject(a.ajax)&&a.ajax.dataSrc!==k?a.ajax.dataSrc:a.sAjaxDataProp;return\"data\"===c?b.aaData||b[c]:\"\"!==c?S(c)(b):b}function qb(a){var b=a.oClasses,c=a.sTableId,d=a.oLanguage,e=a.oPreviousSearch,f=a.aanFeatures,g='<input type=\"search\" class=\"'+b.sFilterInput+'\"/>',j=d.sSearch,j=j.match(/_INPUT_/)?j.replace(\"_INPUT_\",",
+      "content_sha256": "5a5cce826effb87866fe2d50c0c86d661bc2ab19bf9675347120d1f1d1152a45"
+    },
+    {
+      "evidence_id": "bsrc-e5966e0e8ae1241504182b48",
+      "file": "xxl-job-admin/src/main/resources/static/adminlte/bower_components/datatables.net/js/jquery.dataTables.min.js",
+      "start_line": 146,
+      "end_line": 146,
+      "source": "   146 | n.models.oSearch),sAjaxDataProp:\"data\",sAjaxSource:null,sDom:\"lfrtip\",searchDelay:null,sPaginationType:\"simple_numbers\",sScrollX:\"\",sScrollXInner:\"\",sScrollY:\"\",sServerMethod:\"GET\",renderer:null,rowId:\"DT_RowId\"};Z(n.defaults);n.defaults.column={aDataSort:null,iDataSort:-1,asSorting:[\"asc\",\"desc\"],bSearchable:!0,bSortable:!0,bVisible:!0,fnCreatedCell:null,mData:null,mRender:null,sCellType:\"td\",sClass:\"\",sContentPadding:\"\",sDefaultContent:null,sName:\"\",sSortDataType:\"std\",sTitle:null,sType:null,sWidth:null};",
+      "content_sha256": "3a42fd62c50b88ffa7aba2fc8c1c61412f53b4274608b185b99ff57912d4ed52"
+    }
+  ],
+  "supported_cwes": [
+    "CWE-22",
+    "CWE-78",
+    "CWE-79",
+    "CWE-94"
+  ],
+  "task": "benchmark_reasoning"
+}

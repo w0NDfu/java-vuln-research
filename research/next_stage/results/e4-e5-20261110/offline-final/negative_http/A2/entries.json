@@ -1,0 +1,11 @@
+{
+  "entries": [],
+  "receipt": {
+    "native_alert_required": false,
+    "risk_census": {
+      "callable_ast_calls": 17,
+      "resolved_callable_ast_calls": 10
+    },
+    "unknown_operations_are_navigation_only": true
+  }
+}

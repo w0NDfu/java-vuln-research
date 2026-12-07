@@ -1,0 +1,239 @@
+{
+  "runs": [
+    {
+      "sample": "pool_0003",
+      "status": "COMPLETE",
+      "error": null,
+      "elapsed_seconds": 182.01038620600593,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 13,
+        "tool_calls": 17,
+        "reported_usage": {
+          "prompt_tokens": 232228,
+          "completion_tokens": 31766,
+          "total_tokens": 263994
+        },
+        "candidate_paths": 7,
+        "benchmark_candidates": 7,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 14,
+        "source_methods": 11,
+        "focuses_explored": [
+          {
+            "method_id": "entity-312a994ae9c192ede24a2856",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-40507fb43084394efd081428",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-94d21fcee5c839e42fb7c48e",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-f13ba0107024a666fd308fc9",
+            "cwe": "CWE-78"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 20,
+        "inventory_total": 738,
+        "inventory_visible": 360,
+        "codeql_graph": {
+          "sha256": "e44bf8786a477044a44b7145ef20ae44786b77438de99eee5844c729f3b2d5dc",
+          "rows": 50823,
+          "mapped": 47527,
+          "unmapped": 3296
+        },
+        "static_report_sha256": "10b7bf0f6374020cf9f8c89be0b79fd9acfafd6f5ec67ca0a4a16edc84b1ac5e",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "ledger": {
+        "requests": 13,
+        "reported_tokens": 263994,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 92130,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "verification_incomplete": 0,
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 9,
+        "accepted_proposals": 7,
+        "duplicate_candidates": 1,
+        "source_requests_after_facts": 18
+      },
+      "fact_refs": []
+    },
+    {
+      "sample": "pool_0077",
+      "status": "COMPLETE",
+      "error": null,
+      "elapsed_seconds": 179.21033354199608,
+      "result": {
+        "stage": "R12_BENCHMARK_FIRST",
+        "benchmark_first": true,
+        "limits": {
+          "max_focus": 12,
+          "calls_per_focus": 2,
+          "max_candidates": null,
+          "per_cwe": null,
+          "inventory_size": 360,
+          "light_review": true
+        },
+        "stop_reason": "GRAPH_COMPLETE",
+        "model_calls": 18,
+        "tool_calls": 34,
+        "reported_usage": {
+          "prompt_tokens": 237416,
+          "completion_tokens": 29635,
+          "total_tokens": 267051
+        },
+        "candidate_paths": 8,
+        "benchmark_candidates": 8,
+        "verifier_supported": 0,
+        "strict_verified": 0,
+        "protection_rejected": 0,
+        "protocol_failures": {},
+        "protocol_failed_nodes": [],
+        "source_windows": 19,
+        "source_methods": 19,
+        "focuses_explored": [
+          {
+            "method_id": "entity-041d8953747c69483996dd18",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "cwe": "CWE-78"
+          },
+          {
+            "method_id": "entity-2fda58fcb7db775b7ec3242e",
+            "cwe": "CWE-79"
+          },
+          {
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "cwe": "CWE-94"
+          },
+          {
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "cwe": "CWE-22"
+          },
+          {
+            "method_id": "entity-d511994373259f9cea690036",
+            "cwe": "CWE-79"
+          }
+        ],
+        "cwe_scan_scope": [
+          "CWE-22",
+          "CWE-78",
+          "CWE-79",
+          "CWE-94"
+        ],
+        "queued_unexplored": 13,
+        "inventory_total": 713,
+        "inventory_visible": 360,
+        "codeql_graph": {
+          "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773",
+          "rows": 49679,
+          "mapped": 42495,
+          "unmapped": 7184
+        },
+        "static_report_sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+        "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+      },
+      "ledger": {
+        "requests": 18,
+        "reported_tokens": 267051,
+        "unknown_usage_reserved_tokens": 0,
+        "ceg_attributed_tokens_estimate": 68523,
+        "ceg_unknown_reserve": 0,
+        "verification_requests": 2,
+        "reported_cost_values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "failed_requests": 0
+      },
+      "verification_incomplete": 0,
+      "selective_stats": {
+        "catalog_queries": 0,
+        "fact_requests": 0,
+        "path_requests": 0,
+        "record_requests": 0,
+        "returned_full_facts": 0,
+        "returned_native_paths": 0,
+        "duplicate_requests": 0,
+        "rejected_requests": 0,
+        "raw_proposals": 12,
+        "accepted_proposals": 8,
+        "duplicate_candidates": 3,
+        "source_requests_after_facts": 18
+      },
+      "fact_refs": []
+    }
+  ],
+  "planned": 2,
+  "scoring": "PENDING_OFFLINE"
+}

@@ -1,0 +1,474 @@
+{
+  "run_id": "j0077-wide1-01",
+  "status": "NORMAL_LIMIT_STOP",
+  "stop_event": [
+    {
+      "event": "wide_soft_stop",
+      "reason": "REPORTED_TOKEN_SOFT_STOP"
+    }
+  ],
+  "resources": {
+    "physical_requests": 115,
+    "reported_tokens": 2143226,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "tools": 202,
+  "elapsed_seconds": 4031.7425334069994,
+  "model_roles": {
+    "discovery": 1,
+    "reasoning": 111,
+    "verification": 3
+  },
+  "initial_discovery_visible": 360,
+  "initial_total_original": 713,
+  "full_index_records": 751,
+  "full_index_mapped_methods": 725,
+  "unmapped_records": 26,
+  "initial_queue_entries": 20,
+  "initial_queued_unique_methods": 18,
+  "scheduled_total": 49,
+  "body_exposed_unique_methods": 89,
+  "any_source_exposed_unique_methods": 126,
+  "complete_body_exposed_methods": 88,
+  "explicit_used_unique_methods": 45,
+  "source_read_events": 94,
+  "read_failures": 1,
+  "source_windows_clipped": 7,
+  "deferred_after_synthesis": 19,
+  "protocol_failed_tokens": 27772,
+  "estimation_errors": {
+    "actual_minus_estimated_min": -3810,
+    "actual_minus_estimated_max": 8890,
+    "actual_minus_estimated_sum": 65303,
+    "over_estimate_requests": 50,
+    "note": "Observed per-request errors only; no multiplier or strict bound inferred."
+  },
+  "stages": [
+    {
+      "phase": "initial",
+      "status": "COMPLETE",
+      "requests": 54,
+      "reported_tokens": 922169,
+      "tools": 99,
+      "unsettled_reserved_tokens": 0,
+      "selected": [],
+      "new_body_methods": 50,
+      "new_any_source_methods": 69,
+      "new_complete_body_methods": 50,
+      "explicit_used_methods": 19,
+      "repeat_windows": 222,
+      "protocol_failed_tokens": 27772,
+      "proposals": {
+        "ACCEPTED_UNCONFIRMED": 12,
+        "REJECTED_PROTOCOL": 2,
+        "DUPLICATE": 5,
+        "CAPACITY": 12
+      },
+      "unverified": 0,
+      "scheduled": 22
+    },
+    {
+      "phase": "batch-001",
+      "status": "COMPLETE",
+      "requests": 9,
+      "reported_tokens": 178143,
+      "tools": 14,
+      "unsettled_reserved_tokens": 0,
+      "selected": [
+        {
+          "id": "entity-9caf10222ff5c165672c907c",
+          "canonical_id": "entity-9caf10222ff5c165672c907c",
+          "name": "com.xxl.job.core.handler.impl.MethodJobHandler.execute",
+          "signature": "execute(String)",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/MethodJobHandler.java",
+          "group": "CWE-94",
+          "rank": 4
+        },
+        {
+          "id": "entity-e80454bd65a8030f9f2897c4",
+          "canonical_id": "entity-d8c42bdd7d80d7bdeb97ee51",
+          "name": "com.xuxueli.executor.sample.jfinal.jobhandler.HttpJobHandler.execute",
+          "signature": "execute(String)",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-jfinal/src/main/java/com/xuxueli/executor/sample/jfinal/jobhandler/HttpJobHandler.java",
+          "group": "CWE-79",
+          "rank": 5
+        },
+        {
+          "id": "entity-88afca1fa795f7bed15ab515",
+          "canonical_id": "entity-88afca1fa795f7bed15ab515",
+          "name": "com.xxl.job.core.handler.impl.MethodJobHandler.init",
+          "signature": "init()",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/MethodJobHandler.java",
+          "group": "CWE-94",
+          "rank": 5
+        },
+        {
+          "id": "entity-63b64269da69d5f5ba4dbebd",
+          "canonical_id": "entity-a35f9c704ad38fc83a44ffa2",
+          "name": "com.xuxueli.executor.sample.jboot.jobhandler.CommandJobHandler.execute",
+          "signature": "execute(String)",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-jboot/src/main/java/com/xuxueli/executor/sample/jboot/jobhandler/CommandJobHandler.java",
+          "group": "CWE-78",
+          "rank": 6
+        }
+      ],
+      "new_body_methods": 6,
+      "new_any_source_methods": 6,
+      "new_complete_body_methods": 6,
+      "explicit_used_methods": 9,
+      "repeat_windows": 61,
+      "protocol_failed_tokens": 0,
+      "proposals": {
+        "CAPACITY": 2
+      },
+      "unverified": 0,
+      "scheduled": 4
+    },
+    {
+      "phase": "batch-002",
+      "status": "COMPLETE",
+      "requests": 9,
+      "reported_tokens": 153815,
+      "tools": 11,
+      "unsettled_reserved_tokens": 0,
+      "selected": [
+        {
+          "id": "entity-f0d17c18629e6cb2b110944a",
+          "canonical_id": "entity-1f7921b8ce2946c8c9894a5a",
+          "name": "com.xuxueli.executor.sample.nutz.jobhandler.HttpJobHandler.execute",
+          "signature": "execute(String)",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-nutz/src/main/java/com/xuxueli/executor/sample/nutz/jobhandler/HttpJobHandler.java",
+          "group": "CWE-79",
+          "rank": 6
+        },
+        {
+          "id": "entity-32938b817ff931418c2ccd44",
+          "canonical_id": "entity-32938b817ff931418c2ccd44",
+          "name": "com.xxl.job.core.handler.impl.MethodJobHandler.destroy",
+          "signature": "destroy()",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/MethodJobHandler.java",
+          "group": "CWE-94",
+          "rank": 6
+        },
+        {
+          "id": "entity-030eba8a34cb10b5ac687486",
+          "canonical_id": "entity-030eba8a34cb10b5ac687486",
+          "name": "com.xxl.job.core.util.FileUtil.deleteFile",
+          "signature": "deleteFile(String)",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+          "group": "CWE-22",
+          "rank": 7
+        },
+        {
+          "id": "entity-1783061d2d46f45a606ca8d7",
+          "canonical_id": "entity-5b44acc2d8cfd40ef796157d",
+          "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.httpJobHandler",
+          "signature": "httpJobHandler(String)",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "group": "CWE-79",
+          "rank": 7
+        }
+      ],
+      "new_body_methods": 4,
+      "new_any_source_methods": 4,
+      "new_complete_body_methods": 4,
+      "explicit_used_methods": 10,
+      "repeat_windows": 66,
+      "protocol_failed_tokens": 0,
+      "proposals": {
+        "CAPACITY": 2
+      },
+      "unverified": 0,
+      "scheduled": 4
+    },
+    {
+      "phase": "batch-003",
+      "status": "COMPLETE",
+      "requests": 7,
+      "reported_tokens": 133202,
+      "tools": 12,
+      "unsettled_reserved_tokens": 0,
+      "selected": [
+        {
+          "id": "entity-40e18bcb11a5e60a90a13196",
+          "canonical_id": "entity-08cdf22a769ff29884c4df7e",
+          "name": "com.xxl.job.admin.service.impl.XxlJobServiceImpl.remove",
+          "signature": "remove(int)",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/service/impl/XxlJobServiceImpl.java",
+          "group": "CWE-22",
+          "rank": 8
+        },
+        {
+          "id": "entity-9b01d5d16bb44cf7ac4a823b",
+          "canonical_id": "entity-cd95848b58a077b9a8d14ef8",
+          "name": "com.xuxueli.executor.sample.jfinal.jobhandler.CommandJobHandler.execute",
+          "signature": "execute(String)",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-jfinal/src/main/java/com/xuxueli/executor/sample/jfinal/jobhandler/CommandJobHandler.java",
+          "group": "CWE-78",
+          "rank": 8
+        },
+        {
+          "id": "entity-7d51402b9dd301c08a2fdbb4",
+          "canonical_id": "entity-496eb01ee73a3477cb23f487",
+          "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.httpJobHandler",
+          "signature": "httpJobHandler(String)",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-springboot/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "group": "CWE-79",
+          "rank": 8
+        },
+        {
+          "id": "entity-8783985c6dbc97db17482952",
+          "canonical_id": "entity-8783985c6dbc97db17482952",
+          "name": "com.xuxueli.executor.sample.jboot.controller.IndexController.index",
+          "signature": "index()",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-jboot/src/main/java/com/xuxueli/executor/sample/jboot/controller/IndexController.java",
+          "group": "CWE-94",
+          "rank": 8
+        }
+      ],
+      "new_body_methods": 6,
+      "new_any_source_methods": 6,
+      "new_complete_body_methods": 6,
+      "explicit_used_methods": 4,
+      "repeat_windows": 40,
+      "protocol_failed_tokens": 0,
+      "proposals": {
+        "CAPACITY": 2
+      },
+      "unverified": 0,
+      "scheduled": 4
+    },
+    {
+      "phase": "batch-004",
+      "status": "COMPLETE",
+      "requests": 12,
+      "reported_tokens": 291836,
+      "tools": 24,
+      "unsettled_reserved_tokens": 0,
+      "selected": [
+        {
+          "id": "entity-b469b5a2115949849e89abbf",
+          "canonical_id": "entity-b469b5a2115949849e89abbf",
+          "name": "com.xuxueli.executor.sample.jfinal.controller.IndexController.index",
+          "signature": "index()",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-jfinal/src/main/java/com/xuxueli/executor/sample/jfinal/controller/IndexController.java",
+          "group": "CWE-94",
+          "rank": 9
+        },
+        {
+          "id": "entity-fffa47042dafc5dcd6f98ad0",
+          "canonical_id": "entity-f2efcaebd56e7917749354fd",
+          "name": "com.xuxueli.executor.sample.nutz.jobhandler.CommandJobHandler.execute",
+          "signature": "execute(String)",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-nutz/src/main/java/com/xuxueli/executor/sample/nutz/jobhandler/CommandJobHandler.java",
+          "group": "CWE-78",
+          "rank": 10
+        },
+        {
+          "id": "entity-56edcbdbd33667d727f61636",
+          "canonical_id": "entity-56edcbdbd33667d727f61636",
+          "name": "com.xxl.job.core.util.ThrowableUtil.toString",
+          "signature": "toString(Throwable)",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ThrowableUtil.java",
+          "group": "CWE-79",
+          "rank": 10
+        },
+        {
+          "id": "entity-e3367b56172bb0905d7dc2f8",
+          "canonical_id": "entity-e3367b56172bb0905d7dc2f8",
+          "name": "com.xxl.job.admin.core.cron.CronExpression.storeExpressionVals",
+          "signature": "storeExpressionVals(int,String,int)",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/cron/CronExpression.java",
+          "group": "CWE-94",
+          "rank": 10
+        }
+      ],
+      "new_body_methods": 10,
+      "new_any_source_methods": 13,
+      "new_complete_body_methods": 9,
+      "explicit_used_methods": 4,
+      "repeat_windows": 60,
+      "protocol_failed_tokens": 0,
+      "proposals": {
+        "CAPACITY": 6
+      },
+      "unverified": 0,
+      "scheduled": 5
+    },
+    {
+      "phase": "batch-005",
+      "status": "COMPLETE",
+      "requests": 8,
+      "reported_tokens": 137768,
+      "tools": 11,
+      "unsettled_reserved_tokens": 0,
+      "selected": [
+        {
+          "id": "entity-041d8953747c69483996dd18",
+          "canonical_id": "entity-8a481280c6b214757675d8eb",
+          "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.commandJobHandler",
+          "signature": "commandJobHandler(String)",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "group": "CWE-78",
+          "rank": 11
+        },
+        {
+          "id": "entity-892e50c4c3dd86d83a2a2db2",
+          "canonical_id": "entity-1dc03cb70d4930348247aeaf",
+          "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.commandJobHandler",
+          "signature": "commandJobHandler(String)",
+          "file": "xxl-job-executor-samples/xxl-job-executor-sample-springboot/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+          "group": "CWE-78",
+          "rank": 12
+        },
+        {
+          "id": "entity-87d5db4534d9edafc88f94bc",
+          "canonical_id": "entity-87d5db4534d9edafc88f94bc",
+          "name": "com.xxl.job.core.server.EmbedServer.EmbedHttpServerHandler.writeResponse",
+          "signature": "writeResponse(ChannelHandlerContext,boolean,String)",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java",
+          "group": "CWE-79",
+          "rank": 12
+        },
+        {
+          "id": "entity-dd493ba616b3dfcf973a9c9f",
+          "canonical_id": "entity-d7146247473dd7140560838f",
+          "name": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor.preHandle",
+          "signature": "preHandle(HttpServletRequest,HttpServletResponse,Object)",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+          "group": "CWE-79",
+          "rank": 14
+        }
+      ],
+      "new_body_methods": 6,
+      "new_any_source_methods": 6,
+      "new_complete_body_methods": 6,
+      "explicit_used_methods": 3,
+      "repeat_windows": 24,
+      "protocol_failed_tokens": 0,
+      "proposals": {
+        "CAPACITY": 6
+      },
+      "unverified": 0,
+      "scheduled": 4
+    },
+    {
+      "phase": "batch-006",
+      "status": "COMPLETE",
+      "requests": 16,
+      "reported_tokens": 326293,
+      "tools": 31,
+      "unsettled_reserved_tokens": 0,
+      "selected": [
+        {
+          "id": "entity-2fda58fcb7db775b7ec3242e",
+          "canonical_id": "entity-2fda58fcb7db775b7ec3242e",
+          "name": "com.xxl.job.admin.core.alarm.impl.EmailJobAlarm.doAlarm",
+          "signature": "doAlarm(XxlJobInfo,XxlJobLog)",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+          "group": "CWE-79",
+          "rank": 15
+        },
+        {
+          "id": "entity-702e6294287956f0dc444b31",
+          "canonical_id": "entity-291a667817546b0a13a6dc7c",
+          "name": "com.xxl.job.core.log.XxlJobFileAppender.readLines",
+          "signature": "readLines(File)",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+          "group": "CWE-79",
+          "rank": 17
+        },
+        {
+          "id": "entity-4f704fc8aa2645413fbdea10",
+          "canonical_id": "entity-4f704fc8aa2645413fbdea10",
+          "name": "com.xxl.job.admin.core.cron.CronExpression.getExpressionSetSummary",
+          "signature": "getExpressionSetSummary(java.util.Set<Integer>)",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/cron/CronExpression.java",
+          "group": "CWE-79",
+          "rank": 21
+        },
+        {
+          "id": "entity-7a79e957fb0ac990f282bee0",
+          "canonical_id": "entity-7a79e957fb0ac990f282bee0",
+          "name": "com.xxl.job.core.util.FileUtil.writeFileContent",
+          "signature": "writeFileContent(File,byte[])",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+          "group": "CWE-22",
+          "rank": 22
+        }
+      ],
+      "new_body_methods": 7,
+      "new_any_source_methods": 22,
+      "new_complete_body_methods": 7,
+      "explicit_used_methods": 6,
+      "repeat_windows": 56,
+      "protocol_failed_tokens": 0,
+      "proposals": {
+        "CAPACITY": 9
+      },
+      "unverified": 0,
+      "scheduled": 6
+    }
+  ],
+  "raw_proposals": 58,
+  "proposal_states": {
+    "ACCEPTED_UNCONFIRMED": 12,
+    "REJECTED_PROTOCOL": 2,
+    "DUPLICATE": 5,
+    "CAPACITY": 39
+  },
+  "verification_completed": 12,
+  "retained_unconfirmed": 12,
+  "final_score": {
+    "status": "SCORED",
+    "pending_queue_count": 0,
+    "candidate_count": 12,
+    "original_iris": {
+      "num_results": 12,
+      "num_paths": 11,
+      "recall_file": false,
+      "num_tp_paths_file": 0,
+      "num_tp_results_file": 0,
+      "recall_method": false,
+      "num_tp_paths_method": 0,
+      "num_tp_results_method": 0
+    },
+    "#Detected": 0,
+    "FDR": 1.0,
+    "F1": 0,
+    "position_hits": [],
+    "cwe_aligned_position_hits": [],
+    "semantic_confirmed": 0,
+    "unverified_candidates": []
+  },
+  "target_body_coverage": "0/2",
+  "target_complete_coverage": "0/2",
+  "target_coverage": [
+    {
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+      "class": "JobGroupController",
+      "method": "save",
+      "indexed": true,
+      "snippet_returned_and_sent": false,
+      "body_actually_sent": false,
+      "complete_body_sent": false,
+      "body_requests": []
+    },
+    {
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+      "class": "UserController",
+      "method": "pageList",
+      "indexed": true,
+      "snippet_returned_and_sent": false,
+      "body_actually_sent": false,
+      "complete_body_sent": false,
+      "body_requests": []
+    }
+  ],
+  "new_model_probes": 0,
+  "new_runs": 1,
+  "code_manifest_sha256": "b29fed16f8113fc8e882986f0dbb32f04d0a0a813ca844b05a838da73f235fd6",
+  "detection_manifest_sha256": "3fb032c347c3b17ac5900aaa044a057787afe000f7ab612fcb9982c1313e3f52",
+  "scoring_manifest_sha256": "1983068925846c61afe7ed1c3351aabc569cfa4993986f7be9897eca3325f331"
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "profile": "ablation",
+  "artifact_commit": "68da10388878f8626f0a1d124e500c979ac1e82d",
+  "samples": [
+    32,
+    78
+  ],
+  "replicate": 1,
+  "scanner": {
+    "concurrency": 1,
+    "turns_per_block": 8,
+    "steps_per_case": 8,
+    "turns_per_step": 6,
+    "tools_per_case": 30,
+    "timeout_seconds": 600
+  },
+  "judge": {
+    "max_turns": 10,
+    "final_save_adapter": true
+  },
+  "loop": {
+    "max_rescans": 2,
+    "patience": 1,
+    "max_new_candidates": 1000
+  },
+  "memory": {
+    "policy": "auto_index",
+    "scope": "project",
+    "seed": null
+  },
+  "anonymization": {
+    "enabled": true,
+    "tokens": [],
+    "redact_dependency_coordinates": true
+  },
+  "static_sources": [
+    {
+      "tool": "CodeQL",
+      "version": "2.26.4",
+      "queries": "codeql/java-queries@1.11.9:java-security-extended",
+      "format": "canonical",
+      "path": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/small-two-20261019/static/sample_{id}/codeql.canonical.json",
+      "source_root": "",
+      "required": true,
+      "query_files": [
+        "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/codeql-suites/java-security-extended.qls",
+        "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/qlpack.yml"
+      ]
+    }
+  ],
+  "require_static": true,
+  "budget": {
+    "limit_usd": 15,
+    "opening_spend_usd": 8.432178,
+    "max_requests": 703
+  },
+  "assumptions": [
+    "User explicitly authorized rerunning ONLY samples 32 and 78 with repaired library-v1 policy.",
+    "GPT-4.1 model family follows paper; exact relay snapshot and unpublished historical sampling are unverified.",
+    "CodeQL 2.26.4 java-queries 1.11.9 security-extended, build-mode none; reuse immutable canonical reports.",
+    "Coverity omission explicitly authorized; this is an ablation, not exact paper reproduction.",
+    "Fresh scans, verdicts and per-project empty knowledge; no prior model stages reused.",
+    "Original scan/tool/turn budgets retained; final-save judge adapter within 10-turn cap.",
+    "Library-boundary and read-implementation proof policy enabled; unknowns are not positive findings.",
+    "Location overlap is reported separately from strict tainted-path recall.",
+    "Budget carries all previous conservative spend; original USD15 total cap and provider quotas unchanged.",
+    "Frozen conservative prices use highest advertised enabled-group multiplier verified before launch.",
+    "Provider token available balance is shared; changes are not isolated experimental billing.",
+    "Maximum 703 additional physical model requests, retaining previous cumulative request cap."
+  ],
+  "artifact": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/reconstruction-framework-20261019/upstream-clean",
+  "dataset": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset",
+  "workspace": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run",
+  "models": {
+    "scan": {
+      "model": "gpt-4.1",
+      "base_url": "https://api.openlux.ai/v1",
+      "key_env": "OPENLUX_API_KEY",
+      "context_tokens": 1100000,
+      "input_usd_per_million": 1.4706,
+      "output_usd_per_million": 5.8824,
+      "max_output_tokens": 4096,
+      "sampling": {
+        "temperature": 0.1
+      }
+    },
+    "judge": {
+      "model": "gpt-4.1",
+      "base_url": "https://api.openlux.ai/v1",
+      "key_env": "OPENLUX_API_KEY",
+      "context_tokens": 1100000,
+      "input_usd_per_million": 1.4706,
+      "output_usd_per_million": 5.8824,
+      "max_output_tokens": 4096,
+      "sampling": {
+        "temperature": 0.1
+      }
+    },
+    "memory": {
+      "model": "gpt-3.5-turbo",
+      "base_url": "https://api.openlux.ai/v1",
+      "key_env": "OPENLUX_API_KEY",
+      "context_tokens": 32768,
+      "input_usd_per_million": 0.3,
+      "output_usd_per_million": 0.8999999999999999,
+      "max_output_tokens": 2000,
+      "sampling": {
+        "temperature": 0.7
+      }
+    },
+    "embedding": {
+      "model": "text-embedding-ada-002",
+      "base_url": "https://api.openlux.ai/v1",
+      "key_env": "OPENLUX_API_KEY",
+      "context_tokens": 8192,
+      "input_usd_per_million": 0.07353,
+      "output_usd_per_million": 0
+    }
+  },
+  "analysis_policy": "library-v1"
+}

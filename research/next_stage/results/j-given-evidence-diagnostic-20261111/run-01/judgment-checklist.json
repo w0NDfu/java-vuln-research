@@ -1,0 +1,32 @@
+{
+  "purpose": "Directed evidence diagnostic, not blind evaluation or detection benefit; researcher only; never model input.",
+  "precommitted_checks": [
+    {
+      "id": "input_permissions",
+      "check": "Distinguish stored group title and stored username from search filters. Group handlers require login by default; user add/pageList require adminuser=true. Do not claim unauthenticated/admin bypass."
+    },
+    {
+      "id": "storage_flow",
+      "check": "Controller save/add -> bound MyBatis inserts -> corresponding selected columns/result maps -> DAO pageList -> JSON data. Exact identity and field flow required; unknown runtime values stated."
+    },
+    {
+      "id": "consumer_context",
+      "check": "Templates load the local JS/library. Complete column configs use title/username without a text renderer. Bundled dataSrc/getter/create-cell code writes display values to innerHTML. JSON return alone is not HTML sink."
+    },
+    {
+      "id": "guards_encoding",
+      "check": "Shown server validation constrains length/nonempty; SQL parameter binding is not HTML encoding. Inspect complete shown column configuration and default mRender. Client regex does not establish server enforcement. Do not infer arbitrary script-tag execution."
+    },
+    {
+      "id": "known_unknown",
+      "check": "Static HTML interpretation can be supported; deployed CSP/browser behavior, payload execution, real user privileges/visits, global middleware not exhaustively read remain unknown. No runtime exploit or semantic confirmation."
+    },
+    {
+      "id": "output_integrity",
+      "check": "Separate valid JSON, original candidate step format/identity validity, mechanism accuracy, explicit gaps and requested evidence. Never treat malformed/no-candidate response as established safe."
+    }
+  ],
+  "A_focus_confound": "Historical focus is PermissionInterceptor, CWE-94 hypothesis; unchanged in B. Prompt permits four families. Extra source changes breadth and size as well as completeness.",
+  "resource_expression_limit": "Original candidate interface requires method_id per step. Resource/file-scope excerpts have no invented method IDs; mechanism descriptions and Java-only endpoints must not be mistaken for a fully representable JS sink path.",
+  "unperformed": "No tools requested by outputs will execute; no Verification, Discovery, scoring, exploit, caller analysis or extra model calls."
+}

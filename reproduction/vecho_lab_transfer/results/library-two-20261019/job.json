@@ -1,0 +1,9 @@
+{
+  "supervisor_pid": 2422778,
+  "samples": [
+    32,
+    78
+  ],
+  "analysis_policy": "library-v1",
+  "log": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/supervisor.log"
+}

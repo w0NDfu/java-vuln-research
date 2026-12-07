@@ -1,0 +1,26 @@
+{
+  "scope": "First-stage four cases, A0 and A5 once each. No retries or stage 2.",
+  "basis": "User approved exceeding the old quota and then requested execution.",
+  "case_order": [
+    "negative_http",
+    "negative_fixed",
+    "J",
+    "K"
+  ],
+  "arms": [
+    "A0",
+    "A5"
+  ],
+  "maximum_new_requests": 224,
+  "per_arm_requests": 28,
+  "per_arm_tokens": 215000,
+  "per_arm_tool_calls": 128,
+  "per_arm_wall_seconds": 1200,
+  "model": "gpt-6.1-sol",
+  "snapshot": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/discovery-v2-repair02-20261111/run-03",
+  "code_manifest_sha256": "4c22bcef3833923df1c530146b1bd925f2a6b598dbc3165a3c20131138d50d8f",
+  "preflight": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/discovery-v2-pilot-20261110/preflight-03",
+  "preflight_manifest_sha256": "d7c4fb80e28959a3f573fa5708f83d583af8182d33e7691308210203e9a59142",
+  "launcher_sha256": "e27b41d2627bdd757bdb30fe07a4b306bd2c54bde35a77ff3142eb60ee1d5dd4",
+  "created_unix": 1794362580.6837742
+}

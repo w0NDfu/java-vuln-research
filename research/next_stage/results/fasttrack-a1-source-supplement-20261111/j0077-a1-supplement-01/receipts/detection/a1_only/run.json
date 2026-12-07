@@ -1,0 +1,82 @@
+{
+  "stage": "R12_BENCHMARK_FIRST",
+  "benchmark_first": true,
+  "limits": {
+    "max_focus": 12,
+    "calls_per_focus": 2,
+    "max_candidates": 12,
+    "per_cwe": 4,
+    "inventory_size": 360,
+    "light_review": true
+  },
+  "stop_reason": "BENCHMARK_BUDGET_COMPLETE",
+  "model_calls": 20,
+  "tool_calls": 51,
+  "reported_usage": {
+    "prompt_tokens": 274858,
+    "completion_tokens": 18180,
+    "total_tokens": 293038
+  },
+  "candidate_paths": 9,
+  "benchmark_candidates": 9,
+  "verifier_supported": 0,
+  "strict_verified": 0,
+  "protection_rejected": 0,
+  "protocol_failures": {},
+  "protocol_failed_nodes": [],
+  "source_windows": 25,
+  "source_methods": 25,
+  "focuses_explored": [
+    {
+      "method_id": "entity-47d4e2b128ae93fb1235ea91",
+      "cwe": "CWE-94"
+    },
+    {
+      "method_id": "entity-5e172aad1b1b42bd46251e0e",
+      "cwe": "CWE-94"
+    },
+    {
+      "method_id": "entity-892e50c4c3dd86d83a2a2db2",
+      "cwe": "CWE-78"
+    },
+    {
+      "method_id": "entity-c31076d6c655645ec6329cb0",
+      "cwe": "CWE-22"
+    },
+    {
+      "method_id": "entity-c4fbaf77e997703bba7653bb",
+      "cwe": "CWE-94"
+    },
+    {
+      "method_id": "entity-d511994373259f9cea690036",
+      "cwe": "CWE-79"
+    },
+    {
+      "method_id": "entity-dd493ba616b3dfcf973a9c9f",
+      "cwe": "CWE-94"
+    },
+    {
+      "method_id": "entity-f5e5293993749aaddc340ca4",
+      "cwe": "CWE-94"
+    }
+  ],
+  "cwe_scan_scope": [
+    "CWE-22",
+    "CWE-78",
+    "CWE-79",
+    "CWE-94"
+  ],
+  "queued_unexplored": 18,
+  "inventory_total": 713,
+  "inventory_visible": 360,
+  "codeql_graph": {
+    "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773",
+    "rows": 49679,
+    "mapped": 42495,
+    "unmapped": 7184
+  },
+  "static_report_sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+  "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY",
+  "fasttrack": "A1",
+  "read_failures": 7
+}

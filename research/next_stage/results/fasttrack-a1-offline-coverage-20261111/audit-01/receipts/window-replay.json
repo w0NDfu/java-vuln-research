@@ -1,0 +1,558 @@
+{
+  "new_model_requests": 0,
+  "historical_failed_reads": 7,
+  "clipped_and_source_returned": 3,
+  "still_refused": 4,
+  "rows": [
+    {
+      "trace_line": 45,
+      "historical_request": {
+        "action": "inspect_entity",
+        "end_line": 96,
+        "entity_id": "entity-d2b126db2d93f1742fcf03da",
+        "start_line": 24
+      },
+      "historical_status": "ambiguous",
+      "adjustment": null,
+      "new_status": "ambiguous",
+      "source_returned": false,
+      "tool_charge_delta": 1,
+      "result": {
+        "status": "ambiguous",
+        "candidates": [
+          {
+            "method_id": "entity-f5e5293993749aaddc340ca4",
+            "entity_id": "entity-f5e5293993749aaddc340ca4",
+            "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+            "type": "com.xxl.job.admin.controller.JobCodeController",
+            "name": "com.xxl.job.admin.controller.JobCodeController.index",
+            "signature": "index(HttpServletRequest,Model,int)",
+            "start_line": 33,
+            "end_line": 54
+          },
+          {
+            "method_id": "entity-5e172aad1b1b42bd46251e0e",
+            "entity_id": "entity-5e172aad1b1b42bd46251e0e",
+            "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+            "type": "com.xxl.job.admin.controller.JobCodeController",
+            "name": "com.xxl.job.admin.controller.JobCodeController.save",
+            "signature": "save(Model,int,String,String)",
+            "start_line": 56,
+            "end_line": 94
+          },
+          {
+            "method_id": "entity-81c61152c61a62a9458a28ae",
+            "entity_id": "entity-81c61152c61a62a9458a28ae",
+            "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+            "type": "com.xxl.job.admin.controller.JobCodeController",
+            "name": "com.xxl.job.admin.controller.JobCodeController.save",
+            "signature": "save(Model,int,String,String)",
+            "start_line": 56,
+            "end_line": 94
+          }
+        ],
+        "total_candidates": 3,
+        "hits": [
+          {
+            "method_id": "entity-f5e5293993749aaddc340ca4",
+            "entity_id": "entity-f5e5293993749aaddc340ca4",
+            "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+            "type": "com.xxl.job.admin.controller.JobCodeController",
+            "name": "com.xxl.job.admin.controller.JobCodeController.index",
+            "signature": "index(HttpServletRequest,Model,int)",
+            "start_line": 33,
+            "end_line": 54
+          },
+          {
+            "method_id": "entity-5e172aad1b1b42bd46251e0e",
+            "entity_id": "entity-5e172aad1b1b42bd46251e0e",
+            "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+            "type": "com.xxl.job.admin.controller.JobCodeController",
+            "name": "com.xxl.job.admin.controller.JobCodeController.save",
+            "signature": "save(Model,int,String,String)",
+            "start_line": 56,
+            "end_line": 94
+          },
+          {
+            "method_id": "entity-81c61152c61a62a9458a28ae",
+            "entity_id": "entity-81c61152c61a62a9458a28ae",
+            "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+            "type": "com.xxl.job.admin.controller.JobCodeController",
+            "name": "com.xxl.job.admin.controller.JobCodeController.save",
+            "signature": "save(Model,int,String,String)",
+            "start_line": 56,
+            "end_line": 94
+          }
+        ],
+        "guidance": "Choose a method_id explicitly; candidates are not an automatic match."
+      }
+    },
+    {
+      "trace_line": 46,
+      "historical_request": {
+        "action": "inspect_entity",
+        "end_line": 59,
+        "entity_id": "entity-29cdc3495d6c704521715fc1",
+        "start_line": 20
+      },
+      "historical_status": "ambiguous",
+      "adjustment": null,
+      "new_status": "ambiguous",
+      "source_returned": false,
+      "tool_charge_delta": 1,
+      "result": {
+        "status": "ambiguous",
+        "candidates": [
+          {
+            "method_id": "entity-dd493ba616b3dfcf973a9c9f",
+            "entity_id": "entity-dd493ba616b3dfcf973a9c9f",
+            "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+            "type": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor",
+            "name": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor.preHandle",
+            "signature": "preHandle(HttpServletRequest,HttpServletResponse,Object)",
+            "start_line": 26,
+            "end_line": 57
+          },
+          {
+            "method_id": "entity-d7146247473dd7140560838f",
+            "entity_id": "entity-d7146247473dd7140560838f",
+            "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+            "type": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor",
+            "name": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor.preHandle",
+            "signature": "preHandle(HttpServletRequest,HttpServletResponse,Object)",
+            "start_line": 26,
+            "end_line": 57
+          }
+        ],
+        "total_candidates": 2,
+        "hits": [
+          {
+            "method_id": "entity-dd493ba616b3dfcf973a9c9f",
+            "entity_id": "entity-dd493ba616b3dfcf973a9c9f",
+            "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+            "type": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor",
+            "name": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor.preHandle",
+            "signature": "preHandle(HttpServletRequest,HttpServletResponse,Object)",
+            "start_line": 26,
+            "end_line": 57
+          },
+          {
+            "method_id": "entity-d7146247473dd7140560838f",
+            "entity_id": "entity-d7146247473dd7140560838f",
+            "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+            "type": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor",
+            "name": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor.preHandle",
+            "signature": "preHandle(HttpServletRequest,HttpServletResponse,Object)",
+            "start_line": 26,
+            "end_line": 57
+          }
+        ],
+        "guidance": "Choose a method_id explicitly; candidates are not an automatic match."
+      }
+    },
+    {
+      "trace_line": 48,
+      "historical_request": {
+        "action": "inspect_entity",
+        "end_line": 80,
+        "entity_id": "entity-3faca4d9e9b3e38376189464",
+        "start_line": 35
+      },
+      "historical_status": "invalid_window",
+      "adjustment": null,
+      "new_status": "invalid_window",
+      "source_returned": false,
+      "tool_charge_delta": 1,
+      "result": {
+        "status": "invalid_window",
+        "error": "Read coordinates must stay inside the selected method.",
+        "selected_method": {
+          "method_id": "entity-47d4e2b128ae93fb1235ea91",
+          "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "type": "com.xxl.job.core.glue.GlueFactory",
+          "name": "com.xxl.job.core.glue.GlueFactory.getCodeSourceClass",
+          "signature": "getCodeSourceClass(String)",
+          "start_line": 64,
+          "end_line": 79
+        },
+        "candidates": [
+          {
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+            "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+            "type": "com.xxl.job.core.glue.GlueFactory",
+            "name": "com.xxl.job.core.glue.GlueFactory.loadNewInstance",
+            "signature": "loadNewInstance(String)",
+            "start_line": 46,
+            "end_line": 63
+          },
+          {
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+            "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+            "type": "com.xxl.job.core.glue.GlueFactory",
+            "name": "com.xxl.job.core.glue.GlueFactory.getCodeSourceClass",
+            "signature": "getCodeSourceClass(String)",
+            "start_line": 64,
+            "end_line": 79
+          }
+        ],
+        "guidance": "Use listed method bounds; omit line bounds to read the first 160 lines."
+      }
+    },
+    {
+      "trace_line": 62,
+      "historical_request": {
+        "action": "inspect_entity",
+        "end_line": 100,
+        "entity_id": "entity-81c61152c61a62a9458a28ae",
+        "start_line": 1
+      },
+      "historical_status": "invalid_window",
+      "adjustment": {
+        "original_request": {
+          "action": "inspect_entity",
+          "end_line": 100,
+          "entity_id": "entity-81c61152c61a62a9458a28ae",
+          "start_line": 1
+        },
+        "action": {
+          "action": "inspect_entity",
+          "end_line": 94,
+          "entity_id": "entity-81c61152c61a62a9458a28ae",
+          "start_line": 56
+        },
+        "status": "CLIPPED_EXACT_METHOD",
+        "changed": true,
+        "selected_method": {
+          "method_id": "entity-81c61152c61a62a9458a28ae",
+          "entity_id": "entity-81c61152c61a62a9458a28ae",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+          "type": "com.xxl.job.admin.controller.JobCodeController",
+          "name": "com.xxl.job.admin.controller.JobCodeController.save",
+          "signature": "save(Model,int,String,String)",
+          "start_line": 56,
+          "end_line": 94
+        },
+        "returned_range": [
+          56,
+          94
+        ],
+        "excluded_requested_ranges": [
+          [
+            1,
+            55
+          ],
+          [
+            95,
+            100
+          ]
+        ],
+        "reason": "Only the intersection with the explicitly identified method is returned; excluded context is unknown."
+      },
+      "new_status": "SOURCE_RETURNED",
+      "source_returned": true,
+      "tool_charge_delta": 1,
+      "result": {
+        "evidence_id": "bsrc-afb674be4599963d72d77f9f",
+        "method_id": "entity-81c61152c61a62a9458a28ae",
+        "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+        "start_line": 56,
+        "end_line": 94,
+        "content_sha256": "eea252ab2067d650dda1f7f8d1d180ad2435c893f23c2d49b168c60176a75381",
+        "source_window_adjustment": {
+          "original_request": {
+            "action": "inspect_entity",
+            "end_line": 100,
+            "entity_id": "entity-81c61152c61a62a9458a28ae",
+            "start_line": 1
+          },
+          "action": {
+            "action": "inspect_entity",
+            "end_line": 94,
+            "entity_id": "entity-81c61152c61a62a9458a28ae",
+            "start_line": 56
+          },
+          "status": "CLIPPED_EXACT_METHOD",
+          "changed": true,
+          "selected_method": {
+            "method_id": "entity-81c61152c61a62a9458a28ae",
+            "entity_id": "entity-81c61152c61a62a9458a28ae",
+            "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+            "type": "com.xxl.job.admin.controller.JobCodeController",
+            "name": "com.xxl.job.admin.controller.JobCodeController.save",
+            "signature": "save(Model,int,String,String)",
+            "start_line": 56,
+            "end_line": 94
+          },
+          "returned_range": [
+            56,
+            94
+          ],
+          "excluded_requested_ranges": [
+            [
+              1,
+              55
+            ],
+            [
+              95,
+              100
+            ]
+          ],
+          "reason": "Only the intersection with the explicitly identified method is returned; excluded context is unknown."
+        }
+      }
+    },
+    {
+      "trace_line": 86,
+      "historical_request": {
+        "action": "inspect_entity",
+        "end_line": 215,
+        "entity_id": "entity-e441b10b39b010452475bab8",
+        "start_line": 125
+      },
+      "historical_status": "invalid_window",
+      "adjustment": {
+        "original_request": {
+          "action": "inspect_entity",
+          "end_line": 215,
+          "entity_id": "entity-e441b10b39b010452475bab8",
+          "start_line": 125
+        },
+        "action": {
+          "action": "inspect_entity",
+          "end_line": 215,
+          "entity_id": "entity-e441b10b39b010452475bab8",
+          "start_line": 177
+        },
+        "status": "CLIPPED_EXACT_METHOD",
+        "changed": true,
+        "selected_method": {
+          "method_id": "entity-e441b10b39b010452475bab8",
+          "entity_id": "entity-e441b10b39b010452475bab8",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java",
+          "type": "com.xxl.job.core.server.EmbedServer.EmbedHttpServerHandler",
+          "name": "com.xxl.job.core.server.EmbedServer.EmbedHttpServerHandler.process",
+          "signature": "process(HttpMethod,String,String,String)",
+          "start_line": 177,
+          "end_line": 215
+        },
+        "returned_range": [
+          177,
+          215
+        ],
+        "excluded_requested_ranges": [
+          [
+            125,
+            176
+          ]
+        ],
+        "reason": "Only the intersection with the explicitly identified method is returned; excluded context is unknown."
+      },
+      "new_status": "SOURCE_RETURNED",
+      "source_returned": true,
+      "tool_charge_delta": 1,
+      "result": {
+        "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+        "method_id": "entity-e441b10b39b010452475bab8",
+        "file": "xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java",
+        "start_line": 177,
+        "end_line": 215,
+        "content_sha256": "92920cd8c9e5fd53725481106936391f898551017251df7536806ee487cba167",
+        "source_window_adjustment": {
+          "original_request": {
+            "action": "inspect_entity",
+            "end_line": 215,
+            "entity_id": "entity-e441b10b39b010452475bab8",
+            "start_line": 125
+          },
+          "action": {
+            "action": "inspect_entity",
+            "end_line": 215,
+            "entity_id": "entity-e441b10b39b010452475bab8",
+            "start_line": 177
+          },
+          "status": "CLIPPED_EXACT_METHOD",
+          "changed": true,
+          "selected_method": {
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "entity_id": "entity-e441b10b39b010452475bab8",
+            "file": "xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java",
+            "type": "com.xxl.job.core.server.EmbedServer.EmbedHttpServerHandler",
+            "name": "com.xxl.job.core.server.EmbedServer.EmbedHttpServerHandler.process",
+            "signature": "process(HttpMethod,String,String,String)",
+            "start_line": 177,
+            "end_line": 215
+          },
+          "returned_range": [
+            177,
+            215
+          ],
+          "excluded_requested_ranges": [
+            [
+              125,
+              176
+            ]
+          ],
+          "reason": "Only the intersection with the explicitly identified method is returned; excluded context is unknown."
+        }
+      }
+    },
+    {
+      "trace_line": 87,
+      "historical_request": {
+        "action": "inspect_entity",
+        "end_line": 110,
+        "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+        "start_line": 35
+      },
+      "historical_status": "invalid_window",
+      "adjustment": {
+        "original_request": {
+          "action": "inspect_entity",
+          "end_line": 110,
+          "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+          "start_line": 35
+        },
+        "action": {
+          "action": "inspect_entity",
+          "end_line": 79,
+          "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+          "start_line": 64
+        },
+        "status": "CLIPPED_EXACT_METHOD",
+        "changed": true,
+        "selected_method": {
+          "method_id": "entity-47d4e2b128ae93fb1235ea91",
+          "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "type": "com.xxl.job.core.glue.GlueFactory",
+          "name": "com.xxl.job.core.glue.GlueFactory.getCodeSourceClass",
+          "signature": "getCodeSourceClass(String)",
+          "start_line": 64,
+          "end_line": 79
+        },
+        "returned_range": [
+          64,
+          79
+        ],
+        "excluded_requested_ranges": [
+          [
+            35,
+            63
+          ],
+          [
+            80,
+            110
+          ]
+        ],
+        "reason": "Only the intersection with the explicitly identified method is returned; excluded context is unknown."
+      },
+      "new_status": "SOURCE_RETURNED",
+      "source_returned": true,
+      "tool_charge_delta": 1,
+      "result": {
+        "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+        "method_id": "entity-47d4e2b128ae93fb1235ea91",
+        "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+        "start_line": 64,
+        "end_line": 79,
+        "content_sha256": "aab2a7f795b55e7cb66812559ec4a7b9adf12b433a2f547d85a97b1bb1fb9e13",
+        "source_window_adjustment": {
+          "original_request": {
+            "action": "inspect_entity",
+            "end_line": 110,
+            "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+            "start_line": 35
+          },
+          "action": {
+            "action": "inspect_entity",
+            "end_line": 79,
+            "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+            "start_line": 64
+          },
+          "status": "CLIPPED_EXACT_METHOD",
+          "changed": true,
+          "selected_method": {
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+            "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+            "type": "com.xxl.job.core.glue.GlueFactory",
+            "name": "com.xxl.job.core.glue.GlueFactory.getCodeSourceClass",
+            "signature": "getCodeSourceClass(String)",
+            "start_line": 64,
+            "end_line": 79
+          },
+          "returned_range": [
+            64,
+            79
+          ],
+          "excluded_requested_ranges": [
+            [
+              35,
+              63
+            ],
+            [
+              80,
+              110
+            ]
+          ],
+          "reason": "Only the intersection with the explicitly identified method is returned; excluded context is unknown."
+        }
+      }
+    },
+    {
+      "trace_line": 103,
+      "historical_request": {
+        "action": "inspect_entity",
+        "end_line": 45,
+        "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+        "start_line": 1
+      },
+      "historical_status": "invalid_window",
+      "adjustment": null,
+      "new_status": "invalid_window",
+      "source_returned": false,
+      "tool_charge_delta": 1,
+      "result": {
+        "status": "invalid_window",
+        "error": "Read coordinates must stay inside the selected method.",
+        "selected_method": {
+          "method_id": "entity-47d4e2b128ae93fb1235ea91",
+          "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "type": "com.xxl.job.core.glue.GlueFactory",
+          "name": "com.xxl.job.core.glue.GlueFactory.getCodeSourceClass",
+          "signature": "getCodeSourceClass(String)",
+          "start_line": 64,
+          "end_line": 79
+        },
+        "candidates": [
+          {
+            "method_id": "entity-e5f579e06c2f3ac3a9d0ca31",
+            "entity_id": "entity-e5f579e06c2f3ac3a9d0ca31",
+            "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+            "type": "com.xxl.job.core.glue.GlueFactory",
+            "name": "com.xxl.job.core.glue.GlueFactory.getInstance",
+            "signature": "getInstance()",
+            "start_line": 21,
+            "end_line": 23
+          },
+          {
+            "method_id": "entity-a8990ed3eb9b05d849e4f528",
+            "entity_id": "entity-a8990ed3eb9b05d849e4f528",
+            "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+            "type": "com.xxl.job.core.glue.GlueFactory",
+            "name": "com.xxl.job.core.glue.GlueFactory.refreshInstance",
+            "signature": "refreshInstance(int)",
+            "start_line": 24,
+            "end_line": 30
+          }
+        ],
+        "guidance": "Use listed method bounds; omit line bounds to read the first 160 lines."
+      }
+    }
+  ],
+  "not_new_detection_results": true
+}

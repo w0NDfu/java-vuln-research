@@ -1,0 +1,429 @@
+{
+  "samples": [
+    {
+      "id": 32,
+      "project": "CureKit",
+      "version": "1.1.3",
+      "workflow_status": "complete",
+      "evaluation": {
+        "status": "available",
+        "metric": "IRIS path/method intersection, reconstructed with tree-sitter; not exact author evaluator",
+        "recall": 0,
+        "precision": 0.0,
+        "f1": 0,
+        "alerts": 4,
+        "paths": 4,
+        "tp_paths": 0,
+        "tp_alerts": 0,
+        "location_only_alerts": 0,
+        "targets": [
+          [
+            "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "FileSecurityUtils",
+            "isFileOutsideDir"
+          ]
+        ],
+        "parse_error_files": [],
+        "invalid_nodes": [],
+        "location_match": {
+          "status": "available",
+          "hit": false,
+          "matches": [],
+          "invalid_nodes": [],
+          "parse_error_files": [],
+          "note": "Affected positions intersect labelled methods; not a vulnerability path or a replacement for path recall."
+        },
+        "details": [
+          {
+            "fingerprint": "7a63e8896904d01a8cf4fc5dbee5505e0b39bc1a7c97cd8c75a0e0597c0a9015",
+            "benchmark_hit": false,
+            "paths": 1,
+            "tp_paths": 0,
+            "matched_methods": []
+          },
+          {
+            "fingerprint": "b911796a16f98dae6cd2298982ca964d69246c7034b7931b4a02291bc4e9416e",
+            "benchmark_hit": false,
+            "paths": 1,
+            "tp_paths": 0,
+            "matched_methods": []
+          },
+          {
+            "fingerprint": "077a09e2f907c526d326e487f10eda0e09884e6d72c5fcd52e12c9aef1dc1470",
+            "benchmark_hit": false,
+            "paths": 1,
+            "tp_paths": 0,
+            "matched_methods": []
+          },
+          {
+            "fingerprint": "14ecee4483c52d3aeed702dd3f0a3321d334e8cdd9e7a1b493471d73e85e9464",
+            "benchmark_hit": false,
+            "paths": 1,
+            "tp_paths": 0,
+            "matched_methods": []
+          }
+        ],
+        "note": "Unmatched alerts are not independently proved false positives; no PoC verification implied.",
+        "label_selection": "exact_slug"
+      },
+      "prior_location_match": {
+        "status": "available",
+        "hit": true,
+        "matches": [
+          {
+            "fingerprint": "acf5de2772517eb10fc728d720a56c3bb25a2c0abe43e12eadab22369c591d84",
+            "file": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+            "line": 25,
+            "method": [
+              "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+              "FileSecurityUtils",
+              "isFileOutsideDir"
+            ]
+          }
+        ],
+        "invalid_nodes": [],
+        "parse_error_files": [],
+        "note": "Affected positions intersect labelled methods; not a vulnerability path or a replacement for path recall."
+      },
+      "verdict_counts": {
+        "true": 4,
+        "unknown": 11
+      },
+      "stop_reason": "max_rescans",
+      "scan_coverage": {
+        "rescan-01": {
+          "case_total": 10,
+          "statuses": {
+            "blocked": 6,
+            "confirmed": 1,
+            "dead_end": 3
+          },
+          "unresolved_candidates_for_judge": 6
+        },
+        "rescan-02": {
+          "case_total": 14,
+          "statuses": {
+            "blocked": 9,
+            "confirmed": 2,
+            "dead_end": 3
+          },
+          "unresolved_candidates_for_judge": 9
+        },
+        "initial-scan": {
+          "case_total": 8,
+          "statuses": {
+            "blocked": 6,
+            "confirmed": 1,
+            "dead_end": 1
+          },
+          "unresolved_candidates_for_judge": 6
+        }
+      }
+    },
+    {
+      "id": 78,
+      "project": "json-sanitizer",
+      "version": "1.2.0",
+      "workflow_status": "complete",
+      "evaluation": {
+        "status": "available",
+        "metric": "IRIS path/method intersection, reconstructed with tree-sitter; not exact author evaluator",
+        "recall": 0,
+        "precision": 0,
+        "f1": 0,
+        "alerts": 0,
+        "paths": 0,
+        "tp_paths": 0,
+        "tp_alerts": 0,
+        "location_only_alerts": 0,
+        "targets": [
+          [
+            "src/main/java/com/google/json/JsonSanitizer.java",
+            "JsonSanitizer",
+            "sanitizeString"
+          ]
+        ],
+        "parse_error_files": [],
+        "invalid_nodes": [],
+        "location_match": {
+          "status": "available",
+          "hit": false,
+          "matches": [],
+          "invalid_nodes": [],
+          "parse_error_files": [],
+          "note": "Affected positions intersect labelled methods; not a vulnerability path or a replacement for path recall."
+        },
+        "details": [],
+        "note": "Unmatched alerts are not independently proved false positives; no PoC verification implied.",
+        "label_selection": "exact_slug"
+      },
+      "prior_location_match": {
+        "status": "available",
+        "hit": false,
+        "matches": [],
+        "invalid_nodes": [],
+        "parse_error_files": [],
+        "note": "Affected positions intersect labelled methods; not a vulnerability path or a replacement for path recall."
+      },
+      "verdict_counts": {
+        "unknown": 4
+      },
+      "stop_reason": "no_actionable_guidance",
+      "scan_coverage": {
+        "initial-scan": {
+          "case_total": 5,
+          "statuses": {
+            "blocked": 5
+          },
+          "unresolved_candidates_for_judge": 5
+        }
+      }
+    }
+  ],
+  "summary": {
+    "expected": 2,
+    "completed": 2,
+    "scorable": 2,
+    "detected": 0,
+    "detection_rate_completed_scorable": 0.0,
+    "avg_f1_completed_scorable": 0.0,
+    "avg_fdr_with_paths": 1.0,
+    "failed_or_unrun": [],
+    "all_workflows_complete": true,
+    "unknown_verdicts": 15,
+    "paper_comparable_denominator": true,
+    "outcomes": [
+      {
+        "id": 32,
+        "status": "complete",
+        "sample_identity": {
+          "slug": "whitesource__curekit_CVE-2022-23082_1.1.3",
+          "commit": "7b275a67a5992165deb186b2b3f7764ddd062d26"
+        },
+        "finished_at": "2026-10-19T07:24:06.213769+00:00",
+        "evaluation": {
+          "status": "available",
+          "metric": "IRIS path/method intersection, reconstructed with tree-sitter; not exact author evaluator",
+          "recall": 0,
+          "precision": 0.0,
+          "f1": 0,
+          "alerts": 4,
+          "paths": 4,
+          "tp_paths": 0,
+          "tp_alerts": 0,
+          "location_only_alerts": 0,
+          "targets": [
+            [
+              "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+              "FileSecurityUtils",
+              "isFileOutsideDir"
+            ]
+          ],
+          "parse_error_files": [],
+          "invalid_nodes": [],
+          "location_match": {
+            "status": "available",
+            "hit": false,
+            "matches": [],
+            "invalid_nodes": [],
+            "parse_error_files": [],
+            "note": "Affected positions intersect labelled methods; not a vulnerability path or a replacement for path recall."
+          },
+          "details": [
+            {
+              "fingerprint": "7a63e8896904d01a8cf4fc5dbee5505e0b39bc1a7c97cd8c75a0e0597c0a9015",
+              "benchmark_hit": false,
+              "paths": 1,
+              "tp_paths": 0,
+              "matched_methods": []
+            },
+            {
+              "fingerprint": "b911796a16f98dae6cd2298982ca964d69246c7034b7931b4a02291bc4e9416e",
+              "benchmark_hit": false,
+              "paths": 1,
+              "tp_paths": 0,
+              "matched_methods": []
+            },
+            {
+              "fingerprint": "077a09e2f907c526d326e487f10eda0e09884e6d72c5fcd52e12c9aef1dc1470",
+              "benchmark_hit": false,
+              "paths": 1,
+              "tp_paths": 0,
+              "matched_methods": []
+            },
+            {
+              "fingerprint": "14ecee4483c52d3aeed702dd3f0a3321d334e8cdd9e7a1b493471d73e85e9464",
+              "benchmark_hit": false,
+              "paths": 1,
+              "tp_paths": 0,
+              "matched_methods": []
+            }
+          ],
+          "note": "Unmatched alerts are not independently proved false positives; no PoC verification implied.",
+          "label_selection": "exact_slug"
+        },
+        "stop_reason": "max_rescans",
+        "unknown_verdicts": 11,
+        "rounds": [
+          {
+            "round": 0,
+            "new_candidates": 6,
+            "accepted_total": 1,
+            "judged_total": 6
+          },
+          {
+            "round": 1,
+            "new_candidates": 5,
+            "accepted_total": 2,
+            "judged_total": 11
+          },
+          {
+            "round": 2,
+            "new_candidates": 4,
+            "accepted_total": 4,
+            "judged_total": 15
+          }
+        ],
+        "scan_coverage": {
+          "rescan-01": {
+            "case_total": 10,
+            "statuses": {
+              "blocked": 6,
+              "confirmed": 1,
+              "dead_end": 3
+            },
+            "unresolved_candidates_for_judge": 6
+          },
+          "rescan-02": {
+            "case_total": 14,
+            "statuses": {
+              "blocked": 9,
+              "confirmed": 2,
+              "dead_end": 3
+            },
+            "unresolved_candidates_for_judge": 9
+          },
+          "initial-scan": {
+            "case_total": 8,
+            "statuses": {
+              "blocked": 6,
+              "confirmed": 1,
+              "dead_end": 1
+            },
+            "unresolved_candidates_for_judge": 6
+          }
+        },
+        "coverage_note": "Blocked cases reached reasoning/tool limits; workflow completion does not mean exhaustive vulnerability inspection."
+      },
+      {
+        "id": 78,
+        "status": "complete",
+        "sample_identity": {
+          "slug": "OWASP__json-sanitizer_CVE-2020-13973_1.2.0",
+          "commit": "bb41f80ad575cb90ea6535976d7c17accb4b4c87"
+        },
+        "finished_at": "2026-10-19T07:31:47.468248+00:00",
+        "evaluation": {
+          "status": "available",
+          "metric": "IRIS path/method intersection, reconstructed with tree-sitter; not exact author evaluator",
+          "recall": 0,
+          "precision": 0,
+          "f1": 0,
+          "alerts": 0,
+          "paths": 0,
+          "tp_paths": 0,
+          "tp_alerts": 0,
+          "location_only_alerts": 0,
+          "targets": [
+            [
+              "src/main/java/com/google/json/JsonSanitizer.java",
+              "JsonSanitizer",
+              "sanitizeString"
+            ]
+          ],
+          "parse_error_files": [],
+          "invalid_nodes": [],
+          "location_match": {
+            "status": "available",
+            "hit": false,
+            "matches": [],
+            "invalid_nodes": [],
+            "parse_error_files": [],
+            "note": "Affected positions intersect labelled methods; not a vulnerability path or a replacement for path recall."
+          },
+          "details": [],
+          "note": "Unmatched alerts are not independently proved false positives; no PoC verification implied.",
+          "label_selection": "exact_slug"
+        },
+        "stop_reason": "no_actionable_guidance",
+        "unknown_verdicts": 4,
+        "rounds": [
+          {
+            "round": 0,
+            "new_candidates": 4,
+            "accepted_total": 0,
+            "judged_total": 4
+          }
+        ],
+        "scan_coverage": {
+          "initial-scan": {
+            "case_total": 5,
+            "statuses": {
+              "blocked": 5
+            },
+            "unresolved_candidates_for_judge": 5
+          }
+        },
+        "coverage_note": "Blocked cases reached reasoning/tool limits; workflow completion does not mean exhaustive vulnerability inspection."
+      }
+    ],
+    "profile": "ablation",
+    "replicate": 1,
+    "budget": {
+      "requests": 477,
+      "opening_spend_usd": 8.432178,
+      "charged_or_reserved_usd": 11.470208,
+      "limit_usd": 15.0,
+      "states": {
+        "usage_received": 477
+      },
+      "cost_basis": "declared prices; uncertain requests retain full reservation"
+    },
+    "experiment_identity": "f5669bb6d0c13dd912df36b4e8fd01faed3e25bf4b372f0e85b1841c0e72ffda",
+    "exact_author_reproduction": false
+  },
+  "verification": {
+    "runtime_hashes_verified": true,
+    "prior_evidence_unchanged": true,
+    "completed_metrics_recomputed_and_equal": true,
+    "unsettled_requests": 0,
+    "requests": 477,
+    "declared_cost_or_reservation_usd": 3.03803,
+    "request_states": [
+      [
+        "embedding",
+        "usage_received",
+        3,
+        3e-06
+      ],
+      [
+        "judge",
+        "usage_received",
+        181,
+        0.945505
+      ],
+      [
+        "scan",
+        "usage_received",
+        293,
+        2.092522
+      ]
+    ],
+    "opening_spend_usd": 8.432178,
+    "cumulative_declared_cost_or_reservation_usd": 11.470208,
+    "budget_limit_usd": 15,
+    "provider_quota_modified": false
+  },
+  "analysis_policy": "library-v1",
+  "coverity_used": false
+}

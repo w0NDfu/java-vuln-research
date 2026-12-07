@@ -1,0 +1,2144 @@
+{
+  "phase": "initial",
+  "status": "COMPLETE",
+  "selected": [],
+  "detail": null,
+  "resources_total": {
+    "physical_requests": 54,
+    "reported_tokens": 922169,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "resources_phase": {
+    "physical_requests": 54,
+    "reported_tokens": 922169,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "tool_calls_total": 99,
+  "tools_phase": 99,
+  "elapsed_seconds": 1888.8534086030013,
+  "pending_queue": [],
+  "proposals": [
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Log identifier may influence an unconstrained file read",
+        "input_reason": "The RPC-facing log operation obtains `logParam.getLogId()` from the log request and passes it into log filename construction. If the identifier is caller-controlled and `makeLogFileName` preserves traversal or absolute-path components, it may influence the filesystem path.",
+        "effect_reason": "The constructed path is converted to a `File` and opened with `new FileInputStream(logFile)`, and the file contents are returned through `LogResult`, creating a potential arbitrary-file read.",
+        "guard_analysis": "The method rejects only null or blank filenames and checks existence. The supplied source shows no canonicalization, base-directory containment check, or rejection of traversal and absolute paths. The safety of the path construction remains dependent on the unavailable `makeLogFileName` implementation.",
+        "conditions": [
+          "The RPC or controller binding allows an attacker to control `LogParam.logId`.",
+          "`makeLogFileName` incorporates attacker-controlled identifier content without enforcing containment under the intended log directory.",
+          "The target file exists and is readable by the executor process."
+        ],
+        "uncertainties": [
+          "The implementation of `makeLogFileName` is not supplied; it may constrain or sanitize the identifier.",
+          "The binding and authorization for `log(LogParam)` are not supplied, so external reachability and caller control are unconfirmed.",
+          "The intended log directory and any filesystem-level restrictions are not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-63d3f30f1740ff8dc58e3ee4",
+            "method_id": "entity-32bd0f6c71e73016a7178a02",
+            "line": 166,
+            "expression": "logParam.getLogId()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-63d3f30f1740ff8dc58e3ee4",
+            "method_id": "entity-32bd0f6c71e73016a7178a02",
+            "line": 166,
+            "expression": "XxlJobFileAppender.makeLogFileName(new Date(logParam.getLogDateTim()), logParam.getLogId())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-63d3f30f1740ff8dc58e3ee4",
+            "method_id": "entity-32bd0f6c71e73016a7178a02",
+            "line": 168,
+            "expression": "XxlJobFileAppender.readLog(logFileName, logParam.getFromLineNum())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-09432b94386a0ea1a3120c09",
+            "method_id": "entity-dfc6daf202b0a27fc1d1a744",
+            "line": 146,
+            "expression": "logFileName==null || logFileName.trim().length()==0",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-09432b94386a0ea1a3120c09",
+            "method_id": "entity-dfc6daf202b0a27fc1d1a744",
+            "line": 161,
+            "expression": "new FileInputStream(logFile)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 2,
+      "candidate_id": "bcand-a203f817ca2877d1216e1b16",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Unvalidated script interpreter command reaches Runtime.exec",
+        "input_reason": "The script handler obtains the executable/interpreter command from glueType.getCmd(). The supplied code does not show validation or allowlisting before the value is placed as the first Runtime.exec argument. A caller or configuration path that can influence the script glue type could select an unintended executable or interpreter.",
+        "effect_reason": "ScriptUtil builds a command array with the supplied command as its first element and invokes Runtime.getRuntime().exec(cmdarrayFinal), creating an operating-system process. Because the call uses a String[] overload, shell metacharacters in params are not established to receive shell interpretation; the grounded risk is executable/interpreter selection and command-specific behavior.",
+        "guard_analysis": "execute returns early when glueType.isScript() is false, but that only restricts the handler to script glue types. No supplied guard validates, constrains, or allowlists the value returned by glueType.getCmd(). The command is passed directly to Runtime.exec.",
+        "conditions": [
+          "The binding or caller of glueType.getCmd() allows an attacker-influenced or otherwise untrusted command value.",
+          "The selected command is resolved and executable in the runtime environment.",
+          "The command's own argument semantics make the selected executable materially dangerous."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show the implementation or binding of glueType.getCmd(), so attacker control and allowed command values are unconfirmed.",
+          "Runtime.exec(String[]) does not itself establish shell parsing; shell syntax injection through params is not supported by the supplied code.",
+          "Executable lookup, permissions, and deployment-specific command allowlists are not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3f3a8769432da",
+            "line": 56,
+            "expression": "String cmd = glueType.getCmd();",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 76,
+            "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 4,
+      "status": "REJECTED_PROTOCOL",
+      "reason": "Step must cite a read source line and its actual method."
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Script source is persisted and supplied to an executing script interpreter",
+        "input_reason": "ScriptJobHandler passes gluesource into ScriptUtil.markScriptFile, then uses the resulting script file in the command invocation. If gluesource is supplied through an untrusted job or glue binding, it becomes executable script content rather than inert data.",
+        "effect_reason": "The command array places scriptFile as the argument immediately after the interpreter command, and Runtime.exec starts that command. For script glue types, the selected interpreter can evaluate the file contents, providing a plausible code-evaluation path.",
+        "guard_analysis": "The isScript() check ensures this handler only processes script glue types but does not constrain gluesource content. The exists check only controls whether the file is written; it is not content validation. The supplied code does not show whether an existing file can prevent updated source from being executed.",
+        "conditions": [
+          "gluesource is attacker-influenced through job, glue, or request binding.",
+          "The selected glueType command interprets the file passed as scriptFileName.",
+          "The generated script file is writable or otherwise contains the attacker-influenced source when execToFile runs."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show the binding of gluesource or the implementation of markScriptFile.",
+          "The supplied evidence does not establish whether script source is authenticated, authorized, or restricted upstream.",
+          "The exact interpreter behavior for each glueType is not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 67,
+            "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 67,
+            "expression": "cmdarray.add(scriptFile)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 76,
+            "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 4,
+      "candidate_id": "bcand-e4bede8589b5da25a8e98147",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Job glue source is persisted and then executed as script code",
+        "input_reason": "The execution path passes the glue source into ScriptUtil.markScriptFile, which writes it to the generated script file before that file is supplied to the command execution path. If gluesource is attacker-controlled and the selected glue type uses an interpreter, the source becomes executable code.",
+        "effect_reason": "The generated script path is included in the argument array passed to Runtime.exec, causing the selected command/interpreter to process the persisted glue source.",
+        "guard_analysis": "Execution is limited by the glueType.isScript() branch, but the supplied guard only rejects non-script glue types; it does not constrain gluesource content. The supplied evidence does not show authorization or validation of gluesource, nor the concrete command associated with each script glue type.",
+        "conditions": [
+          "An attacker or lower-trust job-management path can control gluesource.",
+          "The selected script glue type causes cmd to interpret scriptFileName as executable script content.",
+          "The script file is successfully created or already exists at the generated path."
+        ],
+        "uncertainties": [
+          "The caller or binding that supplies gluesource is not included.",
+          "The implementation and values of GlueTypeEnum.getCmd() and getSuffix() are not included, so interpreter semantics are unconfirmed.",
+          "The existing-file branch may cause a prior script version to execute instead of the current gluesource."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 67,
+            "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource);",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 67,
+            "expression": "cmdarray.add(scriptFile);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 76,
+            "expression": "Runtime.getRuntime().exec(cmdarrayFinal);",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 5,
+      "candidate_id": "bcand-e4bede8589b5da25a8e98147",
+      "status": "DUPLICATE"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Script command selection reaches operating-system process execution without demonstrated confinement",
+        "input_reason": "ScriptJobHandler obtains the executable/interpreter command from glueType.getCmd() and passes it to execToFile. If an attacker can influence the selected glue type or command binding, the command element may select an unintended executable or interpreter.",
+        "effect_reason": "execToFile places command as the first element of the process argument array and invokes Runtime.exec(String[]), creating an operating-system process with that selected executable. This is an executable-selection hypothesis, not a claim that ordinary array arguments are parsed as shell syntax.",
+        "guard_analysis": "The isScript() guard restricts the path to script glue types but does not demonstrate that getCmd() returns a fixed allowlisted executable. Runtime.exec(String[]) receives separate arguments, so params and scriptFile are not shown to undergo shell metacharacter interpretation.",
+        "conditions": [
+          "The glueType value or its command mapping can be influenced by an untrusted actor.",
+          "getCmd() can return an attacker-selected or insufficiently constrained executable/interpreter command.",
+          "The process account has permission to execute the selected command."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not include GlueTypeEnum values or the binding that selects glueType.",
+          "No command validation, allowlist, or platform-specific executable resolution is shown in the supplied sources.",
+          "The candidate does not establish shell injection through params because Runtime.exec(String[]) is used."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 56,
+            "expression": "String cmd = glueType.getCmd();",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 51,
+            "expression": "if (!glueType.isScript())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 66,
+            "expression": "cmdarray.add(command);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 76,
+            "expression": "Runtime.getRuntime().exec(cmdarrayFinal);",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 5,
+      "candidate_id": "bcand-f3895ba8ccf400628b30ac1c",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Script glue source is persisted and supplied to an executing script interpreter",
+        "input_reason": "The handler receives the stored `gluesource` content and writes it to a script file before execution. The supplied code does not establish that gluesource is restricted to trusted administrators or otherwise authorized before this operation.",
+        "effect_reason": "The generated script file is passed to the command selected by `glueType.getCmd()` and then to `Runtime.getRuntime().exec(cmdarrayFinal)`, causing the file contents to be interpreted according to the selected script command. This is a source-based code-evaluation hypothesis; the exact interpreter semantics are not supplied.",
+        "guard_analysis": "Execution is gated by `glueType.isScript()`, but that only restricts the handler to script glue types. The file is created only when absent, so an existing file may prevent rewriting, but the resulting path is still supplied to the process. No authorization check for gluesource or containment/ownership validation is shown.",
+        "conditions": [
+          "The caller or binding can select or update gluesource, directly or indirectly, without an authorization control that limits script content.",
+          "The command associated with the selected script glue type interprets the supplied script file as executable job code.",
+          "The generated script file is absent or otherwise contains the relevant gluesource content when execute runs."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show the ScriptJobHandler constructor caller or the binding and authorization path for gluesource.",
+          "The supplied evidence does not show the GlueTypeEnum command values or prove whether each command interprets the script file as code.",
+          "The relationship between an existing script file and the current gluesource value is not established."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 67,
+            "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 66,
+            "expression": "if (!scriptFile.exists())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 67,
+            "expression": "cmdarray.add(scriptFile)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 76,
+            "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 6,
+      "candidate_id": "bcand-e4bede8589b5da25a8e98147",
+      "status": "DUPLICATE"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Script source is persisted and supplied to an executing script interpreter",
+        "input_reason": "The constructor accepts gluesource and stores it without an authorization check shown in the supplied evidence. The execute path later writes that value as a script file, so a caller able to bind attacker-controlled content to gluesource could provide executable job code.",
+        "effect_reason": "The generated script file is passed to ScriptUtil.execToFile, which builds a process command and invokes Runtime.exec. This establishes a source-to-script-file-to-process flow, although the concrete interpreter behavior is not shown.",
+        "guard_analysis": "Execution is gated by !glueType.isScript(), so only script glue types reach the file-write and execution path. This guard restricts the handler type but does not demonstrate authorization of gluesource or constrain its contents.",
+        "conditions": [
+          "An external or insufficiently authorized caller can control the gluesource constructor argument.",
+          "The selected glueType is a script type and its command executes the supplied scriptFile as code.",
+          "ScriptUtil.markScriptFile writes the supplied content without additional validation or transformation."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not identify the caller or binding that supplies gluesource, so attacker control and authorization are unconfirmed.",
+          "The concrete values and interpreter semantics of glueType.getCmd() are not supplied; Runtime.exec(String[]) alone does not establish shell metacharacter interpretation.",
+          "The implementation of ScriptUtil.markScriptFile is listed in the catalog but its write expression was not supplied, so file-content handling is not independently verified."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-b6023b50e5f9fbf5a95f840f",
+            "method_id": "entity-69b6e733dcb1c30c2f14eda8",
+            "line": 26,
+            "expression": "this.gluesource = gluesource;",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 51,
+            "expression": "if (!glueType.isScript())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 67,
+            "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 76,
+            "expression": "Runtime.getRuntime().exec(cmdarrayFinal);",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 7,
+      "candidate_id": "bcand-f972a7d746de704204b43bdf",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Caller-supplied glue source may execute as script job code",
+        "input_reason": "The ScriptJobHandler constructor accepts gluesource and stores it directly in an instance field. This is a potential code input if a caller can supply glue source without authorization to execute code. The supplied search result identifies construction from triggerParam.getGlueSource(), but the caller implementation and its authorization boundary are not supplied as source evidence.",
+        "effect_reason": "execute passes gluesource to ScriptUtil.markScriptFile and then supplies the resulting script filename to ScriptUtil.execToFile. That utility places the command and script filename in an argument array passed to Runtime.exec. This supports a plausible script-code execution flow, conditional on markScriptFile preserving the supplied content and getCmd selecting a script interpreter.",
+        "guard_analysis": "The isScript guard rejects non-script glue types; it does not establish authorization to submit executable content. The file-existence branch writes source only when the generated script file does not exist, so an existing file can prevent the current source from being persisted. The filename uses jobId, glueUpdatetime, and a glue-type suffix. No content validation or caller authorization is visible in the supplied constructor or execute method. Runtime.exec(String[]) passes separate arguments and does not establish shell interpretation of executorParams.",
+        "conditions": [
+          "A caller lacking permission to execute arbitrary job code can influence the gluesource constructor argument.",
+          "The selected glue type passes isScript() and its command executes the supplied file as script code.",
+          "ScriptUtil.markScriptFile writes the supplied gluesource into the named script file.",
+          "The generated script file is absent when execute reaches the write branch, and the subsequent process launch succeeds."
+        ],
+        "uncertainties": [
+          "The actual ExecutorBizImpl.run implementation, trigger parameter binding, transport authentication, and job-level authorization are not supplied; intentional script submission by authorized administrators would not alone establish a vulnerability.",
+          "The implementation of ScriptUtil.markScriptFile is not supplied, so content persistence is inferred from its call and remains unverified.",
+          "GlueTypeEnum command definitions and getCmd implementation are not supplied, leaving the concrete interpreter semantics unverified.",
+          "The handler registration and scheduling transfer from the constructor caller to JobThread execution are not fully supplied."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-b6023b50e5f9fbf5a95f840f",
+            "method_id": "entity-69b6e733dcb1c30c2f14eda8",
+            "line": 26,
+            "expression": "this.gluesource = gluesource;",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 51,
+            "expression": "if (!glueType.isScript()) {",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 66,
+            "expression": "if (!scriptFile.exists()) {",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 67,
+            "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 67,
+            "expression": "cmdarray.add(scriptFile);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 73,
+            "expression": "cmdarray.toArray(new String[cmdarray.size()])",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 76,
+            "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 8,
+      "candidate_id": "bcand-f972a7d746de704204b43bdf",
+      "status": "DUPLICATE"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Caller-supplied glue source may be executed as script code",
+        "input_reason": "The ScriptJobHandler constructor stores its gluesource argument without visible validation. This is a potential input boundary if a caller can supply source from a less trusted actor.",
+        "effect_reason": "execute passes gluesource to markScriptFile and then supplies the generated file path and the enum-selected command to execToFile. That utility places the command and script path in the process argument array and invokes Runtime.exec. If the selected command interprets the file as code, this provides a plausible source-to-code-execution flow.",
+        "guard_analysis": "execute rejects types for which isScript() is false. The file-writing call runs only when the generated file does not exist, so execution of newly supplied source depends on that branch. Neither check visibly validates script content or establishes caller authorization. The command comes from an enum field assigned by its constructor, but the enum constants are unavailable. Runtime.exec(String[]) preserves separate arguments and does not establish shell interpretation of ordinary parameter strings.",
+        "conditions": [
+          "A less trusted caller can influence the gluesource constructor argument and cause the handler to execute across an authorization boundary.",
+          "The selected glue type passes isScript() and its command interprets the generated file as executable code.",
+          "markScriptFile writes the supplied source to the specified file successfully, and that file is subsequently executed."
+        ],
+        "uncertainties": [
+          "The actual constructor callers, external input binding, and authorization controls are not supplied; script execution may be an intentionally privileged feature.",
+          "The enum constants defining concrete commands and suffixes are not supplied, so interpreter semantics remain unconfirmed.",
+          "The implementation of markScriptFile is not supplied; its content transformations and write behavior remain unconfirmed.",
+          "If the generated file already exists, execute skips writing the current gluesource and instead executes the existing file."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-b6023b50e5f9fbf5a95f840f",
+            "method_id": "entity-69b6e733dcb1c30c2f14eda8",
+            "line": 26,
+            "expression": "this.gluesource = gluesource;",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 51,
+            "expression": "if (!glueType.isScript())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 56,
+            "expression": "String cmd = glueType.getCmd();",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 66,
+            "expression": "if (!scriptFile.exists())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 67,
+            "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-480b04edf2b702e6488a0714",
+            "line": 66,
+            "expression": "cmdarray.add(command);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-480b04edf2b702e6488a0714",
+            "line": 67,
+            "expression": "cmdarray.add(scriptFile);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-480b04edf2b702e6488a0714",
+            "line": 73,
+            "expression": "cmdarray.toArray(new String[cmdarray.size()])",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-480b04edf2b702e6488a0714",
+            "line": 76,
+            "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 10,
+      "status": "REJECTED_PROTOCOL",
+      "reason": "Step must cite a read source line and its actual method."
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Caller-influenced glue source may be written to a file and executed as script code",
+        "input_reason": "ScriptJobHandler.execute passes its gluesource field to ScriptUtil.markScriptFile. This is a potential code input if a caller outside the intended script-authoring trust boundary can supply that field.",
+        "effect_reason": "The handler subsequently supplies the generated file path and glueType.getCmd() to ScriptUtil.execToFile. This is a plausible script-evaluation boundary, conditional on the selected command interpreting the file as code and the utility invoking it accordingly.",
+        "guard_analysis": "The isScript() check at line 51 rejects non-script glue types. The exists() branch at line 66 writes gluesource only when the generated file does not already exist. Neither visible check establishes authorization to supply executable source. getCmd() returns constructor-assigned enum state; this does not independently establish attacker control of executable selection.",
+        "conditions": [
+          "A caller outside the intended script-authoring trust boundary can influence the handler's gluesource field and cause execution.",
+          "The generated script file does not already exist when the supplied source is written.",
+          "markScriptFile persists the supplied source, and execToFile invokes a command that interprets that file as executable code."
+        ],
+        "uncertainties": [
+          "The supplied source does not show the handler constructor or the caller binding gluesource.",
+          "The enum constants defining concrete commands and suffixes are not shown.",
+          "The file-writing and process-invocation implementations are listed in retrieval results or the evidence catalog, but their source bodies are not present here.",
+          "The caller authentication and authorization boundary is unknown; execution may be an intentionally privileged script-authoring feature."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 67,
+            "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 11,
+      "candidate_id": "bcand-658cd5512b5e3ffa71eb12cf",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Request-supplied Groovy source reaches dynamic job-handler creation",
+        "input_reason": "The /run dispatcher deserializes requestData into TriggerParam and passes it to executorBiz.run. In the GLUE_GROOVY branch, run supplies triggerParam.getGlueSource() directly to GlueFactory.loadNewInstance. A caller able to submit an accepted trigger can plausibly control the source supplied to this dynamic handler-creation boundary.",
+        "effect_reason": "The supplied source establishes transfer of Groovy source into loadNewInstance, a plausible code-generation and instantiation boundary. Its implementation is not included in source_evidence, so compilation, evaluation, and execution of caller-supplied code remain unconfirmed.",
+        "guard_analysis": "The dispatcher requires POST and a nonempty URI. It rejects an incorrect access token only when the configured accessToken is nonnull and nonblank; a blank configuration skips that check. The Groovy path requires GLUE_GROOVY and jobHandler == null. A fresh job or an existing thread whose handler type or glue update time does not match can reach handler creation. Reusing a matching existing handler skips loading new source. No source-content restriction is visible before loadNewInstance. These conditions support a conditional hypothesis, not a demonstrated authorization bypass.",
+        "conditions": [
+          "The caller can reach the executor's /run endpoint and pass its token check, either through a matching token or a configuration without a nonblank token.",
+          "Request deserialization binds caller-controlled glueType and glueSource values to the getters used by ExecutorBizImpl.run.",
+          "The selected glue type is GLUE_GROOVY and the handler state causes jobHandler == null.",
+          "GlueFactory.loadNewInstance compiles or otherwise materializes the supplied source into executable code without effective confinement.",
+          "The caller is not authorized to execute arbitrary code with the executor's privileges."
+        ],
+        "uncertainties": [
+          "The implementation of GlueFactory.loadNewInstance and its source-to-class helper is absent from supplied source_evidence; actual code evaluation or constructor execution cannot be established from the method name.",
+          "The executorBiz implementation binding and TriggerParam field definitions are not shown.",
+          "Deployment token configuration, endpoint exposure, and the caller's intended code-execution privileges are unknown.",
+          "Any compiler restrictions, sandboxing, or other controls inside GlueFactory remain uninspected."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 200,
+            "expression": "TriggerParam triggerParam = GsonTool.fromJson(requestData, TriggerParam.class);",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 201,
+            "expression": "return executorBiz.run(triggerParam);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 77,
+            "expression": "} else if (GlueTypeEnum.GLUE_GROOVY == glueTypeEnum) {",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 91,
+            "expression": "if (jobHandler == null) {",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 93,
+            "expression": "GlueFactory.getInstance().loadNewInstance(triggerParam.getGlueSource())",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 14,
+      "candidate_id": "bcand-13c0a60ad6b067650b1eeaf3",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Request-controlled Groovy glue source may execute during handler instantiation",
+        "input_reason": "The /run HTTP branch deserializes requestData into TriggerParam and passes it to executorBiz.run. The Groovy branch supplies triggerParam.getGlueSource() to GlueFactory.loadNewInstance.",
+        "effect_reason": "loadNewInstance passes the source to getCodeSourceClass and invokes clazz.newInstance() on the resulting class. If that class is compiled from the supplied source, instantiation can execute source-defined initialization and constructor code before the IJobHandler type check. The implementation of getCodeSourceClass and its compiler configuration still require inspection.",
+        "guard_analysis": "The dispatcher requires POST and rejects an incorrect token only when the configured accessToken is nonempty. The Groovy path requires GLUE_GROOVY and a missing or invalidated cached handler; changing glueUpdatetime can invalidate an existing handler. loadNewInstance checks for nonempty source and a nonnull class. Its instanceof IJobHandler check occurs after instantiation and therefore cannot prevent constructor effects. These checks do not demonstrate source confinement. Whether submitting executable glue is an unauthorized capability depends on deployment and caller permissions.",
+        "conditions": [
+          "The requester can reach the executor's /run endpoint and either no access token is configured or the requester possesses the configured token.",
+          "Request fields bind to glueType, glueSource, and glueUpdatetime as expected, and executorBiz dispatches to the supplied ExecutorBizImpl implementation.",
+          "GLUE_GROOVY is selected and no reusable handler prevents loading the submitted source.",
+          "getCodeSourceClass produces a class from the supplied source, with initialization or constructor behavior capable of effects outside an intended confinement boundary."
+        ],
+        "uncertainties": [
+          "The full getCodeSourceClass implementation and Groovy class-loader configuration are not present in source_evidence; compilation behavior and any sandbox restrictions remain unverified.",
+          "TriggerParam field declarations and JSON binding configuration have not been inspected.",
+          "The concrete executorBiz binding, endpoint exposure, configured token, and requester authority are not established.",
+          "Executing submitted glue is an intended scheduler feature; the evidence does not establish that an unauthorized actor can obtain that capability."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 200,
+            "expression": "GsonTool.fromJson(requestData, TriggerParam.class)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 201,
+            "expression": "executorBiz.run(triggerParam)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 77,
+            "expression": "GlueTypeEnum.GLUE_GROOVY == glueTypeEnum",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 91,
+            "expression": "if (jobHandler == null)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 93,
+            "expression": "GlueFactory.getInstance().loadNewInstance(triggerParam.getGlueSource())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 47,
+            "expression": "codeSource!=null && codeSource.trim().length()>0",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 48,
+            "expression": "getCodeSourceClass(codeSource)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 50,
+            "expression": "clazz.newInstance()",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 15,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Caller-supplied glue source is retained and passed into the script execution path",
+        "input_reason": "ExecutorBizImpl.run obtains script content from triggerParam.getGlueSource() and passes it to ScriptJobHandler. This is a potential code input if a caller outside the trusted job-authoring boundary can control that field.",
+        "effect_reason": "The constructor stores the supplied source in gluesource. execute passes that field to ScriptUtil.markScriptFile and subsequently passes the resulting file path and selected command to ScriptUtil.execToFile. This strengthens the existing script-source hypothesis by establishing the constructor binding; the supplied method bodies do not establish the utility's exact write or interpreter behavior.",
+        "guard_analysis": "The caller requires a recognized script glue type, and execute checks isScript() again. These checks restrict the execution mode but do not validate script contents. A handler is constructed only when jobHandler is null; a differing handler type or update timestamp clears the previous handler. Source is written only if the generated script file does not exist, so a preexisting file can prevent newly supplied source from being used. The filename uses an integer job ID, a long timestamp, and a glue-type suffix; these expressions do not establish path traversal. Caller authorization is not visible in the supplied source.",
+        "conditions": [
+          "An insufficiently trusted caller can supply glueSource and select a recognized script glue type.",
+          "The request creates or replaces a handler, and the queued job eventually invokes that handler's execute method.",
+          "The generated script file is absent when execute checks it.",
+          "markScriptFile writes the supplied content, and execToFile invokes an interpreter that evaluates that file."
+        ],
+        "uncertainties": [
+          "The request binding and authorization boundary are not shown in the supplied source bodies.",
+          "The utility implementations are listed in the evidence catalog but their source text is not present here; exact write and process-execution semantics remain unresolved.",
+          "The queued-trigger-to-handler-execute transfer is not shown in the supplied source bodies.",
+          "Executing scripts may be an intentional capability reserved for trusted job authors; an unauthorized trust-boundary crossing remains unconfirmed.",
+          "This is an extension of the existing script-source candidates, not an independent vulnerability."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 115,
+            "expression": "triggerParam.getGlueSource()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-b6023b50e5f9fbf5a95f840f",
+            "method_id": "entity-69b6e733dcb1c30c2f14eda8",
+            "line": 26,
+            "expression": "this.gluesource = gluesource;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 51,
+            "expression": "if (!glueType.isScript())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 66,
+            "expression": "if (!scriptFile.exists())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 67,
+            "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 16,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Request-supplied glue source may be persisted and executed as script code",
+        "input_reason": "The /run dispatcher deserializes requestData into TriggerParam and passes it to executorBiz.run. The script branch supplies triggerParam.getGlueSource() to ScriptJobHandler, whose constructor stores it without visible content validation.",
+        "effect_reason": "ScriptJobHandler.execute supplies the stored source to ScriptUtil.markScriptFile, then passes the resulting script filename and the selected command to ScriptUtil.execToFile. That utility places the command and script filename into an argument array and invokes Runtime.getRuntime().exec(cmdarrayFinal). This supports a script-code execution hypothesis, conditional on the source-writing implementation and selected command interpreting that file.",
+        "guard_analysis": "The HTTP dispatcher requires POST and rejects a mismatching token only when the configured accessToken is non-null and nonblank. Thus a configured token limits access, while a blank token does not enforce this check. The executor accepts only a recognized script glue type for this branch, and execute checks isScript() again; these checks select execution mode without validating script contents. Handler reuse can prevent new source from being installed unless the existing handler is absent or invalidated by the type/update-time checks. Source is written only when the script file does not already exist. The process utility uses an argument array, so ordinary script parameters do not independently establish shell injection.",
+        "conditions": [
+          "An untrusted caller can reach POST /run and either the configured access token is blank or the caller can provide the required token.",
+          "The request selects a recognized script glue type and supplies attacker-controlled glueSource.",
+          "The request creates or replaces a script handler, and the queued job reaches ScriptJobHandler.execute.",
+          "The generated script file does not already exist, and markScriptFile writes the supplied source to that file.",
+          "The selected enum command interprets the generated file as executable script code."
+        ],
+        "uncertainties": [
+          "The deployment's access-token configuration and intended authorization boundary for submitting executable jobs are unknown; authorized script submission may be intended functionality.",
+          "The body of markScriptFile is not supplied as source evidence, so exact persistence behavior and any content restrictions remain unverified.",
+          "The enum's concrete command definitions are not visible in the supplied source excerpts.",
+          "The queue-to-handler execution transfer is not reproduced in the supplied excerpts; it remains an explicit transfer assumption."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 200,
+            "expression": "GsonTool.fromJson(requestData, TriggerParam.class)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 201,
+            "expression": "executorBiz.run(triggerParam)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 100,
+            "expression": "glueTypeEnum!=null && glueTypeEnum.isScript()",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 115,
+            "expression": "new ScriptJobHandler(triggerParam.getJobId(), triggerParam.getGlueUpdatetime(), triggerParam.getGlueSource(), GlueTypeEnum.match(triggerParam.getGlueType()))",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-b6023b50e5f9fbf5a95f840f",
+            "method_id": "entity-69b6e733dcb1c30c2f14eda8",
+            "line": 26,
+            "expression": "this.gluesource = gluesource",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 66,
+            "expression": "!scriptFile.exists()",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 67,
+            "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 66,
+            "expression": "cmdarray.add(command)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 67,
+            "expression": "cmdarray.add(scriptFile)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 73,
+            "expression": "cmdarray.toArray(new String[cmdarray.size()])",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 76,
+            "expression": "Runtime.getRuntime().exec(cmdarrayFinal)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 17,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Caller-controlled glue source may be persisted and executed as script code",
+        "input_reason": "ExecutorBizImpl.run obtains script content from triggerParam.getGlueSource() and passes it into ScriptJobHandler. This is a potentially unsafe input if a caller outside the trusted code-authoring boundary can control that field.",
+        "effect_reason": "The constructor stores the supplied source in gluesource. ScriptJobHandler.execute passes it to markScriptFile, which writes the content as UTF-8 bytes, then supplies the resulting script filename and selected command to ScriptUtil.execToFile. This supports an unconfirmed script-code injection hypothesis at the execution utility boundary.",
+        "guard_analysis": "The caller requires a recognized script glue type and creates a handler only when jobHandler is null. Existing handlers are invalidated when their type or glue update timestamp differs. execute rejects non-script types and writes the source only when the script file does not already exist. These guards constrain selection and caching but do not validate script content. No caller authorization check is visible in the supplied run method. The cleanup loop uses an integer job-ID prefix and does not establish path traversal.",
+        "conditions": [
+          "An insufficiently trusted caller can supply triggerParam.getGlueSource() and select a recognized script glue type.",
+          "The handler is created or refreshed, and the target script file does not already exist, allowing the supplied source to be written.",
+          "The handler's execute method is subsequently invoked.",
+          "ScriptUtil.execToFile invokes an interpreter that evaluates the generated file as code."
+        ],
+        "uncertainties": [
+          "The request binding, caller permissions, and access-token enforcement are not present in the supplied source text; intentionally privileged script authoring may explain this behavior.",
+          "The supplied source text does not include ScriptUtil.execToFile's implementation or the enum command definitions, so concrete interpreter and process invocation semantics are unresolved here.",
+          "The queue-to-handler execution transfer is not shown in the supplied source text.",
+          "This refines the existing script-source CWE-94 hypothesis rather than identifying a separate vulnerability. Ordinary process arguments and enum command selection do not independently establish CWE-78."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 115,
+            "expression": "new ScriptJobHandler(triggerParam.getJobId(), triggerParam.getGlueUpdatetime(), triggerParam.getGlueSource(), GlueTypeEnum.match(triggerParam.getGlueType()))",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-b6023b50e5f9fbf5a95f840f",
+            "method_id": "entity-69b6e733dcb1c30c2f14eda8",
+            "line": 26,
+            "expression": "this.gluesource = gluesource;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 51,
+            "expression": "if (!glueType.isScript())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 66,
+            "expression": "if (!scriptFile.exists())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 67,
+            "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-7d76ff777a630411485a5375",
+            "method_id": "entity-0f118e0b70a056e8ac368b34",
+            "line": 34,
+            "expression": "fileOutputStream.write(content.getBytes(\"UTF-8\"));",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 18,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-79",
+        "title": "Exception text reaches an HTML error-view boundary without visible HTML encoding",
+        "input_reason": "The resolver accepts an Exception and copies ex.toString() into the error message. Under the caller assumption that a controller or framework exception includes attacker-controlled request text, that message can contain attacker-supplied HTML.",
+        "effect_reason": "The non-JSON branch places the message in the exceptionMsg model attribute and selects /common/common.exception. This creates a plausible HTML-rendering flow if that view emits the attribute without context-appropriate encoding. The supplied source establishes the model-to-view boundary, but does not show the template's actual output operation.",
+        "guard_analysis": "The instanceof XxlJobException check only controls logging. The ResponseBody annotation check selects the response branch; this hypothesis requires the non-JSON branch. Replacing newlines with <br/> does not encode existing HTML metacharacters. The JSON branch explicitly uses application/json;charset=utf-8 and Jackson serialization, so it does not independently establish an XSS effect.",
+        "conditions": [
+          "An exception handled for a method without the inspected ResponseBody annotation contains attacker-controlled text in its toString() result.",
+          "The selected exception view renders exceptionMsg into HTML without effective context-appropriate encoding or sanitization.",
+          "A victim loads the resulting error response."
+        ],
+        "uncertainties": [
+          "No supplied exception-construction flow demonstrates attacker-controlled text reaching this resolver; the retrieved XxlJobException construction snippets use localized messages.",
+          "The /common/common.exception template and its escaping configuration are unavailable, so raw HTML rendering is unconfirmed.",
+          "The resolver registration, relevant controller binding, and precise triggering request are not supplied.",
+          "ReturnT's constructor and getMsg implementation are not supplied; the flow assumes they preserve the provided message."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+            "method_id": "entity-d511994373259f9cea690036",
+            "line": 44,
+            "expression": "new ReturnT<String>(ReturnT.FAIL_CODE, ex.toString().replaceAll(\"\\n\", \"<br/>\"))",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+            "method_id": "entity-d511994373259f9cea690036",
+            "line": 48,
+            "expression": "if (isJson)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+            "method_id": "entity-d511994373259f9cea690036",
+            "line": 58,
+            "expression": "mv.addObject(\"exceptionMsg\", errorResult.getMsg())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+            "method_id": "entity-d511994373259f9cea690036",
+            "line": 59,
+            "expression": "mv.setViewName(\"/common/common.exception\")",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 20,
+      "candidate_id": "bcand-9627883b6438b0ebccf3a8b3",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Caller-supplied Groovy source may execute during job-handler instantiation",
+        "input_reason": "loadNewInstance accepts codeSource as a library argument and passes it to getCodeSourceClass. If a caller supplies attacker-influenced source, that source reaches Groovy compilation.",
+        "effect_reason": "getCodeSourceClass passes the source to groovyClassLoader.parseClass, and loadNewInstance subsequently invokes clazz.newInstance(). Instantiation can execute class initialization and constructor code; the execution hypothesis does not rely on class loading alone.",
+        "guard_analysis": "The visible input check requires only non-null, nonblank source. MD5 hashing and CLASS_CACHE implement caching, not source validation. The exception branch retries parseClass with the same source. The IJobHandler type check occurs after instantiation, so it cannot prevent constructor or initialization effects. Loader configuration and upstream authorization are not supplied.",
+        "conditions": [
+          "An attacker can influence codeSource passed to loadNewInstance across a boundary where arbitrary code execution is not authorized.",
+          "The Groovy loader accepts attacker-selected executable class content without effective restrictions.",
+          "The resulting class can be instantiated and contains executable initialization or constructor code."
+        ],
+        "uncertainties": [
+          "The actual caller and external-input binding are not shown in the supplied source excerpts.",
+          "GroovyClassLoader construction, compiler customizers, and any source restrictions remain uninspected.",
+          "Upstream authentication and authorization may intentionally restrict glue source submission to trusted code authors.",
+          "This refines the existing request-supplied Groovy-source candidate rather than establishing a separate vulnerability."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 46,
+            "expression": "public IJobHandler loadNewInstance(String codeSource) throws Exception{",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 47,
+            "expression": "codeSource!=null && codeSource.trim().length()>0",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 48,
+            "expression": "Class<?> clazz = getCodeSourceClass(codeSource);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "line": 72,
+            "expression": "clazz = groovyClassLoader.parseClass(codeSource);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "line": 75,
+            "expression": "return clazz;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 50,
+            "expression": "Object instance = clazz.newInstance();",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 21,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Request-supplied Groovy source is compiled and instantiated before handler type validation",
+        "input_reason": "The /run dispatcher deserializes requestData into TriggerParam and passes it to executorBiz.run. The Groovy branch supplies triggerParam.getGlueSource() to GlueFactory.loadNewInstance, establishing a plausible request-to-code flow.",
+        "effect_reason": "getCodeSourceClass compiles the supplied text using groovyClassLoader.parseClass(codeSource), and loadNewInstance then invokes clazz.newInstance(). Instantiation can execute attacker-defined initialization or constructor code. This execution hypothesis rests on actual instantiation, not merely class loading.",
+        "guard_analysis": "The dispatcher requires POST and a nonempty URI. Its access-token guard rejects a mismatched token only when the configured accessToken is nonnull and nonblank, so an unset or blank token does not enforce authentication here. The Groovy path requires GLUE_GROOVY and a null jobHandler; an existing compatible handler can prevent loading new source. loadNewInstance checks only that source is nonnull and nonblank before compilation. The MD5 cache identifies compiled source and does not validate its contents; the exception branch also invokes parseClass. The instanceof IJobHandler check occurs after newInstance, so it cannot prevent initialization or constructor effects. Whether additional authorization or compiler restrictions constrain this intentional code-execution feature remains unconfirmed.",
+        "conditions": [
+          "An attacker can reach the executor /run endpoint and supply the request body.",
+          "The executor access token is unset or blank, or the attacker can supply the configured token.",
+          "The deserialized trigger selects GLUE_GROOVY and supplies attacker-controlled glueSource.",
+          "No reusable handler remains for the request, allowing the loadNewInstance branch to execute.",
+          "The supplied source compiles into an instantiable class whose initialization or constructor performs the attacker's action, and applicable runtime restrictions permit that action."
+        ],
+        "uncertainties": [
+          "The HTTP request extraction caller of process and the concrete executorBiz binding are not included in the supplied source.",
+          "TriggerParam field definitions and JSON binding configuration are not shown; correspondence between request properties and getGlueSource/getGlueType is inferred from the dispatcher and consumer.",
+          "Deployed token configuration, network exposure, and upstream authorization are unknown.",
+          "The complete GroovyClassLoader configuration and any compiler customizers or runtime sandbox restrictions have not been inspected.",
+          "Executing supplied job code is an intended feature; a vulnerability depends on an untrusted party gaining access to that capability."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 200,
+            "expression": "GsonTool.fromJson(requestData, TriggerParam.class)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 201,
+            "expression": "executorBiz.run(triggerParam)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 77,
+            "expression": "GlueTypeEnum.GLUE_GROOVY == glueTypeEnum",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 91,
+            "expression": "if (jobHandler == null)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 93,
+            "expression": "GlueFactory.getInstance().loadNewInstance(triggerParam.getGlueSource())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 47,
+            "expression": "codeSource!=null && codeSource.trim().length()>0",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 48,
+            "expression": "Class<?> clazz = getCodeSourceClass(codeSource);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "line": 72,
+            "expression": "clazz = groovyClassLoader.parseClass(codeSource);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "line": 75,
+            "expression": "return clazz;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 50,
+            "expression": "Object instance = clazz.newInstance();",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 22,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Job parameters can select the executable and arguments launched by the sample command handler",
+        "input_reason": "JobThread passes triggerParam.getExecutorParams() to the selected handler. CommandJobHandler treats its entire param argument as the command to execute. This is a plausible attacker-controlled input if a caller can supply executor parameters and select a job bound to this sample handler.",
+        "effect_reason": "Runtime.getRuntime().exec(command) launches a process using the supplied command string, allowing influence over executable selection and arguments. Runtime.exec(String) does not itself interpret shell metacharacters; the hypothesis concerns control over the command itself, with shell interpretation conditional on selecting an available shell or interpreter with suitable arguments.",
+        "guard_analysis": "The supplied handler performs no validation or executable allowlisting before process creation. Its exception handling and exit-status checks occur after the execution attempt. JobThread's timeout branch also passes executor parameters directly to handler.execute; the timeout does not constrain command selection. Handler registration, dispatch restrictions, and upstream authorization have not yet been inspected.",
+        "conditions": [
+          "The sample CommandJobHandler is registered and selected as the job's handler in the deployed executor.",
+          "An attacker can influence the selected job's executor parameters across a boundary that is not intended to grant arbitrary process execution.",
+          "The attacker-selected executable is available to the executor and permitted by operating-system controls."
+        ],
+        "uncertainties": [
+          "The supplied source does not establish the registration and dispatch binding between JobThread.handler and this CommandJobHandler.",
+          "The actual parameter-setting endpoint, authentication, token checks, and job-level authorization remain unverified.",
+          "This sample may intentionally expose command execution exclusively to trusted administrators; the intended privilege boundary must be established.",
+          "Shell metacharacters alone do not establish exploitation because Runtime.exec(String) does not implicitly invoke a shell."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-80cb34e653a4b0d22b2fa0e6",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "handler.execute(triggerParam.getExecutorParams())",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 20,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 26,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 23,
+      "candidate_id": "bcand-8bc82129f44760a1d16526b2",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Request-controlled job parameters may select the executable and arguments launched by the sample command handler",
+        "input_reason": "The executor's /run route deserializes requestData into TriggerParam and passes it to ExecutorBizImpl.run. JobThread subsequently passes getExecutorParams() to the selected handler. If the request selects the registered sample CommandJobHandler, these parameters become the process command.",
+        "effect_reason": "CommandJobHandler assigns param directly to command and calls Runtime.getRuntime().exec(command), allowing a caller who controls the complete parameter to select an executable and its arguments. Runtime.exec(String) does not automatically interpret shell metacharacters; shell execution would require selecting a shell or another interpreter with suitable arguments.",
+        "guard_analysis": "EmbedServer.process requires POST and a nonempty URI. Lines 186–189 reject an incorrect access token only when a nonblank token is configured. ExecutorBizImpl.run requires a recognized glue type and, in the BEAN branch, an existing registered handler; these checks constrain handler selection but do not validate executorParams. The queue block strategies control scheduling rather than command content. No executable allowlist or parameter restriction appears in the supplied CommandJobHandler implementation. This is an intended command-execution sample, so a vulnerability depends on whether callers outside the intended execution authority can reach it.",
+        "conditions": [
+          "The frameless sample CommandJobHandler is registered and available in the deployed executor.",
+          "The request uses the BEAN glue type and selects the registration associated with CommandJobHandler.",
+          "A caller outside the intended command-execution trust boundary can control executorParams and reach /run, either because no token is configured or because the caller can satisfy the token check.",
+          "The selected executable is available to the executor process and permitted by operating-system controls."
+        ],
+        "uncertainties": [
+          "Search results show a frameless configuration registration under commandJobHandler, but the configuration implementation and its invocation during deployed startup were not supplied as source evidence.",
+          "The implementations of handler registry lookup, thread registration, queue consumption, and TriggerParam JSON field binding were not supplied; their transfer behavior is inferred from the visible calls.",
+          "The deployed token configuration, network exposure, and caller authorization are unknown.",
+          "The supplied evidence does not establish that command execution violates the privileges intentionally granted to job administrators."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 200,
+            "expression": "TriggerParam triggerParam = GsonTool.fromJson(requestData, TriggerParam.class);",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 201,
+            "expression": "return executorBiz.run(triggerParam);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 55,
+            "expression": "if (GlueTypeEnum.BEAN == glueTypeEnum)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 58,
+            "expression": "IJobHandler newJobHandler = XxlJobExecutor.loadJobHandler(triggerParam.getExecutorHandler());",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 147,
+            "expression": "ReturnT<String> pushResult = jobThread.pushTriggerQueue(triggerParam);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-80cb34e653a4b0d22b2fa0e6",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "executeResult = handler.execute(triggerParam.getExecutorParams());",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 20,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 26,
+            "expression": "Process process = Runtime.getRuntime().exec(command);",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 24,
+      "candidate_id": "bcand-e0ef7b2394303781fc3d497c",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Executor RPC parameters may select the command launched by the sample command handler",
+        "input_reason": "The HTTP dispatcher deserializes requestData into TriggerParam and passes it to executorBiz.run. That operation selects a BEAN handler using triggerParam.getExecutorHandler() and queues the trigger. Under the explicit assumption that the sample CommandJobHandler is registered and receives the request's executor parameter, the caller controls the complete command string.",
+        "effect_reason": "CommandJobHandler.execute assigns its param argument directly to command and passes command to Runtime.getRuntime().exec(command), allowing selection of an executable and its arguments. This does not establish automatic shell interpretation of metacharacters.",
+        "guard_analysis": "The dispatcher requires POST and a nonempty URI. It rejects a mismatching access token only when the configured accessToken is nonnull and has nonzero trimmed length; a null or blank configured token leaves this check inactive. A configured nonblank token therefore protects this route against callers lacking that token. The BEAN branch requires a registered handler and rejects a missing handler. Existing job-thread state and block strategy may affect dispatch or reject a queued run. No command restriction appears in the supplied CommandJobHandler.execute code.",
+        "conditions": [
+          "The executor HTTP endpoint is reachable by the caller.",
+          "The configured access token is null or blank, or the caller possesses the configured token.",
+          "The request selects BEAN execution and a registered handler bound to the supplied sample CommandJobHandler.",
+          "The queued trigger's caller-controlled executor parameter is passed to CommandJobHandler.execute.",
+          "The job is accepted for execution and the selected executable is available to the executor process."
+        ],
+        "uncertainties": [
+          "The supplied source does not establish the deployed access-token configuration or any external access controls.",
+          "Registration and naming of the sample CommandJobHandler are not shown.",
+          "The queue-to-handler transfer of the trigger's executor parameter is not included in the supplied source text; this is an explicit assumed connection, not a demonstrated hop.",
+          "The command handler is sample code, and its presence in an actual deployment is unconfirmed.",
+          "This refines the existing command-handler candidate rather than establishing a separate authentication bypass. Legitimate authorization to submit arbitrary executable commands would change the security interpretation."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 177,
+            "expression": "String requestData",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 188,
+            "expression": "&& !accessToken.equals(accessTokenReq)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 200,
+            "expression": "GsonTool.fromJson(requestData, TriggerParam.class)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 201,
+            "expression": "executorBiz.run(triggerParam)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 58,
+            "expression": "XxlJobExecutor.loadJobHandler(triggerParam.getExecutorHandler())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 147,
+            "expression": "jobThread.pushTriggerQueue(triggerParam)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 20,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 26,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 26,
+      "candidate_id": "bcand-031df47b91dd28f151385fd3",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Request-supplied Groovy source can become an instantiated and invoked job handler",
+        "input_reason": "The /run RPC deserializes requestData into TriggerParam and passes it to executorBiz.run. In the GLUE_GROOVY branch, triggerParam.getGlueSource() supplies the source used to create the handler. This is potentially unsafe when a caller outside the intended code-authoring trust boundary can submit such requests.",
+        "effect_reason": "GlueFactory passes the source to groovyClassLoader.parseClass and then instantiates the resulting class with clazz.newInstance(), which can execute constructor and initialization behavior. ExecutorBizImpl wraps the returned implementation in GlueJobHandler and registers it for execution. GlueJobHandler.execute subsequently invokes the bound implementation through jobHandler.execute(param). The hypothesis concerns executable Groovy source, not evaluation of the ordinary param argument or class loading alone.",
+        "guard_analysis": "EmbedServer.process requires POST and a nonempty URI. It rejects a mismatched access token only when the configured accessToken is nonnull and nonblank; no bypass of a configured token is demonstrated. ExecutorBizImpl requires GLUE_GROOVY and loads source only when jobHandler is null. An existing GlueJobHandler with the same update timestamp can therefore prevent replacement; a new job or changed timestamp can reach loading. GlueFactory checks that source is nonblank and that the created instance implements IJobHandler, but the type check occurs after instantiation and does not constrain executable behavior. The MD5 cache reuses compiled classes and does not validate source safety. No source restrictions or execution sandbox are visible in the supplied methods.",
+        "conditions": [
+          "The executor RPC is reachable by a caller able to supply /run request data.",
+          "The caller can satisfy the configured access token check, or the token is unset or blank.",
+          "The trigger selects GLUE_GROOVY and reaches the handler creation branch, for example through a new job or an updated glue timestamp.",
+          "The supplied source produces a class that can be instantiated; reaching the later handler invocation additionally requires an IJobHandler implementation and successful scheduling.",
+          "The caller's ability to submit executable source exceeds the intended authorization boundary."
+        ],
+        "uncertainties": [
+          "Deployment exposure, token configuration, and whether RPC callers are intentionally trusted to author arbitrary code are not established.",
+          "The request-body extraction, Gson field binding, and concrete executorBiz binding are not independently shown in the supplied excerpts.",
+          "The GlueJobHandler constructor field assignment and JobThread registration/queue consumption implementations are not supplied; the wrapper-to-thread-to-invocation connection relies on their expected bindings.",
+          "Groovy class-loader configuration and any external sandbox or runtime restrictions are not supplied."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 200,
+            "expression": "TriggerParam triggerParam = GsonTool.fromJson(requestData, TriggerParam.class);",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 201,
+            "expression": "return executorBiz.run(triggerParam);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 77,
+            "expression": "GlueTypeEnum.GLUE_GROOVY == glueTypeEnum",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 93,
+            "expression": "IJobHandler originJobHandler = GlueFactory.getInstance().loadNewInstance(triggerParam.getGlueSource());",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 48,
+            "expression": "Class<?> clazz = getCodeSourceClass(codeSource);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+            "method_id": "entity-47d4e2b128ae93fb1235ea91",
+            "line": 72,
+            "expression": "clazz = groovyClassLoader.parseClass(codeSource);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 50,
+            "expression": "Object instance = clazz.newInstance();",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 94,
+            "expression": "jobHandler = new GlueJobHandler(originJobHandler, triggerParam.getGlueUpdatetime());",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 143,
+            "expression": "jobThread = XxlJobExecutor.registJobThread(triggerParam.getJobId(), jobHandler, removeOldReason);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-80cb34e653a4b0d22b2fa0e6",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "executeResult = handler.execute(triggerParam.getExecutorParams());",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-426843a7bcc5095738d9b2c4",
+            "method_id": "entity-80356a68191c3113b459804d",
+            "line": 27,
+            "expression": "return jobHandler.execute(param);",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 28,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Callback retry follows filesystem entries without checking containment of their resolved targets",
+        "input_reason": "The retry loop takes every entry returned by callbackLogPath.listFiles() as a callback file. If an attacker can create or replace entries in that directory, an entry can be a symbolic link to a file outside the callback storage area.",
+        "effect_reason": "The selected File reaches new FileInputStream(file), which normally follows symbolic links, allowing the executor to read an unintended file with its own filesystem permissions.",
+        "guard_analysis": "The existence and directory checks at lines 226–234 apply to the callback directory. They do not validate individual entries, reject symbolic links, or verify resolved target containment. Deserialization occurs after the read and therefore cannot prevent it. The delete at line 241 ordinarily deletes a final symbolic link itself, not its target; arbitrary target deletion through that case is not established.",
+        "conditions": [
+          "An attacker can create or replace a callback directory entry, or redirect the callback directory through a filesystem link.",
+          "The executor can read the external target and the retry loop runs.",
+          "Filesystem ownership and permissions do not already exclude the assumed attacker."
+        ],
+        "uncertainties": [
+          "The initialization and configuration of failCallbackFilePath have not been supplied.",
+          "No remote input path granting an attacker control over directory entries is established.",
+          "Reading arbitrary bytes does not establish disclosure to an attacker or successful deserialization.",
+          "Deletion outside the intended storage area would require additional directory redirection or replacement conditions; deleting a final symbolic link alone does not demonstrate it."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-c3db21daf605ff37b0f92f0a",
+            "method_id": "entity-bb0b2e7f19a44a234352eb1e",
+            "line": 237,
+            "expression": "for (File callbaclLogFile: callbackLogPath.listFiles())",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-c3db21daf605ff37b0f92f0a",
+            "method_id": "entity-bb0b2e7f19a44a234352eb1e",
+            "line": 238,
+            "expression": "FileUtil.readFileContent(callbaclLogFile)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-2040f9ac1119e4e483df7b5f",
+            "method_id": "entity-82a869880f34d13ecce56bac",
+            "line": 84,
+            "expression": "new FileInputStream(file)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 30,
+      "candidate_id": "bcand-1ede304b5152b32ce53fc148",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Callback retry may read outside its storage directory through filesystem links",
+        "input_reason": "The retry loop accepts every entry returned by callbackLogPath.listFiles(). If an attacker can place or replace a symbolic link in that directory, or redirect the callback directory itself, the enumerated File can resolve outside the intended callback storage area.",
+        "effect_reason": "The enumerated File is passed directly to FileUtil.readFileContent, which opens it with FileInputStream. This follows filesystem links and can read an unintended file using the executor process's permissions.",
+        "guard_analysis": "The existence, isFile, isDirectory, and nonempty-list checks at lines 226–234 validate filesystem state but do not establish containment of resolved targets or reject symbolic links. There is no per-entry containment check before reading. The subsequent deserialization does not protect the earlier read. Deleting a child symbolic link ordinarily deletes the link itself, so this evidence does not establish deletion of that link's external target. If the callback directory or an ancestor is redirected, reads and deletions could instead operate within the redirected directory.",
+        "conditions": [
+          "An attacker can create or replace a callback-directory entry with a symbolic link, or redirect the callback directory or an ancestor.",
+          "The executor process can read the external target.",
+          "The retry loop reaches the attacker-influenced entry."
+        ],
+        "uncertainties": [
+          "Filesystem ownership, directory permissions, and attacker ability to manipulate entries or ancestors are not established.",
+          "No supplied caller establishes remote control of the callback directory or its entries.",
+          "Callback data is not shown to control filenames; the retrieved filename construction uses timestamps and numeric collision suffixes.",
+          "Reading an external file is grounded, but disclosure of its contents to an attacker is not demonstrated.",
+          "ObjectInputStream.readObject is present, but no executable gadget or code-evaluation path is established; it does not independently support a CWE-94 candidate."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-c3db21daf605ff37b0f92f0a",
+            "method_id": "entity-bb0b2e7f19a44a234352eb1e",
+            "line": 237,
+            "expression": "callbackLogPath.listFiles()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-c3db21daf605ff37b0f92f0a",
+            "method_id": "entity-bb0b2e7f19a44a234352eb1e",
+            "line": 238,
+            "expression": "FileUtil.readFileContent(callbaclLogFile)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-2040f9ac1119e4e483df7b5f",
+            "method_id": "entity-82a869880f34d13ecce56bac",
+            "line": 84,
+            "expression": "new FileInputStream(file)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 31,
+      "candidate_id": "bcand-1ede304b5152b32ce53fc148",
+      "status": "DUPLICATE"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Log cleanup may delete files outside the log root through a directory symbolic link",
+        "input_reason": "Cleanup consumes filesystem entries returned by listFiles(). If an attacker can create or replace an entry under the configured log directory, an entry with an old date name can be a symbolic link to a directory outside that root.",
+        "effect_reason": "The selected entry is passed to FileUtil.deleteRecursively(childFile). If that helper follows directory symbolic links while enumerating descendants, cleanup can delete files in the external target with the executor's filesystem permissions.",
+        "guard_analysis": "The retention minimum of three days controls whether cleanup starts. The directory check follows symbolic links under ordinary Java File semantics. The hyphen check, date parsing, null check, and age comparison restrict eligible names and dates but do not establish resolved-path containment. An old date name such as 2000-01-01 can satisfy these checks. No symbolic-link rejection or canonical containment check appears in the supplied focus. The deletion helper's implementation has not been supplied as source evidence, so whether it prevents traversal remains unresolved.",
+        "conditions": [
+          "An attacker can create or replace a filesystem entry within the configured log directory, or within an eligible directory traversed by cleanup.",
+          "The selected top-level entry is a directory with a parseable date old enough to satisfy the retention comparison.",
+          "FileUtil.deleteRecursively follows directory symbolic links without enforcing containment or rejecting links.",
+          "The executor has permission to delete files in the external target directory."
+        ],
+        "uncertainties": [
+          "No caller or filesystem write path establishes attacker control over log-directory entries.",
+          "The implementation of FileUtil.deleteRecursively is not present in the supplied source evidence; it may contain protections that defeat this hypothesis.",
+          "The log-root initialization and deployment filesystem permissions are not established by the supplied source.",
+          "This is a conditional symbolic-link containment hypothesis, not traversal through arbitrary entry-name components."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 43,
+            "expression": "new File(XxlJobFileAppender.getLogPath()).listFiles()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 55,
+            "expression": "for (File childFile: childDirs)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 58,
+            "expression": "!childFile.isDirectory()",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 61,
+            "expression": "childFile.getName().indexOf(\"-\") == -1",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 69,
+            "expression": "logFileCreateDate = simpleDateFormat.parse(childFile.getName());",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 73,
+            "expression": "logFileCreateDate == null",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 77,
+            "expression": "(todayDate.getTime()-logFileCreateDate.getTime()) >= logRetentionDays * (24 * 60 * 60 * 1000)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+            "method_id": "entity-c31076d6c655645ec6329cb0",
+            "line": 78,
+            "expression": "FileUtil.deleteRecursively(childFile);",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 33,
+      "candidate_id": "bcand-029e5fdba374227122a284e0",
+      "status": "ACCEPTED_UNCONFIRMED"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Job parameters may select the executable and arguments launched by the sample command handler",
+        "input_reason": "JobThread obtains executor parameters from a queued TriggerParam and passes them to handler.execute. If the selected handler is the frameless CommandJobHandler, its param argument becomes the entire command string.",
+        "effect_reason": "CommandJobHandler passes that string directly to Runtime.getRuntime().exec(command), allowing control over the executable and its arguments. This is an executable-selection hypothesis; Runtime.exec(String) does not itself interpret shell metacharacters.",
+        "guard_analysis": "The timeout branch changes execution scheduling but does not validate parameters. The command handler has no visible executable allowlist or argument restrictions. Its exception handling and exit-status check occur after process launch.",
+        "conditions": [
+          "The deployed executor registers and selects the frameless CommandJobHandler for the triggered job.",
+          "An actor outside the intended command-execution trust boundary can influence executorParams."
+        ],
+        "uncertainties": [
+          "The supplied source does not establish handler registration or the concrete binding of JobThread.handler.",
+          "Caller authentication, authorization, and upstream restrictions on executorParams are not shown.",
+          "Executing commands is intentional functionality of this sample handler; a vulnerability depends on who can invoke it and control its parameters.",
+          "This refines an existing command-handler candidate rather than establishing a separate vulnerability."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 112,
+            "expression": "triggerParam = triggerQueue.poll(3L, TimeUnit.SECONDS)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "handler.execute(triggerParam.getExecutorParams())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 20,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 26,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 34,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Caller-supplied Groovy source reaches dynamic class instantiation",
+        "input_reason": "ExecutorBizImpl.run reads glue source from its TriggerParam argument and supplies it to GlueFactory.loadNewInstance in the GLUE_GROOVY branch. This is a potentially unsafe input if a caller outside the trusted code-authoring boundary can control that field.",
+        "effect_reason": "GlueFactory passes codeSource to getCodeSourceClass and then invokes clazz.newInstance(). Instantiation can execute constructors and class initialization; the finding concerns this execution boundary, rather than class loading alone.",
+        "guard_analysis": "The GLUE_GROOVY branch requires the matching glue type and creation of a new handler. An existing handler with the same update time can bypass creation. loadNewInstance checks that the source is nonempty and the resulting class is nonnull. The IJobHandler type check occurs after instantiation and therefore cannot prevent constructor effects. The implementation of getCodeSourceClass and caller authorization are not available in the supplied source text.",
+        "conditions": [
+          "An insufficiently trusted caller can supply glueSource and select GLUE_GROOVY.",
+          "No matching cached handler prevents new handler creation.",
+          "getCodeSourceClass derives the instantiated class from the supplied source."
+        ],
+        "uncertainties": [
+          "The source-to-compilation implementation of getCodeSourceClass is not shown in the supplied source text.",
+          "RPC authentication, caller authorization, and restrictions on editing executable job source are not established.",
+          "Dynamic job authoring may be intended privileged functionality; crossing that privilege boundary remains unconfirmed."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 93,
+            "expression": "triggerParam.getGlueSource()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 93,
+            "expression": "GlueFactory.getInstance().loadNewInstance(triggerParam.getGlueSource())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 47,
+            "expression": "codeSource!=null && codeSource.trim().length()>0",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 48,
+            "expression": "Class<?> clazz = getCodeSourceClass(codeSource);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+            "method_id": "entity-cf3abeaaebc2b8839f96938e",
+            "line": 50,
+            "expression": "clazz.newInstance()",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 35,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-94",
+        "title": "Caller-supplied script source reaches a script execution boundary",
+        "input_reason": "ExecutorBizImpl.run supplies triggerParam.getGlueSource() to a new ScriptJobHandler when the requested glue type is a script type.",
+        "effect_reason": "ScriptJobHandler.execute supplies its gluesource field to ScriptUtil.markScriptFile and passes the same script filename to ScriptUtil.execToFile together with the selected interpreter command. This supports a conditional source-to-script-execution hypothesis at the utility boundary.",
+        "guard_analysis": "ExecutorBizImpl requires a recognized script type and creates a handler only when needed. ScriptJobHandler independently checks isScript(). The file is written only when it does not already exist, so execution of newly supplied source also depends on file absence. The filename is generated from job identifiers, an update time, and a type suffix; these expressions do not establish path traversal. Executor parameters are supplied separately as scriptParams and do not by themselves establish shell injection.",
+        "conditions": [
+          "An insufficiently trusted caller can select a script glue type and supply glueSource.",
+          "The constructor stores the supplied source in gluesource and binds the corresponding job metadata.",
+          "The generated script file does not already exist.",
+          "markScriptFile writes the supplied source and execToFile invokes the interpreter on that file.",
+          "The constructed handler is bound to the executing JobThread."
+        ],
+        "uncertainties": [
+          "The constructor field assignments and ScriptUtil implementations are not shown in the supplied source text.",
+          "Caller authorization and the intended trust level of script authors are not established.",
+          "Thread registration, queue transfer, and concrete runtime handler binding are only partially visible.",
+          "This refines the existing script-source execution candidates rather than identifying a separate execution mechanism."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 115,
+            "expression": "triggerParam.getGlueSource()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 115,
+            "expression": "new ScriptJobHandler(triggerParam.getJobId(), triggerParam.getGlueUpdatetime(), triggerParam.getGlueSource(), GlueTypeEnum.match(triggerParam.getGlueType()))",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 51,
+            "expression": "!glueType.isScript()",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 66,
+            "expression": "!scriptFile.exists()",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 67,
+            "expression": "ScriptUtil.markScriptFile(scriptFileName, gluesource)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-25b17a94074723a18fb32111",
+            "method_id": "entity-82a590c846a3c15e9586c11a",
+            "line": 82,
+            "expression": "ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 35,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Job parameters can select the executable launched by the sample command handler",
+        "input_reason": "JobThread obtains a TriggerParam from its queue and passes executorParams to handler.execute. Under the explicit binding assumption that the handler is the frameless CommandJobHandler, those parameters become the entire command string.",
+        "effect_reason": "CommandJobHandler assigns param directly to command and calls Runtime.getRuntime().exec(command), allowing control of the executable and its arguments. Runtime.exec(String) does not automatically interpret shell metacharacters; this hypothesis concerns executable selection.",
+        "guard_analysis": "JobThread checks for a nonnull trigger and chooses timed or direct execution. Both branches pass the executor parameters without command restrictions. CommandJobHandler has no visible executable allowlist or argument validation. Waiting for the process and checking its exit value occur after execution.",
+        "conditions": [
+          "The deployed application registers and selects the sample CommandJobHandler.",
+          "An insufficiently trusted actor controls executorParams for that handler.",
+          "The requested executable is available and executable under the worker's operating-system identity."
+        ],
+        "uncertainties": [
+          "Concrete handler registration and runtime binding are not established by the supplied source.",
+          "Queue producer authorization and restrictions on configuring command jobs are not established.",
+          "Arbitrary command execution may be intended for trusted job administrators.",
+          "This overlaps existing command-handler candidates."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 112,
+            "expression": "triggerParam = triggerQueue.poll(3L, TimeUnit.SECONDS)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-c3acaa1cb1827d3daf0f50e9",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "handler.execute(triggerParam.getExecutorParams())",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 20,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 26,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 35,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-79",
+        "title": "Remote response text may enter a trigger-result HTML fragment without encoding",
+        "input_reason": "postBody reads the remote endpoint's response body. If an attacker controls or influences an executor response, an HTTP 200 response containing invalid JSON can place attacker-supplied markup in the returned failure message.",
+        "effect_reason": "runExecutor appends runResult.getMsg() directly after an HTML <br> element when constructing a trigger-result message. This establishes a plausible HTML-fragment injection boundary; browser execution depends on a downstream consumer rendering that message as HTML.",
+        "guard_analysis": "The response-body path requires statusCode == 200 and a JSON parsing exception. Neither condition encodes HTML or excludes markup. runExecutor visibly appends the returned message without context-specific encoding. The supplied evidence does not establish the concrete ExecutorBiz binding or the eventual browser rendering behavior.",
+        "conditions": [
+          "An attacker can influence the response body returned by the executor endpoint.",
+          "The endpoint returns HTTP 200 with content that causes GsonTool.fromJson to throw.",
+          "The ExecutorBiz instance called by runExecutor uses postBody and preserves its failure message.",
+          "A downstream consumer renders the constructed trigger-result message as HTML without escaping or effective sanitization."
+        ],
+        "uncertainties": [
+          "The concrete binding from XxlJobScheduler.getExecutorBiz(address) through ExecutorBiz.run to postBody is not supplied as source.",
+          "The persistence or transfer of the trigger-result message to a browser is not shown.",
+          "No browser insertion or template expression is supplied, so HTML interpretation and any downstream sanitization remain unconfirmed.",
+          "Attacker control of the endpoint or response content is not established."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-dfe817ecd81f5ff1bd632ad1",
+            "method_id": "entity-612e11da13384e1f59a7faef",
+            "line": 124,
+            "expression": "bufferedReader.readLine()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-dfe817ecd81f5ff1bd632ad1",
+            "method_id": "entity-612e11da13384e1f59a7faef",
+            "line": 125,
+            "expression": "result.append(line)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-dfe817ecd81f5ff1bd632ad1",
+            "method_id": "entity-612e11da13384e1f59a7faef",
+            "line": 127,
+            "expression": "result.toString()",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-dfe817ecd81f5ff1bd632ad1",
+            "method_id": "entity-612e11da13384e1f59a7faef",
+            "line": 135,
+            "expression": "new ReturnT<String>(ReturnT.FAIL_CODE, \"xxl-rpc remoting (url=\"+url+\") response content invalid(\"+ resultJson +\").\")",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-5eb8750031d39412d7af21d7",
+            "method_id": "entity-1da8dc594fe166a17f232e43",
+            "line": 220,
+            "expression": "runResultSB.append(\"<br>msg：\").append(runResult.getMsg())",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 39,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "initial",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Executor RPC parameters can select the executable and arguments launched by the registered command handler",
+        "input_reason": "The /run RPC deserializes requestData into TriggerParam and passes it to executorBiz.run. The focused configuration registers CommandJobHandler under commandJobHandler. A caller able to select that BEAN handler and control executorParams can plausibly supply the entire command passed to process execution.",
+        "effect_reason": "JobThread passes executorParams to handler.execute, and CommandJobHandler assigns that parameter directly to command before calling Runtime.getRuntime().exec(command). This permits selection of an executable and its arguments. Runtime.exec(String) does not implicitly interpret shell metacharacters; shell interpretation would require explicitly selecting a shell executable with suitable arguments.",
+        "guard_analysis": "The RPC requires POST and a nonempty URI. It rejects an incorrect access token only when the configured token is nonnull and nonblank, so a blank token leaves this check disabled. The BEAN branch resolves a registered handler and rejects a missing handler, but shows no per-handler authorization or command restriction. Block strategies may reject or replace running jobs; they do not constrain command contents. CommandJobHandler contains no command allowlist or validation before exec. This sample intentionally supports command execution, so vulnerability status depends on whether the caller's authority is intended to include arbitrary process execution.",
+        "conditions": [
+          "The frameless executor is initialized with commandJobHandler registered, as shown in the focused configuration at line 39.",
+          "The caller can reach /run and either the configured access token is blank or the caller can supply the correct token.",
+          "The request selects BEAN glue with executorHandler equal to commandJobHandler and supplies attacker-influenced executorParams.",
+          "The trigger is accepted and dispatched to the command handler, and the selected executable is available to the executor process."
+        ],
+        "uncertainties": [
+          "The supplied process method does not show the HTTP handler extracting requestData and accessTokenReq from the network request.",
+          "The concrete loadJobHandler implementation, queue transfer, and JobThread handler binding are not supplied here; the shown registration, lookup, enqueue, and execution expressions support the proposed binding but do not independently prove each transfer.",
+          "Deployment token configuration, network exposure, and the trust assigned to callers controlling job parameters are unknown.",
+          "Arbitrary command execution is an intentional sample feature; an unintended trust-boundary crossing remains to be established."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 200,
+            "expression": "TriggerParam triggerParam = GsonTool.fromJson(requestData, TriggerParam.class);",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-88778ce317f111ca5e903b8e",
+            "method_id": "entity-e441b10b39b010452475bab8",
+            "line": 201,
+            "expression": "return executorBiz.run(triggerParam);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 55,
+            "expression": "if (GlueTypeEnum.BEAN == glueTypeEnum)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 58,
+            "expression": "IJobHandler newJobHandler = XxlJobExecutor.loadJobHandler(triggerParam.getExecutorHandler());",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-025e558ebb1be041b4f01d75",
+            "method_id": "entity-c4fbaf77e997703bba7653bb",
+            "line": 147,
+            "expression": "ReturnT<String> pushResult = jobThread.pushTriggerQueue(triggerParam);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-80cb34e653a4b0d22b2fa0e6",
+            "method_id": "entity-79202f8ab03097732005bcf0",
+            "line": 152,
+            "expression": "executeResult = handler.execute(triggerParam.getExecutorParams());",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 20,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-402a182fa5f9bc2164dccb09",
+            "method_id": "entity-1bb8fdf36a0abb383dfb092a",
+            "line": 26,
+            "expression": "Process process = Runtime.getRuntime().exec(command);",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 44,
+      "candidate_id": "bcand-e0ef7b2394303781fc3d497c",
+      "status": "DUPLICATE"
+    }
+  ],
+  "unverified_candidates": [],
+  "retained": 12,
+  "stop": null,
+  "last_error": null
+}

@@ -1,0 +1,14 @@
+{
+  "status": "COMPLETED_AND_SCORED",
+  "projects": 2,
+  "requests": 31,
+  "reported_tokens": 531045,
+  "unknown_usage_reservation": 0,
+  "remaining_verification_candidates": 0,
+  "new_query_runs": 0,
+  "historical_model_runs": 0,
+  "scoring_sha256": "c4a6df9d0e253d7cc68e0a951bda3a92313e09e9e9d53c7effdccb9dda30e21b",
+  "evidence_check_sha256": "bfa3b3e802e57d76d9351a75789cb5a8efe4e29e34f41baf09d6e287e6cdb069",
+  "report_sha256": "096f0897ea8df13c0d01fc02c6201abe81c15fb8735029224fa9f437cdeebad3",
+  "processes_finished": true
+}

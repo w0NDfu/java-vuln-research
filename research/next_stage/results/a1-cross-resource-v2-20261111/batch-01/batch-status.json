@@ -1,0 +1,150 @@
+{
+  "status": "DETECTION_CLOSED",
+  "pair_sha256": "d2fa367b050e8907c8bf19d513cf5494912bf2c68e0f9e8f58c43d4a2cc28fd5",
+  "started_at": 1794407620.1210632,
+  "closed_at": 1794407669.4939604,
+  "reason": null,
+  "completed": [
+    {
+      "sample": "pool_0003",
+      "arm": "interface_only",
+      "exit_code": 1,
+      "status": "FAILED",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 0,
+        "reported_tokens": 0,
+        "unsettled_reserved_tokens": 0,
+        "unsettled_requests": 0
+      },
+      "elapsed_seconds": 3.223
+    },
+    {
+      "sample": "pool_0003",
+      "arm": "automatic_resources",
+      "exit_code": 1,
+      "status": "FAILED",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 0,
+        "reported_tokens": 0,
+        "unsettled_reserved_tokens": 0,
+        "unsettled_requests": 0
+      },
+      "elapsed_seconds": 3.269
+    },
+    {
+      "sample": "pool_0019",
+      "arm": "interface_only",
+      "exit_code": 1,
+      "status": "FAILED",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 0,
+        "reported_tokens": 0,
+        "unsettled_reserved_tokens": 0,
+        "unsettled_requests": 0
+      },
+      "elapsed_seconds": 10.457
+    },
+    {
+      "sample": "pool_0019",
+      "arm": "automatic_resources",
+      "exit_code": 1,
+      "status": "FAILED",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 0,
+        "reported_tokens": 0,
+        "unsettled_reserved_tokens": 0,
+        "unsettled_requests": 0
+      },
+      "elapsed_seconds": 10.679
+    },
+    {
+      "sample": "pool_0026",
+      "arm": "interface_only",
+      "exit_code": 1,
+      "status": "FAILED",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 0,
+        "reported_tokens": 0,
+        "unsettled_reserved_tokens": 0,
+        "unsettled_requests": 0
+      },
+      "elapsed_seconds": 1.55
+    },
+    {
+      "sample": "pool_0026",
+      "arm": "automatic_resources",
+      "exit_code": 1,
+      "status": "FAILED",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 0,
+        "reported_tokens": 0,
+        "unsettled_reserved_tokens": 0,
+        "unsettled_requests": 0
+      },
+      "elapsed_seconds": 1.605
+    },
+    {
+      "sample": "pool_0030",
+      "arm": "interface_only",
+      "exit_code": 1,
+      "status": "FAILED",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 0,
+        "reported_tokens": 0,
+        "unsettled_reserved_tokens": 0,
+        "unsettled_requests": 0
+      },
+      "elapsed_seconds": 3.235
+    },
+    {
+      "sample": "pool_0030",
+      "arm": "automatic_resources",
+      "exit_code": 1,
+      "status": "FAILED",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 0,
+        "reported_tokens": 0,
+        "unsettled_reserved_tokens": 0,
+        "unsettled_requests": 0
+      },
+      "elapsed_seconds": 3.251
+    },
+    {
+      "sample": "J-0077",
+      "arm": "interface_only",
+      "exit_code": 1,
+      "status": "FAILED",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 0,
+        "reported_tokens": 0,
+        "unsettled_reserved_tokens": 0,
+        "unsettled_requests": 0
+      },
+      "elapsed_seconds": 3.018
+    },
+    {
+      "sample": "J-0077",
+      "arm": "automatic_resources",
+      "exit_code": 1,
+      "status": "FAILED",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 0,
+        "reported_tokens": 0,
+        "unsettled_reserved_tokens": 0,
+        "unsettled_requests": 0
+      },
+      "elapsed_seconds": 3.042
+    }
+  ],
+  "not_started": []
+}

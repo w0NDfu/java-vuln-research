@@ -1,0 +1,71 @@
+{
+  "status": "DETECTION_CLOSED",
+  "pair_sha256": "7185f3bae8a3b741b56d2636c589fca6f3be4395b57805c4670b84549cb3d8f2",
+  "started_at": 1794451513.0208123,
+  "closed_at": 1794453914.7565017,
+  "reason": null,
+  "completed": [
+    {
+      "sample": "J-0077",
+      "arm": "interface_only",
+      "exit_code": 2,
+      "status": "PARTIAL",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 12,
+        "reported_tokens": 218226,
+        "unsettled_reserved_tokens": 35935,
+        "unsettled_requests": 2
+      },
+      "elapsed_seconds": 1200.088
+    },
+    {
+      "sample": "J-0077",
+      "arm": "automatic_resources",
+      "exit_code": 2,
+      "status": "PARTIAL",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 12,
+        "reported_tokens": 191229,
+        "unsettled_reserved_tokens": 30134,
+        "unsettled_requests": 3
+      },
+      "elapsed_seconds": 1200.087
+    }
+  ],
+  "not_started": [
+    {
+      "sample": "pool_0003",
+      "arm": "interface_only"
+    },
+    {
+      "sample": "pool_0003",
+      "arm": "automatic_resources"
+    },
+    {
+      "sample": "pool_0019",
+      "arm": "interface_only"
+    },
+    {
+      "sample": "pool_0019",
+      "arm": "automatic_resources"
+    },
+    {
+      "sample": "pool_0026",
+      "arm": "interface_only"
+    },
+    {
+      "sample": "pool_0026",
+      "arm": "automatic_resources"
+    },
+    {
+      "sample": "pool_0030",
+      "arm": "interface_only"
+    },
+    {
+      "sample": "pool_0030",
+      "arm": "automatic_resources"
+    }
+  ]
+}

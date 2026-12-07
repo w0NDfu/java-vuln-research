@@ -1,0 +1,64 @@
+{
+  "candidates": [],
+  "elapsed_s": 6.808900070609525e-05,
+  "ledger": [
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-e2be87d8a851793fbfcb2990"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 4,
+          "entity_id": "entity-e2be87d8a851793fbfcb2990",
+          "file": "FixedCommand.java",
+          "method_id": "entity-e2be87d8a851793fbfcb2990",
+          "name": "FixedCommand.main",
+          "signature": "main(String[])",
+          "start_line": 2,
+          "type": "FixedCommand"
+        },
+        "evidence": {
+          "end_line": 4,
+          "evidence_id": "expand-src-c734f3c867b5304137664fbd",
+          "file": "FixedCommand.java",
+          "method_id": "entity-e2be87d8a851793fbfcb2990",
+          "source": "  public static void main(String[] ignored) throws Exception {\n    new ProcessBuilder(\"printf\", \"%s\", \"e4e5-fixed-control\").inheritIO().start().waitFor();\n  }",
+          "source_hash": "28fbce749bd563b929ef31d02e65c1b7ce594aece304b91590a271a891c82c8f",
+          "start_line": 2
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-e2be87d8a851793fbfcb2990"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    }
+  ],
+  "model_usage": "Owned by the shared Harness journal; never inferred from tool turns.",
+  "status": "stopped",
+  "tool_calls": 2
+}

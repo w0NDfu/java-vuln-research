@@ -1,0 +1,1 @@
+{"elapsed_seconds": 8.554, "metadata": {"finish_reason": "stop", "response_sha256": "8d6ed8e4b45c0466789e419eebbbcc5ea1909a0db50229363cdcfc341ecde50a"}, "status": "response", "usage": {"completion_tokens": 191, "completion_tokens_details": {"reasoning_tokens": 35}, "prompt_tokens": 6825, "prompt_tokens_details": {"cached_tokens": 3844}, "total_tokens": 7016}}

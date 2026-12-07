@@ -1,0 +1,11 @@
+{
+  "status": "RUNNING",
+  "index": 3,
+  "case": "K",
+  "arm": "V2-R1",
+  "completed_runs": 3,
+  "totals": {
+    "requests": 31,
+    "charged_or_reserved_tokens": 473186
+  }
+}

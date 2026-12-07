@@ -1,0 +1,188 @@
+{
+  "scope": "INTERRUPTED_RUN_01_J_BASE_ONLY_NOT_RERUN",
+  "post_detection_freeze": true,
+  "original_scorer_metrics_unchanged": true,
+  "automatic_relabel_or_filter": false,
+  "source_receipt": "final-audit-01.json#post_freeze_sidecar_sources",
+  "supported_means": "条件的源码关系受支持，不代表实际部署成立或已证实可利用。",
+  "contradicted_means": "完整直接证据排除所述条件；未找到消费者本身不能证明反驳。",
+  "candidates": [
+    {
+      "candidate_path_id": "bcand-368dacdebe89901e82e72490",
+      "arm": "BASE",
+      "case": "J",
+      "candidate_status_unchanged": "UNCONFIRMED",
+      "conditions": [
+        {
+          "condition": "A caller or binding layer can influence the path used to construct `logFile`.",
+          "status": "UNKNOWN",
+          "reason": "readLines 接受 File，但没有实际调用者路径构造、信任边界证据。"
+        },
+        {
+          "condition": "The constructed path can resolve outside the intended log directory, including through traversal or an absolute path.",
+          "status": "UNKNOWN",
+          "reason": "局部方法没有目录限制；实际传入路径能否越界尚未建立。"
+        },
+        {
+          "condition": "The caller exposes the returned file contents to an attacker or otherwise treats them as authorized log data.",
+          "status": "UNKNOWN",
+          "reason": "返回字符串可见；实际对外披露消费者未建立。"
+        }
+      ],
+      "overall": "UNKNOWN",
+      "semantic_tp_established": false,
+      "semantic_fp_established": false
+    },
+    {
+      "candidate_path_id": "bcand-e4bede8589b5da25a8e98147",
+      "arm": "BASE",
+      "case": "J",
+      "candidate_status_unchanged": "UNCONFIRMED",
+      "conditions": [
+        {
+          "condition": "glueType.isScript() returns true",
+          "status": "SUPPORTED",
+          "reason": "ScriptJobHandler.execute 的早退使到达执行调用的分支必须 isScript 为真。"
+        },
+        {
+          "condition": "gluesource can be influenced by an untrusted job author or request",
+          "status": "UNKNOWN",
+          "reason": "未建立 gluesource 的不可信绑定及授权边界。"
+        },
+        {
+          "condition": "glueType.getCmd() selects an interpreter that evaluates the generated script file",
+          "status": "SUPPORTED",
+          "reason": "GlueTypeEnum 的 script 项分别指定 bash/python/php/node/powershell；ScriptUtil 把生成脚本作为单独参数执行。"
+        },
+        {
+          "condition": "The existing script file is absent, or its contents are otherwise attacker-influenced",
+          "status": "UNKNOWN",
+          "reason": "!scriptFile.exists 分支可写入源码；未观察具体部署的既存文件及其内容。"
+        }
+      ],
+      "overall": "UNKNOWN",
+      "semantic_tp_established": false,
+      "semantic_fp_established": false
+    },
+    {
+      "candidate_path_id": "bcand-f972a7d746de704204b43bdf",
+      "arm": "BASE",
+      "case": "J",
+      "candidate_status_unchanged": "UNCONFIRMED",
+      "conditions": [
+        {
+          "condition": "gluesource is controllable by an attacker or by a lower-trust job/configuration binding",
+          "status": "UNKNOWN",
+          "reason": "构造器赋值可见，但攻击者或低信任来源控制未建立。"
+        },
+        {
+          "condition": "glueType.isScript() is true and its cmd value is an interpreter that executes the generated file",
+          "status": "SUPPORTED",
+          "reason": "到达脚本执行调用需通过 isScript，枚举提供解释器命令。"
+        },
+        {
+          "condition": "markScriptFile writes the supplied source without validation or escaping",
+          "status": "SUPPORTED",
+          "reason": "markScriptFile 将 content 的 UTF-8 字节直接写入文件；仅在文件不存在分支调用。"
+        }
+      ],
+      "overall": "UNKNOWN",
+      "semantic_tp_established": false,
+      "semantic_fp_established": false
+    },
+    {
+      "candidate_path_id": "bcand-22ea4107ae4ded37ba4ad168",
+      "arm": "BASE",
+      "case": "J",
+      "candidate_status_unchanged": "UNCONFIRMED",
+      "conditions": [
+        {
+          "condition": "XxlJobFileAppender.contextHolder contains a value influenced by an attacker or lower-trust job data",
+          "status": "UNKNOWN",
+          "reason": "没有 contextHolder 实际赋值与不可信来源证据。"
+        },
+        {
+          "condition": "the context value is propagated unchanged as logFileName",
+          "status": "SUPPORTED",
+          "reason": "contextHolder.get 值作为 logFileName 原样传给 execToFile，随后传给 FileOutputStream。"
+        },
+        {
+          "condition": "no guard exists in the omitted context setup or FileOutputStream wrapper that enforces the intended log directory",
+          "status": "UNKNOWN",
+          "reason": "局部调用没有约束；未检查上下文建立的全部路径，不能证明不存在上游约束。"
+        }
+      ],
+      "overall": "UNKNOWN",
+      "semantic_tp_established": false,
+      "semantic_fp_established": false
+    },
+    {
+      "candidate_path_id": "bcand-a15bb5e9d584b91c3cac8a51",
+      "arm": "BASE",
+      "case": "J",
+      "candidate_status_unchanged": "UNCONFIRMED",
+      "conditions": [
+        {
+          "condition": "An attacker can influence the message or nested values returned by ex.toString().",
+          "status": "UNKNOWN",
+          "reason": "ex.toString 的污染来源及实际异常调用路径未建立。"
+        },
+        {
+          "condition": "The non-JSON branch is reachable for the affected request.",
+          "status": "UNKNOWN",
+          "reason": "非 JSON 分支存在；没有建立受影响请求的真实 handler 和注解上下文。"
+        },
+        {
+          "condition": "The common.exception view renders exceptionMsg without context-appropriate HTML escaping.",
+          "status": "UNKNOWN",
+          "reason": "找到 common.exception.ftl 第25行 ${exceptionMsg} HTML 文本消费，但模板全局转义配置和实际渲染上下文未完全建立，不能直接认定无转义。"
+        }
+      ],
+      "overall": "UNKNOWN",
+      "semantic_tp_established": false,
+      "semantic_fp_established": false
+    },
+    {
+      "candidate_path_id": "bcand-d1e6a8bbef90b7f230c4b4d9",
+      "arm": "BASE",
+      "case": "J",
+      "candidate_status_unchanged": "UNCONFIRMED",
+      "conditions": [
+        {
+          "condition": "An untrusted party can control codeSource at a call to loadNewInstance.",
+          "status": "UNKNOWN",
+          "reason": "codeSource 到 parseClass 和 newInstance 的局部传播可见，不可信调用者与授权关系未建立。"
+        }
+      ],
+      "overall": "UNKNOWN",
+      "semantic_tp_established": false,
+      "semantic_fp_established": false
+    },
+    {
+      "candidate_path_id": "bcand-a1e711443f5bd40c61d70926",
+      "arm": "BASE",
+      "case": "J",
+      "candidate_status_unchanged": "UNCONFIRMED",
+      "conditions": [
+        {
+          "condition": "An executor-side caller can supply or update glue source that reaches loadNewInstance(codeSource).",
+          "status": "UNKNOWN",
+          "reason": "没有 executor 端实际绑定及信任边界证据。"
+        },
+        {
+          "condition": "The configured GroovyClassLoader accepts the supplied source and compilation succeeds.",
+          "status": "UNKNOWN",
+          "reason": "源码确实调用 GroovyClassLoader.parseClass；未执行给定源码，编译成功条件未知。"
+        },
+        {
+          "condition": "The compiled class implements IJobHandler so the instantiated object is returned and used.",
+          "status": "UNKNOWN",
+          "reason": "返回分支检查 instanceof IJobHandler；实际类及返回值后续使用未建立。"
+        }
+      ],
+      "overall": "UNKNOWN",
+      "semantic_tp_established": false,
+      "semantic_fp_established": false
+    }
+  ]
+}

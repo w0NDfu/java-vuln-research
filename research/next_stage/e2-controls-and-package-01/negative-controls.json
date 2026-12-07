@@ -1,0 +1,42 @@
+[
+  {
+    "method": {
+      "method_id": "entity-016732c8fbd7a8aa858cc2fb",
+      "entity_id": "entity-016732c8fbd7a8aa858cc2fb",
+      "file": "Negative.java",
+      "type": "Negative",
+      "name": "Negative.logOnly",
+      "signature": "logOnly(String)",
+      "start_line": 2,
+      "end_line": 2
+    },
+    "query": "framework_consumer",
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  },
+  {
+    "method": {
+      "method_id": "entity-b257dbbbf64fd6b944170d0a",
+      "entity_id": "entity-b257dbbbf64fd6b944170d0a",
+      "file": "Negative.java",
+      "type": "Negative",
+      "name": "Negative.modelOnly",
+      "signature": "modelOnly(Model,String)",
+      "start_line": 3,
+      "end_line": 3
+    },
+    "query": "template_binding",
+    "result": {
+      "status": "unknown",
+      "relations": [],
+      "unresolved": [
+        "A concrete framework configuration and consumer binding are required. API names or annotations alone do not close this relation."
+      ]
+    }
+  }
+]

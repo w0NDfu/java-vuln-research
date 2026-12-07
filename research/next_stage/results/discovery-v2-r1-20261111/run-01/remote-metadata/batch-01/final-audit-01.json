@@ -1,0 +1,186 @@
+{
+  "status": "SHARED_DEFECT_PAUSE",
+  "automatic_restart": false,
+  "created_unix": 1794369762.7641566,
+  "code": {
+    "files": 349,
+    "manifest_sha256": "5150a69aa50ceb76256d18b395bf4a4b378e404f53c701cc6ec6f2c3f2c9c28d",
+    "verified": true
+  },
+  "inputs_manifest": {
+    "files": 1,
+    "manifest_sha256": "39657e385fc66b6990b1de70e4464061c8e2854057e8ddf05acfed44f1191f3e",
+    "verified": true
+  },
+  "post_incident_preservation": {
+    "files": 138,
+    "manifest_sha256": "772b05d10a26f75bf0d0db1781fdb76b369f5ee4ffb03537d586b8128a6c4e81",
+    "verified": true
+  },
+  "scoring": {
+    "files": 9,
+    "manifest_sha256": "fbbb9bd9873aa7a002308a9506565a9e816d15a123a7102162ca359655b4eedf",
+    "verified": true
+  },
+  "valid_original_arms": {
+    "00-J-BASE": {
+      "files": 46,
+      "manifest_sha256": "569aef3e2b5cdaeaa358e18080bcc72165dd110eb27ddcd66821f86898f9beaf",
+      "verified": true
+    },
+    "01-J-V2-R1": {
+      "files": 45,
+      "manifest_sha256": "2f712cd877ccebe35e554ad58b74eee71ce8f184f6d132865fee87cb2c8da965",
+      "verified": true
+    }
+  },
+  "frozen_inputs": {
+    "J": {
+      "source": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+      "static_graph": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773",
+      "static_report": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb"
+    },
+    "K": {
+      "source": "89b170ec4955d4b292b4016b5065a0672d77bb5f8eb2dd445d14dfc3a8dc6b7b",
+      "static_graph": "e8a02813455f23058a7c4f4af896c23aeda2b0b94cae8e076da1adaf7227945e",
+      "static_report": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb"
+    },
+    "negative_http": {
+      "source": "1437358d49274a8063f16fffcb57c111ed2a539fe8f13aa017bdaee878067bde",
+      "static_graph": "8f362374bdc220fb82448a16a2508fdf5fdffd7cb5729f2343b30472f9503016",
+      "static_report": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb"
+    },
+    "negative_fixed": {
+      "source": "1f236f3cb152cca43d5d23d746554d1fb08ea2bf8a1937ceef8a7cbd94490577",
+      "static_graph": "85a2be7d85189c4aa23ad829ddf7d24ddcbc214fe9a3f5905b123df0dcb0ec67",
+      "static_report": null
+    }
+  },
+  "live_batch_processes": [],
+  "worker_protocol_failures": [
+    {
+      "worker": "CWE-22",
+      "result": {
+        "code": "DEPENDENT_BATCH",
+        "executed": false,
+        "message": "Multiple actions must all be independent read-only tool actions",
+        "recovery": "Return one corrected response within the remaining budget.",
+        "status": "action_validation_error"
+      },
+      "raw_response_sha256": "2e6e407caaa9fc0a36fc2fe3bf03146a12556672e20b5402199d9a6ed7655d87",
+      "raw_response_prefix": "{\"actions\":[{\"hypothesis\":\"IndexController contains an externally influenced filesystem path sink or a guard/canonicalization step relevant to CWE-22.\",\"known_evidence\":[\"psg-d01992a91bccd0973530abfa\"],\"missing_fact\":\"The exact method body, input expression, path construction, and filesystem effect at line 48.\",\"purpose\":\"Inspect the flagged production method and identify source, propagation, guards, and sink expressions.\",\"expected_evidence\":\"Method source around line 48 showing request input a"
+    },
+    {
+      "worker": "CWE-22",
+      "result": {
+        "code": "DEPENDENT_BATCH",
+        "executed": false,
+        "message": "Multiple actions must all be independent read-only tool actions",
+        "recovery": "Return one corrected response within the remaining budget.",
+        "status": "action_validation_error"
+      },
+      "raw_response_sha256": "a91eaca534cd25fda65ed8579e4597bd3e0623faf39e8ba3ef167733d1a4b6cc",
+      "raw_response_prefix": "{\"hypothesis\":\"A user-controlled path may reach a filesystem operation in admin or executor code, but the current evidence only identifies broad candidate methods and does not establish input or sink behavior.\",\"known_evidence\":[\"psg-4b3812ff03f094fb033c14ed\",\"psg-0a575bc65bc1a59cc5d944d1\"],\"missing_fact\":\"An indexed production method that accepts or constructs a path and performs a filesystem operation.\",\"purpose\":\"Locate path-related production methods and narrow the next source-to-sink trace."
+    },
+    {
+      "worker": "CWE-79",
+      "result": {
+        "code": "DEPENDENT_BATCH",
+        "executed": false,
+        "message": "Multiple actions must all be independent read-only tool actions",
+        "recovery": "Return one corrected response within the remaining budget.",
+        "status": "action_validation_error"
+      },
+      "raw_response_sha256": "5525db34df50f8c88e5addaefd89fd6a6ded82ad7d08bb0588e61bc0a07dd5ca",
+      "raw_response_prefix": "{\"actions\":[{\"tool\":\"inspect_method\",\"arguments\":{\"method_id\":\"entity-003c2b38bb5fbd03780346b2\",\"start_line\":1,\"end_line\":80},\"hypothesis\":\"IndexController may expose request-controlled data to an HTML renderer.\",\"known_evidence\":[\"psg-d01992a91bccd0973530abfa\"],\"missing_fact\":\"The method's input, model values, and rendering operation.\",\"purpose\":\"Inspect the reported controller method for a concrete source-to-renderer path.\",\"expected_evidence\":\"Method body showing request input, model populati"
+    },
+    {
+      "worker": "CWE-94",
+      "result": {
+        "code": "DEPENDENT_BATCH",
+        "executed": false,
+        "message": "Multiple actions must all be independent read-only tool actions",
+        "recovery": "Return one corrected response within the remaining budget.",
+        "status": "action_validation_error"
+      },
+      "raw_response_sha256": "7b1b8327bed5d5ecc6bd69245e8272fecd0109bc5be976071a3e200f71527fec",
+      "raw_response_prefix": "{\"actions\":[{\"tool\":\"inspect_method\",\"arguments\":{\"method_id\":\"entity-003c2b38bb5fbd03780346b2\",\"start_line\":1,\"end_line\":40},\"hypothesis\":\"The indexed CodeQL finding may involve input reaching an executable-expression sink in IndexController.\",\"known_evidence\":[\"psg-d01992a91bccd0973530abfa\"],\"missing_fact\":\"The enclosing method body and exact sink expression are unknown.\",\"purpose\":\"Read the source method to identify actual input, transfer, sink, and guards.\",\"expected_evidence\":\"Method source"
+    },
+    {
+      "worker": "CWE-94",
+      "result": {
+        "code": "DEPENDENT_BATCH",
+        "executed": false,
+        "message": "Multiple actions must all be independent read-only tool actions",
+        "recovery": "Return one corrected response within the remaining budget.",
+        "status": "action_validation_error"
+      },
+      "raw_response_sha256": "0dfeb7b1bde826fcaf447940aef53189c1295b79c5222ddb9bdabec090705b6b",
+      "raw_response_prefix": "{\"actions\":[{\"tool\":\"search_symbol\",\"arguments\":{\"query\":\"ScriptEngine\",\"limit\":8},\"hypothesis\":\"A production path evaluates scripts through a Java scripting engine.\",\"known_evidence\":[],\"missing_fact\":\"Whether any indexed production method constructs or invokes a script engine with input-influenced content.\",\"purpose\":\"Locate executable-syntax sinks and their surrounding methods.\",\"expected_evidence\":\"Methods or symbols containing ScriptEngine, eval, or script execution.\",\"next_decision\":\"If fo"
+    }
+  ],
+  "post_freeze_sidecar_sources": [
+    {
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      "sha256": "42499117969f65eadc2627e6ebbd0ebb93e61965c16fd3f24a994fe6aa0041ce",
+      "start_line": 199,
+      "end_line": 223,
+      "source": "\tpublic static String readLines(File logFile){\n\t\tBufferedReader reader = null;\n\t\ttry {\n\t\t\treader = new BufferedReader(new InputStreamReader(new FileInputStream(logFile), \"utf-8\"));\n\t\t\tif (reader != null) {\n\t\t\t\tStringBuilder sb = new StringBuilder();\n\t\t\t\tString line = null;\n\t\t\t\twhile ((line = reader.readLine()) != null) {\n\t\t\t\t\tsb.append(line).append(\"\\n\");\n\t\t\t\t}\n\t\t\t\treturn sb.toString();\n\t\t\t}\n\t\t} catch (IOException e) {\n\t\t\tlogger.error(e.getMessage(), e);\n\t\t} finally {\n\t\t\tif (reader != null) {\n\t\t\t\ttry {\n\t\t\t\t\treader.close();\n\t\t\t\t} catch (IOException e) {\n\t\t\t\t\tlogger.error(e.getMessage(), e);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn null;\n\t}"
+    },
+    {
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      "sha256": "a79a0178097cebca51b1314c2aab165d38a80c5a41a998aff05cd469641bf2b8",
+      "start_line": 23,
+      "end_line": 87,
+      "source": "    public ScriptJobHandler(int jobId, long glueUpdatetime, String gluesource, GlueTypeEnum glueType){\n        this.jobId = jobId;\n        this.glueUpdatetime = glueUpdatetime;\n        this.gluesource = gluesource;\n        this.glueType = glueType;\n\n        // clean old script file\n        File glueSrcPath = new File(XxlJobFileAppender.getGlueSrcPath());\n        if (glueSrcPath.exists()) {\n            File[] glueSrcFileList = glueSrcPath.listFiles();\n            if (glueSrcFileList!=null && glueSrcFileList.length>0) {\n                for (File glueSrcFileItem : glueSrcFileList) {\n                    if (glueSrcFileItem.getName().startsWith(String.valueOf(jobId)+\"_\")) {\n                        glueSrcFileItem.delete();\n                    }\n                }\n            }\n        }\n\n    }\n\n    public long getGlueUpdatetime() {\n        return glueUpdatetime;\n    }\n\n    @Override\n    public ReturnT<String> execute(String param) throws Exception {\n\n        if (!glueType.isScript()) {\n            return new ReturnT<String>(IJobHandler.FAIL.getCode(), \"glueType[\"+ glueType +\"] invalid.\");\n        }\n\n        // cmd\n        String cmd = glueType.getCmd();\n\n        // make script file\n        String scriptFileName = XxlJobFileAppender.getGlueSrcPath()\n                .concat(File.separator)\n                .concat(String.valueOf(jobId))\n                .concat(\"_\")\n                .concat(String.valueOf(glueUpdatetime))\n                .concat(glueType.getSuffix());\n        File scriptFile = new File(scriptFileName);\n        if (!scriptFile.exists()) {\n            ScriptUtil.markScriptFile(scriptFileName, gluesource);\n        }\n\n        // log file\n        String logFileName = XxlJobFileAppender.contextHolder.get();\n\n        // script params\uff1a0=param\u30011=\u5206\u7247\u5e8f\u53f7\u30012=\u5206\u7247\u603b\u6570\n        ShardingUtil.ShardingVO shardingVO = ShardingUtil.getShardingVo();\n        String[] scriptParams = new String[3];\n        scriptParams[0] = param;\n        scriptParams[1] = String.valueOf(shardingVO.getIndex());\n        scriptParams[2] = String.valueOf(shardingVO.getTotal());\n\n        // invoke\n        XxlJobLogger.log(\"----------- script file:\"+ scriptFileName +\" -----------\");\n        int exitValue = ScriptUtil.execToFile(cmd, scriptFileName, logFileName, scriptParams);\n\n        if (exitValue == 0) {\n            return IJobHandler.SUCCESS;\n        } else {\n            return new ReturnT<String>(IJobHandler.FAIL.getCode(), \"script exit value(\"+exitValue+\") is failed\");"
+    },
+    {
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+      "sha256": "3a2d81848da4fe84af9a7c6e11ab04393b0d8f1ad84b999bdc1488d74c1c8825",
+      "start_line": 29,
+      "end_line": 77,
+      "source": "    public static void markScriptFile(String scriptFileName, String content) throws IOException {\n        // make file,   filePath/gluesource/666-123456789.py\n        FileOutputStream fileOutputStream = null;\n        try {\n            fileOutputStream = new FileOutputStream(scriptFileName);\n            fileOutputStream.write(content.getBytes(\"UTF-8\"));\n            fileOutputStream.close();\n        } catch (Exception e) {\n            throw e;\n        }finally{\n            if(fileOutputStream != null){\n                fileOutputStream.close();\n            }\n        }\n    }\n\n    /**\n     * \u811a\u672c\u6267\u884c\uff0c\u65e5\u5fd7\u6587\u4ef6\u5b9e\u65f6\u8f93\u51fa\n     *\n     * @param command\n     * @param scriptFile\n     * @param logFile\n     * @param params\n     * @return\n     * @throws IOException\n     */\n    public static int execToFile(String command, String scriptFile, String logFile, String... params) throws IOException {\n\n        FileOutputStream fileOutputStream = null;\n        Thread inputThread = null;\n        Thread errThread = null;\n        try {\n            // file\n            fileOutputStream = new FileOutputStream(logFile, true);\n\n            // command\n            List<String> cmdarray = new ArrayList<>();\n            cmdarray.add(command);\n            cmdarray.add(scriptFile);\n            if (params!=null && params.length>0) {\n                for (String param:params) {\n                    cmdarray.add(param);\n                }\n            }\n            String[] cmdarrayFinal = cmdarray.toArray(new String[cmdarray.size()]);\n\n            // process-exec\n            final Process process = Runtime.getRuntime().exec(cmdarrayFinal);\n"
+    },
+    {
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+      "sha256": "b1e2a97390cfab978ecb01d9a39c13eb5e09be8b7436a4a8e1a9367932b641d9",
+      "start_line": 35,
+      "end_line": 79,
+      "source": "\t */\n\tprivate GroovyClassLoader groovyClassLoader = new GroovyClassLoader();\n\tprivate ConcurrentMap<String, Class<?>> CLASS_CACHE = new ConcurrentHashMap<>();\n\n\t/**\n\t * load new instance, prototype\n\t *\n\t * @param codeSource\n\t * @return\n\t * @throws Exception\n\t */\n\tpublic IJobHandler loadNewInstance(String codeSource) throws Exception{\n\t\tif (codeSource!=null && codeSource.trim().length()>0) {\n\t\t\tClass<?> clazz = getCodeSourceClass(codeSource);\n\t\t\tif (clazz != null) {\n\t\t\t\tObject instance = clazz.newInstance();\n\t\t\t\tif (instance!=null) {\n\t\t\t\t\tif (instance instanceof IJobHandler) {\n\t\t\t\t\t\tthis.injectService(instance);\n\t\t\t\t\t\treturn (IJobHandler) instance;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tthrow new IllegalArgumentException(\">>>>>>>>>>> xxl-glue, loadNewInstance error, \"\n\t\t\t\t\t\t\t\t+ \"cannot convert from instance[\"+ instance.getClass() +\"] to IJobHandler\");\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tthrow new IllegalArgumentException(\">>>>>>>>>>> xxl-glue, loadNewInstance error, instance is null\");\n\t}\n\tprivate Class<?> getCodeSourceClass(String codeSource){\n\t\ttry {\n\t\t\t// md5\n\t\t\tbyte[] md5 = MessageDigest.getInstance(\"MD5\").digest(codeSource.getBytes());\n\t\t\tString md5Str = new BigInteger(1, md5).toString(16);\n\n\t\t\tClass<?> clazz = CLASS_CACHE.get(md5Str);\n\t\t\tif(clazz == null){\n\t\t\t\tclazz = groovyClassLoader.parseClass(codeSource);\n\t\t\t\tCLASS_CACHE.putIfAbsent(md5Str, clazz);\n\t\t\t}\n\t\t\treturn clazz;\n\t\t} catch (Exception e) {\n\t\t\treturn groovyClassLoader.parseClass(codeSource);\n\t\t}\n\t}"
+    },
+    {
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java",
+      "sha256": "2c8acf0d18aabd634d62fff8c999d2666b125f575808e85911051880a26fc74a",
+      "start_line": 8,
+      "end_line": 18,
+      "source": "    BEAN(\"BEAN\", false, null, null),\n    GLUE_GROOVY(\"GLUE(Java)\", false, null, null),\n    GLUE_SHELL(\"GLUE(Shell)\", true, \"bash\", \".sh\"),\n    GLUE_PYTHON(\"GLUE(Python)\", true, \"python\", \".py\"),\n    GLUE_PHP(\"GLUE(PHP)\", true, \"php\", \".php\"),\n    GLUE_NODEJS(\"GLUE(Nodejs)\", true, \"node\", \".js\"),\n    GLUE_POWERSHELL(\"GLUE(PowerShell)\", true, \"powershell\", \".ps1\");\n\n    private String desc;\n    private boolean isScript;\n    private String cmd;"
+    },
+    {
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+      "sha256": "bfa75ce73c9b9c72128ec2f901505afb52abbe32d166653a527997c8e8df84c1",
+      "start_line": 27,
+      "end_line": 62,
+      "source": "\t@Override\n\tpublic ModelAndView resolveException(HttpServletRequest request,\n\t\t\tHttpServletResponse response, Object handler, Exception ex) {\n\n\t\tif (!(ex instanceof XxlJobException)) {\n\t\t\tlogger.error(\"WebExceptionResolver:{}\", ex);\n\t\t}\n\n\t\t// if json\n\t\tboolean isJson = false;\n\t\tHandlerMethod method = (HandlerMethod)handler;\n\t\tResponseBody responseBody = method.getMethodAnnotation(ResponseBody.class);\n\t\tif (responseBody != null) {\n\t\t\tisJson = true;\n\t\t}\n\n\t\t// error result\n\t\tReturnT<String> errorResult = new ReturnT<String>(ReturnT.FAIL_CODE, ex.toString().replaceAll(\"\\n\", \"<br/>\"));\n\n\t\t// response\n\t\tModelAndView mv = new ModelAndView();\n\t\tif (isJson) {\n\t\t\ttry {\n\t\t\t\tresponse.setContentType(\"application/json;charset=utf-8\");\n\t\t\t\tresponse.getWriter().print(JacksonUtil.writeValueAsString(errorResult));\n\t\t\t} catch (IOException e) {\n\t\t\t\tlogger.error(e.getMessage(), e);\n\t\t\t}\n\t\t\treturn mv;\n\t\t} else {\n\n\t\t\tmv.addObject(\"exceptionMsg\", errorResult.getMsg());\n\t\t\tmv.setViewName(\"/common/common.exception\");\n\t\t\treturn mv;\n\t\t}\n\t}"
+    },
+    {
+      "file": "xxl-job-admin/src/main/resources/templates/common/common.exception.ftl",
+      "sha256": "5c70d2091d847c816b3d864a6f0c2c308d3cd5457dc62bdfac696d75a9fbc0bc",
+      "start_line": 20,
+      "end_line": 28,
+      "source": "</head>\n<body> \n\n\t<div class=\"dialog\"> \n\t    <h1>System Error</h1>\n\t    <p>${exceptionMsg}</p>\n\t\t<a href=\"javascript:window.location.href='${request.contextPath}/'\">Back</a>\n\t    </p> \n\t</div>"
+    }
+  ],
+  "authorization_consumption": {
+    "requests": 32,
+    "reported_tokens": 465390,
+    "charged_or_reserved_tokens": 496435,
+    "protocol_failure_tokens": 54577,
+    "unsettled_reserved_tokens": 31045,
+    "unsettled_requests": 2,
+    "maximum_requests": 168,
+    "maximum_tokens": 1290000,
+    "unused_requests_not_automatically_spent": 136,
+    "remaining_authorized_tokens_after_reservations": 793565,
+    "continuation_suspended": true
+  }
+}

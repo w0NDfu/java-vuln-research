@@ -1,0 +1,89 @@
+{
+  "recovery_status": "PARTIAL",
+  "resources": {
+    "physical_requests": 6,
+    "reported_tokens": 115069,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "proposal_states": {
+    "RETAINED_UNCONFIRMED": 23,
+    "DUPLICATE": 15,
+    "VERIFICATION_INCOMPLETE": 1
+  },
+  "unique_new": 24,
+  "retained_added": 23,
+  "retained_merged": 35,
+  "verification_incomplete": [
+    "bcand-7dd4c644128477e3335fe2dc"
+  ],
+  "scores": {
+    "original": {
+      "status": "SCORED",
+      "candidates": 12,
+      "original_IRIS": {
+        "num_results": 12,
+        "num_paths": 11,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_hits": [],
+      "semantic_confirmed": 0
+    },
+    "added": {
+      "status": "SCORED_COMPLETED_SUBSET_ONLY",
+      "candidates": 23,
+      "original_IRIS": {
+        "num_results": 23,
+        "num_paths": 23,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_hits": [],
+      "semantic_confirmed": 0
+    },
+    "merged": {
+      "status": "SCORED_COMPLETED_SUBSET_ONLY",
+      "candidates": 35,
+      "original_IRIS": {
+        "num_results": 35,
+        "num_paths": 34,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_hits": [],
+      "semantic_confirmed": 0
+    }
+  },
+  "labels_read_after_recovery_seal": true,
+  "recovery_manifest_sha256": "2f65891f4e4f1eaf5701f1b0e242dbe6822defdc49382f8e636eba02093d9008",
+  "original_IRIS_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+  "old_result_unchanged": true,
+  "semantic_confirmed": 0,
+  "no_new_source_exposure": true,
+  "old_target_body_coverage_unchanged": "0/2"
+}

@@ -1,0 +1,27 @@
+{
+  "model": "gpt-6.1-sol",
+  "endpoint": "https://api.openlux.ai/v1/chat/completions",
+  "max_completion_tokens": 4096,
+  "run_token_limit": 215000,
+  "run_request_limit": 28,
+  "run_tool_limit": 128,
+  "run_seconds": 1200,
+  "transport_retries": 0,
+  "initial_stage_tokens": {
+    "mapping": 80000,
+    "exploration": 65000,
+    "verification": 55000,
+    "rescan": 15000
+  },
+  "protected_closure_and_verification_tokens": 55000,
+  "protected_closure_requests": 2,
+  "worker_protocol_sha256": "d624a92aa4866fdb6de5b8f51b53beaf5a235dea0fd2cbacf3c6194892f76740",
+  "tool_schema_sha256": "5461e38052c0c4a8bb25d6137bf64c787dea5ad74207534d0479c33eb54a3235",
+  "A1_prompts": {
+    "discovery": "bf1908d26e984859433f22ebd159bdcae0c0477c1422a2236e5f82ddf6f6f415",
+    "reasoning": "90dd6c0de0cbf87af8123a6a3304545c5fa995cab8d3a308456fe84921d87a7b",
+    "verification": "538b94a25b51bbe6369f5c2a605fc5bf802ef7da5dd3d499d8ee7971e29daf2b"
+  },
+  "A1_sha256": "f4bb22a4457742b99ae08ade40c079165ecc75aed8fb0cb483d1a529b7890034",
+  "code_manifest_sha256": "5150a69aa50ceb76256d18b395bf4a4b378e404f53c701cc6ec6f2c3f2c9c28d"
+}

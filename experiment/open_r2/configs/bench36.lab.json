@@ -1,0 +1,270 @@
+{
+  "description": "Bench36: ALL-32 + 4 locked unseen blind cweBenchJava multi-scale repositories (N1 SparkJava, N2 Script Security, N3 JStachio 492 files, N4 Fabric8 Kubernetes Client 1069 files), plus HTTP positive/negative controls. ZERO ground-truth labels in detector section.",
+  "default_model": "gpt-6-luna",
+  "endpoint": "https://api.openlux.ai/v1/chat/completions",
+  "cases": {
+    "http_pos": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/sources/http_fixture_1",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_1/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_1/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_1/database"
+    },
+    "http_neg": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/sources/http_fixture_2",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_2/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_2/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_2/database"
+    },
+    "C": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/sources/project_1",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r9-sink-gate/static/project_1/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/project_1/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r9-sink-gate/static/project_1/database"
+    },
+    "D": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r9-sink-gate/static/project_fresh_fixed/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r2/static/project_fresh_fixed/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r9-sink-gate/static/project_fresh_fixed/database"
+    },
+    "E": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/sources/case_e",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_e/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_e/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_e/database"
+    },
+    "F": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a3-evidence-routing-20261110/sources/case_f",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_f/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_f/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_f/database"
+    },
+    "G": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0030",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database"
+    },
+    "H": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0032",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0032/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0032/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0032/database"
+    },
+    "I": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0064",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0064/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0064/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0064/database"
+    },
+    "J": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database"
+    },
+    "K": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/sources/project_3",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0087/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0087/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0087/database"
+    },
+    "L": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0111",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0111/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0111/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0111/database"
+    },
+    "M": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0114",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0114/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0114/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0114/database"
+    },
+    "N": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0106",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0106/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0106/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0106/database"
+    },
+    "H4": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/apache__rocketmq_CVE-2023-37582_4.9.6",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H4/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H4/database"
+    },
+    "B2": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/apache__myfaces_CVE-2011-4367_2.0.11",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/B2/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/B2/database"
+    },
+    "B5": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/apache__jspwiki_CVE-2022-46907_2.11.3",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/B5/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/B5/database"
+    },
+    "B7": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/spring-projects__spring-security_CVE-2011-2732_2.0.6.RELEASE",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/B7/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/B7/database"
+    },
+    "V1": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0082",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0082/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0082/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0082/database"
+    },
+    "H3": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/xwiki__xwiki-rendering_CVE-2023-37908_14.10.3",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H3/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H3/database"
+    },
+    "H5": {
+      "source_path": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/sources/opendaylight__aaa_CVE-2022-45930_v0.16.4",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H5/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H5/database"
+    },
+    "H7": {
+      "source_path": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/sources/classgraph__classgraph_CVE-2021-47621_4.8.111",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H7/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H7/database"
+    },
+    "V2": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/square__retrofit_CVE-2018-1000850_2.4.0",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V2/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V2/database"
+    },
+    "V3": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/codecentric__spring-boot-admin_CVE-2022-46166_2.6.9",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V3/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V3/database"
+    },
+    "V4": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/apache__shiro_CVE-2023-46749_1.12.0",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V4/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V4/database"
+    },
+    "V5": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/keycloak__keycloak_CVE-2014-3656_1.0.5.Final",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V5/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V5/database"
+    },
+    "V6": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/vert-x3__vertx-web_CVE-2018-12542_3.5.3.CR1",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V6/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V6/database"
+    },
+    "V7": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/jenkinsci__git-client-plugin_CVE-2019-10392_2.8.4",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V7/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V7/database"
+    },
+    "V8": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/rhuss__jolokia_CVE-2018-1000129_1.4.0",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V8/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V8/database"
+    },
+    "V9": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/ff4j__ff4j_CVE-2022-44262_1.8.13",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V9/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/V9/database"
+    },
+    "U1": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/spring-cloud__spring-cloud-config_CVE-2020-5410_2.1.8.RELEASE",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H1/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H1/database"
+    },
+    "U2": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/jenkinsci__docker-commons-plugin_CVE-2022-20617_1.17",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H2/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/H2/database"
+    },
+    "U3": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/hibernate__hibernate-validator_CVE-2019-10219_6.0.17.Final",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/U3/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/U3/database"
+    },
+    "U4": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/SpringSource__spring-security-oauth_CVE-2018-1260_2.3.2.RELEASE",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/U4/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/U4/database"
+    },
+    "N1": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/perwendel__spark_CVE-2016-9177_2.5.1",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/N1/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/N1/database"
+    },
+    "N2": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/jenkinsci__script-security-plugin_CVE-2023-24422_1228.vd93135a_2fb_25",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/N2/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/N2/database"
+    },
+    "N3": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/jstachio__jstachio_CVE-2023-33962_1.0.0",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/N3/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/N3/database"
+    },
+    "N4": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/project-sources/fabric8io__kubernetes-client_CVE-2021-4178_5.0.2",
+      "static_graph": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/N4/graph.csv",
+      "native_report": "",
+      "codeql_db": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/static/N4/database"
+    }
+  },
+  "evaluator_only": {
+    "iris_reference_py": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r12-benchmark-first/scorer-reference/evaluation_pipeline.py",
+    "dataset_dir": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset",
+    "vecho_repro_src": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/experiment/code/reproduction",
+    "old_selection_json": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/private/old-selection.json",
+    "new_selection_json": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/experiment/private/selection.json",
+    "extended_project_info_csv": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/metadata/combined_heldout_project_info.csv",
+    "extended_fix_info_csv": "/home/dcj/java_vuln_work1/open-r2/ext-benchmark/metadata/combined_heldout_fix_info.csv",
+    "extended_cases": {
+      "H4": "apache__rocketmq_CVE-2023-37582_4.9.6",
+      "B2": "apache__myfaces_CVE-2011-4367_2.0.11",
+      "B5": "apache__jspwiki_CVE-2022-46907_2.11.3",
+      "B7": "spring-projects__spring-security_CVE-2011-2732_2.0.6.RELEASE",
+      "V1": "ESAPI__esapi-java-legacy_CVE-2022-24891_2.2.3.1",
+      "H3": "xwiki__xwiki-rendering_CVE-2023-37908_14.10.3",
+      "H5": "opendaylight__aaa_CVE-2022-45930_v0.16.4",
+      "H7": "classgraph__classgraph_CVE-2021-47621_4.8.111",
+      "V2": "square__retrofit_CVE-2018-1000850_2.4.0",
+      "V3": "codecentric__spring-boot-admin_CVE-2022-46166_2.6.9",
+      "V4": "apache__shiro_CVE-2023-46749_1.12.0",
+      "V5": "keycloak__keycloak_CVE-2014-3656_1.0.5.Final",
+      "V6": "vert-x3__vertx-web_CVE-2018-12542_3.5.3.CR1",
+      "V7": "jenkinsci__git-client-plugin_CVE-2019-10392_2.8.4",
+      "V8": "rhuss__jolokia_CVE-2018-1000129_1.4.0",
+      "V9": "ff4j__ff4j_CVE-2022-44262_1.8.13",
+      "U1": "spring-cloud__spring-cloud-config_CVE-2020-5410_2.1.8.RELEASE",
+      "U2": "jenkinsci__docker-commons-plugin_CVE-2022-20617_1.17",
+      "U3": "hibernate__hibernate-validator_CVE-2019-10219_6.0.17.Final",
+      "U4": "SpringSource__spring-security-oauth_CVE-2018-1260_2.3.2.RELEASE",
+      "N1": "perwendel__spark_CVE-2016-9177_2.5.1",
+      "N2": "jenkinsci__script-security-plugin_CVE-2023-24422_1228.vd93135a_2fb_25",
+      "N3": "jstachio__jstachio_CVE-2023-33962_1.0.0",
+      "N4": "fabric8io__kubernetes-client_CVE-2021-4178_5.0.2"
+    }
+  }
+}

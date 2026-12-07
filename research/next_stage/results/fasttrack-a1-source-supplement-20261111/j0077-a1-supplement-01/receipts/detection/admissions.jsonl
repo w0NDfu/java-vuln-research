@@ -1,0 +1,2 @@
+{"role": "reasoning", "requested_tokens": 6859, "estimator": "o200k_base_estimate", "held_verification_tokens": 32000, "available_tokens": 48000, "admitted": true}
+{"role": "verification", "requested_tokens": 6452, "estimator": "o200k_base_estimate", "held_verification_tokens": 0, "available_tokens": 40764, "admitted": true}

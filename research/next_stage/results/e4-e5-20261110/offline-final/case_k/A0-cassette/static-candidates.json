@@ -1,0 +1,1712 @@
+{
+  "strategy": "A1",
+  "rows": [
+    {
+      "method_id": "entity-abec514cc2397c33a50db5d9",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.updateDefaultHandler",
+      "signature": "updateDefaultHandler()",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 114,
+      "end_line": 157,
+      "calls": [
+        "IllegalStateException",
+        "PolicyHandler",
+        "adaptTo",
+        "close",
+        "debug",
+        "error",
+        "getAdministrativeResourceResolver",
+        "getClass",
+        "getClassLoader",
+        "getPath",
+        "getResource",
+        "getResourceAsStream",
+        "setDefaultHandler"
+      ],
+      "scores": {
+        "CWE-22": 3,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b5161868d461bff86319db45",
+      "name": "org.apache.sling.xss.impl.XSSAPIAdapterFactory.getAdapter",
+      "signature": "getAdapter(SlingHttpServletRequest,Class<AdapterType>)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIAdapterFactory.java",
+      "start_line": 84,
+      "end_line": 93,
+      "calls": [
+        "debug",
+        "getName",
+        "getRequestSpecificAPI"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 1,
+        "CWE-79": 1,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d1b74e94e225f7a0308f0ca4",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.mangleNamespaces",
+      "signature": "mangleNamespaces(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 152,
+      "end_line": 188,
+      "calls": [
+        "StringBuffer",
+        "appendReplacement",
+        "appendTail",
+        "contains",
+        "find",
+        "group",
+        "indexOf",
+        "matcher",
+        "substring",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 6,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c20343dc230218965cd32876",
+      "name": "org.apache.sling.xss.impl.PolicyHandler.PolicyHandler",
+      "signature": "PolicyHandler(InputStream)",
+      "file": "src/main/java/org/apache/sling/xss/impl/PolicyHandler.java",
+      "start_line": 38,
+      "end_line": 57,
+      "calls": [
+        "AntiSamy",
+        "close",
+        "currentThread",
+        "getClass",
+        "getClassLoader",
+        "getContextClassLoader",
+        "getInstance",
+        "setContextClassLoader"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-376b4f3e138262b8972d81bd",
+      "name": "org.apache.sling.xss.impl.LongValidationRule.safelyParse",
+      "signature": "safelyParse(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/LongValidationRule.java",
+      "start_line": 70,
+      "end_line": 102,
+      "calls": [
+        "ValidationException",
+        "canonicalize",
+        "isEmpty",
+        "parseLong",
+        "trim"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-603d9cf191ad53d26de33885",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForJSString",
+      "signature": "encodeForJSString(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 413,
+      "end_line": 416,
+      "calls": [
+        "forJavaScriptSource"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 1,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3cd4b510300472aea17b98bc",
+      "name": "org.apache.sling.xss.JSONUtil.writeWithProtected",
+      "signature": "writeWithProtected(JSONWriter,String,String,XSSFilter)",
+      "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+      "start_line": 123,
+      "end_line": 127,
+      "calls": [
+        "key",
+        "value",
+        "writeProtected"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 4,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3c2db373c700f18124f10a70",
+      "name": "org.apache.sling.xss.JSONUtil.JSONUtil",
+      "signature": "JSONUtil()",
+      "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+      "start_line": 36,
+      "end_line": 37,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-97003b448f28d1932c8538b0",
+      "name": "org.apache.sling.xss.JSONUtil.writeWithProtected",
+      "signature": "writeWithProtected(JSONWriter,String,String[],XSSFilter)",
+      "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+      "start_line": 141,
+      "end_line": 152,
+      "calls": [
+        "array",
+        "endArray",
+        "key",
+        "value",
+        "writeProtected"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 4,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0df6608fe5f3bc46f2138971",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getValidCSSColor",
+      "signature": "getValidCSSColor(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 286,
+      "end_line": 305,
+      "calls": [
+        "length",
+        "matches",
+        "trim"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-624406d7e526532d55b0e9f1",
+      "name": "org.apache.sling.xss.JSONUtil.putProtected",
+      "signature": "putProtected(JSONObject,String,String,XSSFilter)",
+      "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+      "start_line": 50,
+      "end_line": 54,
+      "calls": [
+        "filter",
+        "put"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-35c1754e088d2a5a0a2b87a7",
+      "name": "org.apache.sling.xss.impl.PlainTextToHtmlContentContext.escapeXml",
+      "signature": "escapeXml(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/PlainTextToHtmlContentContext.java",
+      "start_line": 50,
+      "end_line": 69,
+      "calls": [
+        "StringBuilder",
+        "append",
+        "charAt",
+        "length",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 4,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ddddfee0ca58a7ba400f9c12",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.handleEvent",
+      "signature": "handleEvent(Event)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 83,
+      "end_line": 90,
+      "calls": [
+        "debug",
+        "endsWith",
+        "getProperty",
+        "updateDefaultHandler"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1f52dd65c0faad40c30edd46",
+      "name": "org.apache.sling.xss.JSONUtil.putWithProtected",
+      "signature": "putWithProtected(JSONObject,String,String,XSSFilter)",
+      "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+      "start_line": 67,
+      "end_line": 71,
+      "calls": [
+        "put",
+        "putProtected"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b699dd9bcaeac767508b30ca",
+      "name": "org.apache.sling.xss.JSONUtil.writeProtected",
+      "signature": "writeProtected(JSONWriter,String,String,XSSFilter)",
+      "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+      "start_line": 84,
+      "end_line": 88,
+      "calls": [
+        "filter",
+        "key",
+        "value"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-a4d0cfe64e04e83306d3c2be",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.isValidHref",
+      "signature": "isValidHref(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 243,
+      "end_line": 251,
+      "calls": [
+        "containsAllowedValue",
+        "matchesAllowedExpression",
+        "toLowerCase"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2fd0f5336b15e2100e953bff",
+      "name": "org.apache.sling.xss.JSONUtil.writeProtected",
+      "signature": "writeProtected(JSONWriter,String,String[],XSSFilter)",
+      "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+      "start_line": 101,
+      "end_line": 110,
+      "calls": [
+        "array",
+        "endArray",
+        "filter",
+        "key",
+        "value"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2f475e1ce945bfde2fddd73f",
+      "name": "org.apache.sling.xss.XSSAPI.getResourceResolverSpecificAPI",
+      "signature": "getResourceResolverSpecificAPI(ResourceResolver)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 253,
+      "end_line": 253,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8d7b5beedf1042c450ba0a8a",
+      "name": "org.apache.sling.xss.ProtectionContext.PLAIN_HTML_CONTENT",
+      "signature": "PLAIN_HTML_CONTENT()",
+      "file": "src/main/java/org/apache/sling/xss/ProtectionContext.java",
+      "start_line": 31,
+      "end_line": 36,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4755c00de45017cefd624b29",
+      "name": "org.apache.sling.xss.impl.XSSAPIAdapterFactory.getAdapter",
+      "signature": "getAdapter(Object,Class<AdapterType>)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIAdapterFactory.java",
+      "start_line": 62,
+      "end_line": 71,
+      "calls": [
+        "getAdapter",
+        "getClass",
+        "getName",
+        "warn"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-836f9503b6ea8bfce96d162f",
+      "name": "org.apache.sling.xss.XSSAPI.encodeForHTML",
+      "signature": "encodeForHTML(String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 163,
+      "end_line": 164,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-151005ac90f229abfa5a2dc8",
+      "name": "org.apache.sling.xss.impl.XSSAPIAdapterFactory.getAdapter",
+      "signature": "getAdapter(ResourceResolver,Class<AdapterType>)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIAdapterFactory.java",
+      "start_line": 73,
+      "end_line": 82,
+      "calls": [
+        "debug",
+        "getName",
+        "getResourceResolverSpecificAPI"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2b93db424d428b42c8b72b47",
+      "name": "org.apache.sling.xss.XSSAPI.encodeForHTMLAttr",
+      "signature": "encodeForHTMLAttr(String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 173,
+      "end_line": 174,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-92786dea972efab49fb0a59d",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getValidLong",
+      "signature": "getValidLong(String,long)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 100,
+      "end_line": 114,
+      "calls": [
+        "LongValidationRule",
+        "encoder",
+        "getValid",
+        "length",
+        "setAllowNull"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-68d8bd1ea6400e20a68b031b",
+      "name": "org.apache.sling.xss.impl.PlainTextToHtmlContentContext.filter",
+      "signature": "filter(PolicyHandler,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/PlainTextToHtmlContentContext.java",
+      "start_line": 44,
+      "end_line": 48,
+      "calls": [
+        "debug",
+        "escapeXml"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e24ccc6f0ef058c3287c048e",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getValidHref",
+      "signature": "getValidHref(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 193,
+      "end_line": 219,
+      "calls": [
+        "indexOf",
+        "isValidHref",
+        "length",
+        "mangleNamespaces",
+        "replaceAll",
+        "substring"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-df6f58d456cbf475da5ff123",
+      "name": "org.apache.sling.xss.ProtectionContext.ProtectionContext",
+      "signature": "ProtectionContext(String)",
+      "file": "src/main/java/org/apache/sling/xss/ProtectionContext.java",
+      "start_line": 43,
+      "end_line": 45,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1c625234d507340548565585",
+      "name": "org.apache.sling.xss.ProtectionContext.getName",
+      "signature": "getName()",
+      "file": "src/main/java/org/apache/sling/xss/ProtectionContext.java",
+      "start_line": 52,
+      "end_line": 54,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0fa2d60342e366c246f5b317",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForHTML",
+      "signature": "encodeForHTML(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 381,
+      "end_line": 384,
+      "calls": [
+        "forHtml"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-585432019ec9403b8835895d",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getValidMultiLineComment",
+      "signature": "getValidMultiLineComment(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 310,
+      "end_line": 316,
+      "calls": [
+        "contains"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c724e4cdf05e4e9f2166efdb",
+      "name": "org.apache.sling.xss.ProtectionContext.fromName",
+      "signature": "fromName(String)",
+      "file": "src/main/java/org/apache/sling/xss/ProtectionContext.java",
+      "start_line": 63,
+      "end_line": 71,
+      "calls": [
+        "equals",
+        "getName",
+        "values"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-36a41713914094972e3972ad",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForHTMLAttr",
+      "signature": "encodeForHTMLAttr(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 389,
+      "end_line": 392,
+      "calls": [
+        "forHtmlAttribute"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 2,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3067a43f29b8e4f4e727bb6b",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getResourceResolverSpecificAPI",
+      "signature": "getResourceResolverSpecificAPI(ResourceResolver)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 454,
+      "end_line": 457,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d3d100ae564d9d781f7049ea",
+      "name": "org.apache.sling.xss.XSSAPI.getValidInteger",
+      "signature": "getValidInteger(String,int)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 56,
+      "end_line": 57,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0dfb63a3d9c406a6277d80c9",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.hasPolicy",
+      "signature": "hasPolicy(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 238,
+      "end_line": 241,
+      "calls": [
+        "containsKey"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7c7e09f0be78357f81ed9f31",
+      "name": "org.apache.sling.xss.XSSAPI.getValidLong",
+      "signature": "getValidLong(String,long)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 67,
+      "end_line": 68,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5e3723eeb914e4b13d848688",
+      "name": "org.apache.sling.xss.XSSAPI.encodeForXML",
+      "signature": "encodeForXML(String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 183,
+      "end_line": 184,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0d940d3b9f4ec3d8dde5f578",
+      "name": "org.apache.sling.xss.XSSAPI.getValidDimension",
+      "signature": "getValidDimension(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 78,
+      "end_line": 79,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f4654736b9c46e10e2376d38",
+      "name": "org.apache.sling.xss.XSSAPI.encodeForXMLAttr",
+      "signature": "encodeForXMLAttr(String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 192,
+      "end_line": 193,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-cebe82050c986f8dcd874ec3",
+      "name": "org.apache.sling.xss.XSSAPI.getValidHref",
+      "signature": "getValidHref(String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 87,
+      "end_line": 88,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6a7980b97cee7e740b15e0dd",
+      "name": "org.apache.sling.xss.XSSAPI.encodeForJSString",
+      "signature": "encodeForJSString(String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 203,
+      "end_line": 204,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e91fd24c30aeb034daec9dac",
+      "name": "org.apache.sling.xss.XSSAPI.getValidJSToken",
+      "signature": "getValidJSToken(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 98,
+      "end_line": 99,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-85554498efe7dc0b81f6ae13",
+      "name": "org.apache.sling.xss.XSSAPI.encodeForCSSString",
+      "signature": "encodeForCSSString(String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 214,
+      "end_line": 215,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e18243692007ced9e6115ded",
+      "name": "org.apache.sling.xss.XSSAPI.getValidStyleToken",
+      "signature": "getValidStyleToken(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 109,
+      "end_line": 110,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e674ea8ee3e4599ad5da1d83",
+      "name": "org.apache.sling.xss.XSSAPI.filterHTML",
+      "signature": "filterHTML(String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 229,
+      "end_line": 230,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ec4b2e046696ad5152d664df",
+      "name": "org.apache.sling.xss.XSSAPI.getValidCSSColor",
+      "signature": "getValidCSSColor(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 121,
+      "end_line": 122,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5d3ef20d2ea61c1b7b482dbf",
+      "name": "org.apache.sling.xss.impl.HtmlToHtmlContentContext.filter",
+      "signature": "filter(PolicyHandler,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/HtmlToHtmlContentContext.java",
+      "start_line": 57,
+      "end_line": 75,
+      "calls": [
+        "RuntimeException",
+        "debug",
+        "getAntiSamy",
+        "getCleanHTML",
+        "getErrorMessages",
+        "info",
+        "scan"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0e095aab5d3bdaa899493ba7",
+      "name": "org.apache.sling.xss.XSSAPI.getValidMultiLineComment",
+      "signature": "getValidMultiLineComment(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 132,
+      "end_line": 132,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-03ab5cf407c5a767a35cc3a5",
+      "name": "org.apache.sling.xss.impl.LongValidationRule.LongValidationRule",
+      "signature": "LongValidationRule(String,Encoder,long,long)",
+      "file": "src/main/java/org/apache/sling/xss/impl/LongValidationRule.java",
+      "start_line": 60,
+      "end_line": 64,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6db626181ee874199b623e93",
+      "name": "org.apache.sling.xss.XSSAPI.getValidJSON",
+      "signature": "getValidJSON(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 141,
+      "end_line": 141,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e3982d2ee7e2f5acd7475f72",
+      "name": "org.apache.sling.xss.XSSAPI.getValidXML",
+      "signature": "getValidXML(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 150,
+      "end_line": 150,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-edbfd40ee3fffdb584866e4a",
+      "name": "org.apache.sling.xss.impl.LongValidationRule.sanitize",
+      "signature": "sanitize(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/LongValidationRule.java",
+      "start_line": 104,
+      "end_line": 113,
+      "calls": [
+        "safelyParse",
+        "valueOf"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c7ab3c37ced442c2d6f3d25c",
+      "name": "org.apache.sling.xss.impl.PlainTextToHtmlContentContext.check",
+      "signature": "check(PolicyHandler,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/PlainTextToHtmlContentContext.java",
+      "start_line": 36,
+      "end_line": 39,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-87742dacfa6e52aef8d0786e",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getValidJSToken",
+      "signature": "getValidJSToken(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 224,
+      "end_line": 239,
+      "calls": [
+        "encodeForJSString",
+        "endsWith",
+        "length",
+        "matches",
+        "substring",
+        "trim"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-6a4d1439cd1fb749e7a776dc",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForXML",
+      "signature": "encodeForXML(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 397,
+      "end_line": 400,
+      "calls": [
+        "forXml"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4d73ed268ce9e7b86a9017e8",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForXMLAttr",
+      "signature": "encodeForXMLAttr(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 405,
+      "end_line": 408,
+      "calls": [
+        "forXmlAttribute"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-991bd902b640ec22c74bc6f9",
+      "name": "org.apache.sling.xss.XSSAPI.getRequestSpecificAPI",
+      "signature": "getRequestSpecificAPI(SlingHttpServletRequest)",
+      "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+      "start_line": 244,
+      "end_line": 244,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-cec8e538f52ee6a9078e5a10",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForCSSString",
+      "signature": "encodeForCSSString(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 421,
+      "end_line": 424,
+      "calls": [
+        "forCssString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2fd3dfe94168bd7e8fd657db",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.filterHTML",
+      "signature": "filterHTML(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 433,
+      "end_line": 437,
+      "calls": [
+        "filter"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f848ec70251f2572e2e6a049",
+      "name": "org.apache.sling.xss.XSSFilter.check",
+      "signature": "check(ProtectionContext,String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSFilter.java",
+      "start_line": 41,
+      "end_line": 41,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-df5ab557621efc33b19cc994",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.getFilterRule",
+      "signature": "getFilterRule(ProtectionContext)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 163,
+      "end_line": 171,
+      "calls": [
+        "NullPointerException"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-657eabc69d18a9ac3af69ea2",
+      "name": "org.apache.sling.xss.XSSFilter.filter",
+      "signature": "filter(String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSFilter.java",
+      "start_line": 51,
+      "end_line": 51,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-9491c4f4ae1dd890caeb030a",
+      "name": "org.apache.sling.xss.XSSFilter.filter",
+      "signature": "filter(ProtectionContext,String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSFilter.java",
+      "start_line": 61,
+      "end_line": 61,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-10392fb00f5bd3ac9f800ab4",
+      "name": "org.apache.sling.xss.XSSFilter.isValidHref",
+      "signature": "isValidHref(String)",
+      "file": "src/main/java/org/apache/sling/xss/XSSFilter.java",
+      "start_line": 71,
+      "end_line": 71,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-fbd0cf98307168f215c2ddb4",
+      "name": "org.apache.sling.xss.impl.HtmlToHtmlContentContext.check",
+      "signature": "check(PolicyHandler,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/HtmlToHtmlContentContext.java",
+      "start_line": 44,
+      "end_line": 52,
+      "calls": [
+        "RuntimeException",
+        "getAntiSamy",
+        "getNumberOfErrors",
+        "scan"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1ce4457c27a3d186ac341e27",
+      "name": "org.apache.sling.xss.impl.HtmlToHtmlContentContext.supportsPolicy",
+      "signature": "supportsPolicy()",
+      "file": "src/main/java/org/apache/sling/xss/impl/HtmlToHtmlContentContext.java",
+      "start_line": 80,
+      "end_line": 82,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ea7db246c0308bbdf8cd52f0",
+      "name": "org.apache.sling.xss.impl.LongValidationRule.getValid",
+      "signature": "getValid(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/LongValidationRule.java",
+      "start_line": 66,
+      "end_line": 68,
+      "calls": [
+        "safelyParse"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e757c84ed018116fd9f2bddb",
+      "name": "org.apache.sling.xss.impl.PlainTextToHtmlContentContext.supportsPolicy",
+      "signature": "supportsPolicy()",
+      "file": "src/main/java/org/apache/sling/xss/impl/PlainTextToHtmlContentContext.java",
+      "start_line": 74,
+      "end_line": 76,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-00ac711a617b5fd217a1fe65",
+      "name": "org.apache.sling.xss.impl.PolicyHandler.getPolicy",
+      "signature": "getPolicy()",
+      "file": "src/main/java/org/apache/sling/xss/impl/PolicyHandler.java",
+      "start_line": 59,
+      "end_line": 61,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-06b43b79dabb6424175302ed",
+      "name": "org.apache.sling.xss.impl.PolicyHandler.getAntiSamy",
+      "signature": "getAntiSamy()",
+      "file": "src/main/java/org/apache/sling/xss/impl/PolicyHandler.java",
+      "start_line": 63,
+      "end_line": 65,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-78e15213c3b5a9ee84f94a3f",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.activate",
+      "signature": "activate()",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 62,
+      "end_line": 68,
+      "calls": [
+        "newInstance",
+        "setNamespaceAware",
+        "setValidating"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f5232129e113f95ddd895d60",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.deactivate",
+      "signature": "deactivate()",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 70,
+      "end_line": 74,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-985de63978dfcb98a00f366f",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getValidInteger",
+      "signature": "getValidInteger(String,int)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 83,
+      "end_line": 95,
+      "calls": [
+        "getValidInteger",
+        "length"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-eddac20f891b7bccfefb52e2",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getValidDimension",
+      "signature": "getValidDimension(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 119,
+      "end_line": 135,
+      "calls": [
+        "getValidInteger",
+        "length",
+        "matcher",
+        "matches",
+        "toString"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-a548165b394777156059f6e9",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getValidStyleToken",
+      "signature": "getValidStyleToken(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 274,
+      "end_line": 281,
+      "calls": [
+        "length",
+        "matches"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ae0122ea9308097ca041db09",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getValidJSON",
+      "signature": "getValidJSON(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 321,
+      "end_line": 348,
+      "calls": [
+        "JSONArray",
+        "JSONObject",
+        "debug",
+        "equals",
+        "getMessage",
+        "getValidJSON",
+        "indexOf",
+        "toString",
+        "trim"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7d5255e3005b68ce8efde65d",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getValidXML",
+      "signature": "getValidXML(String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 353,
+      "end_line": 372,
+      "calls": [
+        "InputSource",
+        "StringReader",
+        "debug",
+        "equals",
+        "getMessage",
+        "getValidXML",
+        "getXMLReader",
+        "newSAXParser",
+        "parse",
+        "trim"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-036c1afd4148135e38474fcd",
+      "name": "org.apache.sling.xss.impl.XSSAPIImpl.getRequestSpecificAPI",
+      "signature": "getRequestSpecificAPI(SlingHttpServletRequest)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+      "start_line": 446,
+      "end_line": 449,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-29c928110504b5dc490c3818",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.check",
+      "signature": "check(ProtectionContext,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 92,
+      "end_line": 95,
+      "calls": [
+        "check"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2d32a02fbe46b427824e783f",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.filter",
+      "signature": "filter(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 97,
+      "end_line": 100,
+      "calls": [
+        "filter"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f61b34b301aef305a8ed8f5c",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.filter",
+      "signature": "filter(ProtectionContext,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 102,
+      "end_line": 105,
+      "calls": [
+        "filter"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-27e2bd103a3d3ab80d3ee8c1",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.activate",
+      "signature": "activate()",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 107,
+      "end_line": 112,
+      "calls": [
+        "updateDefaultHandler"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-85c4d632b1d75a3f174bc1d0",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.check",
+      "signature": "check(ProtectionContext,String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 178,
+      "end_line": 187,
+      "calls": [
+        "check",
+        "get",
+        "getFilterRule",
+        "supportsPolicy"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-04750683d571d5c66a1a34eb",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.filter",
+      "signature": "filter(ProtectionContext,String,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 189,
+      "end_line": 201,
+      "calls": [
+        "filter",
+        "get",
+        "getFilterRule",
+        "supportsPolicy"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d490e33f763cc16a549d9602",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.setDefaultPolicy",
+      "signature": "setDefaultPolicy(InputStream)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 203,
+      "end_line": 206,
+      "calls": [
+        "PolicyHandler",
+        "setDefaultHandler"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-67ae6042b458173787164fbb",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.setDefaultHandler",
+      "signature": "setDefaultHandler(PolicyHandler)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 208,
+      "end_line": 218,
+      "calls": [
+        "getAttributeByName",
+        "getPolicy",
+        "getTagByLowercaseName"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7be83bde246620230f213a7a",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.resetDefaultPolicy",
+      "signature": "resetDefaultPolicy()",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 220,
+      "end_line": 223,
+      "calls": [
+        "updateDefaultHandler"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-213818909ced09181e71091b",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.loadPolicy",
+      "signature": "loadPolicy(String,InputStream)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 225,
+      "end_line": 231,
+      "calls": [
+        "PolicyHandler",
+        "put",
+        "size"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-819b7931f6578d42434a607e",
+      "name": "org.apache.sling.xss.impl.XSSFilterImpl.unloadPolicy",
+      "signature": "unloadPolicy(String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+      "start_line": 233,
+      "end_line": 236,
+      "calls": [
+        "remove"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5cb2141397fb1c235de6b740",
+      "name": "org.apache.sling.xss.impl.XSSFilterRule.check",
+      "signature": "check(PolicyHandler,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterRule.java",
+      "start_line": 31,
+      "end_line": 31,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ae17143d7843cefea97d7e05",
+      "name": "org.apache.sling.xss.impl.XSSFilterRule.filter",
+      "signature": "filter(PolicyHandler,String)",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterRule.java",
+      "start_line": 40,
+      "end_line": 40,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d14e52e882f486edd1be5763",
+      "name": "org.apache.sling.xss.impl.XSSFilterRule.supportsPolicy",
+      "signature": "supportsPolicy()",
+      "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterRule.java",
+      "start_line": 42,
+      "end_line": 42,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+[
+  {
+    "hypothesis_id": "bcand-51fc66b3ef8fdcda9b80005e",
+    "states": {
+      "controllability": {
+        "status": "unknown",
+        "proposition": "An actual production external input reaches this value.",
+        "evidence": []
+      },
+      "value_relation": {
+        "status": "supported",
+        "proposition": "The fallback returns defaultValue without an additional check.",
+        "evidence": [
+          {
+            "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "start_line": 225,
+            "end_line": 239,
+            "symbol": "XSSAPIImpl.getValidJSToken(String,String)",
+            "source": "    public String getValidJSToken(String token, String defaultValue) {\n        if (token != null && token.length() > 0) {\n            token = token.trim();\n            String q = token.substring(0, 1);\n            if (q.matches(\"['\\\"]\") && token.endsWith(q)) {\n                String literal = token.substring(1, token.length() - 1);\n                return q + encodeForJSString(literal) + q;\n            } else if (token.matches(\"[0-9a-zA-Z_$][0-9a-zA-Z_$.]*\")) {\n                return token;\n            }\n        }\n\n        // fall through to default value\n        return defaultValue;\n    }",
+            "provenance": "frozen project source",
+            "file_sha256": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29"
+          }
+        ]
+      },
+      "execution_effect": {
+        "status": "unknown",
+        "proposition": "A production consumer interprets the result in an executable browser context.",
+        "evidence": []
+      },
+      "security_context": {
+        "status": "contradicted",
+        "proposition": "The fallback value is validated by this implementation.",
+        "evidence": [
+          {
+            "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "start_line": 225,
+            "end_line": 239,
+            "symbol": "XSSAPIImpl.getValidJSToken(String,String)",
+            "source": "    public String getValidJSToken(String token, String defaultValue) {\n        if (token != null && token.length() > 0) {\n            token = token.trim();\n            String q = token.substring(0, 1);\n            if (q.matches(\"['\\\"]\") && token.endsWith(q)) {\n                String literal = token.substring(1, token.length() - 1);\n                return q + encodeForJSString(literal) + q;\n            } else if (token.matches(\"[0-9a-zA-Z_$][0-9a-zA-Z_$.]*\")) {\n                return token;\n            }\n        }\n\n        // fall through to default value\n        return defaultValue;\n    }",
+            "provenance": "frozen project source",
+            "file_sha256": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29"
+          }
+        ]
+      },
+      "framework_contract": {
+        "status": "supported",
+        "proposition": "The API describes accepted token kinds and a caller-supplied fallback.",
+        "evidence": [
+          {
+            "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+            "start_line": 90,
+            "end_line": 99,
+            "symbol": "XSSAPI.getValidJSToken(String,String)",
+            "source": "    /**\n     * Validate a Javascript token.  The value must be either a single identifier, a literal number,\n     * or a literal string.\n     *\n     * @param token        the source token\n     * @param defaultValue a default value to use if the source is {@code null}, an empty string, or doesn't meet validity constraints.\n     * @return a string containing a single identifier, a literal number, or a literal string token\n     */\n    @Nullable\n    String getValidJSToken(@Nullable String token, @Nullable String defaultValue);",
+            "provenance": "frozen project source",
+            "file_sha256": "f9578c37f46d1303c5966a5940a2d8d33a21d8c819ca55d91499d5dd7d6b0fbe"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "hypothesis_id": "bcand-3a2f8666a4e7b63a32a2ad96",
+    "states": {
+      "controllability": {
+        "status": "unknown",
+        "proposition": "An actual production external input reaches this value.",
+        "evidence": []
+      },
+      "value_relation": {
+        "status": "supported",
+        "proposition": "An accepted comment is returned unchanged.",
+        "evidence": [
+          {
+            "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "start_line": 311,
+            "end_line": 316,
+            "symbol": "XSSAPIImpl.getValidMultiLineComment(String,String)",
+            "source": "    public String getValidMultiLineComment(String comment, String defaultComment) {\n        if (comment != null && !comment.contains(\"*/\")) {\n            return comment;\n        }\n        return defaultComment;\n    }",
+            "provenance": "frozen project source",
+            "file_sha256": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29"
+          }
+        ]
+      },
+      "execution_effect": {
+        "status": "unknown",
+        "proposition": "A production consumer interprets the result in an executable browser context.",
+        "evidence": []
+      },
+      "security_context": {
+        "status": "contradicted",
+        "proposition": "The local guard checks HTML script and style end tags.",
+        "evidence": [
+          {
+            "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "start_line": 311,
+            "end_line": 316,
+            "symbol": "XSSAPIImpl.getValidMultiLineComment(String,String)",
+            "source": "    public String getValidMultiLineComment(String comment, String defaultComment) {\n        if (comment != null && !comment.contains(\"*/\")) {\n            return comment;\n        }\n        return defaultComment;\n    }",
+            "provenance": "frozen project source",
+            "file_sha256": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29"
+          }
+        ]
+      },
+      "framework_contract": {
+        "status": "supported",
+        "proposition": "The API expressly names use in HTML script or style blocks.",
+        "evidence": [
+          {
+            "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+            "start_line": 124,
+            "end_line": 132,
+            "symbol": "XSSAPI.getValidMultiLineComment(String,String)",
+            "source": "    /**\n     * Validate multi-line comment to be used inside a &lt;script&gt;...&lt;/script&gt; or &lt;style&gt;...&lt;/style&gt; block. Multi-line\n     * comment end block is disallowed.\n     *\n     * @param comment           the comment to be used\n     * @param defaultComment    a default value to use if the comment is {@code null} or not valid.\n     * @return a valid multi-line comment\n     */\n    String getValidMultiLineComment(@Nullable String comment, @Nullable String defaultComment);",
+            "provenance": "frozen project source",
+            "file_sha256": "f9578c37f46d1303c5966a5940a2d8d33a21d8c819ca55d91499d5dd7d6b0fbe"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "hypothesis_id": "bcand-bd585dfc0d11ad68a3abc510",
+    "states": {
+      "controllability": {
+        "status": "unknown",
+        "proposition": "An actual production external input reaches this value.",
+        "evidence": []
+      },
+      "value_relation": {
+        "status": "supported",
+        "proposition": "The original value is separately passed to JSONWriter.",
+        "evidence": [
+          {
+            "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+            "start_line": 123,
+            "end_line": 127,
+            "symbol": "JSONUtil.writeWithProtected(JSONWriter,String,String,XSSFilter)",
+            "source": "    public static void writeWithProtected(final JSONWriter writer, final String key, final String value, final XSSFilter xss)\n            throws JSONException {\n        writeProtected(writer, key + KEY_SUFFIX_XSS, value, xss);\n        writer.key(key).value(value);\n    }",
+            "provenance": "frozen project source",
+            "file_sha256": "5548837d247ad25239e85813b5682467dc1a6777ec92f8c548413c947d8f0998"
+          }
+        ]
+      },
+      "execution_effect": {
+        "status": "unknown",
+        "proposition": "A production consumer interprets the result in an executable browser context.",
+        "evidence": []
+      },
+      "security_context": {
+        "status": "contradicted",
+        "proposition": "Filtering the companion field also filters the original field at this call site.",
+        "evidence": [
+          {
+            "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+            "start_line": 123,
+            "end_line": 127,
+            "symbol": "JSONUtil.writeWithProtected(JSONWriter,String,String,XSSFilter)",
+            "source": "    public static void writeWithProtected(final JSONWriter writer, final String key, final String value, final XSSFilter xss)\n            throws JSONException {\n        writeProtected(writer, key + KEY_SUFFIX_XSS, value, xss);\n        writer.key(key).value(value);\n    }",
+            "provenance": "frozen project source",
+            "file_sha256": "5548837d247ad25239e85813b5682467dc1a6777ec92f8c548413c947d8f0998"
+          }
+        ]
+      },
+      "framework_contract": {
+        "status": "supported",
+        "proposition": "The local API documents an original value and a separately protected companion field.",
+        "evidence": [
+          {
+            "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+            "start_line": 112,
+            "end_line": 127,
+            "symbol": "JSONUtil.writeWithProtected(JSONWriter,String,String,XSSFilter)",
+            "source": "    /**\n     * Writes a value into a JSON write\n     * In addition, the xss protected value is written with the provided key appended by {@link #KEY_SUFFIX_XSS}\n     *\n     * @param writer JSON writer\n     * @param key    Key to write\n     * @param value  Value to write\n     * @param xss    XSS protection filter\n     * @throws JSONException        If value could not be written\n     * @throws NullPointerException If xss protection filter is <code>null</code>\n     */\n    public static void writeWithProtected(final JSONWriter writer, final String key, final String value, final XSSFilter xss)\n            throws JSONException {\n        writeProtected(writer, key + KEY_SUFFIX_XSS, value, xss);\n        writer.key(key).value(value);\n    }",
+            "provenance": "frozen project source",
+            "file_sha256": "5548837d247ad25239e85813b5682467dc1a6777ec92f8c548413c947d8f0998"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "hypothesis_id": "encoder-quoted-token-mechanism",
+    "states": {
+      "controllability": {
+        "status": "unknown",
+        "proposition": "An actual production external input reaches the token or encoder argument.",
+        "evidence": []
+      },
+      "value_relation": {
+        "status": "supported",
+        "proposition": "The quoted branch sends its interior text to the Encoder source mode and restores its surrounding quote.",
+        "evidence": [
+          {
+            "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "start_line": 225,
+            "end_line": 239,
+            "symbol": "XSSAPIImpl.getValidJSToken(String,String)",
+            "source": "    public String getValidJSToken(String token, String defaultValue) {\n        if (token != null && token.length() > 0) {\n            token = token.trim();\n            String q = token.substring(0, 1);\n            if (q.matches(\"['\\\"]\") && token.endsWith(q)) {\n                String literal = token.substring(1, token.length() - 1);\n                return q + encodeForJSString(literal) + q;\n            } else if (token.matches(\"[0-9a-zA-Z_$][0-9a-zA-Z_$.]*\")) {\n                return token;\n            }\n        }\n\n        // fall through to default value\n        return defaultValue;\n    }",
+            "provenance": "frozen project source",
+            "file_sha256": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29"
+          },
+          {
+            "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "start_line": 414,
+            "end_line": 416,
+            "symbol": "XSSAPIImpl.encodeForJSString(String)",
+            "source": "    public String encodeForJSString(String source) {\n        return source == null ? null : Encode.forJavaScriptSource(source);\n    }",
+            "provenance": "frozen project source",
+            "file_sha256": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29"
+          }
+        ]
+      },
+      "execution_effect": {
+        "status": "unknown",
+        "proposition": "The returned value reaches a production inline HTML script consumer.",
+        "evidence": []
+      },
+      "security_context": {
+        "status": "contradicted",
+        "proposition": "The versioned source-mode encoder provides protection in an HTML-embedded context.",
+        "evidence": [
+          {
+            "file": "Encode.java",
+            "start_line": 1131,
+            "end_line": 1139,
+            "symbol": "org.owasp.encoder.Encode.forJavaScriptSource(String)",
+            "source": "    /**\n     * <p>This method encodes for JavaScript strings contained within\n     * a JavaScript or JSON file.  <strong>This method is NOT safe for\n     * use in ANY context embedded in HTML.</strong> The caller must\n     * provide the surrounding quotation characters.  This method\n     * performs the same encode as {@link #forJavaScript(String)} with\n     * the exception that <code>/</code> and <code>&amp;</code> are not\n     * escaped and <code>\"</code> and <code>'</code> are encoded as\n     * <code>\\\"</code> and <code>\\'</code> respectively.</p>",
+            "provenance": "https://repo.maven.apache.org/maven2/org/owasp/encoder/encoder/1.1.1/encoder-1.1.1-sources.jar",
+            "file_sha256": "e7dfc3c5c7f8b231534007816e2245ea190ef4ff43ed2cd4d5452e8bd4062a84"
+          }
+        ]
+      },
+      "framework_contract": {
+        "status": "supported",
+        "proposition": "The project documents JavaScript string content and delegates to a versioned dependency whose source mode is scoped to standalone JavaScript or JSON.",
+        "evidence": [
+          {
+            "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+            "start_line": 195,
+            "end_line": 204,
+            "symbol": "XSSAPI.encodeForJSString(String)",
+            "source": "    /**\n     * Encodes a source string for writing to JavaScript string content.\n     * DO NOT USE FOR WRITING TO ARBITRARY JAVASCRIPT; YOU MUST USE A VALIDATOR FOR THAT.\n     * (Encoding only ensures that the source material cannot break out of its context.)\n     *\n     * @param source the input to encode\n     * @return an encoded version of the source\n     */\n    @Nullable\n    String encodeForJSString(@Nullable String source);",
+            "provenance": "frozen project source",
+            "file_sha256": "f9578c37f46d1303c5966a5940a2d8d33a21d8c819ca55d91499d5dd7d6b0fbe"
+          },
+          {
+            "file": "Encode.java",
+            "start_line": 1131,
+            "end_line": 1139,
+            "symbol": "org.owasp.encoder.Encode.forJavaScriptSource(String)",
+            "source": "    /**\n     * <p>This method encodes for JavaScript strings contained within\n     * a JavaScript or JSON file.  <strong>This method is NOT safe for\n     * use in ANY context embedded in HTML.</strong> The caller must\n     * provide the surrounding quotation characters.  This method\n     * performs the same encode as {@link #forJavaScript(String)} with\n     * the exception that <code>/</code> and <code>&amp;</code> are not\n     * escaped and <code>\"</code> and <code>'</code> are encoded as\n     * <code>\\\"</code> and <code>\\'</code> respectively.</p>",
+            "provenance": "https://repo.maven.apache.org/maven2/org/owasp/encoder/encoder/1.1.1/encoder-1.1.1-sources.jar",
+            "file_sha256": "e7dfc3c5c7f8b231534007816e2245ea190ef4ff43ed2cd4d5452e8bd4062a84"
+          }
+        ]
+      }
+    }
+  }
+]

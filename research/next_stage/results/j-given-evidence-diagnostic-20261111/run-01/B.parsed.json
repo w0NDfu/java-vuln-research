@@ -1,0 +1,95 @@
+{
+  "candidates": [
+    {
+      "cwe": "CWE-94",
+      "title": "Authenticated non-admin access may replace persisted executable glue source",
+      "input_reason": "The JobCode save method accepts a caller-supplied glueSource value, and the available source shows it being assigned to an existing job record. This is a plausible code-injection candidate if the stored glue source is later compiled or evaluated.",
+      "effect_reason": "The modified job object is persisted through xxlJobInfoDao.update(exists_jobInfo). Persistence is not itself code execution, so the CWE-94 impact depends on a later compilation, class generation, or execution path consuming glueSource.",
+      "guard_analysis": "PermissionInterceptor enforces login when needLogin is true and enforces administrator status only when the target method has @PermissionLimit(adminuser = true). The shown interceptor does not establish group-level authorization for the save method, and the supplied save-method observations report only remark validation and job existence checks. Whether the save method has an annotation or separate authorization guard remains unverified.",
+      "conditions": [
+        "The save endpoint is reachable by an authenticated non-admin user or by a user lacking permission for the selected job group.",
+        "The supplied glueSource parameter is bound from the request without additional source restrictions.",
+        "The persisted glueSource later reaches a Java compilation, class generation, scripting, or evaluation boundary.",
+        "The selected job can belong to a group outside the caller's authorized scope."
+      ],
+      "uncertainties": [
+        "The exact save-method annotations and surrounding controller guards are not available in the supplied source evidence.",
+        "The supplied evidence does not show transfer from the DAO update to GlueFactory, compilation, or execution.",
+        "It is unconfirmed whether normal authenticated users can invoke this endpoint under the deployed interceptor configuration.",
+        "DAO persistence alone does not establish code execution or CWE-94."
+      ],
+      "steps": [
+        {
+          "evidence_id": "bsrc-c03ddd4ba42f353cca1ad180",
+          "method_id": "entity-5e172aad1b1b42bd46251e0e",
+          "line": 58,
+          "expression": "glueSource",
+          "role": "SOURCE"
+        },
+        {
+          "evidence_id": "bsrc-3fde9a1b3f6763221cbf7ba2",
+          "method_id": "entity-dd493ba616b3dfcf973a9c9f",
+          "line": 37,
+          "expression": "method.getMethodAnnotation(PermissionLimit.class)",
+          "role": "GUARD"
+        },
+        {
+          "evidence_id": "bsrc-3fde9a1b3f6763221cbf7ba2",
+          "method_id": "entity-dd493ba616b3dfcf973a9c9f",
+          "line": 50,
+          "expression": "needAdminuser && loginUser.getRole()!=1",
+          "role": "GUARD"
+        },
+        {
+          "evidence_id": "bsrc-c03ddd4ba42f353cca1ad180",
+          "method_id": "entity-5e172aad1b1b42bd46251e0e",
+          "line": 66,
+          "expression": "xxlJobInfoDao.loadById(id)",
+          "role": "PROPAGATION"
+        },
+        {
+          "evidence_id": "bsrc-c03ddd4ba42f353cca1ad180",
+          "method_id": "entity-5e172aad1b1b42bd46251e0e",
+          "line": 72,
+          "expression": "exists_jobInfo.setGlueSource(glueSource)",
+          "role": "PROPAGATION"
+        },
+        {
+          "evidence_id": "bsrc-c03ddd4ba42f353cca1ad180",
+          "method_id": "entity-5e172aad1b1b42bd46251e0e",
+          "line": 77,
+          "expression": "xxlJobInfoDao.update(exists_jobInfo)",
+          "role": "SINK"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "action": "inspect_entity",
+      "entity_id": "entity-5e172aad1b1b42bd46251e0e",
+      "start_line": 50,
+      "end_line": 80
+    },
+    {
+      "action": "search_symbols",
+      "query": "GlueFactory"
+    },
+    {
+      "action": "search_symbols",
+      "query": "parseClass"
+    },
+    {
+      "action": "follow_graph",
+      "entity_id": "entity-5e172aad1b1b42bd46251e0e"
+    }
+  ],
+  "leads": [
+    {
+      "method_id": "entity-5e172aad1b1b42bd46251e0e",
+      "cwe": "CWE-94",
+      "reason": "The method persists request-supplied glueSource after only local validation described in the supplied observations; its authorization annotations and downstream executable-source consumers need confirmation."
+    }
+  ],
+  "disposition": "One conditional CWE-94 hypothesis is submitted from the grounded request-parameter to persisted glue-source flow. The interceptor evidence shows authentication and optional administrator checks, but does not prove job-group authorization or downstream code evaluation. Further inspection of the save endpoint's annotations and the GlueFactory/parseClass execution path is likely to change the decision."
+}

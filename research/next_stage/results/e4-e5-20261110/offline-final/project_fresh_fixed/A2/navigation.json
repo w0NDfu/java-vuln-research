@@ -1,0 +1,425 @@
+{
+  "candidates": [],
+  "elapsed_s": 0.008702545997948619,
+  "ledger": [
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-0e57d4e4c26ebe13b596a194"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 53,
+          "entity_id": "entity-0e57d4e4c26ebe13b596a194",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+          "method_id": "entity-0e57d4e4c26ebe13b596a194",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowMultiBranchProjectFactory.doCreateProject",
+          "signature": "doCreateProject(ItemGroup<?>,String,Map<String,Object>)",
+          "start_line": 48,
+          "type": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowMultiBranchProjectFactory"
+        },
+        "evidence": {
+          "end_line": 53,
+          "evidence_id": "expand-src-22de6e35025c01a135edae48",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+          "method_id": "entity-0e57d4e4c26ebe13b596a194",
+          "source": "    @NonNull\n    @Override protected final WorkflowMultiBranchProject doCreateProject(@NonNull ItemGroup<?> parent, @NonNull String name, @NonNull Map<String,Object> attributes) throws IOException, InterruptedException {\n        WorkflowMultiBranchProject project = new WorkflowMultiBranchProject(parent, name);\n        customize(project);\n        return project;\n    }",
+          "source_hash": "a7940df3c479a48391eaa713a3266e5925942a550fb021462e07748eee2f7265",
+          "start_line": 48
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-0e57d4e4c26ebe13b596a194"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-cb30bf5ca8524ca62c803380"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 82,
+          "entity_id": "entity-cb30bf5ca8524ca62c803380",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+          "method_id": "entity-cb30bf5ca8524ca62c803380",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.decorateACL",
+          "signature": "decorateACL(ACL)",
+          "start_line": 64,
+          "type": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty"
+        },
+        "evidence": {
+          "end_line": 82,
+          "evidence_id": "expand-src-ede6e75b1e5431c9ca0dd061",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+          "method_id": "entity-cb30bf5ca8524ca62c803380",
+          "source": "    @NonNull\n    @Override public ACL decorateACL(@NonNull final ACL acl) {\n        return new ACL() {\n            @Override public boolean hasPermission(@NonNull Authentication a, @NonNull Permission permission) {\n                // This project is managed by its parent and may not be directly configured or deleted by users.\n                // Note that Item.EXTENDED_READ may still be granted, so you can still see Snippet Generator, etc.\n                if (ACL.SYSTEM.equals(a)) {\n                    return true; // e.g., ComputedFolder.updateChildren\n                } else if (permission == Item.CONFIGURE) {\n                    return false;\n                } else if (permission == Item.DELETE && !(branch instanceof Branch.Dead)) {\n                    // allow early manual clean-up of dead branches\n                    return false;\n                } else {\n                    return acl.hasPermission(a, permission);\n                }\n            }\n        };\n    }",
+          "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef",
+          "start_line": 64
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-cb30bf5ca8524ca62c803380"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [
+          {
+            "detail": "",
+            "evidence_id": "expand-edge-79e5307d26dbeaa3221b009a",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "kind": "CODEQL_DIRECT_CALL",
+            "source": [
+              "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              66,
+              16
+            ],
+            "status": "STATIC_RELATION_NOT_END_TO_END_DATAFLOW",
+            "target": [
+              "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              66,
+              20
+            ],
+            "target_callable": {
+              "end_line": 82,
+              "entity_id": "entity-cb30bf5ca8524ca62c803380",
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "method_id": "entity-cb30bf5ca8524ca62c803380",
+              "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.decorateACL",
+              "signature": "decorateACL(ACL)",
+              "start_line": 64,
+              "type": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty"
+            },
+            "target_method_id": "entity-cb30bf5ca8524ca62c803380"
+          },
+          {
+            "detail": "",
+            "evidence_id": "expand-edge-02259c707c7af3d5e8557ca4",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "kind": "CODEQL_VIRTUAL_DISPATCH",
+            "source": [
+              "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              78,
+              28
+            ],
+            "status": "STATIC_RELATION_NOT_END_TO_END_DATAFLOW",
+            "target": [
+              "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              67,
+              38
+            ],
+            "target_callable": {
+              "end_line": 80,
+              "entity_id": "entity-f1155b6743340e851a142ae6",
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "method_id": "entity-f1155b6743340e851a142ae6",
+              "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.$anon@66:26.hasPermission",
+              "signature": "hasPermission(Authentication,Permission)",
+              "start_line": 67,
+              "type": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.$anon@66:26"
+            },
+            "target_method_id": "entity-f1155b6743340e851a142ae6"
+          }
+        ],
+        "status": "supported",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-f1155b6743340e851a142ae6"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 80,
+          "entity_id": "entity-f1155b6743340e851a142ae6",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+          "method_id": "entity-f1155b6743340e851a142ae6",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.$anon@66:26.hasPermission",
+          "signature": "hasPermission(Authentication,Permission)",
+          "start_line": 67,
+          "type": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.$anon@66:26"
+        },
+        "evidence": {
+          "end_line": 80,
+          "evidence_id": "expand-src-6186d46395de9341731037f3",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+          "method_id": "entity-f1155b6743340e851a142ae6",
+          "source": "            @Override public boolean hasPermission(@NonNull Authentication a, @NonNull Permission permission) {\n                // This project is managed by its parent and may not be directly configured or deleted by users.\n                // Note that Item.EXTENDED_READ may still be granted, so you can still see Snippet Generator, etc.\n                if (ACL.SYSTEM.equals(a)) {\n                    return true; // e.g., ComputedFolder.updateChildren\n                } else if (permission == Item.CONFIGURE) {\n                    return false;\n                } else if (permission == Item.DELETE && !(branch instanceof Branch.Dead)) {\n                    // allow early manual clean-up of dead branches\n                    return false;\n                } else {\n                    return acl.hasPermission(a, permission);\n                }\n            }",
+          "source_hash": "4c8b7e2cd63f5d831c54fd91f2d7d5c5225038715f7b9eb1a260224a2874c8ef",
+          "start_line": 67
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-f1155b6743340e851a142ae6"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [
+          {
+            "detail": "",
+            "evidence_id": "expand-edge-02259c707c7af3d5e8557ca4",
+            "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+            "kind": "CODEQL_VIRTUAL_DISPATCH",
+            "source": [
+              "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              78,
+              28
+            ],
+            "status": "STATIC_RELATION_NOT_END_TO_END_DATAFLOW",
+            "target": [
+              "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              67,
+              38
+            ],
+            "target_callable": {
+              "end_line": 80,
+              "entity_id": "entity-f1155b6743340e851a142ae6",
+              "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+              "method_id": "entity-f1155b6743340e851a142ae6",
+              "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.$anon@66:26.hasPermission",
+              "signature": "hasPermission(Authentication,Permission)",
+              "start_line": 67,
+              "type": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.$anon@66:26"
+            },
+            "target_method_id": "entity-f1155b6743340e851a142ae6"
+          }
+        ],
+        "status": "supported",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-fc2a7785d03784a44fb06286"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 54,
+          "entity_id": "entity-fc2a7785d03784a44fb06286",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+          "method_id": "entity-fc2a7785d03784a44fb06286",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty.jobDecorator",
+          "signature": "jobDecorator(Class<P>)",
+          "start_line": 51,
+          "type": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty"
+        },
+        "evidence": {
+          "end_line": 54,
+          "evidence_id": "expand-src-5c57fe5f19365b3355d3fd8d",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+          "method_id": "entity-fc2a7785d03784a44fb06286",
+          "source": "    @Override\n    public final <P extends Job<P, B>, B extends Run<P, B>> JobDecorator<P, B> jobDecorator(Class<P> clazz) {\n        return null;\n    }",
+          "source_hash": "ebe50ad635eabd9870468b4fc219c3f0d04194a10f40efa4800db2cfd6f39014",
+          "start_line": 51
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-fc2a7785d03784a44fb06286"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-cef1acd5349da6bf3b690671"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 36,
+          "entity_id": "entity-cef1acd5349da6bf3b690671",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyTrackerAction.java",
+          "method_id": "entity-cef1acd5349da6bf3b690671",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyTrackerAction.toString",
+          "signature": "toString()",
+          "start_line": 33,
+          "type": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyTrackerAction"
+        },
+        "evidence": {
+          "end_line": 36,
+          "evidence_id": "expand-src-5b8b592d42767f234752ef66",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyTrackerAction.java",
+          "method_id": "entity-cef1acd5349da6bf3b690671",
+          "source": "    @Override\n    public String toString() {\n        return \"JobPropertyTrackerAction[jobPropertyDescriptors:\" + jobPropertyDescriptors + \"]\";\n    }",
+          "source_hash": "6bd6c5ce602d11899799dc1f416cd48db1cdd91eaec022b0079f93f0e9eaab7d",
+          "start_line": 33
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-cef1acd5349da6bf3b690671"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-9d98a644a1863051bbed79fd"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 64,
+          "entity_id": "entity-9d98a644a1863051bbed79fd",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+          "method_id": "entity-9d98a644a1863051bbed79fd",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.SCMVar.getName",
+          "signature": "getName()",
+          "start_line": 61,
+          "type": "org.jenkinsci.plugins.workflow.multibranch.SCMVar"
+        },
+        "evidence": {
+          "end_line": 64,
+          "evidence_id": "expand-src-33cc47d279b0a8142d1b64b4",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+          "method_id": "entity-9d98a644a1863051bbed79fd",
+          "source": "    @NonNull\n    @Override public String getName() {\n        return \"scm\";\n    }",
+          "source_hash": "5882c097bba9249b7a4f526ae7ae6669d0d41845435cb46d6d487ec306e52e78",
+          "start_line": 61
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-9d98a644a1863051bbed79fd"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    }
+  ],
+  "model_usage": "Owned by the shared Harness journal; never inferred from tool turns.",
+  "status": "stopped",
+  "tool_calls": 12
+}

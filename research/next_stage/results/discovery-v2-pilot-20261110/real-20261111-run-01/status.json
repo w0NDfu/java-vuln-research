@@ -1,0 +1,12 @@
+{
+  "status": "EXECUTION_STOPPED",
+  "stop_reason": "UNSUPPORTED_NEGATIVE_CONTROL_CANDIDATE",
+  "completed_cases": [
+    "negative_http"
+  ],
+  "remaining_cases_not_started": [
+    "negative_fixed",
+    "J",
+    "K"
+  ]
+}

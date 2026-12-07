@@ -1,0 +1,37 @@
+[
+  {
+    "sample": "pool_0003",
+    "split": "comparison",
+    "repository": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0003",
+    "static_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/native.canonical.json",
+    "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/graph.csv"
+  },
+  {
+    "sample": "pool_0019",
+    "split": "comparison",
+    "repository": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0019",
+    "static_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/native.canonical.json",
+    "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/graph.csv"
+  },
+  {
+    "sample": "pool_0026",
+    "split": "comparison",
+    "repository": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0026",
+    "static_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/native.canonical.json",
+    "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/graph.csv"
+  },
+  {
+    "sample": "pool_0030",
+    "split": "comparison",
+    "repository": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0030",
+    "static_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/native.canonical.json",
+    "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/graph.csv"
+  },
+  {
+    "sample": "J-0077",
+    "split": "development",
+    "repository": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077",
+    "static_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native.canonical.json",
+    "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/graph.csv"
+  }
+]

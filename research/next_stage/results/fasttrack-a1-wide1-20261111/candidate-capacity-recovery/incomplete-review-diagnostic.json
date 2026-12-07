@@ -1,0 +1,24 @@
+{
+  "candidate_id": "bcand-7dd4c644128477e3335fe2dc",
+  "raw_review": {
+    "candidate_path_id": "bcand-7dd4c644128477e3335fe2dc",
+    "verdict": "RETAIN_UNCONFIRMED",
+    "reason": "The supplied source shows exception text copied into a message that is appended to HTML markup, but does not establish a later encoding layer or otherwise refute the candidate. Missing proof of attacker-controlled exception content or HTML rendering is insufficient for rejection.",
+    "evidence_refs": [
+      "bsrc-64fe7f0e7d33e05146f9d29",
+      "bsrc-5eb8750031d39412d7af21d7"
+    ]
+  },
+  "supplied_evidence_ids": [
+    "bsrc-5eb8750031d39412d7af21d7",
+    "bsrc-64fe7ff0e7d33e05146f9d29",
+    "bsrc-c3acaa1cb1827d3daf0f50e9",
+    "bsrc-e4b6263ec6efa247926c750a",
+    "bsrc-f8af8bd08c683ea7005ce95a"
+  ],
+  "unknown_evidence_refs": [
+    "bsrc-64fe7f0e7d33e05146f9d29"
+  ],
+  "not_repaired_or_retried": true,
+  "scored": false
+}

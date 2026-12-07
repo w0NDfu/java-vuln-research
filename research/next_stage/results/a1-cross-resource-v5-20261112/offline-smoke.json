@@ -1,0 +1,13 @@
+{
+  "pair_hash": "7185f3bae8a3b741b56d2636c589fca6f3be4395b57805c4670b84549cb3d8f2",
+  "offline_entry_reached": "discovery",
+  "real_model_requests": 0,
+  "graphs": {
+    "J-0077": {
+      "mapped": 42495,
+      "rows": 49679,
+      "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773",
+      "unmapped": 7184
+    }
+  }
+}

@@ -1,0 +1,71 @@
+--- previous-180-fix/src/java_vuln_research/work1_agent/run_harness.py
++++ offline-fix/src/java_vuln_research/work1_agent/run_harness.py
+@@ -32,6 +32,8 @@
+             raise ValueError("endpoint must be a plain chat-completions URL")
+         if not model.strip():
+             raise ValueError("model must not be empty")
++        if endpoint == OPENLUX_ENDPOINT and type(self) is ChatPolicy:
++            raise ValueError('OpenLux requests must use OpenLuxChatPolicy (180s, retries=0).')
+         if not math.isfinite(timeout) or timeout <= 0 or max_output_tokens < 1:
+             raise ValueError("timeout and output token limit must be positive")
+         self.endpoint = endpoint
+@@ -101,14 +103,24 @@
+ class OpenLuxChatPolicy(ChatPolicy):
+     """Use the already verified SDK settings for every OpenLux role."""
+ 
++    def __init__(self, *args, timeout=180.0, **kwargs):
++        if timeout != 180.0:
++            raise ValueError('New OpenLux experiments require a 180-second read timeout.')
++        super().__init__(*args, timeout=timeout, **kwargs)
++        self.deadline = None
++
+     def __call__(self, context: Mapping[str, Any]) -> ModelTurn:
+         import httpx
+         from openai import OpenAI
+ 
+         if self.endpoint != OPENLUX_ENDPOINT:
+             raise ValueError("OpenLux policy requires its fixed endpoint.")
+-        timeout = httpx.Timeout(self.timeout, connect=min(15.0, self.timeout),
+-                                write=min(30.0, self.timeout), pool=min(15.0, self.timeout))
++        seconds = 180.0 if self.deadline is None else min(180.0, self.deadline - time.monotonic())
++        if seconds <= 0:
++            from .experiment_policy import BudgetExceeded
++            raise BudgetExceeded('Run deadline reached before transport submission.')
++        timeout = httpx.Timeout(seconds, connect=min(15.0, seconds),
++                                write=min(30.0, seconds), pool=min(15.0, seconds))
+         started = time.monotonic()
+         try:
+             with OpenAI(api_key=self.api_key, base_url="https://api.openlux.ai/v1", max_retries=0,
+@@ -144,7 +156,8 @@
+     parser.add_argument("--max-tool-calls", type=int, default=12)
+     args = parser.parse_args(argv)
+     try:
+-        policy = ChatPolicy(args.endpoint, args.model, os.environ.get("WORK1_AGENT_API_KEY", ""))
++        policy_type = OpenLuxChatPolicy if args.endpoint == OPENLUX_ENDPOINT else ChatPolicy
++        policy = policy_type(args.endpoint, args.model, os.environ.get("WORK1_AGENT_API_KEY", ""))
+         summary = run_harness(
+             args.repository, args.output, policy,
+             feedback=args.feedback,
+--- previous-180-fix/src/java_vuln_research/work1_agent/experiment_policy.py
++++ offline-fix/src/java_vuln_research/work1_agent/experiment_policy.py
+@@ -152,6 +152,8 @@
+                     or time.time() - self.created_at >= self.max_seconds):
+                 raise BudgetExceeded("Shared request, token admission, or wall-time budget reached.")
+             started = time.monotonic()
++            if hasattr(policy, 'deadline'):
++                policy.deadline = started + max(0, self.max_seconds - (time.time() - self.created_at))
+             self.append({"event": "request_started", "request_key": key, "reserved_tokens": reserve,
+                          "role": context["role"], "model": policy.model,
+                          "reserve_estimate": unclipped, "reserve_method": estimate_method,
+--- previous-180-fix/src/java_vuln_research/work1_agent/fasttrack_supplement.py
++++ offline-fix/src/java_vuln_research/work1_agent/fasttrack_supplement.py
+@@ -218,7 +218,8 @@
+         used = True
+         write_json(directory / (role + "-input.json"),
+                    {"system": policy.system_prompt, "context": context, "model": policy.model})
+-        policy.timeout = effective_timeout
++        # RequestJournal binds the copied transport to this increment's deadline.
++        # Keep the configured 180s distinct from its remaining-time cap.
+         started = time.monotonic()
+         try:
+             return wrapped(context)

@@ -1,0 +1,98 @@
+{
+  "description": "Read-only static input bindings for HTTP controls + 12-case CodeQL-gap cohort (NO ground-truth labels in detector section).",
+  "default_model": "gpt-6-luna",
+  "endpoint": "https://api.openlux.ai/v1/chat/completions",
+  "cases": {
+    "http_pos": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/sources/http_fixture_1",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_1/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_1/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_1/database"
+    },
+    "http_neg": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/sources/http_fixture_2",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_2/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_2/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/http_fixture_2/database"
+    },
+    "C": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/sources/project_1",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r9-sink-gate/static/project_1/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/static/project_1/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r9-sink-gate/static/project_1/database"
+    },
+    "D": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r9-sink-gate/static/project_fresh_fixed/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r2/static/project_fresh_fixed/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r9-sink-gate/static/project_fresh_fixed/database"
+    },
+    "E": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/sources/case_e",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_e/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_e/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_e/database"
+    },
+    "F": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a3-evidence-routing-20261110/sources/case_f",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_f/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_f/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-ef-20261110/run-01/experiment/static/case_f/database"
+    },
+    "G": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0030",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database"
+    },
+    "H": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0032",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0032/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0032/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0032/database"
+    },
+    "I": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0064",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0064/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0064/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0064/database"
+    },
+    "J": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database"
+    },
+    "K": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-framework-audit-20261108/sources/project_3",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0087/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0087/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0087/database"
+    },
+    "L": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0111",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0111/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0111/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0111/database"
+    },
+    "M": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0114",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0114/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0114/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0114/database"
+    },
+    "N": {
+      "source_path": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0106",
+      "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0106/graph.csv",
+      "native_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0106/native.canonical.json",
+      "codeql_db": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0106/database"
+    }
+  },
+  "evaluator_only": {
+    "iris_reference_py": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r12-benchmark-first/scorer-reference/evaluation_pipeline.py",
+    "dataset_dir": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset",
+    "vecho_repro_src": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/experiment/code/reproduction",
+    "old_selection_json": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/private/old-selection.json",
+    "new_selection_json": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/experiment/private/selection.json"
+  }
+}

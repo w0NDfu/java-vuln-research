@@ -1,0 +1,88 @@
+{
+  "index": 1,
+  "case": "J",
+  "arm": "V2-R1",
+  "wall_seconds": 298.9536576669925,
+  "result": {
+    "arm": "V2-R1",
+    "status": "PARTIAL_EXPLORATION",
+    "simulation": false,
+    "eligible_for_scoring": true,
+    "tool_calls": 3,
+    "partial_reasons": [
+      {
+        "worker": "CWE-22",
+        "reason": "STOPPED_PROTOCOL_REPEATED"
+      },
+      {
+        "worker": "CWE-94",
+        "reason": "STOPPED_PROTOCOL_REPEATED"
+      }
+    ],
+    "budget": {
+      "stage_request_caps": {
+        "mapping": 1,
+        "exploration": 6,
+        "verification": 21,
+        "rescan": 0
+      },
+      "stage_token_caps": {
+        "mapping": 72756,
+        "exploration": 64840,
+        "verification": 77404,
+        "rescan": 0
+      },
+      "total_token_cap": 215000,
+      "requests": {
+        "mapping": 1,
+        "exploration": 6,
+        "verification": 2,
+        "rescan": 0
+      },
+      "charged_or_reserved_tokens": {
+        "mapping": 72756,
+        "exploration": 64840,
+        "verification": 13190,
+        "rescan": 0
+      },
+      "actual_usage_tokens": {
+        "mapping": 72756,
+        "exploration": 64840,
+        "verification": 13190,
+        "rescan": 0
+      },
+      "remaining_tokens": {
+        "mapping": 0,
+        "exploration": 0,
+        "verification": 64214,
+        "rescan": 0
+      },
+      "initial_worker_reserves": {},
+      "worker_requests": {
+        "CWE-22": 2,
+        "CWE-78": 1,
+        "CWE-79": 1,
+        "CWE-94": 2
+      },
+      "worker_usage_tokens": {
+        "A1_discovery": 72756,
+        "CWE-22": 21505,
+        "CWE-78": 16844,
+        "CWE-79": 17266,
+        "CWE-94": 22415
+      },
+      "unsettled_requests": 0,
+      "unsettled_reserved_tokens": {
+        "mapping": 0,
+        "exploration": 0,
+        "verification": 0,
+        "rescan": 0
+      },
+      "provider_usage_overrun": false,
+      "followup_reservations": {},
+      "closing_start_reserves": {}
+    },
+    "new_model_requests": 9,
+    "new_model_tokens": 150786
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "OFFLINE_TASK_COMPLETE",
+  "new_model_requests": 0,
+  "new_real_experiments": 0,
+  "new_actual_tokens": 0,
+  "historical_usage_rewritten": false,
+  "early_verification_budget_protection_added": false,
+  "audit_cross_checks_passed": true,
+  "report_sha256": "070c6aa5f109a6562ffb156c80b58d20b24e8ad0fbf4dba12f04443918c1595f",
+  "server_manifest_sha256": "21ae8980baf16df277db62177379a382b4b66f4ae5a11d12e279b3a57080b93d",
+  "code_manifest_sha256": "bb5cc32601d8f3eb1f30c1ceb1d36dd1883c048c3f45f2c01da1fb8e1bd1cc81"
+}

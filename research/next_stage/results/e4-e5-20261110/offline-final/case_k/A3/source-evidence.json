@@ -1,0 +1,56 @@
+[
+  {
+    "end_line": 113,
+    "evidence_id": "expand-src-af688aee4449ca3832c715ee",
+    "file": "src/main/java/org/apache/sling/xss/impl/LongValidationRule.java",
+    "method_id": "entity-edbfd40ee3fffdb584866e4a",
+    "source": "    @Override\n    public Long sanitize( String context, String input ) {\n        Long toReturn = Long.valueOf( 0 );\n        try {\n            toReturn = safelyParse(context, input);\n        } catch (ValidationException e ) {\n            // do nothing\n        }\n        return toReturn;\n    }",
+    "source_hash": "a00ff64cc41fe925cf35153c24a45f2da952fc7fd9efd51b73524d604bab2a6e",
+    "start_line": 104
+  },
+  {
+    "end_line": 384,
+    "evidence_id": "expand-src-0ce193dbae495d2c3a1c3c8c",
+    "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+    "method_id": "entity-0fa2d60342e366c246f5b317",
+    "source": "    @Override\n    public String encodeForHTML(String source) {\n        return source == null ? null : Encode.forHtml(source);\n    }",
+    "source_hash": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29",
+    "start_line": 381
+  },
+  {
+    "end_line": 110,
+    "evidence_id": "expand-src-2555bc45cfb500ba4399f4f3",
+    "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+    "method_id": "entity-2fd0f5336b15e2100e953bff",
+    "source": "    public static void writeProtected(JSONWriter writer, String key,\n                                      String[] values, XSSFilter xss) throws JSONException {\n        writer.key(key);\n        writer.array();\n        for (String value : values) {\n            String xssValue = xss.filter(ProtectionContext.PLAIN_HTML_CONTENT, value);\n            writer.value(xssValue);\n        }\n        writer.endArray();\n    }",
+    "source_hash": "5548837d247ad25239e85813b5682467dc1a6777ec92f8c548413c947d8f0998",
+    "start_line": 101
+  },
+  {
+    "end_line": 152,
+    "evidence_id": "expand-src-589bbb0a5a204431287de711",
+    "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+    "method_id": "entity-97003b448f28d1932c8538b0",
+    "source": "    public static void writeWithProtected(JSONWriter writer, String key,\n                                          String[] values, XSSFilter xss) throws JSONException {\n\n        writeProtected(writer, key + KEY_SUFFIX_XSS, values, xss);\n        // and the non-xss array variant\n        writer.key(key);\n        writer.array();\n        for (String value : values) {\n            writer.value(value);\n        }\n        writer.endArray();\n    }",
+    "source_hash": "5548837d247ad25239e85813b5682467dc1a6777ec92f8c548413c947d8f0998",
+    "start_line": 141
+  },
+  {
+    "end_line": 392,
+    "evidence_id": "expand-src-a5207aa3ef7ce3fd012223bf",
+    "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+    "method_id": "entity-36a41713914094972e3972ad",
+    "source": "    @Override\n    public String encodeForHTMLAttr(String source) {\n        return source == null ? null : Encode.forHtmlAttribute(source);\n    }",
+    "source_hash": "cca99b56418edae4d0391dbc8f3e231846380c82d024508897cccce8de392a29",
+    "start_line": 389
+  },
+  {
+    "end_line": 95,
+    "evidence_id": "expand-src-120adafba28b1667d1f9d622",
+    "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+    "method_id": "entity-29c928110504b5dc490c3818",
+    "source": "    @Override\n    public boolean check(final ProtectionContext context, final String src) {\n        return this.check(context, src, null);\n    }",
+    "source_hash": "6b79573e531594c8eaa3feb8fea50638bd5cd5641225256ba81a39d214d613ba",
+    "start_line": 92
+  }
+]

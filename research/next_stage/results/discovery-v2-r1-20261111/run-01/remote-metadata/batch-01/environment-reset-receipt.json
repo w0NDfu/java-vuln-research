@@ -1,0 +1,20 @@
+{
+  "kernel_boot_unix": 1794368505,
+  "batch_authorized_unix": 1794366790.7162244,
+  "boot_after_batch_authorization": true,
+  "current_uptime_seconds": 690.22,
+  "request_journals_preserved": true,
+  "valid_completed_runs": [
+    0,
+    1
+  ],
+  "untrustworthy_or_missing_final_runs": [
+    2,
+    3
+  ],
+  "not_started": [
+    4,
+    5
+  ],
+  "cause_of_all_specific_empty_files_not_individually_proven": true
+}

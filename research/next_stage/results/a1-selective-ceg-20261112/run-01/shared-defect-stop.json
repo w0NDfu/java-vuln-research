@@ -1,0 +1,11 @@
+{
+  "reason": "Shared wiring defect after CEG subbudget closure: missing codeql_catalog key in logging",
+  "parent": 3824593,
+  "workers_signalled": [
+    3870942,
+    3876949,
+    3886293,
+    3887011
+  ],
+  "new_dispatch_paused": true
+}

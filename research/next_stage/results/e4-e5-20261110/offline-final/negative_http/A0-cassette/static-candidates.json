@@ -1,0 +1,71 @@
+{
+  "strategy": "A1",
+  "rows": [
+    {
+      "method_id": "entity-2ee60197c6d829fa87dd7c20",
+      "name": "Endpoint.handle",
+      "signature": "handle(HttpExchange)",
+      "file": "Endpoint.java",
+      "start_line": 15,
+      "end_line": 27,
+      "calls": [
+        "encode",
+        "getBytes",
+        "getQuery",
+        "getRequestURI",
+        "getResponseBody",
+        "getResponseHeaders",
+        "sendResponseHeaders",
+        "set",
+        "write"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 2,
+        "CWE-79": 11,
+        "CWE-94": 2
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-50c788bbf25f67e6e45782ac",
+      "name": "Endpoint.main",
+      "signature": "main(String[])",
+      "file": "Endpoint.java",
+      "start_line": 10,
+      "end_line": 14,
+      "calls": [
+        "Endpoint",
+        "InetSocketAddress",
+        "create",
+        "createContext",
+        "start"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 3,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-757be2b6c3c1cb6a078cd925",
+      "name": "Endpoint.encode",
+      "signature": "encode(String)",
+      "file": "Endpoint.java",
+      "start_line": 28,
+      "end_line": 30,
+      "calls": [
+        "replace"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    }
+  ]
+}

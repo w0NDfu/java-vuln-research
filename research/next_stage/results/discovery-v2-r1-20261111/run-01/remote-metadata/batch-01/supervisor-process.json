@@ -1,0 +1,17 @@
+{
+  "pid": 3451233,
+  "command": [
+    "/home/dcj/java_vuln_work1/vecho-reproduction/.venv/bin/python",
+    "-m",
+    "research.next_stage.discovery_v2_r1.execute",
+    "--mode",
+    "detect",
+    "--base",
+    "/home/dcj/java_vuln_work1/vecho-reproduction",
+    "--snapshot",
+    "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/discovery-v2-r1-20261111/run-01",
+    "--root",
+    "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/discovery-v2-r1-20261111/run-01/batch-01"
+  ],
+  "cwd": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/discovery-v2-r1-20261111/run-01/code"
+}

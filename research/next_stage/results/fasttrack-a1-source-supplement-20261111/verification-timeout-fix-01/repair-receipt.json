@@ -1,0 +1,23 @@
+{
+  "status": "FIXED_OFFLINE_VALIDATED",
+  "code_files": 251,
+  "changed_files": [
+    "code/pyproject.toml",
+    "code/src/java_vuln_research/work1_agent/fasttrack_supplement.py",
+    "code/src/java_vuln_research/work1_agent/run_dag.py",
+    "code/src/java_vuln_research/work1_agent/run_harness.py",
+    "code/tests/unit/test_fasttrack_supplement.py"
+  ],
+  "read_timeout_seconds": 180,
+  "connect_timeout_seconds": 15,
+  "write_timeout_seconds": 30,
+  "pool_timeout_seconds": 15,
+  "sdk_retries": 0,
+  "scheduler_transport_attempts": 1,
+  "increment_deadline_clips_wait": true,
+  "new_model_requests": 0,
+  "previous_detection_seal_verified_unchanged": true,
+  "existing_unsettled_reservation": 6452,
+  "historical_unsettled_cost_cleared": false,
+  "code_manifest_sha256": "08ff100c3e597e18af4762da3aff028a5af6f032878f1033c55491ea2b294c8d"
+}

@@ -1,0 +1,175 @@
+{
+  "arms": {
+    "A": {
+      "a1": {
+        "bytes": 30273,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/experiment/code/frozen-r12-benchmark.py",
+        "sha256": "f4bb22a4457742b99ae08ade40c079165ecc75aed8fb0cb483d1a529b7890034"
+      },
+      "a1_runner": {
+        "calls_per_focus": 2,
+        "clip_source_windows": true,
+        "inventory_size": 360,
+        "light_review": true,
+        "max_focus": 12,
+        "safe_read_repair": false
+      },
+      "adapter_install_order": [
+        "fasttrack.build_runner",
+        "candidate_capacity.install",
+        "a1_resource_evidence.install(automatic=False)",
+        "a1_ceg.install_ceg"
+      ],
+      "automatic_resource_collection": false,
+      "ceg": {
+        "max_fact_json_bytes": 12000,
+        "max_facts": 8,
+        "max_native_path_points": 8,
+        "no_fact_exposure": "Retain in main result; report separately from actual exposure",
+        "priorities": [
+          "native path",
+          "direct call",
+          "declared call or possible dispatch",
+          "local value flow",
+          "same-field write/read",
+          "CFG successor"
+        ],
+        "reference_validation": "Exact active fact ID, type, artifact SHA-256 and both endpoints"
+      },
+      "ceg_enabled": false,
+      "ceg_manifest": {
+        "file": "codeql-evidence-manifest.json",
+        "sha256": "1b2e25a2c7951d6abfbdb30725f0185e9260c35435b24946ab21167cc68b5d1a"
+      },
+      "detector_inputs": {
+        "file": "detector-inputs.json",
+        "sha256": "fc233415809f1fe30339891d6f27724bfddd2bb2755b85270e4cdd829fc5a2bc"
+      },
+      "endpoint": "https://api.openlux.ai/v1/chat/completions",
+      "iris": {
+        "bytes": 16456,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r12-benchmark-first/scorer-reference/evaluation_pipeline.py",
+        "sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404"
+      },
+      "json_mode": true,
+      "label_access": "Separate scorer process only after all detection outputs are sealed",
+      "max_candidates": null,
+      "max_candidates_per_cwe": null,
+      "model": "gpt-6.1-sol",
+      "output_isolation": "Independent working directory, state, request ledger and candidate archive for each arm",
+      "resource_budget_per_arm": {
+        "completion_tokens_per_request": 4096,
+        "model_requests": 28,
+        "run_seconds": 1200,
+        "token_limit": 300000,
+        "tools": 128
+      },
+      "runtime_fingerprints": {
+        "file": "runtime-files.json",
+        "sha256": "1b0e0805ce84230248af5e27de074bbf9bfc59b65112fe220448f10006206c20"
+      },
+      "strategy": "A1",
+      "system_prompts": {
+        "file": "system-prompts.json",
+        "sha256": "a48839026212da48d0f8a912ddfbb041ea5bf69cde0c232c4f9e97d98f4b54a4"
+      },
+      "transport": {
+        "connect_seconds": 15,
+        "pool_seconds": 15,
+        "read_seconds": 180,
+        "scheduler_retries": 0,
+        "sdk_retries": 0,
+        "write_seconds": 30
+      },
+      "verification_batch_size": 4
+    },
+    "B": {
+      "a1": {
+        "bytes": 30273,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/experiment/code/frozen-r12-benchmark.py",
+        "sha256": "f4bb22a4457742b99ae08ade40c079165ecc75aed8fb0cb483d1a529b7890034"
+      },
+      "a1_runner": {
+        "calls_per_focus": 2,
+        "clip_source_windows": true,
+        "inventory_size": 360,
+        "light_review": true,
+        "max_focus": 12,
+        "safe_read_repair": false
+      },
+      "adapter_install_order": [
+        "fasttrack.build_runner",
+        "candidate_capacity.install",
+        "a1_resource_evidence.install(automatic=False)",
+        "a1_ceg.install_ceg"
+      ],
+      "automatic_resource_collection": false,
+      "ceg": {
+        "max_fact_json_bytes": 12000,
+        "max_facts": 8,
+        "max_native_path_points": 8,
+        "no_fact_exposure": "Retain in main result; report separately from actual exposure",
+        "priorities": [
+          "native path",
+          "direct call",
+          "declared call or possible dispatch",
+          "local value flow",
+          "same-field write/read",
+          "CFG successor"
+        ],
+        "reference_validation": "Exact active fact ID, type, artifact SHA-256 and both endpoints"
+      },
+      "ceg_enabled": true,
+      "ceg_manifest": {
+        "file": "codeql-evidence-manifest.json",
+        "sha256": "1b2e25a2c7951d6abfbdb30725f0185e9260c35435b24946ab21167cc68b5d1a"
+      },
+      "detector_inputs": {
+        "file": "detector-inputs.json",
+        "sha256": "fc233415809f1fe30339891d6f27724bfddd2bb2755b85270e4cdd829fc5a2bc"
+      },
+      "endpoint": "https://api.openlux.ai/v1/chat/completions",
+      "iris": {
+        "bytes": 16456,
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r12-benchmark-first/scorer-reference/evaluation_pipeline.py",
+        "sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404"
+      },
+      "json_mode": true,
+      "label_access": "Separate scorer process only after all detection outputs are sealed",
+      "max_candidates": null,
+      "max_candidates_per_cwe": null,
+      "model": "gpt-6.1-sol",
+      "output_isolation": "Independent working directory, state, request ledger and candidate archive for each arm",
+      "resource_budget_per_arm": {
+        "completion_tokens_per_request": 4096,
+        "model_requests": 28,
+        "run_seconds": 1200,
+        "token_limit": 300000,
+        "tools": 128
+      },
+      "runtime_fingerprints": {
+        "file": "runtime-files.json",
+        "sha256": "1b0e0805ce84230248af5e27de074bbf9bfc59b65112fe220448f10006206c20"
+      },
+      "strategy": "A1",
+      "system_prompts": {
+        "file": "system-prompts.json",
+        "sha256": "a48839026212da48d0f8a912ddfbb041ea5bf69cde0c232c4f9e97d98f4b54a4"
+      },
+      "transport": {
+        "connect_seconds": 15,
+        "pool_seconds": 15,
+        "read_seconds": 180,
+        "scheduler_retries": 0,
+        "sdk_retries": 0,
+        "write_seconds": 30
+      },
+      "verification_batch_size": 4
+    }
+  },
+  "manifest": {
+    "file": "samples.json",
+    "sha256": "5f486e718ebd87b8052caa88991cf9b44845bd0973b807f717e0758e6eeb5e88"
+  },
+  "ready_for_launch": false
+}

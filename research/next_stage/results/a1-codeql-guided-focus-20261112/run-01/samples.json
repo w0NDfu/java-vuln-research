@@ -1,0 +1,34 @@
+{
+  "projects": [
+    {
+      "project_slug": "perwendel__spark_CVE-2016-9177_2.5.1",
+      "github_url": "https://github.com/perwendel/spark",
+      "github_tag": "2.5.1",
+      "buggy_commit_id": "ce57dfb949ed183405f75dee8cf3262b45c9b3b5",
+      "id": 3,
+      "pool_id": "pool_0003",
+      "split": "pilot",
+      "source_tree_sha256": "a99b3d29cc15e79e4686b32b26ba647c5d45557ad2260b6f28f59b2a38f717d6"
+    },
+    {
+      "buggy_commit_id": "1874c4854f81d6af4a9471d3fe111cdbf713f336",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "github_tag": "2.2.0",
+      "github_url": "https://github.com/xuxueli/xxl-job",
+      "id": 77,
+      "java_files": 152,
+      "native_path_results": 0,
+      "old_case": "J",
+      "pool_id": "pool_0077",
+      "project_slug": "xuxueli__xxl-job_CVE-2020-29204_2.2.0",
+      "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+      "split": "development"
+    }
+  ]
+}

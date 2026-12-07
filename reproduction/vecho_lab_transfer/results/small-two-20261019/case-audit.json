@@ -1,0 +1,299 @@
+[
+  {
+    "sample": 32,
+    "stage": "initial-scan",
+    "case_id": "case-000001",
+    "status": "dead_end",
+    "reason": "No production usages of escapeForbiddenCharacters with pathToPropertiesFiles; the sanitizer cannot be bypassed by attacker control in any real context.",
+    "seed_id": "seed-000001",
+    "steps": 2
+  },
+  {
+    "sample": 32,
+    "stage": "initial-scan",
+    "case_id": "case-000002",
+    "status": "dead_end",
+    "reason": "No evidence that pathToPropertiesFiles is attacker-controlled or used in a way that could lead to a vulnerability.",
+    "seed_id": "seed-000002",
+    "steps": 2
+  },
+  {
+    "sample": 32,
+    "stage": "initial-scan",
+    "case_id": "case-000003",
+    "status": "dead_end",
+    "reason": "No call sites pass attacker-controlled data to pathToPropertiesFiles, so the deserialization sink is not exploitable.",
+    "seed_id": "seed-000003",
+    "steps": 2
+  },
+  {
+    "sample": 32,
+    "stage": "initial-scan",
+    "case_id": "case-000004",
+    "status": "dead_end",
+    "reason": "The sink is only reachable from test code, not from any attacker-controlled or production source.",
+    "seed_id": "seed-000004",
+    "steps": 3
+  },
+  {
+    "sample": 32,
+    "stage": "initial-scan",
+    "case_id": "case-000005",
+    "status": "dead_end",
+    "reason": "Sanitizer is not used in main codebase, only in tests; does not dominate any real sink.",
+    "seed_id": "seed-000005",
+    "steps": 3
+  },
+  {
+    "sample": 32,
+    "stage": "initial-scan",
+    "case_id": "case-000006",
+    "status": "dead_end",
+    "reason": "guard_condition effect=blocks prevents confirmation",
+    "seed_id": "seed-000006",
+    "steps": 2
+  },
+  {
+    "sample": 32,
+    "stage": "initial-scan",
+    "case_id": "case-000007",
+    "status": "dead_end",
+    "reason": "There is no evidence that the sanitizer is used in production code or before any sensitive sink. Its effectiveness is therefore not applicable to any real flow.",
+    "seed_id": "seed-000007",
+    "steps": 4
+  },
+  {
+    "sample": 32,
+    "stage": "initial-scan",
+    "case_id": "case-000008",
+    "status": "dead_end",
+    "reason": "The propagation hop is only used in test code with hardcoded values and does not propagate to any real-world source or sink.",
+    "seed_id": "seed-000008",
+    "steps": 4
+  },
+  {
+    "sample": 32,
+    "stage": "initial-scan",
+    "case_id": "case-000009",
+    "status": "dead_end",
+    "reason": "sanitizer_result effect=blocks prevents confirmation",
+    "seed_id": "seed-000009",
+    "steps": 3
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000001",
+    "status": "dead_end",
+    "reason": "The sanitizer isFileOutsideDir is not used in production code to dominate file operation sinks, only in tests. No evidence of blocking tracked values in relevant contexts.",
+    "seed_id": "seed-000001",
+    "steps": 1
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000002",
+    "status": "dead_end",
+    "reason": "guard_condition effect=blocks prevents confirmation",
+    "seed_id": "seed-000003",
+    "steps": 2
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000003",
+    "status": "dead_end",
+    "reason": "Cannot determine sanitizer restrictiveness or safety due to missing allowlist properties file and lack of example/test values.",
+    "seed_id": "seed-000005",
+    "steps": 3
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000004",
+    "status": "dead_end",
+    "reason": "Propagation hop is only used in tests, not in main code. No vulnerability chain can be traced.",
+    "seed_id": "seed-000006",
+    "steps": 1
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000005",
+    "status": "dead_end",
+    "reason": "sanitizer_result effect=blocks prevents confirmation",
+    "seed_id": "seed-000007",
+    "steps": 2
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000006",
+    "status": "dead_end",
+    "reason": "isFileOutsideDir is only used in test code, not in production. No attacker-controlled source.",
+    "seed_id": "seed-000008",
+    "steps": 2
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000007",
+    "status": "dead_end",
+    "reason": "guard_condition effect=blocks prevents confirmation",
+    "seed_id": "seed-000010",
+    "steps": 2
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000008",
+    "status": "dead_end",
+    "reason": "isFileOutsideDir is not used in main application code, so no attacker-controlled values can reach this sink.",
+    "seed_id": "seed-000011",
+    "steps": 1
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000009",
+    "status": "dead_end",
+    "reason": "sanitizer_result effect=blocks prevents confirmation",
+    "seed_id": "seed-000012",
+    "steps": 3
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000010",
+    "status": "dead_end",
+    "reason": "sanitizer_result effect=blocks prevents confirmation",
+    "seed_id": "seed-000013",
+    "steps": 3
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000011",
+    "status": "blocked",
+    "reason": "contextaudit turn budget reached for current step",
+    "seed_id": "seed-000014",
+    "steps": 1
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000012",
+    "status": "dead_end",
+    "reason": "No evidence of downstream file operation sinks using normalized paths; sanitizer effectiveness cannot be evaluated in this context.",
+    "seed_id": "seed-000002",
+    "steps": 2
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000013",
+    "status": "blocked",
+    "reason": "contextaudit turn budget reached for current step",
+    "seed_id": "seed-000004",
+    "steps": 1
+  },
+  {
+    "sample": 32,
+    "stage": "rescan-01",
+    "case_id": "case-000014",
+    "status": "dead_end",
+    "reason": "No evidence of attacker-controlled input reaching the deserialization sink in main code; only static test usage found.",
+    "seed_id": "seed-000009",
+    "steps": 3
+  },
+  {
+    "sample": 78,
+    "stage": "initial-scan",
+    "case_id": "case-000001",
+    "status": "dead_end",
+    "reason": "sanitizer_result effect=blocks prevents confirmation",
+    "seed_id": "seed-000001",
+    "steps": 5
+  },
+  {
+    "sample": 78,
+    "stage": "initial-scan",
+    "case_id": "case-000002",
+    "status": "dead_end",
+    "reason": "EvalMinifier.minify is only used in test code and not passed to any production sink.",
+    "seed_id": "seed-000002",
+    "steps": 3
+  },
+  {
+    "sample": 78,
+    "stage": "initial-scan",
+    "case_id": "case-000003",
+    "status": "blocked",
+    "reason": "contextaudit turn budget reached for current step",
+    "seed_id": "seed-000003",
+    "steps": 2
+  },
+  {
+    "sample": 78,
+    "stage": "initial-scan",
+    "case_id": "case-000004",
+    "status": "dead_end",
+    "reason": "JsonSanitizer.sanitize does not explicitly block JS injection vectors, only enforces well-formedness. No downstream eval usage found for EvalMinifier.renderSafeForEval in the codebase.",
+    "seed_id": "seed-000004",
+    "steps": 2
+  },
+  {
+    "sample": 78,
+    "stage": "initial-scan",
+    "case_id": "case-000005",
+    "status": "dead_end",
+    "reason": "JsonSanitizer.sanitize is not used in any real application code or passed to sensitive sinks; only used in test code for idempotence checks.",
+    "seed_id": "seed-000005",
+    "steps": 2
+  },
+  {
+    "sample": 78,
+    "stage": "initial-scan",
+    "case_id": "case-000006",
+    "status": "blocked",
+    "reason": "contextaudit turn budget reached for current step",
+    "seed_id": "seed-000006",
+    "steps": 1
+  },
+  {
+    "sample": 78,
+    "stage": "initial-scan",
+    "case_id": "case-000007",
+    "status": "dead_end",
+    "reason": "sanitizer_result effect=blocks prevents confirmation",
+    "seed_id": "seed-000007",
+    "steps": 4
+  },
+  {
+    "sample": 78,
+    "stage": "initial-scan",
+    "case_id": "case-000008",
+    "status": "dead_end",
+    "reason": "sanitizer_result effect=blocks prevents confirmation",
+    "seed_id": "seed-000009",
+    "steps": 6
+  },
+  {
+    "sample": 78,
+    "stage": "initial-scan",
+    "case_id": "case-000009",
+    "status": "dead_end",
+    "reason": "The system property input is only used for test randomization and logging, with no evidence of propagation to a security-relevant sink.",
+    "seed_id": "seed-000008",
+    "steps": 4
+  },
+  {
+    "sample": 78,
+    "stage": "initial-scan",
+    "case_id": "case-000010",
+    "status": "dead_end",
+    "reason": "sanitizer_result effect=blocks prevents confirmation",
+    "seed_id": "seed-000010",
+    "steps": 4
+  }
+]

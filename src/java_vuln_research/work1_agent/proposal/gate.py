@@ -81,6 +81,7 @@ class EvidenceGate:
         artifact_index: Mapping[str, Mapping[str, Any]] | None = None,
         native_relation_ids: Sequence[str] = (),
         seen_proposal_ids: Sequence[str] = (),
+        documented_returns: Mapping[str, int] | None = None,
     ) -> None:
         self.repository_root = Path(repository_root).resolve()
         self.entities = {item.entity_id: item for item in entities}
@@ -88,6 +89,7 @@ class EvidenceGate:
         self.artifact_index = dict(artifact_index or {})
         self.native_relation_ids = frozenset(native_relation_ids)
         self.seen_proposal_ids = set(seen_proposal_ids)
+        self.documented_returns = dict(documented_returns or {})
 
     @staticmethod
     def _check(name: str, errors: Sequence[str]) -> GateCheck:
@@ -171,9 +173,25 @@ class EvidenceGate:
             for ref in proposal_role_refs(proposal.subject, proposal.source, proposal.target)
         }
         anchor_entities = [self.entities[item] for item in anchors if item in self.entities]
+        witnesses = []
+        if proposal.source is not None and proposal.target is not None:
+            for item in evidence:
+                if (item.source_kind != EvidenceSourceKind.CODEQL_DATAFLOW
+                        or item.provenance.get("producer") != "ValueBridges.ql"):
+                    continue
+                relation = self.artifact_index.get(item.artifact_ref)
+                if (isinstance(relation, Mapping) and relation.get("from") == proposal.source.to_dict()
+                        and relation.get("to") == proposal.target.to_dict()):
+                    witnesses.extend(relation.get("witnesses") or [relation["witness"]])
         errors: list[str] = []
         for item in evidence:
             if anchors.intersection(item.entity_ids):
+                continue
+            if item.source_kind == EvidenceSourceKind.SOURCE_SNIPPET and any(
+                item.repository_relative_path == witness["file"] and witness["owner"] in item.entity_ids
+                and item.start_line <= witness["start"] <= witness["end"] <= item.end_line
+                for witness in witnesses
+            ):
                 continue
             related = False
             for evidence_id in item.entity_ids:
@@ -279,6 +297,18 @@ class EvidenceGate:
             sufficiency_errors.append("NO_PROGRAM_EVIDENCE")
         elif all(item.confidence == EvidenceStrength.WEAK for item in resolved_objects):
             sufficiency_errors.append("ONLY_WEAK_EVIDENCE")
+        if proposal.proposal_type.value == "SECURITY_EFFECT" and proposal.semantic_category == "LIBRARY_OUTPUT_CONTRACT":
+            anchor = proposal.subject.entity_id
+            line = self.documented_returns.get(anchor)
+            cited = [proof for proof in resolved_objects
+                     if proof.source_kind == EvidenceSourceKind.SOURCE_SNIPPET and anchor in proof.entity_ids]
+            documented = any(proof.provenance.get("kind") == "documented_library_output" for proof in cited)
+            implementation = line is not None and any(
+                proof.provenance.get("kind") == "bounded_source_read" and proof.start_line is not None
+                and proof.start_line <= line <= proof.end_line for proof in cited
+            )
+            if not (documented and implementation and proposal.subject.role.value == "RETURN"):
+                sufficiency_errors.append("LIBRARY_CONTRACT_REQUIRES_DOCUMENTATION_AND_RETURN_SOURCE")
         if proposal.proposal_type.value == "FIELD_STATE":
             for item in resolved_objects:
                 fields = [
@@ -301,7 +331,7 @@ class EvidenceGate:
         codeql_kinds = {
             EvidenceSourceKind.CODEQL_ENTITY_FACT, EvidenceSourceKind.CODEQL_CALL,
             EvidenceSourceKind.CODEQL_LOCAL_FLOW, EvidenceSourceKind.CODEQL_DATAFLOW,
-            EvidenceSourceKind.CODEQL_CFG,
+            EvidenceSourceKind.CODEQL_CFG, EvidenceSourceKind.CODEQL_RETURN_SITE,
         }
         provenance["admission_basis"] = "CODEQL_ASSISTED" if any(item.source_kind in codeql_kinds for item in resolved_objects) else "REPOSITORY_ONLY"
         return EvidenceGateResult(

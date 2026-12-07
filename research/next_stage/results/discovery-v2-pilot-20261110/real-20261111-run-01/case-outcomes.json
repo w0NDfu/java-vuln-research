@@ -1,0 +1,150 @@
+[
+  {
+    "case": "negative_http",
+    "arms": [
+      {
+        "arm": "A0",
+        "error": null,
+        "elapsed_s": 166.92150354800106,
+        "result": {
+          "arm": "A0",
+          "budget": {
+            "actual_usage_tokens": {
+              "exploration": 47367,
+              "mapping": 0,
+              "rescan": 0,
+              "verification": 0
+            },
+            "charged_or_reserved_tokens": {
+              "exploration": 47367,
+              "mapping": 0,
+              "rescan": 0,
+              "verification": 0
+            },
+            "initial_worker_reserves": {},
+            "provider_usage_overrun": false,
+            "remaining_tokens": {
+              "exploration": 167633,
+              "mapping": 0,
+              "rescan": 0,
+              "verification": 0
+            },
+            "requests": {
+              "exploration": 6,
+              "mapping": 0,
+              "rescan": 0,
+              "verification": 0
+            },
+            "stage_request_caps": {
+              "exploration": 28,
+              "mapping": 0,
+              "rescan": 0,
+              "verification": 0
+            },
+            "stage_token_caps": {
+              "exploration": 215000,
+              "mapping": 0,
+              "rescan": 0,
+              "verification": 0
+            },
+            "total_token_cap": 215000,
+            "unsettled_requests": 0,
+            "unsettled_reserved_tokens": {
+              "exploration": 0,
+              "mapping": 0,
+              "rescan": 0,
+              "verification": 0
+            },
+            "worker_requests": {},
+            "worker_usage_tokens": {
+              "A1_discovery": 7140,
+              "A1_reasoning": 32274,
+              "A1_verification": 7953
+            }
+          },
+          "eligible_for_scoring": true,
+          "new_model_requests": 6,
+          "new_model_tokens": 47367,
+          "simulation": false,
+          "status": "MODEL_EXECUTION"
+        }
+      },
+      {
+        "arm": "A5",
+        "error": null,
+        "elapsed_s": 247.43925609899452,
+        "result": {
+          "arm": "A5",
+          "budget": {
+            "actual_usage_tokens": {
+              "exploration": 58245,
+              "mapping": 34430,
+              "rescan": 0,
+              "verification": 0
+            },
+            "charged_or_reserved_tokens": {
+              "exploration": 58245,
+              "mapping": 34430,
+              "rescan": 0,
+              "verification": 0
+            },
+            "initial_worker_reserves": {},
+            "provider_usage_overrun": false,
+            "remaining_tokens": {
+              "exploration": 6755,
+              "mapping": 45570,
+              "rescan": 15000,
+              "verification": 55000
+            },
+            "requests": {
+              "exploration": 6,
+              "mapping": 5,
+              "rescan": 0,
+              "verification": 0
+            },
+            "stage_request_caps": {
+              "exploration": 10,
+              "mapping": 7,
+              "rescan": 3,
+              "verification": 8
+            },
+            "stage_token_caps": {
+              "exploration": 65000,
+              "mapping": 80000,
+              "rescan": 15000,
+              "verification": 55000
+            },
+            "total_token_cap": 215000,
+            "unsettled_requests": 0,
+            "unsettled_reserved_tokens": {
+              "exploration": 0,
+              "mapping": 0,
+              "rescan": 0,
+              "verification": 0
+            },
+            "worker_requests": {
+              "CWE-22": 2,
+              "CWE-78": 1,
+              "CWE-79": 2,
+              "CWE-94": 1
+            },
+            "worker_usage_tokens": {
+              "A1_discovery": 3327,
+              "A1_reasoning": 31103,
+              "CWE-22": 19773,
+              "CWE-78": 9267,
+              "CWE-79": 19392,
+              "CWE-94": 9813
+            }
+          },
+          "eligible_for_scoring": true,
+          "new_model_requests": 11,
+          "new_model_tokens": 92675,
+          "simulation": false,
+          "status": "MODEL_EXECUTION"
+        }
+      }
+    ],
+    "execution_failure": false
+  }
+]

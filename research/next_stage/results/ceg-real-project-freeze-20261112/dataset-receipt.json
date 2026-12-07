@@ -1,0 +1,43 @@
+{
+  "build_rows": 120,
+  "fix_info_access": "Only project_slug membership, after checksum verification of locked policy and roster",
+  "lab_project_info": {
+    "bytes": 39498,
+    "file": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset/metadata/project_info.csv",
+    "sha256": "3b5d3e60aa0993f9b08b278a8cd6948c3dbd6dd341e06250b09d059b80a391d7"
+  },
+  "lab_projection_different_ids": [
+    7,
+    25,
+    35,
+    37,
+    52,
+    53,
+    63,
+    69,
+    88,
+    89,
+    90,
+    91,
+    93
+  ],
+  "original_distribution": {
+    "CWE-022": 55,
+    "CWE-078": 13,
+    "CWE-079": 31,
+    "CWE-094": 21
+  },
+  "project_rows": 120,
+  "release": "iris-sast/cwe-bench-java@afe0ebd0adc237abb46255f9cd479b1d71819136",
+  "selected_build_identity_coverage": 12,
+  "selected_fix_slug_coverage": 12,
+  "selection_lock": {
+    "file": "selection.sha256",
+    "sha256": "7ce201788d795b20fe45a9c7dca8f9a4a7008d60807afec931234ce0f89b0552"
+  },
+  "sha256": {
+    "build_info.csv": "8b46190cf5f5f35cbb873df8ba073dcf663b2a37d5fa8473719ab80a26e3e9e9",
+    "fix_info.csv": "ae61bcafba7ceeec826c8a42ab887be69f6d319e588a5504f04c322ef297f26f",
+    "project_info.csv": "8c9c1c5c3ad69152007d923f29939b43f19c85ecbb8f4beff1184a17f1197b0b"
+  }
+}

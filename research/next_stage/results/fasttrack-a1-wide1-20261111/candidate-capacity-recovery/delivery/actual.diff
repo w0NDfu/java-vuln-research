@@ -1,0 +1,494 @@
+--- sealed-Wide1/code/src/java_vuln_research/work1_agent/candidate_capacity.py
++++ capacity-recovery/code/src/java_vuln_research/work1_agent/candidate_capacity.py
+@@ -0,0 +1,93 @@
++"""Wide-run admission: frozen A1 validation/deduplication, no count limits."""
++from dataclasses import replace
++from types import MethodType
++
++from .benchmark import digest
++from .harness import SUPPORTED_CWES
++
++
++def candidate(self, draft):
++    cwe = draft.get("cwe")
++    if cwe not in SUPPORTED_CWES:
++        raise ValueError("Unsupported CWE.")
++    for field in ("title", "input_reason", "effect_reason", "guard_analysis"):
++        if not isinstance(draft.get(field), str) or not 8 <= len(draft[field].strip()) <= 2400:
++            raise ValueError(field + " needs a concrete source-based explanation.")
++    for field in ("conditions", "uncertainties"):
++        if (not isinstance(draft.get(field), list) or len(draft[field]) > 8
++                or not all(isinstance(v, str) and 0 < len(v) <= 1200 for v in draft[field])):
++            raise ValueError(field + " must be a bounded list of strings.")
++    if not draft["conditions"]:
++        raise ValueError("State at least one input/use condition.")
++    steps = draft.get("steps")
++    if not isinstance(steps, list) or not 2 <= len(steps) <= 12:
++        raise ValueError("A candidate requires 2-12 source steps.")
++    if steps[0].get("role") != "SOURCE" or steps[-1].get("role") != "SINK":
++        raise ValueError("Ordered steps must start SOURCE and end SINK.")
++    nodes, refs, seen = [], [], set()
++    for step in steps:
++        proof = self.evidence.get(step.get("evidence_id"))
++        line, expression = step.get("line"), step.get("expression")
++        if (proof is None or step.get("method_id") != proof["method_id"] or type(line) is not int
++                or not proof["start_line"] <= line <= proof["end_line"]
++                or step.get("role") not in {"SOURCE", "PROPAGATION", "GUARD", "SINK"}
++                or not isinstance(expression, str) or not expression.strip() or len(expression) > 500):
++            raise ValueError("Step must cite a read source line and its actual method.")
++        raw = self.sources[proof["file"]][line - 1]
++        if expression not in raw:
++            raise ValueError("Expression is not an exact substring of the cited source line.")
++        key = proof["file"], line, expression
++        if key in seen:
++            raise ValueError("Duplicate source step.")
++        seen.add(key)
++        refs.append(proof["evidence_id"])
++        nodes.append({"repository_relative_path": proof["file"], "start_line": line, "end_line": line,
++                      "entity_id": proof["method_id"], "role": step["role"], "expression": expression,
++                      "evidence_id": proof["evidence_id"], "content_sha256": proof["content_sha256"]})
++    # Same frozen endpoint identity; different descriptions cannot multiply a finding.
++    key = [cwe, [(n["repository_relative_path"], n["entity_id"], n["start_line"]) for n in (nodes[0], nodes[-1])]]
++    identity = "bcand-" + digest(key)[:24]
++    if identity in self.candidates:
++        return identity
++    candidate = {"candidate_path_id": identity, "cwe": cwe, "status": "UNCONFIRMED",
++                 **{k: draft[k] for k in ("title", "input_reason", "effect_reason", "guard_analysis", "conditions", "uncertainties")},
++                 "ordered_nodes": nodes, "evidence_refs": sorted(set(refs)),
++                 "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF"}
++    self.candidates[identity] = candidate
++    self.event("candidate_submitted", candidate=candidate)
++    return identity
++
++
++def install(runner):
++    """Only wide/recovery callers opt in; frozen A1 keeps its original function."""
++    runner.limits = replace(runner.limits, max_candidates=None, per_cwe=None)
++    runner.candidate = MethodType(candidate, runner)
++
++
++def bounded_archive_context(context, archive_size):
++    """Bound model metadata, while admission/checkpoints/exports stay unbounded."""
++    entries = context.get('existing_candidates', [])
++    return {**context, 'existing_candidates': entries[-4:],
++            'candidate_archive': {'total': archive_size, 'included_metadata': min(4, len(entries)),
++                                  'context_selection': 'latest four metadata entries; global endpoint dedup remains active',
++                                  'full_archive_retained': True}}
++
++
++def review_pending(runner, identities):
++    """Use frozen four-item review batches; checkpoint the entire archive."""
++    archive, checkpoint = runner.candidates, runner.checkpoint
++    def archive_checkpoint():
++        current = runner.candidates
++        runner.candidates = archive
++        try:
++            return checkpoint()
++        finally:
++            runner.candidates = current
++    runner.checkpoint = archive_checkpoint
++    runner.candidates = {i: archive[i] for i in identities}
++    try:
++        return runner.review()
++    finally:
++        runner.candidates = archive
++        runner.checkpoint = checkpoint
++        runner.checkpoint()
+--- sealed-Wide1/code/src/java_vuln_research/work1_agent/candidate_capacity_recovery.py
++++ capacity-recovery/code/src/java_vuln_research/work1_agent/candidate_capacity_recovery.py
+@@ -0,0 +1,224 @@
++"""Recover sealed capacity refusals; no repository tools or generation calls."""
++from collections import Counter
++from copy import deepcopy
++import hashlib
++import json
++import math
++import os
++from pathlib import Path
++import re
++import signal
++import sys
++import time
++
++from .candidate_capacity import install, review_pending
++from .dag_harness import AgentTeam
++from .experiment_policy import RequestJournal, audited_policy
++from .fasttrack import baseline
++from .fasttrack_supplement import json_rows, journal_totals, seal_files, sha, verify_seal, write_json
++from .fasttrack_wide1 import RecordedTransport, Deadline
++from .proposal.model import canonical_json
++from .run_harness import OPENLUX_ENDPOINT
++
++
++def sealed_sources(evidence):
++    """Reconstruct only already archived lines, preserving the reader's hash."""
++    covered = {}
++    for proof in evidence.values():
++        numbered = []
++        for text in proof['source'].splitlines():
++            match = re.fullmatch(r'\s*(\d+) \| (.*)', text)
++            if match is None:
++                raise ValueError('Sealed source numbering is invalid.')
++            numbered.append({'line':int(match[1]), 'text':match[2]})
++        if ([r['line'] for r in numbered] != list(range(proof['start_line'], proof['end_line']+1))
++                or hashlib.sha256(canonical_json(numbered).encode()).hexdigest() != proof['content_sha256']):
++            raise ValueError('Sealed source content hash mismatch.')
++        lines = covered.setdefault(proof['file'], {})
++        for row in numbered:
++            if row['line'] in lines and lines[row['line']] != row['text']:
++                raise ValueError('Sealed source windows disagree.')
++            lines[row['line']] = row['text']
++    # None is deliberately not invented source outside archived windows.
++    return {file:[lines.get(i) for i in range(1,max(lines)+1)] for file,lines in covered.items()}
++
++
++def recover_provenance(old):
++    d = old/'detection'
++    proposals = json.loads((d/'result.json').read_bytes())['candidate_proposals']
++    responses = [r for r in json_rows(d/'requests.jsonl') if r['event']=='response']
++    starts = [r for r in json_rows(d/'requests.jsonl') if r['event']=='request_started']
++    inputs = json_rows(d/'transport-inputs.jsonl')
++    assert len(responses)==len(starts)==len(inputs)==115
++    ordinal, caps, known, submitted = 0, [], set(), []
++    available = {}
++    for line,event in enumerate(json_rows(d/'trace.jsonl'),1):
++        if event['event']=='source_read':
++            known.add(event['evidence_id'])
++        elif event['event']=='model_response':
++            ordinal += 1
++            assert event['content']==responses[ordinal-1]['content']
++            available[ordinal]=set(known)
++        elif event['event']=='candidate_submitted':
++            submitted.append(event['candidate'])
++        elif event['event']=='candidate_cap':
++            caps.append({'trace_line':line,'original_request':ordinal,'event':event,
++                         'candidate_total':len(submitted),
++                         'same_cwe_total':sum(c['cwe']==event['cwe'] for c in submitted),
++                         'original_limits':{'total':12,'per_cwe':4}})
++    offsets = Counter()
++    result = []
++    for proposal in proposals:
++        request = proposal['request']; index = offsets[request]; offsets[request] += 1
++        response = responses[request-1]
++        draft = json.loads(response['content'])['candidates'][index]
++        assert index<3 and draft==proposal['draft']
++        if proposal['status']!='CAPACITY':
++            continue
++        cap = caps[len(result)]
++        assert cap['original_request']==request and cap['event']['cwe']==draft['cwe']
++        result.append({'recovery_index':len(result)+1, 'phase':proposal['phase'],
++            'original_request':request,'original_request_key':response['request_key'],
++            'original_candidate_index':index,'original_rejection':cap,
++            'original_status':'CAPACITY','draft':deepcopy(draft),
++            'raw_response_sha256':hashlib.sha256(response['content'].encode()).hexdigest(),
++            'evidence_available_at_original_response':sorted(available[request])})
++    assert len(result)==len(caps)==39
++    assert sum(p['phase']=='initial' for p in result)==12
++    return result,inputs,responses
++
++
++def make_runner(base, output, evidence, original_candidates, original_reviews):
++    runner=object.__new__(base.BenchmarkRun)
++    runner.output=output; runner.trace=(output/'trace.jsonl').open('x',encoding='utf-8')
++    runner.evidence=deepcopy(evidence);runner.sources=sealed_sources(evidence)
++    runner.candidates=deepcopy(original_candidates);runner.reviews=deepcopy(original_reviews)
++    runner.limits=base.BenchmarkLimits(max_candidates=None,per_cwe=None)
++    runner.stop=runner.last_error=None
++    runner.model_calls=runner.tool_calls=0
++    runner.usage=Counter();runner.protocol_failures=Counter()
++    runner.queue=[];runner.queued=set();runner.explored=set();runner.observations=[]
++    runner.request_headroom=lambda:100;runner.token_headroom=lambda:sys.maxsize
++    def forbidden(*_,**__):
++        raise AssertionError('Recovery cannot invoke Discovery, Reasoning, source reads or tools.')
++    runner.read=runner.request=runner.explore=forbidden
++    runner.team=AgentTeam(forbidden,forbidden,forbidden)
++    install(runner)
++    return runner
++
++
++def export_outputs(directory, original_bytes, runner, new_ids, proposals):
++    added=[]; incomplete=[]
++    for identity in new_ids:
++        review=runner.reviews.get(identity)
++        if review is None:
++            incomplete.append(identity)
++        elif review['verdict']!='REJECTED':
++            added.append({**runner.candidates[identity],'filter_verdict':review['verdict']})
++    added_bytes=''.join(json.dumps(c,ensure_ascii=False)+'\n' for c in added).encode()
++    (directory/'original-candidates.jsonl').write_bytes(original_bytes)
++    (directory/'added-candidates.jsonl').write_bytes(added_bytes)
++    (directory/'merged-candidates.jsonl').write_bytes(original_bytes+added_bytes)
++    (directory/'candidate-archive.jsonl').write_text(''.join(json.dumps(c,ensure_ascii=False)+'\n' for c in runner.candidates.values()),encoding='utf-8')
++    write_json(directory/'proposals.json',proposals)
++    write_json(directory/'reviews.json',list(runner.reviews.values()))
++    return added,incomplete
++
++
++def execute(old, output, *, policy_class=RecordedTransport):
++    verify_seal(old,'RUN_SHA256SUMS');verify_seal(old,'code.sha256')
++    verify_seal(old/'detection','SHA256SUMS')
++    before={name:sha(old/name) for name in ('RUN_SHA256SUMS','code.sha256','detection/SHA256SUMS','analysis/SHA256SUMS')}
++    output.mkdir(parents=True,exist_ok=False)
++    base=baseline(old/'code/frozen-r12-benchmark.py')
++    records,inputs,responses=recover_provenance(old)
++    final=old/'detection/stages/batch-006'
++    evidence={p['evidence_id']:p for p in json_rows(final/'source-evidence.jsonl')}
++    originals={c['candidate_path_id']:c for c in json_rows(final/'candidates.jsonl')}
++    original_reviews={r['candidate_path_id']:r for r in json_rows(final/'reviews.jsonl')}
++    original_bytes=(final/'benchmark-candidates.jsonl').read_bytes()
++    assert len(originals)==len(original_reviews)==12
++    runner=make_runner(base,output,evidence,originals,original_reviews)
++    new_ids=[]
++    for record in records:
++        try:
++            if any(s.get('evidence_id') not in record['evidence_available_at_original_response'] for s in record['draft']['steps']):
++                raise ValueError('Evidence was not available at the original response.')
++            before_ids=set(runner.candidates)
++            identity=runner.candidate(record['draft'])
++            record['candidate_id']=identity
++            if identity in before_ids:
++                record['status']='DUPLICATE'
++                record['duplicate_of_original']=identity in originals
++            else:
++                record['status']='VERIFICATION_PENDING';new_ids.append(identity)
++        except (ValueError,TypeError,KeyError,AttributeError) as exc:
++            record.update(status='REJECTED_VALIDATION',reason=str(exc))
++    runner.checkpoint()
++    write_json(output/'revalidated-proposals.json',records)
++    original_requests=sorted({p['original_request'] for p in records})
++    write_json(output/'origin-requests.json',[{'request':i,'input':inputs[i-1],'response':responses[i-1]} for i in original_requests])
++    # Normal frozen review has one corrective turn per batch at most.
++    config={'version':'candidate-capacity-recovery','source_run':str(old),'max_candidates':None,'per_cwe':None,
++            'original_candidates':12,'capacity_refusals':39,'unique_new_candidates':len(new_ids),
++            'verification_batch_size':4,'max_physical_requests':2*math.ceil(len(new_ids)/4),
++            'max_seconds':7200,'completion_cap':4096,'read':180,'connect':15,'write':30,'pool':15,
++            'transport_retries':0,'model':'gpt-6.1-sol','new_source_reads':0,'generation_requests':0,
++            'old_manifest_hashes':before,'verification_prompt_sha256':hashlib.sha256(base.PROMPTS['verification'].encode()).hexdigest()}
++    write_json(output/'config.json',config)
++    seal_files(output,[output/'config.json',output/'revalidated-proposals.json',output/'origin-requests.json'],'plan.sha256')
++    journal=RequestJournal(output/'requests.jsonl',max_requests=max(1,config['max_physical_requests']),
++                           max_tokens=sys.maxsize,max_seconds=config['max_seconds'],binding=sha(output/'plan.sha256'))
++    runner.request_headroom=lambda:journal.max_requests-journal.requests
++    policy=policy_class(OPENLUX_ENDPOINT,config['model'],os.environ.get('OPENLUX_API_KEY',''),
++        system_prompt=base.PROMPTS['verification'],timeout=180,max_output_tokens=4096,json_mode=True)
++    policy.logdir=output;policy.phase=lambda:'verification-recovery'
++    wrapped=journal.wrap(policy)
++    def verification(context):
++        if context.get('role')!='verification' or not 1<=len(context['candidates'])<=4:
++            raise AssertionError('Only original bounded Verification is authorized.')
++        if any(c['candidate_path_id'] in originals for c in context['candidates']):
++            raise AssertionError('Original candidates must not be verified again.')
++        started=journal.requests
++        try:return wrapped(context)
++        except Exception as exc:
++            if journal.requests>started:
++                journal.append({'event':'request_failed','error_type':type(exc).__name__,'error':str(exc),
++                                'usage_unsettled':True,'automatic_retry':False})
++            raise
++    for attribute in ('system_prompt','model','endpoint','max_output_tokens'):
++        setattr(verification,attribute,getattr(policy,attribute))
++    def forbidden(_):raise AssertionError('Only Verification may run.')
++    runner.team=AgentTeam(forbidden,forbidden,audited_policy(verification,
++        lambda **r: __import__('java_vuln_research.work1_agent.fasttrack_wide1',fromlist=['append']).append(output/'receipts.jsonl',r),
++        input_rate=.000002,output_rate=.000010,max_attempts=1,repair_in_harness=True))
++    start=time.monotonic();error=None;handler=None
++    def deadline(*_):raise Deadline('Capacity recovery run deadline reached.')
++    try:
++        if hasattr(signal,'setitimer'):
++            handler=signal.signal(signal.SIGALRM,deadline);signal.setitimer(signal.ITIMER_REAL,config['max_seconds'])
++        review_pending(runner,new_ids)
++    except Exception as exc:error={'type':type(exc).__name__,'message':str(exc)}
++    finally:
++        if handler is not None:
++            signal.setitimer(signal.ITIMER_REAL,0);signal.signal(signal.SIGALRM,handler)
++        for record in records:
++            if record['status']!='VERIFICATION_PENDING':continue
++            review=runner.reviews.get(record['candidate_id'])
++            record['status']=('VERIFICATION_INCOMPLETE' if review is None else
++                              'REJECTED_VERIFICATION' if review['verdict']=='REJECTED' else 'RETAINED_UNCONFIRMED')
++        added,incomplete=export_outputs(output,original_bytes,runner,new_ids,records)
++        runner.checkpoint();runner.trace.close()
++        verify_seal(old,'RUN_SHA256SUMS')
++        assert all(sha(old/name)==h for name,h in before.items())
++        assert all(runner.candidates[i]==c and runner.reviews[i]==original_reviews[i] for i,c in originals.items())
++        result={'status':'COMPLETE' if not incomplete and not error and not runner.stop and not runner.last_error else 'PARTIAL',
++                'resources':journal_totals(journal.path),'elapsed_seconds':time.monotonic()-start,
++                'old_candidates_unchanged':True,'old_run_unchanged':True,'raw_recovered_proposals':39,
++                'unique_new_candidates':len(new_ids),'retained_added':len(added),'retained_merged':12+len(added),
++                'verification_incomplete':incomplete,'proposal_states':dict(Counter(r['status'] for r in records)),
++                'error':error,'stop':runner.stop,'last_error':runner.last_error,'semantic_confirmed':0,
++                'new_source_reads':0,'discovery_requests':0,'reasoning_requests':0,'connection_probes':0}
++        write_json(output/'result.json',result)
++        seal_files(output,[p for p in output.iterdir() if p.is_file()],'SHA256SUMS')
++    return result
+--- sealed-Wide1/code/src/java_vuln_research/work1_agent/fasttrack_wide1.py
++++ capacity-recovery/code/src/java_vuln_research/work1_agent/fasttrack_wide1.py
+@@ -21,11 +21,12 @@
+                                   source_windows, verify_seal, write_json)
+ from .harness import PolicyError, SUPPORTED_CWES
+ from .run_harness import OpenLuxChatPolicy, OPENLUX_ENDPOINT
+-
+-CONFIG = {'version': 'A1-Wide1', 'batch_size': 4, 'reported_token_soft_stop': 2000000,
++from .candidate_capacity import install as install_unbounded, bounded_archive_context, review_pending
++
++CONFIG = {'version': 'A1-Wide1-Candidate-Uncapped', 'batch_size': 4, 'reported_token_soft_stop': 2000000,
+           'max_requests': 128, 'max_tools': 1024, 'max_seconds': 7200, 'completion_cap': 4096,
+           'read': 180, 'connect': 15, 'write': 30, 'pool': 15, 'transport_retries': 0,
+-          'model': 'gpt-6.1-sol', 'max_candidates': 12, 'per_cwe': 4,
++          'model': 'gpt-6.1-sol', 'max_candidates': None, 'per_cwe': None,
+           'selection': 'existing CWE score groups, rank round-robin, stable file/line/ID; exact AST aliases; skip source actually sent',
+           'hard_token_cap': None, 'scope': 'one J/0077 run; no probes/restarts'}
+ 
+@@ -195,11 +196,7 @@
+         if not pending:
+             runner.event('stage_verification_skipped', phase=phase, reason='NO_UNREVIEWED_OR_CHANGED_CANDIDATES')
+             return
+-        runner.candidates = pending
+-        try:
+-            runner.review()
+-        finally:
+-            runner.candidates = saved
++        review_pending(runner, pending)
+         for i,c in pending.items():
+             if i in runner.reviews:
+                 verified_fingerprints[i] = hashlib.sha256(json.dumps({'candidate':c,'evidence':[runner.evidence[r] for r in c['evidence_refs']]},sort_keys=True).encode()).hexdigest()
+@@ -228,9 +225,16 @@
+     try:
+         runner = build_runner(repository,directory,AgentTeam(**policies),r12_implementation=implementation,strategy='A1',
+             static_graph=static_graph,static_report=static_report,clip_source_windows=True,
+-            limits=base.BenchmarkLimits(max_candidates=12,per_cwe=4),tool_limit=cfg['max_tools'],
++            limits=base.BenchmarkLimits(max_candidates=None,per_cwe=None),tool_limit=cfg['max_tools'],
+             request_headroom=lambda:cfg['max_requests']-journal.requests,token_headroom=lambda:sys.maxsize)
+-        runner.limits=base.BenchmarkLimits(max_focus=len(runner.methods)+len(runner.supplement),max_candidates=12,per_cwe=4)
++        runner.limits=base.BenchmarkLimits(max_focus=len(runner.methods)+len(runner.supplement),max_candidates=None,per_cwe=None)
++        install_unbounded(runner)
++        original_ask = runner.ask
++        def ask(role, context):
++            if role == 'reasoning':
++                context = bounded_archive_context(context, len(runner.candidates))
++            return original_ask(role, context)
++        runner.ask = ask
+         # Keep original read/proof validation; disclose exactly which declaration lines remain unknown.
+         original_read, original_candidate = runner.read, runner.candidate
+         def read(method_id,start=None,end=None):
+@@ -246,7 +250,9 @@
+             try:
+                 old_ids=set(runner.candidates)
+                 identity=original_candidate(draft)
+-                item.update(candidate_id=identity,status='CAPACITY' if identity is None else 'DUPLICATE' if identity in old_ids else 'ACCEPTED_UNCONFIRMED')
++                if identity is None:
++                    raise AssertionError('Unbounded admission returned no candidate identity.')
++                item.update(candidate_id=identity,status='DUPLICATE' if identity in old_ids else 'ACCEPTED_UNCONFIRMED')
+                 return identity
+             except Exception as exc:
+                 item.update(status='REJECTED_PROTOCOL',reason=str(exc))
+@@ -259,7 +265,7 @@
+         initial_queue(runner,base)
+         order,unmapped=coverage_order(runner)
+         write_json(directory/'coverage-order.json',{'ordered':order,'unmapped':unmapped})
+-        runner.limits=base.BenchmarkLimits(max_focus=len(order),max_candidates=12,per_cwe=4)
++        runner.limits=base.BenchmarkLimits(max_focus=len(order),max_candidates=None,per_cwe=None)
+         drain()
+         save_stage('COMPLETE' if not runner.stop and not runner.last_error and not runner.queue else 'PARTIAL',before)
+         batch=0
+--- sealed-Wide1/code/tests/unit/test_candidate_capacity.py
++++ capacity-recovery/code/tests/unit/test_candidate_capacity.py
+@@ -0,0 +1,98 @@
++import ast
++from copy import deepcopy
++import inspect
++import json
++from pathlib import Path
++import textwrap
++
++import pytest
++
++from java_vuln_research.work1_agent.candidate_capacity import candidate,review_pending,bounded_archive_context
++from java_vuln_research.work1_agent.candidate_capacity_recovery import make_runner,export_outputs,sealed_sources
++from java_vuln_research.work1_agent.fasttrack import baseline
++from java_vuln_research.work1_agent.harness import ModelTurn
++from java_vuln_research.work1_agent.proposal.model import canonical_json
++
++
++@pytest.fixture
++def frozen():
++    root=Path(__file__).resolve().parents[2]
++    path=next((p for p in (root/'frozen-r12-benchmark.py',root/'.tmp/fasttrack-r12-benchmark.py') if p.exists()),None)
++    if path is None:pytest.skip('Frozen A1 reference absent.')
++    return baseline(path)
++
++
++def test_only_count_guard_is_removed(frozen):
++    original=ast.parse(textwrap.dedent(inspect.getsource(frozen.BenchmarkRun.candidate))).body[0]
++    guards=[node for node in original.body if isinstance(node,ast.If) and any(
++        isinstance(call,ast.Call) and isinstance(call.func,ast.Attribute) and call.func.attr=='event'
++        and call.args and isinstance(call.args[0],ast.Constant) and call.args[0].value=='candidate_cap'
++        for call in ast.walk(node))]
++    assert len(guards)==1
++    original.body.remove(guards[0])
++    replacement=ast.parse(inspect.getsource(candidate)).body[0]
++    assert ast.dump(original,include_attributes=False)==ast.dump(replacement,include_attributes=False)
++
++
++def fixture_runner(frozen,tmp_path):
++    import hashlib
++    lines=[{'line':i,'text':'source(value);' if i==1 else 'sink(value);'} for i in range(1,28)]
++    proof={'evidence_id':'proof','method_id':'method','file':'F.java','start_line':1,'end_line':27,
++           'source':'\n'.join(f"{r['line']:>6} | {r['text']}" for r in lines),
++           'content_sha256':hashlib.sha256(canonical_json(lines).encode()).hexdigest()}
++    runner=make_runner(frozen,tmp_path,{'proof':proof},{},{})
++    def draft(i):return {'cwe':'CWE-79','title':'Fixture source grounded candidate',
++        'input_reason':'Caller supplies value.','effect_reason':'Value reaches a sink.',
++        'guard_analysis':'Consumer context is unknown.','conditions':['HTML consuming caller'], 'uncertainties':[],
++        'steps':[{'role':'SOURCE','method_id':'method','evidence_id':'proof','line':1,'expression':'source(value)'},
++                 {'role':'SINK','method_id':'method','evidence_id':'proof','line':i+2,'expression':'sink(value)'}]}
++    return runner,draft
++
++
++def test_13th_total_5th_same_cwe_batching_checkpoint_and_export(frozen,tmp_path):
++    runner,draft=fixture_runner(frozen,tmp_path)
++    identities=[runner.candidate(draft(i)) for i in range(25)]
++    assert len(set(identities))==25
++    assert identities[4] in runner.candidates and identities[12] in runner.candidates
++    assert runner.candidate(draft(12))==identities[12] and len(runner.candidates)==25
++    old={i:deepcopy(runner.candidates[i]) for i in identities[:12]}
++    old_bytes=''.join(json.dumps(c)+'\n' for c in old.values()).encode()
++    calls=[];checkpoints=[]
++    checkpoint=runner.checkpoint
++    def recorded_checkpoint():
++        checkpoint();checkpoints.append(len(json.loads((tmp_path/'checkpoint.json').read_bytes())['candidates']))
++    runner.checkpoint=recorded_checkpoint
++    def policy(context):
++        calls.append(context)
++        return ModelTurn(json.dumps({'reviews':[{'candidate_path_id':c['candidate_path_id'],
++            'verdict':'RETAIN_UNCONFIRMED','reason':'Original rule retains missing context.','evidence_refs':['proof']}
++            for c in context['candidates']]}),{'total_tokens':1})
++    from dataclasses import replace
++    runner.team=replace(runner.team,verification=policy)
++    review_pending(runner,identities[12:])
++    assert [len(c['candidates']) for c in calls]==[4,4,4,1]
++    assert all(c['candidate_path_id'] not in old for call in calls for c in call['candidates'])
++    assert checkpoints and set(checkpoints)=={25}
++    assert len(runner.candidates)==25
++    added,missing=export_outputs(tmp_path,old_bytes,runner,identities[12:],[])
++    assert len(added)==13 and not missing
++    merged=(tmp_path/'merged-candidates.jsonl').read_bytes()
++    assert merged.startswith(old_bytes) and len(merged.splitlines())==25
++    assert len((tmp_path/'candidate-archive.jsonl').read_bytes().splitlines())==25
++    assert all(runner.candidates[i]==c for i,c in old.items())
++    context=bounded_archive_context({'existing_candidates':list(runner.candidates.values())},25)
++    assert len(context['existing_candidates'])==4 and context['candidate_archive']['total']==25
++    assert len(runner.candidates)==25
++    runner.trace.close()
++
++
++def test_sealed_source_tamper_and_invalid_references_still_fail(frozen,tmp_path):
++    runner,draft=fixture_runner(frozen,tmp_path)
++    bad=draft(0);bad['steps'][0]['evidence_id']='missing'
++    with pytest.raises(ValueError,match='cite a read source'):
++        runner.candidate(bad)
++    evidence=deepcopy(runner.evidence);evidence['proof']['source']=evidence['proof']['source'].replace('sink(value);','sink(other);')
++    with pytest.raises(ValueError,match='hash mismatch'):
++        sealed_sources(evidence)
++    assert not runner.candidates
++    runner.trace.close()

@@ -1,0 +1,1125 @@
+{
+  "cases": [
+    {
+      "key": "case_j",
+      "source_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+      "graph_sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773",
+      "query_count": 106,
+      "status_counts": {
+        "unknown": 74,
+        "supported": 32
+      },
+      "relations_by_type": {
+        "ordinary_call": 73,
+        "field_state_association": 5,
+        "local_value_flow": 5,
+        "possible_call": 7,
+        "security_contract": 6
+      },
+      "new_unread_methods": [
+        {
+          "method_id": "entity-03da2a2203a68d655bf53e92",
+          "entity_id": "entity-03da2a2203a68d655bf53e92",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java",
+          "type": "com.xxl.job.core.glue.GlueTypeEnum",
+          "name": "com.xxl.job.core.glue.GlueTypeEnum.match",
+          "signature": "match(String)",
+          "start_line": 44,
+          "end_line": 51
+        },
+        {
+          "method_id": "entity-06bcca71cfe2602d797b8814",
+          "entity_id": "entity-06bcca71cfe2602d797b8814",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/thread/JobTriggerPoolHelper.java",
+          "type": "com.xxl.job.admin.core.thread.JobTriggerPoolHelper",
+          "name": "com.xxl.job.admin.core.thread.JobTriggerPoolHelper.trigger",
+          "signature": "trigger(int,TriggerTypeEnum,int,String,String,String)",
+          "start_line": 146,
+          "end_line": 148
+        },
+        {
+          "method_id": "entity-08145084155e9c5804379289",
+          "entity_id": "entity-08145084155e9c5804379289",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/IdleBeatParam.java",
+          "type": "com.xxl.job.core.biz.model.IdleBeatParam",
+          "name": "com.xxl.job.core.biz.model.IdleBeatParam.IdleBeatParam",
+          "signature": "IdleBeatParam(int)",
+          "start_line": 13,
+          "end_line": 15
+        },
+        {
+          "method_id": "entity-0b37e3292aa4e46eaf8440c7",
+          "entity_id": "entity-0b37e3292aa4e46eaf8440c7",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/conf/XxlJobAdminConfig.java",
+          "type": "com.xxl.job.admin.core.conf.XxlJobAdminConfig",
+          "name": "com.xxl.job.admin.core.conf.XxlJobAdminConfig.getAdminConfig",
+          "signature": "getAdminConfig()",
+          "start_line": 26,
+          "end_line": 28
+        },
+        {
+          "method_id": "entity-12d463e61a397a8d3e3fc0bc",
+          "entity_id": "entity-12d463e61a397a8d3e3fc0bc",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+          "type": "com.xxl.job.admin.core.model.XxlJobInfo",
+          "name": "com.xxl.job.admin.core.model.XxlJobInfo.setGlueSource",
+          "signature": "setGlueSource(String)",
+          "start_line": 167,
+          "end_line": 169
+        },
+        {
+          "method_id": "entity-13d67b8df74c1ea530cab5ad",
+          "entity_id": "entity-13d67b8df74c1ea530cab5ad",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/LogParam.java",
+          "type": "com.xxl.job.core.biz.model.LogParam",
+          "name": "com.xxl.job.core.biz.model.LogParam.getLogDateTim",
+          "signature": "getLogDateTim()",
+          "start_line": 23,
+          "end_line": 25
+        },
+        {
+          "method_id": "entity-18c903164b76c8b058b987bd",
+          "entity_id": "entity-18c903164b76c8b058b987bd",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/route/ExecutorRouteStrategyEnum.java",
+          "type": "com.xxl.job.admin.core.route.ExecutorRouteStrategyEnum",
+          "name": "com.xxl.job.admin.core.route.ExecutorRouteStrategyEnum.match",
+          "signature": "match(String,ExecutorRouteStrategyEnum)",
+          "start_line": 37,
+          "end_line": 46
+        },
+        {
+          "method_id": "entity-2247b2e5ff613014f30a82a8",
+          "entity_id": "entity-2247b2e5ff613014f30a82a8",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/GsonTool.java",
+          "type": "com.xxl.job.core.util.GsonTool",
+          "name": "com.xxl.job.core.util.GsonTool.fromJson",
+          "signature": "fromJson(String,Class<T>)",
+          "start_line": 39,
+          "end_line": 41
+        },
+        {
+          "method_id": "entity-23c2cff37fb5e1c5013f76b3",
+          "entity_id": "entity-23c2cff37fb5e1c5013f76b3",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+          "type": "com.xxl.job.admin.core.util.JacksonUtil",
+          "name": "com.xxl.job.admin.core.util.JacksonUtil.getInstance",
+          "signature": "getInstance()",
+          "start_line": 25,
+          "end_line": 27
+        },
+        {
+          "method_id": "entity-2b3b8ab151111a423ddd2622",
+          "entity_id": "entity-2b3b8ab151111a423ddd2622",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+          "type": "com.xxl.job.admin.core.model.XxlJobInfo",
+          "name": "com.xxl.job.admin.core.model.XxlJobInfo.getGlueType",
+          "signature": "getGlueType()",
+          "start_line": 155,
+          "end_line": 157
+        },
+        {
+          "method_id": "entity-2e3569993816bdedde4bdf2f",
+          "entity_id": "entity-2e3569993816bdedde4bdf2f",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "type": "com.xxl.job.core.glue.GlueFactory",
+          "name": "com.xxl.job.core.glue.GlueFactory.injectService",
+          "signature": "injectService(Object)",
+          "start_line": 86,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-442a88cda429c24eb08f91fc",
+          "entity_id": "entity-442a88cda429c24eb08f91fc",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/ExecutorBiz.java",
+          "type": "com.xxl.job.core.biz.ExecutorBiz",
+          "name": "com.xxl.job.core.biz.ExecutorBiz.idleBeat",
+          "signature": "idleBeat(IdleBeatParam)",
+          "start_line": 22,
+          "end_line": 22
+        },
+        {
+          "method_id": "entity-465017da50400d19b2596dbd",
+          "entity_id": "entity-465017da50400d19b2596dbd",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+          "type": "com.xxl.job.core.executor.XxlJobExecutor",
+          "name": "com.xxl.job.core.executor.XxlJobExecutor.loadJobHandler",
+          "signature": "loadJobHandler(String)",
+          "start_line": 171,
+          "end_line": 173
+        },
+        {
+          "method_id": "entity-48097a0f724de6fa0dd600dd",
+          "entity_id": "entity-48097a0f724de6fa0dd600dd",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/ExecutorBiz.java",
+          "type": "com.xxl.job.core.biz.ExecutorBiz",
+          "name": "com.xxl.job.core.biz.ExecutorBiz.beat",
+          "signature": "beat()",
+          "start_line": 14,
+          "end_line": 14
+        },
+        {
+          "method_id": "entity-533193fd63836173ef1c8b79",
+          "entity_id": "entity-533193fd63836173ef1c8b79",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/ExecutorBiz.java",
+          "type": "com.xxl.job.core.biz.ExecutorBiz",
+          "name": "com.xxl.job.core.biz.ExecutorBiz.run",
+          "signature": "run(TriggerParam)",
+          "start_line": 29,
+          "end_line": 29
+        },
+        {
+          "method_id": "entity-56edcbdbd33667d727f61636",
+          "entity_id": "entity-56edcbdbd33667d727f61636",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ThrowableUtil.java",
+          "type": "com.xxl.job.core.util.ThrowableUtil",
+          "name": "com.xxl.job.core.util.ThrowableUtil.toString",
+          "signature": "toString(Throwable)",
+          "start_line": 17,
+          "end_line": 22
+        },
+        {
+          "method_id": "entity-56fa1a4fb9c0a01ea01219ad",
+          "entity_id": "entity-56fa1a4fb9c0a01ea01219ad",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/client/ExecutorBizClient.java",
+          "type": "com.xxl.job.core.biz.client.ExecutorBizClient",
+          "name": "com.xxl.job.core.biz.client.ExecutorBizClient.beat",
+          "signature": "beat()",
+          "start_line": 31,
+          "end_line": 34
+        },
+        {
+          "method_id": "entity-5fa3dd7cef97695b73954567",
+          "entity_id": "entity-5fa3dd7cef97695b73954567",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+          "type": "com.xxl.job.core.biz.impl.ExecutorBizImpl",
+          "name": "com.xxl.job.core.biz.impl.ExecutorBizImpl.beat",
+          "signature": "beat()",
+          "start_line": 25,
+          "end_line": 28
+        },
+        {
+          "method_id": "entity-69b6e733dcb1c30c2f14eda8",
+          "entity_id": "entity-69b6e733dcb1c30c2f14eda8",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+          "type": "com.xxl.job.core.handler.impl.ScriptJobHandler",
+          "name": "com.xxl.job.core.handler.impl.ScriptJobHandler.ScriptJobHandler",
+          "signature": "ScriptJobHandler(int,long,String,GlueTypeEnum)",
+          "start_line": 23,
+          "end_line": 42
+        },
+        {
+          "method_id": "entity-79c9bd8bf3c6061ff00b40be",
+          "entity_id": "entity-79c9bd8bf3c6061ff00b40be",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+          "type": "com.xxl.job.core.executor.XxlJobExecutor",
+          "name": "com.xxl.job.core.executor.XxlJobExecutor.loadJobThread",
+          "signature": "loadJobThread(int)",
+          "start_line": 201,
+          "end_line": 204
+        },
+        {
+          "method_id": "entity-7a617f3af3614d3de0c313ab",
+          "entity_id": "entity-7a617f3af3614d3de0c313ab",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+          "type": "com.xxl.job.admin.core.model.XxlJobUser",
+          "name": "com.xxl.job.admin.core.model.XxlJobUser.getRole",
+          "signature": "getRole()",
+          "start_line": 40,
+          "end_line": 42
+        },
+        {
+          "method_id": "entity-863788f3564472a0a8ab4cbf",
+          "entity_id": "entity-863788f3564472a0a8ab4cbf",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/TriggerParam.java",
+          "type": "com.xxl.job.core.biz.model.TriggerParam",
+          "name": "com.xxl.job.core.biz.model.TriggerParam.getJobId",
+          "signature": "getJobId()",
+          "start_line": 29,
+          "end_line": 31
+        },
+        {
+          "method_id": "entity-87b55efcd358997a58fd75a0",
+          "entity_id": "entity-87b55efcd358997a58fd75a0",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+          "type": "com.xxl.job.admin.core.model.XxlJobUser",
+          "name": "com.xxl.job.admin.core.model.XxlJobUser.validPermission",
+          "signature": "validPermission(int)",
+          "start_line": 57,
+          "end_line": 71
+        },
+        {
+          "method_id": "entity-88c55f0c1a6b912c4e15de0a",
+          "entity_id": "entity-88c55f0c1a6b912c4e15de0a",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/service/LoginService.java",
+          "type": "com.xxl.job.admin.service.LoginService",
+          "name": "com.xxl.job.admin.service.LoginService.ifLogin",
+          "signature": "ifLogin(HttpServletRequest,HttpServletResponse)",
+          "start_line": 85,
+          "end_line": 104
+        },
+        {
+          "method_id": "entity-8b70c36238f57baee4ef1677",
+          "entity_id": "entity-8b70c36238f57baee4ef1677",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/LogParam.java",
+          "type": "com.xxl.job.core.biz.model.LogParam",
+          "name": "com.xxl.job.core.biz.model.LogParam.getFromLineNum",
+          "signature": "getFromLineNum()",
+          "start_line": 39,
+          "end_line": 41
+        },
+        {
+          "method_id": "entity-aa69523cf3950500bc3649ba",
+          "entity_id": "entity-aa69523cf3950500bc3649ba",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/impl/SpringGlueFactory.java",
+          "type": "com.xxl.job.core.glue.impl.SpringGlueFactory",
+          "name": "com.xxl.job.core.glue.impl.SpringGlueFactory.injectService",
+          "signature": "injectService(Object)",
+          "start_line": 26,
+          "end_line": 78
+        },
+        {
+          "method_id": "entity-b01ccfa9092d54dbc03635b4",
+          "entity_id": "entity-b01ccfa9092d54dbc03635b4",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+          "type": "com.xxl.job.core.biz.impl.ExecutorBizImpl",
+          "name": "com.xxl.job.core.biz.impl.ExecutorBizImpl.idleBeat",
+          "signature": "idleBeat(IdleBeatParam)",
+          "start_line": 30,
+          "end_line": 44
+        },
+        {
+          "method_id": "entity-b7094d068be394f5117d446a",
+          "entity_id": "entity-b7094d068be394f5117d446a",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/client/ExecutorBizClient.java",
+          "type": "com.xxl.job.core.biz.client.ExecutorBizClient",
+          "name": "com.xxl.job.core.biz.client.ExecutorBizClient.idleBeat",
+          "signature": "idleBeat(IdleBeatParam)",
+          "start_line": 36,
+          "end_line": 39
+        },
+        {
+          "method_id": "entity-b9abcd7304ec0065551600c1",
+          "entity_id": "entity-b9abcd7304ec0065551600c1",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java",
+          "type": "com.xxl.job.core.glue.GlueTypeEnum",
+          "name": "com.xxl.job.core.glue.GlueTypeEnum.isScript",
+          "signature": "isScript()",
+          "start_line": 32,
+          "end_line": 34
+        },
+        {
+          "method_id": "entity-c8a36211a0e818a46c226758",
+          "entity_id": "entity-c8a36211a0e818a46c226758",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/client/ExecutorBizClient.java",
+          "type": "com.xxl.job.core.biz.client.ExecutorBizClient",
+          "name": "com.xxl.job.core.biz.client.ExecutorBizClient.run",
+          "signature": "run(TriggerParam)",
+          "start_line": 41,
+          "end_line": 44
+        },
+        {
+          "method_id": "entity-c95e58ab549eb556363fd3f1",
+          "entity_id": "entity-c95e58ab549eb556363fd3f1",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+          "type": "com.xxl.job.core.log.XxlJobFileAppender",
+          "name": "com.xxl.job.core.log.XxlJobFileAppender.makeLogFileName",
+          "signature": "makeLogFileName(Date,long)",
+          "start_line": 71,
+          "end_line": 86
+        },
+        {
+          "method_id": "entity-ca126a40e4ff02b29fd55137",
+          "entity_id": "entity-ca126a40e4ff02b29fd55137",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/I18nUtil.java",
+          "type": "com.xxl.job.admin.core.util.I18nUtil",
+          "name": "com.xxl.job.admin.core.util.I18nUtil.getString",
+          "signature": "getString(String)",
+          "start_line": 51,
+          "end_line": 53
+        },
+        {
+          "method_id": "entity-d07046e688e55f6afde9abe9",
+          "entity_id": "entity-d07046e688e55f6afde9abe9",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/scheduler/XxlJobScheduler.java",
+          "type": "com.xxl.job.admin.core.scheduler.XxlJobScheduler",
+          "name": "com.xxl.job.admin.core.scheduler.XxlJobScheduler.getExecutorBiz",
+          "signature": "getExecutorBiz(String)",
+          "start_line": 81,
+          "end_line": 99
+        },
+        {
+          "method_id": "entity-d7be2dbe8ca03ca94533f213",
+          "entity_id": "entity-d7be2dbe8ca03ca94533f213",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/dao/XxlJobInfoDao.java",
+          "type": "com.xxl.job.admin.dao.XxlJobInfoDao",
+          "name": "com.xxl.job.admin.dao.XxlJobInfoDao.loadById",
+          "signature": "loadById(int)",
+          "start_line": 34,
+          "end_line": 34
+        },
+        {
+          "method_id": "entity-d966163b1b8c2970a6ceda8f",
+          "entity_id": "entity-d966163b1b8c2970a6ceda8f",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/dao/XxlJobLogGlueDao.java",
+          "type": "com.xxl.job.admin.dao.XxlJobLogGlueDao",
+          "name": "com.xxl.job.admin.dao.XxlJobLogGlueDao.findByJobId",
+          "signature": "findByJobId(int)",
+          "start_line": 18,
+          "end_line": 18
+        },
+        {
+          "method_id": "entity-dc2776d447b23fa0280aa86a",
+          "entity_id": "entity-dc2776d447b23fa0280aa86a",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/LogParam.java",
+          "type": "com.xxl.job.core.biz.model.LogParam",
+          "name": "com.xxl.job.core.biz.model.LogParam.getLogId",
+          "signature": "getLogId()",
+          "start_line": 31,
+          "end_line": 33
+        },
+        {
+          "method_id": "entity-e1f51b0628160ac9b35a8556",
+          "entity_id": "entity-e1f51b0628160ac9b35a8556",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+          "type": "com.xxl.job.admin.core.model.XxlJobInfo",
+          "name": "com.xxl.job.admin.core.model.XxlJobInfo.setGlueRemark",
+          "signature": "setGlueRemark(String)",
+          "start_line": 175,
+          "end_line": 177
+        },
+        {
+          "method_id": "entity-e5f579e06c2f3ac3a9d0ca31",
+          "entity_id": "entity-e5f579e06c2f3ac3a9d0ca31",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+          "type": "com.xxl.job.core.glue.GlueFactory",
+          "name": "com.xxl.job.core.glue.GlueFactory.getInstance",
+          "signature": "getInstance()",
+          "start_line": 21,
+          "end_line": 23
+        },
+        {
+          "method_id": "entity-eba44cec66f0a41b4a2c9d48",
+          "entity_id": "entity-eba44cec66f0a41b4a2c9d48",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/route/ExecutorRouteStrategyEnum.java",
+          "type": "com.xxl.job.admin.core.route.ExecutorRouteStrategyEnum",
+          "name": "com.xxl.job.admin.core.route.ExecutorRouteStrategyEnum.getRouter",
+          "signature": "getRouter()",
+          "start_line": 33,
+          "end_line": 35
+        },
+        {
+          "method_id": "entity-ef5f0bc759f66426765b6d46",
+          "entity_id": "entity-ef5f0bc759f66426765b6d46",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+          "type": "com.xxl.job.admin.core.model.XxlJobUser",
+          "name": "com.xxl.job.admin.core.model.XxlJobUser.getUsername",
+          "signature": "getUsername()",
+          "start_line": 24,
+          "end_line": 26
+        },
+        {
+          "method_id": "entity-f6d173a9257793988e4ab84d",
+          "entity_id": "entity-f6d173a9257793988e4ab84d",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/enums/ExecutorBlockStrategyEnum.java",
+          "type": "com.xxl.job.core.enums.ExecutorBlockStrategyEnum",
+          "name": "com.xxl.job.core.enums.ExecutorBlockStrategyEnum.match",
+          "signature": "match(String,ExecutorBlockStrategyEnum)",
+          "start_line": 25,
+          "end_line": 34
+        },
+        {
+          "method_id": "entity-fe7575509d82dd27144ecd24",
+          "entity_id": "entity-fe7575509d82dd27144ecd24",
+          "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/GlueJobHandler.java",
+          "type": "com.xxl.job.core.handler.impl.GlueJobHandler",
+          "name": "com.xxl.job.core.handler.impl.GlueJobHandler.GlueJobHandler",
+          "signature": "GlueJobHandler(IJobHandler,long)",
+          "start_line": 16,
+          "end_line": 19
+        }
+      ],
+      "cache_off_executions": 212,
+      "cache_on_executions": 106,
+      "cache_hits": 106,
+      "cache_outputs_exactly_equal": true,
+      "method_queries_derived_from": "frozen source windows, not benchmark targets",
+      "candidate_file_sha256_before_and_after": "590683d1cb1a7394d8ef09dcb926f383f41208ba398e2fbe7a9df8aa6f0b488b",
+      "candidate_pool_changed": false,
+      "model_requests": 0,
+      "model_tokens": 0,
+      "elapsed_seconds": 11.838
+    },
+    {
+      "key": "case_k",
+      "source_sha256": "89b170ec4955d4b292b4016b5065a0672d77bb5f8eb2dd445d14dfc3a8dc6b7b",
+      "graph_sha256": "e8a02813455f23058a7c4f4af896c23aeda2b0b94cae8e076da1adaf7227945e",
+      "query_count": 118,
+      "status_counts": {
+        "supported": 41,
+        "unknown": 77
+      },
+      "relations_by_type": {
+        "security_contract": 25,
+        "ordinary_call": 25,
+        "possible_call": 11,
+        "local_value_flow": 11,
+        "field_state_association": 2
+      },
+      "new_unread_methods": [
+        {
+          "method_id": "entity-00ac711a617b5fd217a1fe65",
+          "entity_id": "entity-00ac711a617b5fd217a1fe65",
+          "file": "src/main/java/org/apache/sling/xss/impl/PolicyHandler.java",
+          "type": "org.apache.sling.xss.impl.PolicyHandler",
+          "name": "org.apache.sling.xss.impl.PolicyHandler.getPolicy",
+          "signature": "getPolicy()",
+          "start_line": 59,
+          "end_line": 61
+        },
+        {
+          "method_id": "entity-0e095aab5d3bdaa899493ba7",
+          "entity_id": "entity-0e095aab5d3bdaa899493ba7",
+          "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+          "type": "org.apache.sling.xss.XSSAPI",
+          "name": "org.apache.sling.xss.XSSAPI.getValidMultiLineComment",
+          "signature": "getValidMultiLineComment(String,String)",
+          "start_line": 132,
+          "end_line": 132
+        },
+        {
+          "method_id": "entity-10392fb00f5bd3ac9f800ab4",
+          "entity_id": "entity-10392fb00f5bd3ac9f800ab4",
+          "file": "src/main/java/org/apache/sling/xss/XSSFilter.java",
+          "type": "org.apache.sling.xss.XSSFilter",
+          "name": "org.apache.sling.xss.XSSFilter.isValidHref",
+          "signature": "isValidHref(String)",
+          "start_line": 71,
+          "end_line": 71
+        },
+        {
+          "method_id": "entity-151005ac90f229abfa5a2dc8",
+          "entity_id": "entity-151005ac90f229abfa5a2dc8",
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIAdapterFactory.java",
+          "type": "org.apache.sling.xss.impl.XSSAPIAdapterFactory",
+          "name": "org.apache.sling.xss.impl.XSSAPIAdapterFactory.getAdapter",
+          "signature": "getAdapter(ResourceResolver,Class<AdapterType>)",
+          "start_line": 73,
+          "end_line": 82
+        },
+        {
+          "method_id": "entity-35c1754e088d2a5a0a2b87a7",
+          "entity_id": "entity-35c1754e088d2a5a0a2b87a7",
+          "file": "src/main/java/org/apache/sling/xss/impl/PlainTextToHtmlContentContext.java",
+          "type": "org.apache.sling.xss.impl.PlainTextToHtmlContentContext",
+          "name": "org.apache.sling.xss.impl.PlainTextToHtmlContentContext.escapeXml",
+          "signature": "escapeXml(String)",
+          "start_line": 50,
+          "end_line": 69
+        },
+        {
+          "method_id": "entity-5cb2141397fb1c235de6b740",
+          "entity_id": "entity-5cb2141397fb1c235de6b740",
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterRule.java",
+          "type": "org.apache.sling.xss.impl.XSSFilterRule",
+          "name": "org.apache.sling.xss.impl.XSSFilterRule.check",
+          "signature": "check(PolicyHandler,String)",
+          "start_line": 31,
+          "end_line": 31
+        },
+        {
+          "method_id": "entity-6a7980b97cee7e740b15e0dd",
+          "entity_id": "entity-6a7980b97cee7e740b15e0dd",
+          "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+          "type": "org.apache.sling.xss.XSSAPI",
+          "name": "org.apache.sling.xss.XSSAPI.encodeForJSString",
+          "signature": "encodeForJSString(String)",
+          "start_line": 203,
+          "end_line": 204
+        },
+        {
+          "method_id": "entity-6db626181ee874199b623e93",
+          "entity_id": "entity-6db626181ee874199b623e93",
+          "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+          "type": "org.apache.sling.xss.XSSAPI",
+          "name": "org.apache.sling.xss.XSSAPI.getValidJSON",
+          "signature": "getValidJSON(String,String)",
+          "start_line": 141,
+          "end_line": 141
+        },
+        {
+          "method_id": "entity-9491c4f4ae1dd890caeb030a",
+          "entity_id": "entity-9491c4f4ae1dd890caeb030a",
+          "file": "src/main/java/org/apache/sling/xss/XSSFilter.java",
+          "type": "org.apache.sling.xss.XSSFilter",
+          "name": "org.apache.sling.xss.XSSFilter.filter",
+          "signature": "filter(ProtectionContext,String)",
+          "start_line": 61,
+          "end_line": 61
+        },
+        {
+          "method_id": "entity-ae17143d7843cefea97d7e05",
+          "entity_id": "entity-ae17143d7843cefea97d7e05",
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterRule.java",
+          "type": "org.apache.sling.xss.impl.XSSFilterRule",
+          "name": "org.apache.sling.xss.impl.XSSFilterRule.filter",
+          "signature": "filter(PolicyHandler,String)",
+          "start_line": 40,
+          "end_line": 40
+        },
+        {
+          "method_id": "entity-c7ab3c37ced442c2d6f3d25c",
+          "entity_id": "entity-c7ab3c37ced442c2d6f3d25c",
+          "file": "src/main/java/org/apache/sling/xss/impl/PlainTextToHtmlContentContext.java",
+          "type": "org.apache.sling.xss.impl.PlainTextToHtmlContentContext",
+          "name": "org.apache.sling.xss.impl.PlainTextToHtmlContentContext.check",
+          "signature": "check(PolicyHandler,String)",
+          "start_line": 36,
+          "end_line": 39
+        },
+        {
+          "method_id": "entity-cebe82050c986f8dcd874ec3",
+          "entity_id": "entity-cebe82050c986f8dcd874ec3",
+          "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+          "type": "org.apache.sling.xss.XSSAPI",
+          "name": "org.apache.sling.xss.XSSAPI.getValidHref",
+          "signature": "getValidHref(String)",
+          "start_line": 87,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-d14e52e882f486edd1be5763",
+          "entity_id": "entity-d14e52e882f486edd1be5763",
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterRule.java",
+          "type": "org.apache.sling.xss.impl.XSSFilterRule",
+          "name": "org.apache.sling.xss.impl.XSSFilterRule.supportsPolicy",
+          "signature": "supportsPolicy()",
+          "start_line": 42,
+          "end_line": 42
+        },
+        {
+          "method_id": "entity-e757c84ed018116fd9f2bddb",
+          "entity_id": "entity-e757c84ed018116fd9f2bddb",
+          "file": "src/main/java/org/apache/sling/xss/impl/PlainTextToHtmlContentContext.java",
+          "type": "org.apache.sling.xss.impl.PlainTextToHtmlContentContext",
+          "name": "org.apache.sling.xss.impl.PlainTextToHtmlContentContext.supportsPolicy",
+          "signature": "supportsPolicy()",
+          "start_line": 74,
+          "end_line": 76
+        },
+        {
+          "method_id": "entity-e91fd24c30aeb034daec9dac",
+          "entity_id": "entity-e91fd24c30aeb034daec9dac",
+          "file": "src/main/java/org/apache/sling/xss/XSSAPI.java",
+          "type": "org.apache.sling.xss.XSSAPI",
+          "name": "org.apache.sling.xss.XSSAPI.getValidJSToken",
+          "signature": "getValidJSToken(String,String)",
+          "start_line": 98,
+          "end_line": 99
+        },
+        {
+          "method_id": "entity-f61b34b301aef305a8ed8f5c",
+          "entity_id": "entity-f61b34b301aef305a8ed8f5c",
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+          "type": "org.apache.sling.xss.impl.XSSFilterImpl",
+          "name": "org.apache.sling.xss.impl.XSSFilterImpl.filter",
+          "signature": "filter(ProtectionContext,String)",
+          "start_line": 102,
+          "end_line": 105
+        }
+      ],
+      "cache_off_executions": 236,
+      "cache_on_executions": 118,
+      "cache_hits": 118,
+      "cache_outputs_exactly_equal": true,
+      "method_queries_derived_from": "frozen source windows, not benchmark targets",
+      "candidate_file_sha256_before_and_after": "6bfa5c202979363a7d33cd9c62a512e80b4380acb5945ddb09aacef7567459c9",
+      "candidate_pool_changed": false,
+      "model_requests": 0,
+      "model_tokens": 0,
+      "elapsed_seconds": 1.632
+    },
+    {
+      "key": "project_fresh_fixed",
+      "source_sha256": "fe7f5eecf1381539c80ba81a3b38ceb34c35e23e748286ab4f0c4eba483f5645",
+      "graph_sha256": "ca5e4033cae090ac16b0600eb692c8b563416ee6d3ef14d0c5298237453e9e06",
+      "query_count": 117,
+      "status_counts": {
+        "unknown": 88,
+        "supported": 29
+      },
+      "relations_by_type": {
+        "ordinary_call": 23,
+        "local_value_flow": 8,
+        "possible_call": 3,
+        "field_state_association": 4,
+        "security_contract": 6
+      },
+      "new_unread_methods": [
+        {
+          "method_id": "entity-101e773a398fb462be0c93ee",
+          "entity_id": "entity-101e773a398fb462be0c93ee",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+          "type": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.getSCMSourceCriteria",
+          "signature": "getSCMSourceCriteria(SCMSource)",
+          "start_line": 51,
+          "end_line": 51
+        },
+        {
+          "method_id": "entity-2238c731b8428484ff713e1c",
+          "entity_id": "entity-2238c731b8428484ff713e1c",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+          "type": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.getFilePathWithSuffix",
+          "signature": "getFilePathWithSuffix(FilePath)",
+          "start_line": 218,
+          "end_line": 220
+        },
+        {
+          "method_id": "entity-271cb6bcc03014eb5476c94a",
+          "entity_id": "entity-271cb6bcc03014eb5476c94a",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+          "type": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.getSource",
+          "signature": "getSource()",
+          "start_line": 102,
+          "end_line": 105
+        },
+        {
+          "method_id": "entity-2d51aa3a095b36cfbb845f96",
+          "entity_id": "entity-2d51aa3a095b36cfbb845f96",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+          "type": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.setBranch",
+          "signature": "setBranch(Branch)",
+          "start_line": 59,
+          "end_line": 62
+        },
+        {
+          "method_id": "entity-8454deaace2fc1e445fe48b7",
+          "entity_id": "entity-8454deaace2fc1e445fe48b7",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+          "type": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.isIgnoreErrors",
+          "signature": "isIgnoreErrors()",
+          "start_line": 122,
+          "end_line": 124
+        },
+        {
+          "method_id": "entity-9737e9e338e1f9ea9f772ce1",
+          "entity_id": "entity-9737e9e338e1f9ea9f772ce1",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+          "type": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.createDefinition",
+          "signature": "createDefinition()",
+          "start_line": 49,
+          "end_line": 49
+        },
+        {
+          "method_id": "entity-d9b25c6a5e488e0ea090dab0",
+          "entity_id": "entity-d9b25c6a5e488e0ea090dab0",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+          "type": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.newProjectFactory",
+          "signature": "newProjectFactory()",
+          "start_line": 68,
+          "end_line": 72
+        },
+        {
+          "method_id": "entity-df58d705c41d52388d0c97d0",
+          "entity_id": "entity-df58d705c41d52388d0c97d0",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+          "type": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.BranchJobProperty",
+          "signature": "BranchJobProperty(Branch)",
+          "start_line": 50,
+          "end_line": 52
+        },
+        {
+          "method_id": "entity-f630c9c80e207e16770b6439",
+          "entity_id": "entity-f630c9c80e207e16770b6439",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+          "type": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.getTargets",
+          "signature": "getTargets()",
+          "start_line": 112,
+          "end_line": 115
+        }
+      ],
+      "cache_off_executions": 234,
+      "cache_on_executions": 117,
+      "cache_hits": 117,
+      "cache_outputs_exactly_equal": true,
+      "method_queries_derived_from": "frozen source windows, not benchmark targets",
+      "candidate_file_sha256_before_and_after": "61c18acd5ac378db2a8ba3c5fb1e81957ebb5805afb1b47595b1d379eb527aee",
+      "candidate_pool_changed": false,
+      "model_requests": 0,
+      "model_tokens": 0,
+      "elapsed_seconds": 4.959
+    },
+    {
+      "key": "case_m",
+      "source_sha256": "b5947500e8e1592af05174c990614f83877ea34c8da94c5c7403ff9335dd97d5",
+      "graph_sha256": "ca146a17e75b788408570fa55e1729cb672ce70b4b4717eceacd4cfd80301119",
+      "query_count": 114,
+      "status_counts": {
+        "supported": 38,
+        "unknown": 76
+      },
+      "relations_by_type": {
+        "security_contract": 16,
+        "ordinary_call": 77,
+        "local_value_flow": 4,
+        "field_state_association": 5,
+        "possible_call": 4
+      },
+      "new_unread_methods": [
+        {
+          "method_id": "entity-0367f9465869a271655c1434",
+          "entity_id": "entity-0367f9465869a271655c1434",
+          "file": "src/main/java/org/sqlite/core/DB.java",
+          "type": "org.sqlite.core.DB",
+          "name": "org.sqlite.core.DB.getConfig",
+          "signature": "getConfig()",
+          "start_line": 77,
+          "end_line": 79
+        },
+        {
+          "method_id": "entity-03e60e9eaa504fdd70947332",
+          "entity_id": "entity-03e60e9eaa504fdd70947332",
+          "file": "src/main/java/org/sqlite/core/CoreDatabaseMetaData.java",
+          "type": "org.sqlite.core.CoreDatabaseMetaData",
+          "name": "org.sqlite.core.CoreDatabaseMetaData.quote",
+          "signature": "quote(String)",
+          "start_line": 158,
+          "end_line": 164
+        },
+        {
+          "method_id": "entity-24fbd2b228afa68f3a583ed2",
+          "entity_id": "entity-24fbd2b228afa68f3a583ed2",
+          "file": "src/main/java/org/sqlite/core/DB.java",
+          "type": "org.sqlite.core.DB",
+          "name": "org.sqlite.core.DB.enable_load_extension",
+          "signature": "enable_load_extension(boolean)",
+          "start_line": 176,
+          "end_line": 176
+        },
+        {
+          "method_id": "entity-2d63c753544c92765877b47e",
+          "entity_id": "entity-2d63c753544c92765877b47e",
+          "file": "src/main/java/org/sqlite/jdbc3/JDBC3DatabaseMetaData.java",
+          "type": "org.sqlite.jdbc3.JDBC3DatabaseMetaData",
+          "name": "org.sqlite.jdbc3.JDBC3DatabaseMetaData.getSearchStringEscape",
+          "signature": "getSearchStringEscape()",
+          "start_line": 254,
+          "end_line": 256
+        },
+        {
+          "method_id": "entity-4b653e10d13f7a4cec222b72",
+          "entity_id": "entity-4b653e10d13f7a4cec222b72",
+          "file": "src/main/java/org/sqlite/core/NativeDB.java",
+          "type": "org.sqlite.core.NativeDB",
+          "name": "org.sqlite.core.NativeDB._open",
+          "signature": "_open(String,int)",
+          "start_line": 77,
+          "end_line": 80
+        },
+        {
+          "method_id": "entity-5452517a251a6a3fd3e5f388",
+          "entity_id": "entity-5452517a251a6a3fd3e5f388",
+          "file": "src/main/java/org/sqlite/core/DB.java",
+          "type": "org.sqlite.core.DB",
+          "name": "org.sqlite.core.DB._open",
+          "signature": "_open(String,int)",
+          "start_line": 299,
+          "end_line": 299
+        },
+        {
+          "method_id": "entity-6c763eb7852d57c3e51f6c7b",
+          "entity_id": "entity-6c763eb7852d57c3e51f6c7b",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "type": "org.sqlite.SQLiteConfig",
+          "name": "org.sqlite.SQLiteConfig.getOpenModeFlags",
+          "signature": "getOpenModeFlags()",
+          "start_line": 298,
+          "end_line": 300
+        },
+        {
+          "method_id": "entity-7068a7eff522056bbc2d77ff",
+          "entity_id": "entity-7068a7eff522056bbc2d77ff",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "type": "org.sqlite.SQLiteConfig",
+          "name": "org.sqlite.SQLiteConfig.isEnabledLoadExtension",
+          "signature": "isEnabledLoadExtension()",
+          "start_line": 293,
+          "end_line": 295
+        },
+        {
+          "method_id": "entity-73446f9c684593202003e396",
+          "entity_id": "entity-73446f9c684593202003e396",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "type": "org.sqlite.SQLiteConfig",
+          "name": "org.sqlite.SQLiteConfig.setBusyTimeout",
+          "signature": "setBusyTimeout(int)",
+          "start_line": 1177,
+          "end_line": 1180
+        },
+        {
+          "method_id": "entity-78376e340221ee437fa35f71",
+          "entity_id": "entity-78376e340221ee437fa35f71",
+          "file": "src/main/java/org/sqlite/core/DB.java",
+          "type": "org.sqlite.core.DB",
+          "name": "org.sqlite.core.DB.busy_timeout",
+          "signature": "busy_timeout(int)",
+          "start_line": 101,
+          "end_line": 101
+        },
+        {
+          "method_id": "entity-78bd37787500c47480123c0c",
+          "entity_id": "entity-78bd37787500c47480123c0c",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "type": "org.sqlite.SQLiteConfig",
+          "name": "org.sqlite.SQLiteConfig.getTransactionMode",
+          "signature": "getTransactionMode()",
+          "start_line": 1129,
+          "end_line": 1131
+        },
+        {
+          "method_id": "entity-8243f649e2787c02ef839991",
+          "entity_id": "entity-8243f649e2787c02ef839991",
+          "file": "src/main/java/org/sqlite/core/NativeDB.java",
+          "type": "org.sqlite.core.NativeDB",
+          "name": "org.sqlite.core.NativeDB.load",
+          "signature": "load()",
+          "start_line": 63,
+          "end_line": 72
+        },
+        {
+          "method_id": "entity-830106566d688d1b659e5364",
+          "entity_id": "entity-830106566d688d1b659e5364",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "type": "org.sqlite.SQLiteConfig",
+          "name": "org.sqlite.SQLiteConfig.setSharedCache",
+          "signature": "setSharedCache(boolean)",
+          "start_line": 593,
+          "end_line": 595
+        },
+        {
+          "method_id": "entity-8b1ad689d2a0f2ed34d64c20",
+          "entity_id": "entity-8b1ad689d2a0f2ed34d64c20",
+          "file": "src/main/java/org/sqlite/util/OSInfo.java",
+          "type": "org.sqlite.util.OSInfo",
+          "name": "org.sqlite.util.OSInfo.getNativeLibFolderPathForCurrentOS",
+          "signature": "getNativeLibFolderPathForCurrentOS()",
+          "start_line": 105,
+          "end_line": 107
+        },
+        {
+          "method_id": "entity-91413f70ab218d911c665f61",
+          "entity_id": "entity-91413f70ab218d911c665f61",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "type": "org.sqlite.SQLiteConfig",
+          "name": "org.sqlite.SQLiteConfig.getBusyTimeout",
+          "signature": "getBusyTimeout()",
+          "start_line": 1182,
+          "end_line": 1184
+        },
+        {
+          "method_id": "entity-931a7ee5de0e8e16be3cf7d2",
+          "entity_id": "entity-931a7ee5de0e8e16be3cf7d2",
+          "file": "src/main/java/org/sqlite/javax/SQLitePooledConnection.java",
+          "type": "org.sqlite.javax.SQLitePooledConnectionHandle",
+          "name": "org.sqlite.javax.SQLitePooledConnectionHandle.createStatement",
+          "signature": "createStatement()",
+          "start_line": 184,
+          "end_line": 187
+        },
+        {
+          "method_id": "entity-9cb3af4ed1c238422d1ec01f",
+          "entity_id": "entity-9cb3af4ed1c238422d1ec01f",
+          "file": "src/main/java/org/sqlite/jdbc3/JDBC3Statement.java",
+          "type": "org.sqlite.jdbc3.JDBC3Statement",
+          "name": "org.sqlite.jdbc3.JDBC3Statement.executeQuery",
+          "signature": "executeQuery(String,boolean)",
+          "start_line": 68,
+          "end_line": 72
+        },
+        {
+          "method_id": "entity-9e4aa67ac5986ed51befe7ee",
+          "entity_id": "entity-9e4aa67ac5986ed51befe7ee",
+          "file": "src/main/java/org/sqlite/util/OSInfo.java",
+          "type": "org.sqlite.util.OSInfo",
+          "name": "org.sqlite.util.OSInfo.isAndroid",
+          "signature": "isAndroid()",
+          "start_line": 113,
+          "end_line": 115
+        },
+        {
+          "method_id": "entity-a2590cff8d43efc096c3e40f",
+          "entity_id": "entity-a2590cff8d43efc096c3e40f",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "type": "org.sqlite.SQLiteConfig",
+          "name": "org.sqlite.SQLiteConfig.newConnectionConfig",
+          "signature": "newConnectionConfig()",
+          "start_line": 98,
+          "end_line": 100
+        },
+        {
+          "method_id": "entity-a4cebf26bd546767a8e09632",
+          "entity_id": "entity-a4cebf26bd546767a8e09632",
+          "file": "src/main/java/org/sqlite/util/OSInfo.java",
+          "type": "org.sqlite.util.OSInfo",
+          "name": "org.sqlite.util.OSInfo.getOSName",
+          "signature": "getOSName()",
+          "start_line": 109,
+          "end_line": 111
+        },
+        {
+          "method_id": "entity-ab92e19afa7405660eb44f2d",
+          "entity_id": "entity-ab92e19afa7405660eb44f2d",
+          "file": "src/main/java/org/sqlite/core/NativeDB.java",
+          "type": "org.sqlite.core.NativeDB",
+          "name": "org.sqlite.core.NativeDB.NativeDB",
+          "signature": "NativeDB(String,String,SQLiteConfig)",
+          "start_line": 54,
+          "end_line": 56
+        },
+        {
+          "method_id": "entity-ac8f73eef70cc3dcb6314261",
+          "entity_id": "entity-ac8f73eef70cc3dcb6314261",
+          "file": "src/main/java/org/sqlite/SQLiteConnectionConfig.java",
+          "type": "org.sqlite.SQLiteConnectionConfig",
+          "name": "org.sqlite.SQLiteConnectionConfig.fromPragmaTable",
+          "signature": "fromPragmaTable(Properties)",
+          "start_line": 23,
+          "end_line": 42
+        },
+        {
+          "method_id": "entity-b277a56ada47cf30810c4ca7",
+          "entity_id": "entity-b277a56ada47cf30810c4ca7",
+          "file": "src/main/java/org/sqlite/core/CoreStatement.java",
+          "type": "org.sqlite.core.CoreStatement",
+          "name": "org.sqlite.core.CoreStatement.executeQuery",
+          "signature": "executeQuery(String,boolean)",
+          "start_line": 142,
+          "end_line": 142
+        },
+        {
+          "method_id": "entity-b94a4ba06e843ff7a0e17877",
+          "entity_id": "entity-b94a4ba06e843ff7a0e17877",
+          "file": "src/main/java/org/sqlite/SQLiteJDBCLoader.java",
+          "type": "org.sqlite.SQLiteJDBCLoader",
+          "name": "org.sqlite.SQLiteJDBCLoader.contentsEquals",
+          "signature": "contentsEquals(InputStream,InputStream)",
+          "start_line": 165,
+          "end_line": 183
+        },
+        {
+          "method_id": "entity-c40a9e69ba87d68d5dc2fc5f",
+          "entity_id": "entity-c40a9e69ba87d68d5dc2fc5f",
+          "file": "src/main/java/org/sqlite/util/OSInfo.java",
+          "type": "org.sqlite.util.OSInfo",
+          "name": "org.sqlite.util.OSInfo.translateArchNameToFolderName",
+          "signature": "translateArchNameToFolderName(String)",
+          "start_line": 268,
+          "end_line": 270
+        },
+        {
+          "method_id": "entity-cb56f75e7923a8d39500c1f1",
+          "entity_id": "entity-cb56f75e7923a8d39500c1f1",
+          "file": "src/main/java/org/sqlite/jdbc3/JDBC3Connection.java",
+          "type": "org.sqlite.jdbc3.JDBC3Connection",
+          "name": "org.sqlite.jdbc3.JDBC3Connection.createStatement",
+          "signature": "createStatement()",
+          "start_line": 169,
+          "end_line": 174
+        },
+        {
+          "method_id": "entity-db837b3b0646c0c1e9a5a734",
+          "entity_id": "entity-db837b3b0646c0c1e9a5a734",
+          "file": "src/main/java/org/sqlite/core/CoreDatabaseMetaData.java",
+          "type": "org.sqlite.core.CoreDatabaseMetaData",
+          "name": "org.sqlite.core.CoreDatabaseMetaData.checkOpen",
+          "signature": "checkOpen()",
+          "start_line": 61,
+          "end_line": 65
+        },
+        {
+          "method_id": "entity-e37a7b25d60f693eff7b3aec",
+          "entity_id": "entity-e37a7b25d60f693eff7b3aec",
+          "file": "src/main/java/org/sqlite/core/DB.java",
+          "type": "org.sqlite.core.DB",
+          "name": "org.sqlite.core.DB.shared_cache",
+          "signature": "shared_cache(boolean)",
+          "start_line": 165,
+          "end_line": 165
+        },
+        {
+          "method_id": "entity-e3dfbde5d6d44d43ac0f29ff",
+          "entity_id": "entity-e3dfbde5d6d44d43ac0f29ff",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "type": "org.sqlite.SQLiteConfig",
+          "name": "org.sqlite.SQLiteConfig.parseLimitPragma",
+          "signature": "parseLimitPragma(Pragma,int)",
+          "start_line": 267,
+          "end_line": 277
+        },
+        {
+          "method_id": "entity-ed5f2f3e438435704babfc86",
+          "entity_id": "entity-ed5f2f3e438435704babfc86",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "type": "org.sqlite.SQLiteConfig",
+          "name": "org.sqlite.SQLiteConfig.setOpenMode",
+          "signature": "setOpenMode(SQLiteOpenMode)",
+          "start_line": 570,
+          "end_line": 572
+        },
+        {
+          "method_id": "entity-eeb8f61bb36495b95aa7e165",
+          "entity_id": "entity-eeb8f61bb36495b95aa7e165",
+          "file": "src/main/java/org/sqlite/SQLiteJDBCLoader.java",
+          "type": "org.sqlite.SQLiteJDBCLoader",
+          "name": "org.sqlite.SQLiteJDBCLoader.hasResource",
+          "signature": "hasResource(String)",
+          "start_line": 382,
+          "end_line": 384
+        },
+        {
+          "method_id": "entity-f0761df3ff5bc7f26bafee73",
+          "entity_id": "entity-f0761df3ff5bc7f26bafee73",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "type": "org.sqlite.SQLiteConfig",
+          "name": "org.sqlite.SQLiteConfig.isEnabledSharedCache",
+          "signature": "isEnabledSharedCache()",
+          "start_line": 284,
+          "end_line": 286
+        },
+        {
+          "method_id": "entity-fd149936db909aa8002bdf1f",
+          "entity_id": "entity-fd149936db909aa8002bdf1f",
+          "file": "src/main/java/org/sqlite/core/DB.java",
+          "type": "org.sqlite.core.DB",
+          "name": "org.sqlite.core.DB.close",
+          "signature": "close()",
+          "start_line": 235,
+          "end_line": 247
+        }
+      ],
+      "cache_off_executions": 228,
+      "cache_on_executions": 114,
+      "cache_hits": 114,
+      "cache_outputs_exactly_equal": true,
+      "method_queries_derived_from": "frozen source windows, not benchmark targets",
+      "candidate_file_sha256_before_and_after": "cdd9c456b971e02758971c128eea70d544ba806f8d81c2f217af6b506a890bbb",
+      "candidate_pool_changed": false,
+      "model_requests": 0,
+      "model_tokens": 0,
+      "elapsed_seconds": 22.942
+    }
+  ],
+  "model_requests": 0,
+  "model_tokens": 0,
+  "production_framework_consumers_recovered": 0,
+  "template_bindings_closed": 0,
+  "limitation": "Framework and template queries are explicitly unknown until exact consumer or configuration evidence is available."
+}

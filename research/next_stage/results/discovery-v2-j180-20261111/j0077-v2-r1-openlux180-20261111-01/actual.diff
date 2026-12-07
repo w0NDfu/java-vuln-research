@@ -1,0 +1,488 @@
+--- baseline/research/next_stage/discovery_v2_r1/budget.py
++++ current/research/next_stage/discovery_v2_r1/budget.py
+@@ -44,10 +44,21 @@
+         held = self.held(stage, role)+sum(value for worker, value in starters.items() if worker != role)
+         slots = sum(row['stage'] == stage for worker, row in self.followups.items() if worker != role)
+         slots += sum(worker != role for worker in starters)
+-        return (self.remaining(stage) > slots
++        accepted = (self.remaining(stage) > slots
+                 and sum(self.requests.values())-sum(self.used_requests.values()) > 2
+                 and self.used_tokens[stage]+reserve+held <= self.tokens[stage]
+                 and sum(self.used_tokens.values())+reserve+held <= self.token_limit)
++        self.events.append({'event': 'followup_admission', 'stage': stage, 'worker': role,
++            'accepted': accepted, 'requested_tokens': reserve, 'other_planning_holds': held,
++            'other_request_slots': slots, 'reported_usage': dict(self.actual_usage),
++            'unsettled_reservations': dict(self.unsettled_tokens),
++            'inflight_reservations': {s: self.used_tokens[s]-self.actual_usage[s]-self.unsettled_tokens[s]
++                                      for s in self.tokens},
++            'stage_token_caps': dict(self.tokens), 'charged_or_reserved': dict(self.used_tokens),
++            'stage_request_caps': dict(self.requests), 'used_requests': dict(self.used_requests),
++            'startup_holds': dict(starters), 'followup_holds': {k:dict(v) for k,v in self.followups.items()},
++            'protected_verification_tokens': self.tokens['verification'], 'protected_global_request_slots': 2})
++        return accepted
+ 
+     def hold_followup(self, stage, role, reserve):
+         if not self.can_followup(stage, role, reserve):
+@@ -77,8 +88,95 @@
+ 
+ 
+ class JournaledProvider(ProviderBase):
++    read_timeout_seconds = 180.0
++
+     def reservation(self, body, role):
+         estimate, method = super().reservation(body, role if role.startswith('A1_') else 'A1_'+role)
+         if not role.startswith('A1_'):
+             return max(estimate, self.reserve_bytes(body)), 'max_A1_estimate_and_utf8_byte_bound'
+         return estimate, method
++
++
++def openlux_sdk_transport(api_key, output, *, client=None):
++    """Use the proven SDK options; no probe, retry or alternate endpoint."""
++    if not api_key or any(c in api_key for c in '\r\n'):
++        raise ValueError('Credential must be supplied out of band')
++    import httpx
++    from openai import OpenAI
++    from contextlib import contextmanager
++    from research.next_stage.discovery_v2_r1_rerun.durable import write, write_bytes
++    from research.next_stage.expansion_agent.react import ENDPOINT, MODEL, sha
++    from java_vuln_research.work1_agent.harness import ModelTurn, PolicyError
++
++    @contextmanager
++    def configured():
++        owned = client is None
++        shared = client or OpenAI(api_key=api_key, base_url='https://api.openlux.ai/v1', max_retries=0,
++                                 timeout=httpx.Timeout(180.0, connect=15.0, write=30.0, pool=15.0))
++        if shared.max_retries != 0:
++            raise ValueError('SDK retries must be zero')
++        sequence = 0
++
++        def send(endpoint, body, remaining):
++            nonlocal sequence
++            if endpoint != ENDPOINT or remaining <= 0:
++                raise ValueError('Unexpected endpoint or expired deadline')
++            sequence += 1
++            if sequence > 28:
++                raise ValueError('Physical request limit')
++            timeout = httpx.Timeout(min(180.0, remaining), connect=min(15.0, remaining),
++                                    write=min(30.0, remaining), pool=min(15.0, remaining))
++            payload = __import__('json').loads(body)
++            if payload['model'] != MODEL or payload['max_completion_tokens'] != 4096:
++                raise ValueError('Frozen model configuration mismatch')
++            prefix = output/f'{sequence:02d}'
++            record = {'physical_request': sequence, 'base_url':'https://api.openlux.ai/v1',
++                      'max_retries':0, 'timeout':timeout.as_dict(), 'provider_body_sha256':sha(body)}
++
++            def capture_request(request):
++                raw = request.content
++                if api_key.encode() in raw:
++                    raise PolicyError('Credential unexpectedly entered request content')
++                write_bytes(prefix.with_suffix('.request.json'), raw)
++                record.update(actual_request_sha256=sha(raw), effective_timeout=request.extensions.get('timeout'),
++                              method=request.method, url=str(request.url))
++
++            try:
++                raw = shared.chat.completions.with_raw_response.create(**payload, timeout=timeout)
++                response = raw.http_response
++                capture_request(response.request)
++                content = response.content
++                if api_key.encode() in content:
++                    raise PolicyError('Credential unexpectedly entered response content')
++                write_bytes(prefix.with_suffix('.response.json'),content)
++                record.update(http_status=response.status_code, request_id=response.headers.get('x-request-id'),
++                              response_sha256=sha(content))
++                envelope = __import__('json').loads(content)
++                choice = envelope['choices'][0]
++                text = choice['message']['content']
++                usage = envelope.get('usage') or {}
++                if (envelope.get('model') != MODEL or not isinstance(text,str)
++                        or len(text.encode())>16384 or not isinstance(usage,dict)):
++                    raise PolicyError('Unexpected model response fields')
++                return ModelTurn(text,usage,{'finish_reason':choice.get('finish_reason'),
++                                            'response_sha256':sha(content),'transport_record':prefix.name})
++            except Exception as error:
++                request = getattr(error,'request',None)
++                if request is not None:
++                    capture_request(request)
++                response = getattr(error,'response',None)
++                if response is not None:
++                    content = response.content.replace(api_key.encode(),b'[REDACTED]')
++                    write_bytes(prefix.with_suffix('.response.json'),content)
++                    record.update(http_status=response.status_code,response_sha256=sha(content))
++                record.update(error_type=type(error).__name__,error=str(error).replace(api_key,'[REDACTED]'))
++                raise RuntimeError(type(error).__name__+': '+str(error).replace(api_key,'[REDACTED]')) from None
++            finally:
++                write(prefix.with_suffix('.transport.json'),record)
++
++        try:
++            yield send
++        finally:
++            if owned:
++                shared.close()
++    return configured()
+--- baseline/research/next_stage/discovery_v2_r1/protocol.py
++++ current/research/next_stage/discovery_v2_r1/protocol.py
+@@ -75,4 +75,16 @@
+ responses stop this worker. Do not assume the endpoint enforces JSON formatting.
+ When phase is synthesis, use only existing observed evidence. Return a source-grounded
+ submit_candidate action or finish with no candidate. Do not request tools in synthesis.
++Each tool object, including EVERY member of actions, must explicitly contain
++"action":"tool" together with tool, arguments, hypothesis, known_evidence,
++missing_fact, purpose, expected_evidence and next_decision. Metadata cannot be a
++separate JSON object. An actions wrapper occurs once; do not repeat wrappers.
++For example the object shape is {"action":"tool","tool":"project_inventory",
++"arguments":{"limit":1},"hypothesis":"A bounded inventory can locate source.",
++"known_evidence":[],"missing_fact":"Available source directories.",
++"purpose":"Read inventory.","expected_evidence":"Directory entries.",
++"next_decision":"Select a returned directory or finish."}.
++inspect_method line bounds are optional and repository-absolute within the named
++method, not offsets starting at 1. Omit both bounds for the advertised default
++window if bounds are unknown. The existing 40-line limit and source scope apply.
+ """
+--- baseline/research/next_stage/discovery_v2_r1/runtime.py
++++ current/research/next_stage/discovery_v2_r1/runtime.py
+@@ -172,15 +172,30 @@
+                 budget.transfer('exploration', 'rescan', tokens=min(15000, budget.idle_tokens('exploration')),
+                                 requests=min(3, budget.remaining('exploration')),
+                                 reason='New evidence-backed rescan tasks; transfer only idle exploration allocation')
++            rescan_before = budget.used_requests['rescan']
+             if executable:
+                 run_workers([w for w in workers if w.tasks], budget, 'rescan')
++            result['rescan_outcome'] = {'status': 'EXECUTED' if budget.used_requests['rescan']>rescan_before else 'SKIPPED',
++                'reason': None if budget.used_requests['rescan']>rescan_before else
++                    'NO_EXECUTABLE_RESCAN_TASK' if not executable else 'RESCAN_ADMISSION_UNAVAILABLE'}
+             write(output/'rescan.json', list(rescan.generator.tasks.values()))
++            closing_before = budget.used_requests['verification']
+             run_workers(workers, budget, 'verification')
++            result['worker_closure_outcome'] = {'requests': budget.used_requests['verification']-closing_before,
++                'reason': 'NO_ACTIVE_WORKER_REQUIRES_SYNTHESIS' if not any(
++                    w.phase == 'synthesis' for w in workers) else 'SEE_WORKER_STOP_REASONS'}
+             current['stage'] = 'verification'
+             runner.stop = None
+             runner.limits = replace(runner.limits, light_review=True)
+             if budget.remaining('verification') and runner.candidates:
++                result['verification_outcome'] = {'status': 'STARTED'}
++                review_before = budget.used_requests['verification']
+                 runner.review()
++                result['verification_outcome'] = {'status': 'EXECUTED' if budget.used_requests['verification']>review_before else 'SKIPPED',
++                    'reason': None if budget.used_requests['verification']>review_before else 'VERIFICATION_ADMISSION_UNAVAILABLE'}
++            else:
++                result['verification_outcome'] = {'status':'SKIPPED',
++                    'reason':'NO_CANDIDATES' if not runner.candidates else 'NO_VERIFICATION_REQUEST_CAPACITY'}
+             additions = [c for i, c in runner.candidates.items()
+                          if i not in {old['candidate_path_id'] for old in original}]
+             fusion = fuse_v2(original, additions, [p for w in workers for p in w.proposals], enabled=True)
+@@ -189,15 +204,18 @@
+                 guard.abort('EVIDENCE_PROVENANCE_INVALID', 'Fusion changed original A1 candidates')
+         guard.check()
+         result['status'] = 'COMPLETE'
++        result['execution_classification'] = 'NORMAL_FINALIZATION'
+         result['eligible_for_scoring'] = not simulation
+         if not simulation:
+             retained = [c for c in runner.candidates.values()
+                         if runner.reviews.get(c['candidate_path_id'], {}).get('verdict') != 'REJECTED']
+             (output/'benchmark-candidates.jsonl').write_bytes(b''.join(json_bytes(c)+b'\n' for c in retained))
+     except IntegrityFailure as failure:
+-        result.update(failure.record())
++        result.update(failure.record(), execution_classification='INTEGRITY_ABORT')
+     except (BudgetExceeded, RequestFailed, OSError, ValueError, SyntaxError) as error:
+-        result.update(status='PARTIAL', error_type=type(error).__name__, reason=str(error))
++        result.update(status='PARTIAL', error_type=type(error).__name__, reason=str(error),
++                      execution_classification='LIMIT_BEFORE_FINALIZATION' if isinstance(error,BudgetExceeded)
++                          else 'ABNORMAL_INTERRUPTION', eligible_for_scoring=False)
+     finally:
+         try:
+             guard.check()
+@@ -215,11 +233,6 @@
+                 for worker in workers if worker.stop_reason not in {'MODEL_FINISHED', 'SYNTHESIS_SUBMITTED'}]
+             if result.get('status') == 'COMPLETE' and result['partial_reasons']:
+                 result['status'] = 'PARTIAL_EXPLORATION'
+-            if result.get('status') == 'PARTIAL' and guard.failure is None and sum(budget.used_requests.values()):
+-                result['eligible_for_scoring'] = not simulation
+-                retained = [c for c in runner.candidates.values()
+-                            if runner.reviews.get(c['candidate_path_id'], {}).get('verdict') != 'REJECTED']
+-                (output/'benchmark-candidates.jsonl').write_bytes(b''.join(json_bytes(c)+b'\n' for c in retained))
+             if not result['eligible_for_scoring']:
+                 for path in (output/'benchmark-candidates.jsonl', output/'a1/benchmark-candidates.jsonl'):
+                     if path.exists():
+--- baseline/research/next_stage/discovery_v2_r1/tests/test_r1.py
++++ current/research/next_stage/discovery_v2_r1/tests/test_r1.py
+@@ -180,3 +180,81 @@
+     assert any(c.get('phase') == 'synthesis' for c in double.calls)
+     assert result['budget']['total_token_cap'] == 215000
+     assert any(e['event'] == 'allocation_transfer' for e in json.loads((tmp_path/'run/budget-events.json').read_bytes()))
++
++
++def test_successful_sdk_settings_and_zero_retries_are_offline_only(tmp_path):
++    import httpx
++    from openai import OpenAI
++    from research.next_stage.discovery_v2_r1.budget import openlux_sdk_transport
++    captured=[]
++    def reply(request):
++        captured.append(request)
++        return httpx.Response(200,json={'id':'offline','model':'gpt-6.1-sol','choices':[
++            {'index':0,'message':{'role':'assistant','content':'{"action":"finish"}'},'finish_reason':'stop'}],
++            'usage':{'prompt_tokens':7,'completion_tokens':3,'total_tokens':10}})
++    client=OpenAI(api_key='offline-only',base_url='https://api.openlux.ai/v1',max_retries=0,
++        timeout=httpx.Timeout(180,connect=15,write=30,pool=15),http_client=httpx.Client(transport=httpx.MockTransport(reply)))
++    body=json_bytes({'model':'gpt-6.1-sol','max_completion_tokens':4096,
++                     'messages':[{'role':'user','content':'offline fixture'}]})
++    try:
++        with openlux_sdk_transport('offline-only',tmp_path,client=client) as send:
++            turn=send('https://api.openlux.ai/v1/chat/completions',body,180)
++            assert turn.usage['total_tokens']==10
++            send('https://api.openlux.ai/v1/chat/completions',body,7.5)
++    finally:
++        client.close()
++    assert len(captured)==2 and all(json.loads(r.content)==json.loads(body) for r in captured)
++    assert captured[0].extensions['timeout']==dict(connect=15,read=180,write=30,pool=15)
++    assert captured[1].extensions['timeout']==dict(connect=7.5,read=7.5,write=7.5,pool=7.5)
++
++
++def test_sdk_server_failure_is_one_physical_attempt_without_secret_logging(tmp_path):
++    import httpx
++    from openai import OpenAI
++    from research.next_stage.discovery_v2_r1.budget import openlux_sdk_transport
++    calls=[]
++    def failure(request):
++        calls.append(request)
++        return httpx.Response(500,json={'error':{'message':'offline-secret','type':'server_error'}})
++    client=OpenAI(api_key='offline-secret',base_url='https://api.openlux.ai/v1',max_retries=0,
++                 http_client=httpx.Client(transport=httpx.MockTransport(failure)))
++    try:
++        with openlux_sdk_transport('offline-secret',tmp_path,client=client) as send:
++            with pytest.raises(RuntimeError):
++                send('https://api.openlux.ai/v1/chat/completions',json_bytes({'model':'gpt-6.1-sol',
++                     'max_completion_tokens':4096,'messages':[]}),180)
++    finally:
++        client.close()
++    assert len(calls)==1
++    assert all(b'offline-secret' not in p.read_bytes() for p in tmp_path.iterdir())
++
++
++def test_shared_provider_uses_180_and_remaining_deadline_for_every_role(tmp_path):
++    from java_vuln_research.work1_agent.harness import ModelTurn
++    seen=[]
++    def fake(endpoint,body,timeout):
++        seen.append(timeout)
++        return ModelTurn('{}',{'total_tokens':10})
++    budget=SharedBudget(tokens=TOKENS.copy(),token_limit=215000)
++    budget.time_left=lambda:250.0
++    provider=JournaledProvider(tmp_path,budget,fake,'offline')
++    for stage,role in [('mapping','A1_discovery'),('mapping','A1_reasoning'),
++                       ('verification','A1_verification'),('exploration','CWE-22')]:
++        provider.ask(stage,role,'offline',{})
++    budget.time_left=lambda:7.5
++    provider.ask('rescan','CWE-79','offline',{})
++    assert seen==[180.0]*4+[7.5]
++
++
++def test_transport_interruption_is_not_an_empty_negative_result(project,tmp_path):
++    graph,_=build_project(*project,{})
++    semantic=tmp_path/'semantic'; semantic.mkdir(); graph.write(semantic)
++    expected={**frozen(project),'semantic_graph':sha((semantic/'semantic-graph.jsonl').read_bytes())}
++    class Failing:
++        offline_test_double=True
++        def __call__(self,*args):raise TimeoutError('offline timeout')
++    result=run(*project,None,Path('frozen-r12-benchmark.py'),tmp_path/'failed',expected=expected,
++               config=DiscoveryConfig(enabled=True,arm='V2-R1'),transport=Failing(),simulation=True)
++    assert result['status']=='PARTIAL' and not result['eligible_for_scoring']
++    assert result['execution_classification']=='ABNORMAL_INTERRUPTION'
++    assert not (tmp_path/'failed/benchmark-candidates.jsonl').exists()
+--- baseline/research/next_stage/discovery_v2_r1_rerun/execute.py
++++ current/research/next_stage/discovery_v2_r1_rerun/execute.py
+@@ -7,7 +7,7 @@
+ import sys
+ import time
+ 
+-from research.next_stage.discovery_v2_pilot_20261111.launcher import load, digest, RecordingOpener
++from research.next_stage.discovery_v2_pilot_20261111.launcher import load, digest
+ from .durable import verify, write, write_bytes, seal
+ from research.next_stage.discovery_v2_r1.batch import RUNS, execute_batch
+ 
+@@ -86,11 +86,14 @@
+ 
+ def leaf(args):
+     from dotenv import dotenv_values
+-    from research.next_stage.expansion_agent.react import openlux_transport
++    from research.next_stage.discovery_v2_r1.budget import openlux_sdk_transport
+     from research.next_stage.automatic_contract import ContractRecovery
+     from .runtime import run, DiscoveryConfig, TOKENS
+     from research.next_stage.discovery_v2_r1.budget import SharedBudget
+     auth = load(args.root/'authorization.json')
++    if auth.get('maximum_runs') == 1:
++        assert args.index == 1 and auth['case'] == 'J' and auth['arm'] == 'V2-R1'
++        assert list(load(args.root/'inputs.json')) == ['J']
+     verify(args.snapshot/'code.sha256', args.snapshot/'code')
+     verify(args.root/'inputs.sha256', args.root)
+     assert digest(args.snapshot/'code.sha256') == auth['code_manifest_sha256']
+@@ -103,16 +106,73 @@
+     key = os.environ.get('OPENLUX_API_KEY') or dotenv_values(args.base/'vEcho/.env').get('OPENLUX_API_KEY')
+     packages = load(case['contracts'])['packages'] if case['contracts'] else []
+     started = time.monotonic()
+-    result = run(Path(case['source']), Path(case['graph']), case['native'],
+-                 args.snapshot/'code/frozen-r12-benchmark.py', parent/'detector',
+-                 expected=case['expected'], config=DiscoveryConfig(enabled=True, arm=arm),
+-                 budget=SharedBudget(tokens=TOKENS.copy(), token_limit=215000),
+-                 contracts=packages, contract_recovery=ContractRecovery(case['contract_roots'], enabled=True),
+-                 transport=openlux_transport(key, opener=RecordingOpener(transport_dir)), authorized=True)
++    budget = SharedBudget(tokens=TOKENS.copy(), token_limit=215000)
++    if auth.get('maximum_runs') == 1:
++        deadline = float(os.environ['J_SINGLE_DEADLINE_MONOTONIC'])
++        if not time.monotonic() < deadline <= time.monotonic()+1200:
++            raise ValueError('Invalid or expired single-run deadline')
++        budget.started = deadline-1200.0
++    with openlux_sdk_transport(key, transport_dir) as transport:
++        result = run(Path(case['source']), Path(case['graph']), case['native'],
++                     args.snapshot/'code/frozen-r12-benchmark.py', parent/'detector',
++                     expected=case['expected'], config=DiscoveryConfig(enabled=True, arm=arm),
++                     budget=budget,
++                     contracts=packages, contract_recovery=ContractRecovery(case['contract_roots'], enabled=True),
++                     transport=transport, authorized=True)
+     write(parent/'receipt.json', {'index': args.index, 'case': case_key, 'arm': arm,
+                                   'wall_seconds': time.monotonic()-started, 'result': result})
+     print(json.dumps({'case': case_key, 'arm': arm, 'status': result['status'],
+                       'requests': result['new_model_requests'], 'tokens': result['new_model_tokens']}), flush=True)
++
++
++def single(args):
++    """Exactly one authorized J leaf, protected by the existing hard deadline."""
++    from agentic_detection.validate import command
++    marker=args.root/'single-started.json'
++    with marker.open('x') as stream:
++        stream.write('{}\n'); stream.flush(); os.fsync(stream.fileno())
++    auth=load(args.root/'authorization.json')
++    verify(args.snapshot/'code.sha256',args.snapshot/'code')
++    verify(args.root/'inputs.sha256',args.root)
++    assert auth['max_model_requests']==28 and auth['max_new_tokens']==215000
++    assert auth['maximum_runs']==1 and auth['case']=='J' and auth['arm']=='V2-R1'
++    assert list(load(args.root/'inputs.json'))==['J']
++    assert digest(args.snapshot/'code.sha256')==auth['code_manifest_sha256']
++    write(args.root/'status.json',{'status':'RUNNING','case':'J','arm':'V2-R1','run_id':auth['run_id']})
++    started=time.monotonic(); failure=None
++    deadline=started+1200.0
++    try:
++        command([sys.executable,'-m','research.next_stage.discovery_v2_r1_rerun.execute','--mode','leaf',
++            '--base',str(args.base),'--snapshot',str(args.snapshot),'--root',str(args.root),'--index','1'],
++            args.root/'J-V2-R1.log',env=dict(os.environ,J_SINGLE_DEADLINE_MONOTONIC=str(deadline)),
++            timeout=max(0.001,deadline-time.monotonic()))
++    except (subprocess.TimeoutExpired,RuntimeError,ValueError,AssertionError) as error:
++        failure={'kind':type(error).__name__,'detail':str(error)}
++    parent=args.root/'runs/01-J-V2-R1'; parent.mkdir(parents=True,exist_ok=True)
++    detector=parent/'detector'; trusted=False; result={}
++    try:
++        verify(detector/'detector.sha256',detector)
++        result=load(detector/'run.json')
++        assert isinstance(load(detector/'integrity.json'),dict)
++        trusted=True
++    except (OSError,ValueError,AssertionError) as error:
++        failure=failure or {'kind':'INVALID_FINAL_FREEZE','detail':str(error)}
++    count,charged=journal_cost(rows(detector/'requests.jsonl'))
++    if count>28 or charged>215000:
++        failure={'kind':'BUDGET_PROTECTION_FAILURE','physical_requests':count,'charged_or_reserved_tokens':charged}
++    outcome={'case':'J','arm':'V2-R1','run_id':auth['run_id'],'runtime_status':result.get('status','FAILED'),
++        'execution_classification':result.get('execution_classification','ABNORMAL_INTERRUPTION'),
++        'artifact_trustworthy':trusted,'eligible_for_scoring':trusted and failure is None and result.get('eligible_for_scoring',False),
++        'execution_error':failure,'physical_requests':count,'charged_or_reserved_tokens':charged,
++        'wall_seconds':time.monotonic()-started,'automatic_retry':False,'automatic_restart':False}
++    write(parent/'outcome.json',outcome); seal(parent,'arm.sha256')
++    write(args.root/'outcomes.json',[outcome])
++    paths=sorted(p for p in (args.root/'runs').rglob('*') if p.is_file())
++    write_bytes(args.root/'detection.sha256',''.join(f'{digest(p)}  {p.relative_to(args.root).as_posix()}\n' for p in paths).encode())
++    verify(args.root/'detection.sha256',args.root)
++    write(args.root/'status.json',{'status':'DETECTION_FROZEN','run_id':auth['run_id'],
++        'attempted_runs':1,'automatic_restart':False,'outcome':outcome})
++    print(json.dumps(outcome),flush=True)
+ 
+ 
+ def detect(args):
+@@ -189,10 +249,10 @@
+ if __name__ == '__main__':
+     os.umask(0o077)
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--mode', choices=['init', 'detect', 'leaf'], required=True)
++    parser.add_argument('--mode', choices=['init', 'detect', 'leaf', 'single'], required=True)
+     parser.add_argument('--base', type=Path, required=True)
+     parser.add_argument('--snapshot', type=Path, required=True)
+     parser.add_argument('--root', type=Path, required=True)
+     parser.add_argument('--index', type=int)
+     options = parser.parse_args()
+-    {'init': initialize, 'detect': detect, 'leaf': leaf}[options.mode](options)
++    {'init': initialize, 'detect': detect, 'leaf': leaf, 'single':single}[options.mode](options)
+--- baseline/research/next_stage/discovery_v2_r1_rerun/runtime.py
++++ current/research/next_stage/discovery_v2_r1_rerun/runtime.py
+@@ -173,15 +173,30 @@
+                 budget.transfer('exploration', 'rescan', tokens=min(15000, budget.idle_tokens('exploration')),
+                                 requests=min(3, budget.remaining('exploration')),
+                                 reason='New evidence-backed rescan tasks; transfer only idle exploration allocation')
++            rescan_before = budget.used_requests['rescan']
+             if executable:
+                 run_workers([w for w in workers if w.tasks], budget, 'rescan')
++            result['rescan_outcome'] = {'status': 'EXECUTED' if budget.used_requests['rescan']>rescan_before else 'SKIPPED',
++                'reason': None if budget.used_requests['rescan']>rescan_before else
++                    'NO_EXECUTABLE_RESCAN_TASK' if not executable else 'RESCAN_ADMISSION_UNAVAILABLE'}
+             write(output/'rescan.json', list(rescan.generator.tasks.values()))
++            closing_before = budget.used_requests['verification']
+             run_workers(workers, budget, 'verification')
++            result['worker_closure_outcome'] = {'requests': budget.used_requests['verification']-closing_before,
++                'reason': 'NO_ACTIVE_WORKER_REQUIRES_SYNTHESIS' if not any(
++                    w.phase == 'synthesis' for w in workers) else 'SEE_WORKER_STOP_REASONS'}
+             current['stage'] = 'verification'
+             runner.stop = None
+             runner.limits = replace(runner.limits, light_review=True)
+             if budget.remaining('verification') and runner.candidates:
++                result['verification_outcome'] = {'status': 'STARTED'}
++                review_before = budget.used_requests['verification']
+                 runner.review()
++                result['verification_outcome'] = {'status': 'EXECUTED' if budget.used_requests['verification']>review_before else 'SKIPPED',
++                    'reason': None if budget.used_requests['verification']>review_before else 'VERIFICATION_ADMISSION_UNAVAILABLE'}
++            else:
++                result['verification_outcome'] = {'status':'SKIPPED',
++                    'reason':'NO_CANDIDATES' if not runner.candidates else 'NO_VERIFICATION_REQUEST_CAPACITY'}
+             additions = [c for i, c in runner.candidates.items()
+                          if i not in {old['candidate_path_id'] for old in original}]
+             fusion = fuse_v2(original, additions, [p for w in workers for p in w.proposals], enabled=True)
+@@ -190,15 +205,18 @@
+                 guard.abort('EVIDENCE_PROVENANCE_INVALID', 'Fusion changed original A1 candidates')
+         guard.check()
+         result['status'] = 'COMPLETE'
++        result['execution_classification'] = 'NORMAL_FINALIZATION'
+         result['eligible_for_scoring'] = not simulation
+         if not simulation:
+             retained = [c for c in runner.candidates.values()
+                         if runner.reviews.get(c['candidate_path_id'], {}).get('verdict') != 'REJECTED']
+             (output/'benchmark-candidates.jsonl').write_bytes(b''.join(json_bytes(c)+b'\n' for c in retained))
+     except IntegrityFailure as failure:
+-        result.update(failure.record())
++        result.update(failure.record(), execution_classification='INTEGRITY_ABORT')
+     except (BudgetExceeded, RequestFailed, OSError, ValueError, SyntaxError) as error:
+-        result.update(status='PARTIAL', error_type=type(error).__name__, reason=str(error))
++        result.update(status='PARTIAL', error_type=type(error).__name__, reason=str(error),
++                      execution_classification='LIMIT_BEFORE_FINALIZATION' if isinstance(error,BudgetExceeded)
++                          else 'ABNORMAL_INTERRUPTION', eligible_for_scoring=False)
+     finally:
+         try:
+             guard.check()
+@@ -216,11 +234,6 @@
+                 for worker in workers if worker.stop_reason not in {'MODEL_FINISHED', 'SYNTHESIS_SUBMITTED'}]
+             if result.get('status') == 'COMPLETE' and result['partial_reasons']:
+                 result['status'] = 'PARTIAL_EXPLORATION'
+-            if result.get('status') == 'PARTIAL' and guard.failure is None and sum(budget.used_requests.values()):
+-                result['eligible_for_scoring'] = not simulation
+-                retained = [c for c in runner.candidates.values()
+-                            if runner.reviews.get(c['candidate_path_id'], {}).get('verdict') != 'REJECTED']
+-                (output/'benchmark-candidates.jsonl').write_bytes(b''.join(json_bytes(c)+b'\n' for c in retained))
+             if not result['eligible_for_scoring']:
+                 for path in (output/'benchmark-candidates.jsonl', output/'a1/benchmark-candidates.jsonl'):
+                     if path.exists():
+--- baseline/research/next_stage/discovery_v2_repair02/budget.py
++++ current/research/next_stage/discovery_v2_repair02/budget.py
+@@ -156,7 +156,8 @@
+         self.journal.tokens += reserve
+         started = time.monotonic()
+         try:
+-            turn = self.transport(ENDPOINT, body, max(0.001, min(self.budget.time_left(), 120)))
++            turn = self.transport(ENDPOINT, body, max(0.001, min(self.budget.time_left(),
++                                  getattr(self, 'read_timeout_seconds', 120))))
+         except Exception as error:
+             self.failed = True
+             self.budget.settle(stage, reserve, {}, role)

@@ -1,0 +1,12 @@
+{
+  "index": 1,
+  "case": "J",
+  "arm": "V2-R1",
+  "execution_error": null,
+  "shared_defect": false,
+  "runtime_status": "PARTIAL_EXPLORATION",
+  "eligible_for_scoring": true,
+  "physical_requests": 9,
+  "charged_or_reserved_tokens": 150786,
+  "wall_seconds": 299.7214980520075
+}

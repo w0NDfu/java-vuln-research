@@ -1,0 +1,61 @@
+{
+  "status": "available",
+  "metric": "IRIS path/method intersection, reconstructed with tree-sitter; not exact author evaluator",
+  "recall": 0,
+  "precision": 0.0,
+  "f1": 0,
+  "alerts": 4,
+  "paths": 4,
+  "tp_paths": 0,
+  "tp_alerts": 0,
+  "location_only_alerts": 0,
+  "targets": [
+    [
+      "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+      "FileSecurityUtils",
+      "isFileOutsideDir"
+    ]
+  ],
+  "parse_error_files": [],
+  "invalid_nodes": [],
+  "location_match": {
+    "status": "available",
+    "hit": false,
+    "matches": [],
+    "invalid_nodes": [],
+    "parse_error_files": [],
+    "note": "Affected positions intersect labelled methods; not a vulnerability path or a replacement for path recall."
+  },
+  "details": [
+    {
+      "fingerprint": "7a63e8896904d01a8cf4fc5dbee5505e0b39bc1a7c97cd8c75a0e0597c0a9015",
+      "benchmark_hit": false,
+      "paths": 1,
+      "tp_paths": 0,
+      "matched_methods": []
+    },
+    {
+      "fingerprint": "b911796a16f98dae6cd2298982ca964d69246c7034b7931b4a02291bc4e9416e",
+      "benchmark_hit": false,
+      "paths": 1,
+      "tp_paths": 0,
+      "matched_methods": []
+    },
+    {
+      "fingerprint": "077a09e2f907c526d326e487f10eda0e09884e6d72c5fcd52e12c9aef1dc1470",
+      "benchmark_hit": false,
+      "paths": 1,
+      "tp_paths": 0,
+      "matched_methods": []
+    },
+    {
+      "fingerprint": "14ecee4483c52d3aeed702dd3f0a3321d334e8cdd9e7a1b493471d73e85e9464",
+      "benchmark_hit": false,
+      "paths": 1,
+      "tp_paths": 0,
+      "matched_methods": []
+    }
+  ],
+  "note": "Unmatched alerts are not independently proved false positives; no PoC verification implied.",
+  "label_selection": "exact_slug"
+}

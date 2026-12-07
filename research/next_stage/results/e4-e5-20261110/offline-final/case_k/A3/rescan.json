@@ -1,0 +1,8 @@
+{
+  "limitations": [
+    "Tool-only rescan; no semantic verdict or candidate synthesis was fabricated."
+  ],
+  "new_candidates": [],
+  "tasks": [],
+  "tool_calls": 0
+}

@@ -1,0 +1,46 @@
+{
+  "candidate_path_id": "bcand-fea5bcacc1ddf89fb91f7179",
+  "cwe": "CWE-22",
+  "status": "UNCONFIRMED",
+  "title": "Caller-supplied log path may create or append to files outside the intended log directory",
+  "input_reason": "execToFile accepts logFile as a String argument. If a caller passes a path influenced by an untrusted actor, that actor may supply traversal components or an absolute path.",
+  "effect_reason": "The method passes logFile directly to FileOutputStream in append mode, creating the file if absent or opening an existing file for appending. Process stdout and stderr are subsequently copied into that stream.",
+  "guard_analysis": "No path normalization, allowed-root containment check, or path restriction appears before the file is opened. The exception handler handles failures after the attempted open; it does not restrict successful writes.",
+  "conditions": [
+    "An untrusted actor can influence the logFile argument through a caller.",
+    "The supplied path resolves outside the intended logging directory, and the executor process has permission to create or append to that file.",
+    "Appending content requires the launched process to produce stdout or stderr; opening the stream can create an absent file even without process output."
+  ],
+  "uncertainties": [
+    "No caller is supplied, so external influence over logFile and any upstream validation remain unconfirmed.",
+    "The intended log root and filesystem permissions are not shown.",
+    "Control over the bytes emitted by the launched process is not established."
+  ],
+  "ordered_nodes": [
+    {
+      "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+      "start_line": 55,
+      "end_line": 55,
+      "entity_id": "entity-20a85a28747e178ba336bf51",
+      "role": "SOURCE",
+      "expression": "public static int execToFile(String command, String scriptFile, String logFile, String... params) throws IOException {",
+      "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+      "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280"
+    },
+    {
+      "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+      "start_line": 62,
+      "end_line": 62,
+      "entity_id": "entity-20a85a28747e178ba336bf51",
+      "role": "SINK",
+      "expression": "new FileOutputStream(logFile, true)",
+      "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+      "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280"
+    }
+  ],
+  "evidence_refs": [
+    "bsrc-da402be0e946e7fb9c474abe"
+  ],
+  "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+  "filter_verdict": "RETAIN_UNCONFIRMED"
+}

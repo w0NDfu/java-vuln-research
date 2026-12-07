@@ -1,0 +1,30 @@
+{
+  "dataset": "CWE-Bench-Java original 120 / 4 CWE",
+  "release": "iris-sast/cwe-bench-java@afe0ebd0adc237abb46255f9cd479b1d71819136",
+  "quota": {"CWE-022": 3, "CWE-078": 3, "CWE-079": 3, "CWE-094": 3},
+  "historical_case_ids": [55, 62, 81, 102, 30, 32, 64, 77, 87, 111, 114, 106],
+  "additional_cwe_078_ids_with_existing_staged_source": [59, 61, 65, 68],
+  "allowed_selection_fields": [
+    "dataset identity and CWE stratum",
+    "source identity, original build metadata and finalized static-artifact availability",
+    "Native SARIF result count with nonempty thread-flow locations, across all executed rules",
+    "direct call row count, local value-flow row count and Java file / production Java line counts"
+  ],
+  "retain": "Retain all original CWE-022, CWE-078 and CWE-079 cases. Retain three original CWE-094 cases.",
+  "cwe_094_retention_order": [
+    "Verified buggy source and finalized static artifacts first",
+    "Native path presence first, capped at one preference per project",
+    "Sum of direct call and local flow records descending",
+    "Numeric dataset ID ascending"
+  ],
+  "additional_cwe_078_order": [
+    "Verified buggy source and finalized static artifacts first",
+    "Original successful build record first",
+    "Production Java lines ascending to bound offline preparation cost",
+    "Numeric dataset ID ascending"
+  ],
+  "missing_static": "Fix the eligible identity and mark launch blocked. Missing output is unknown; a completed SARIF with no paths counts as zero. Do not substitute another sample after the lock.",
+  "execution_order": "CWE ascending, then original dataset ID ascending, A followed by B for each project",
+  "prohibited": ["patches", "fix methods", "target positions", "historic hits or metrics", "scoring feedback"],
+  "provenance": "The original twelve-case cohort was historically curated for CodeQL gaps using target labels. This new selection does not use those per-case outcomes, and the inherited cohort is not an independent holdout."
+}

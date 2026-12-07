@@ -1,0 +1,17 @@
+{
+  "base_body_sha256": "44b77a98785cb5cee8a8063b7e795babc8a5ccdd98df2280f9b43745e6eea2e7",
+  "source_evidence_sha256": "79ba9cd43f67211fe5ef3bbe4e9cfe6fb33a64952fc4998a0350a980ea7f3dae",
+  "source_windows": 28,
+  "output_preflight": "Original Reasoning accepts string disposition alongside empty arrays. File and line references belong there when actual Java method identities are unavailable. A browser sink cannot be represented as an ordinary Java candidate step.",
+  "changed_fields": [
+    "evidence_catalog",
+    "existing_candidates",
+    "final_for_focus",
+    "focus",
+    "focuses_left",
+    "recent_observations",
+    "related_methods"
+  ],
+  "attempt_limit": 1,
+  "retries": 0
+}

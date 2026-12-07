@@ -1,0 +1,8 @@
+{
+  "status": "POST_INCIDENT_PRESERVATION_SEAL",
+  "files": 138,
+  "valid_original_freezes": 2,
+  "empty_original_manifests_preserved": true,
+  "candidate_reconstruction_performed": false,
+  "detection_manifest_sha256": "772b05d10a26f75bf0d0db1781fdb76b369f5ee4ffb03537d586b8128a6c4e81"
+}

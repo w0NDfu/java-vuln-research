@@ -1,0 +1,4 @@
+import json
+SYSTEM_PROMPT="""Investigate source-bound security properties without a predefined vulnerability category. Treat program facts as evidence with tool-specific limits. Propose the narrowest falsifiable claim, check protection and counterevidence, retain unknowns. Choose only a bounded allowlisted query or source range. Return hypotheses with actual supplied entity and evidence references. Do not turn call edges into dataflow or static reachability into attacker reachability. Classification follows evidence review. No arbitrary code, query or shell execution."""
+def build_prompt(*,inventory,context_pack,hypotheses=(),tools=()):
+ return {'model':'gpt-6.1-luna','messages':[{'role':'system','content':SYSTEM_PROMPT},{'role':'user','content':json.dumps({'repository_inventory':inventory,'context_pack':context_pack,'hypotheses':list(hypotheses)},sort_keys=True,separators=(',',':'))}],'tools':list(tools),'temperature':0,'max_tokens':8192}

@@ -1,0 +1,35 @@
+{
+  "new_model_requests": 0,
+  "trace_equal": true,
+  "checkpoint_equal": true,
+  "indexed_rows": 751,
+  "canonical_entries": 751,
+  "discovery_visible_rows": 360,
+  "canonical_discovery_visible": 360,
+  "enqueued_canonical": 24,
+  "scheduled_canonical": 8,
+  "pending_canonical": 16,
+  "source_tool_events": 25,
+  "canonical_tool_read": 24,
+  "canonical_source_sent": 24,
+  "canonical_fragment_sent": 21,
+  "full_declaration_sent": 24,
+  "explicitly_cited_canonical": 10,
+  "actual_requests": 20,
+  "reported_tokens": 293038,
+  "admission_denied_inputs": [
+    {
+      "trace_line": 105,
+      "role": "reasoning",
+      "request_key": "b8668601e4e306b40b02ac76dbde5300257ca4ed9d2f6b700363e4996760b09a",
+      "reason": "NO_REQUEST_STARTED_RECEIPT"
+    }
+  ],
+  "total_tool_calls": 51,
+  "coverage_definition": "Indexed production callables, not a claim that every method is an external entry.",
+  "use_definition": "Explicit evidence-ID candidate step citations only. No absence-of-citation inference of non-use.",
+  "all_entry_records": "entries.json",
+  "per_request_records": "requests.json",
+  "tool_charge_replay_equal": true,
+  "tool_records": 67
+}

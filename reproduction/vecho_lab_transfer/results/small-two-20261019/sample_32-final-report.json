@@ -1,0 +1,66 @@
+{
+  "vulnerabilities": [
+    {
+      "description": "Partial Path Traversal Vulnerability due to insufficient guard against path traversal.",
+      "short_description": "java/partial-path-traversal",
+      "category": "java/partial-path-traversal",
+      "source_scanner": "CodeQL",
+      "cwe": "",
+      "severity": "",
+      "affected_files": [
+        {
+          "file_path": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+          "line_numbers": [
+            25
+          ]
+        }
+      ],
+      "tainted_data_flow": [],
+      "metadata": {
+        "origins": [
+          {
+            "tool": "CodeQL",
+            "run": 0,
+            "index": 0,
+            "format": "sarif"
+          }
+        ],
+        "path_evidence": "location_only"
+      },
+      "fingerprint": "acf5de2772517eb10fc728d720a56c3bb25a2c0abe43e12eadab22369c591d84"
+    }
+  ],
+  "verdicts": [
+    {
+      "fingerprint": "acf5de2772517eb10fc728d720a56c3bb25a2c0abe43e12eadab22369c591d84",
+      "vuln_status": "true",
+      "analysis": "The reported vulnerability concerns partial path traversal due to insufficient guard in FileSecurityUtils.java at line 25. The relevant method isFileOutsideDir checks if a file is outside a base directory by comparing canonical paths:\n\n  return !file.getCanonicalPath().startsWith(baseDir.getCanonicalPath());\n\nThis approach is generally used to prevent path traversal, as canonical paths resolve symlinks and '..' segments. However, the check relies solely on startsWith, which can be bypassed if the base directory path is a prefix of another directory (e.g., '/tmp/base' and '/tmp/baseX'). This is a known partial path traversal weakness.\n\nThere is no evidence in the code that additional guards (such as checking for exact directory boundaries or normalizing with a trailing separator) are applied. The normalize method exists but is not used in isFileOutsideDir. No evidence of input sanitization or additional checks is present in the inspected files.\n\nTherefore, the code evidence supports the claim that the guard is partial and can be bypassed, resulting in a meaningful security impact if attacker-controlled paths are passed to this method.\n\nVerdict: true.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to java/partial-path-traversal, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/small-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "CodeQL",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 24328,
+        "completion_tokens": 634,
+        "total_tokens": 24962
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "new_candidates": 1,
+      "accepted_total": 1,
+      "judged_total": 1
+    }
+  ],
+  "stop_reason": "no_new_candidates",
+  "unknown_verdicts": 0
+}

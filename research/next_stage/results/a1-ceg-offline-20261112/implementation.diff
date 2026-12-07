@@ -1,0 +1,613 @@
+diff --git a/src/java_vuln_research/work1_agent/a1_ceg.py b/src/java_vuln_research/work1_agent/a1_ceg.py
+new file mode 100644
+--- /dev/null
++++ b/src/java_vuln_research/work1_agent/a1_ceg.py
+@@ -0,0 +1,97 @@
++"""Independent FastTrack A1 CodeQL Evidence Guidance experiment entry."""
++from __future__ import annotations
++
++import json
++from pathlib import Path
++
++from . import candidate_capacity
++from .codeql_evidence import CodeQLEvidenceProvider, verify_fact_refs
++from .fasttrack import build_runner
++from .proposal.model import canonical_json
++
++
++INSTRUCTIONS = (
++    'codeql_facts are static evidence only. Follow each type, meaning and unknown list. '
++    'A possible dispatch is not a runtime call. A same-field pair does not prove value transfer. '
++    'A CFG successor is not a guard. A call is not a taint path. Native paths are query-model paths. '
++    'Candidate steps still require the original visible source anchors. Optionally add fact_refs '
++    'to a candidate as a list of objects with fact_id, type, artifact_sha256 and exact from/to '
++    'objects copied from the fact (artifact_sha256 is artifact.sha256). Never change a fact. '
++    'A fact reference does not confirm the candidate.'
++)
++
++
++def install_ceg(runner, provider):
++    """Leave the uncapped A1 runner untouched when the provider is disabled."""
++    if provider is None:
++        return
++    original_ask, original_candidate = runner.ask, runner.candidate
++    active, seen = {}, set()
++    refs_file = runner.output/'codeql-fact-refs.jsonl'
++
++    def ask(role, context):
++        active.clear()
++        if role=='reasoning':
++            facts, stats = provider.pack(context['focus']['method_id'],context['source_evidence'],runner.methods)
++            # Validation holds a private canonical copy even if a policy mutates its input.
++            active.update({f['fact_id']:json.loads(canonical_json(f)) for f in facts})
++            runner.event('ceg_packet',focus=context['focus'],fact_ids=list(active),**stats)
++            context = {**context,'codeql_facts':facts,'codeql_fact_instructions':INSTRUCTIONS}
++        return original_ask(role,context)
++
++    def candidate(draft):
++        refs = verify_fact_refs(draft.get('fact_refs',[]),active)
++        identity = original_candidate(draft)
++        if identity is None or not refs:
++            return identity
++        new = [r for r in refs if (identity,r['fact_id']) not in seen]
++        if new:
++            record = {'candidate_path_id':identity,'fact_refs':new}
++            with refs_file.open('a',encoding='utf-8') as stream:
++                stream.write(canonical_json(record)+'\n')
++            seen.update((identity,r['fact_id']) for r in new)
++            runner.event('ceg_fact_refs_accepted',**record)
++        return identity
++
++    runner.ask, runner.candidate = ask, candidate
++
++
++def build_ceg_runner(repository, output, team, *, r12_implementation, static_graph, static_report,
++                     manifest=None, manifest_sha256=None, sample=None, enabled=False, **runner_options):
++    """Build either experimental arm. Both use the existing uncapped A1 candidate adapter."""
++    repository, output = Path(repository).resolve(), Path(output).resolve()
++    if output.is_relative_to(repository):
++        raise ValueError('CEG output must be outside model-visible source.')
++    graph, report = Path(static_graph).resolve(), Path(static_report).resolve()
++    provider = None
++    if enabled:
++        if not manifest or not manifest_sha256 or not sample:
++            raise ValueError('CEG requires a pinned evidence manifest and sample.')
++        provider = CodeQLEvidenceProvider(manifest,manifest_sha256,sample,repository)
++        if provider.graph_path.resolve()!=graph or provider.static_report.resolve()!=report:
++            raise ValueError('A1 graph or native report does not match the CEG manifest.')
++    runner = build_runner(repository,output,team,r12_implementation=r12_implementation,
++                          strategy='A1',static_graph=graph,static_report=report,**runner_options)
++    if provider is not None and (runner.retrieval.graph.sha256!=provider.graph_sha256
++                                 or runner.retrieval.static_sha256!=provider.report_sha256):
++        runner.trace.close()
++        raise ValueError('A1 loaded different static inputs from those used by CEG.')
++    candidate_capacity.install(runner)
++    install_ceg(runner,provider)
++    return runner,provider
++
++
++def run_ceg(repository, output, team, **options):
++    """Run a supplied A1 policy team. This module does not construct a network client."""
++    output = Path(output).resolve()
++    if output.is_relative_to(Path(repository).resolve()):
++        raise ValueError('CEG output must be outside model-visible source.')
++    output.mkdir(parents=True,exist_ok=False)
++    runner,provider = build_ceg_runner(repository,output,team,**options)
++    try:
++        result = runner.run()
++        if provider is not None:
++            (output/'ceg-provider.json').write_text(canonical_json(provider.stats)+'\n',encoding='utf-8')
++        return result
++    finally:
++        runner.trace.close()
+diff --git a/src/java_vuln_research/work1_agent/codeql_evidence.py b/src/java_vuln_research/work1_agent/codeql_evidence.py
+new file mode 100644
+--- /dev/null
++++ b/src/java_vuln_research/work1_agent/codeql_evidence.py
+@@ -0,0 +1,356 @@
++"""Bounded, read-only evidence from an existing, hash-bound CodeQL export."""
++from __future__ import annotations
++
++from bisect import bisect_left, bisect_right
++from collections import Counter, defaultdict
++import csv
++from dataclasses import dataclass
++import hashlib
++import io
++import json
++from pathlib import Path
++from urllib.parse import unquote, urlsplit
++
++from .proposal.model import canonical_json
++from .repository.entity import normalise_repository_path
++
++
++MAX_FACTS = 8
++MAX_FACT_BYTES = 12_000
++MAX_PATH_POINTS = 8
++PRIORITY = {
++    'NATIVE_TAINT_PATH': 0, 'CODEQL_DIRECT_CALL': 1, 'CODEQL_CALL': 2,
++    'CODEQL_VIRTUAL_DISPATCH': 2, 'CODEQL_LOCAL_FLOW': 3, 'CODEQL_FIELD_STATE': 4,
++    'CODEQL_CFG': 5,
++}
++MEANING = {
++    'NATIVE_TAINT_PATH': ('Path reported by the named Java taint query.',
++                          ('runtime feasibility', 'guard effectiveness', 'security impact')),
++    'CODEQL_DIRECT_CALL': ('Statically resolved direct call site and target declaration.',
++                           ('runtime reachability', 'argument value propagation')),
++    'CODEQL_CALL': ('Declared virtual call target.', ('runtime dispatch target', 'value propagation')),
++    'CODEQL_VIRTUAL_DISPATCH': ('Possible override target.', ('actual runtime dispatch', 'value propagation')),
++    'CODEQL_LOCAL_FLOW': ('One CodeQL local value-flow step.', ('end-to-end taint', 'runtime feasibility')),
++    'CODEQL_FIELD_STATE': ('Write and read of the same field declaration.',
++                          ('same object instance', 'execution order', 'observed value transfer')),
++    'CODEQL_CFG': ('Control-flow successor relation.', ('branch polarity', 'guard effectiveness')),
++}
++
++
++def sha(path):
++    digest = hashlib.sha256()
++    with Path(path).open('rb') as stream:
++        for block in iter(lambda: stream.read(1024 * 1024), b''):
++            digest.update(block)
++    return digest.hexdigest()
++
++
++def checked_bytes(receipt):
++    path = Path(receipt['file'])
++    data = path.read_bytes()
++    if hashlib.sha256(data).hexdigest() != receipt['sha256']:
++        raise ValueError(f'Frozen CodeQL input hash mismatch: {path}')
++    return data
++
++
++def checked_file(receipt):
++    if sha(receipt['file']) != receipt['sha256']:
++        raise ValueError(f"Frozen CodeQL input hash mismatch: {receipt['file']}")
++
++
++def source_hash(root):
++    digest = hashlib.sha256()
++    for path in sorted(p for p in root.rglob('*') if p.is_file()):
++        if not path.resolve().is_relative_to(root):
++            raise ValueError('Frozen source file escapes the repository.')
++        digest.update(path.relative_to(root).as_posix().encode() + b'\0')
++        with path.open('rb') as stream:
++            for block in iter(lambda: stream.read(1024 * 1024), b''):
++                digest.update(block)
++    return digest.hexdigest()
++
++
++def table_hash(directory):
++    digest = hashlib.sha256()
++    for path in sorted(p for p in directory.rglob('*') if p.is_file()):
++        if not path.resolve().is_relative_to(directory):
++            raise ValueError('Database table escapes the frozen database.')
++        digest.update(path.relative_to(directory).as_posix().encode() + b'\0' + bytes.fromhex(sha(path)))
++    return digest.hexdigest()
++
++
++def point(file, line, column):
++    if type(line) is not int or type(column) is not int or min(line, column) < 1:
++        raise ValueError('CodeQL point lacks an exact positive line and column.')
++    return normalise_repository_path(file), line, column
++
++
++@dataclass(frozen=True)
++class Record:
++    kind: str
++    locations: tuple
++    locator: tuple
++    detail: str = ''
++    rule_id: str = ''
++
++
++class CodeQLEvidenceProvider:
++    """Index existing record locations once. No source-language analysis occurs here."""
++
++    def __init__(self, manifest_path, manifest_sha256, sample, repository):
++        manifest = json.loads(checked_bytes({'file':manifest_path,'sha256':manifest_sha256}))
++        item = manifest['projects'][sample]
++        self.repository = Path(repository).resolve()
++        if self.repository != Path(item['source_root']).resolve():
++            raise ValueError('CodeQL manifest belongs to a different repository.')
++        if not item['database_finalised'] or item['native_status'] != 'complete':
++            raise ValueError('A finalized database and a completed native query receipt are required.')
++        if source_hash(self.repository) != item['source_tree_sha256']:
++            raise ValueError('Frozen CodeQL source tree hash mismatch.')
++        db = Path(item['database']).resolve()
++        tables = db/'db-java'
++        if Path(item['database_table_fingerprint']['directory']).resolve() != tables or not tables.is_dir():
++            raise ValueError('Database tables do not match the manifest.')
++        db_hash = table_hash(tables)
++        if db_hash != item['database_table_fingerprint']['tree_sha256']:
++            raise ValueError('Frozen CodeQL database table hash mismatch.')
++        for key,name in (('database_metadata','codeql-database.yml'),('database_source_zip','src.zip')):
++            if Path(item[key]['file']).resolve()!=db/name:
++                raise ValueError('Database metadata or archive does not belong to the frozen database.')
++            checked_file(item[key])
++        graph_receipt = json.loads(checked_bytes(item['query_execution_receipt']))
++        native_receipt = json.loads(checked_bytes(item['native_execution_receipt']))
++        checked_file(item['native_report'])
++        if (graph_receipt['source_tree_sha256']!=item['source_tree_sha256']
++                or native_receipt['source_tree_sha256']!=item['source_tree_sha256']
++                or Path(graph_receipt['database']).resolve()!=db
++                or graph_receipt['graph_sha256']!=item['graph_csv']['sha256']
++                or graph_receipt['query_sha256']!=manifest['navigation_query']['sha256']
++                or native_receipt['sarif_sha256']!=item['native_sarif']['sha256']
++                or native_receipt['report_sha256']!=item['native_report']['sha256']):
++            raise ValueError('Static execution receipts do not bind these CodeQL inputs.')
++        self._database = {'source_tree_sha256':item['source_tree_sha256'],'table_sha256':db_hash,
++                          'source_archive_sha256':item['database_source_zip']['sha256']}
++        self._graph_query = manifest['navigation_query']
++        checked_file(self._graph_query)
++        self._native_queries = {}
++        for query in item['native_queries']:
++            checked_file(query)
++            if query['id'] in self._native_queries:
++                raise ValueError('Ambiguous native query rule ID.')
++            self._native_queries[query['id']] = query
++        if {(q['path'],q['sha256']) for q in native_receipt['queries']} != {
++                (q['file'],q['sha256']) for q in item['native_queries']}:
++            raise ValueError('Native query inventory differs from execution receipt.')
++        self._artifacts = {'csv':item['graph_csv'],'sarif':item['native_sarif']}
++        self.graph_path = Path(item['graph_csv']['file'])
++        self.static_report = Path(item['native_report']['file'])
++        self.graph_sha256 = item['graph_csv']['sha256']
++        self.report_sha256 = item['native_report']['sha256']
++        self._records = []
++        self._by_file = defaultdict(list)
++        self._methods = None
++        self._by_method_file = defaultdict(list)
++        self._method_cache = {}
++        self._focus_cache = {}
++        self._fact_cache = {}
++        self._stats = Counter()
++        self._load_csv(checked_bytes(item['graph_csv']))
++        self._stats['csv_reads'] += 1
++        self._load_sarif(json.loads(checked_bytes(item['native_sarif'])))
++        self._stats['sarif_reads'] += 1
++        for rows in self._by_file.values():
++            rows.sort()
++
++    @property
++    def stats(self):
++        return dict(self._stats)
++
++    def _add(self, record):
++        i = len(self._records)
++        self._records.append(record)
++        for file,line in dict.fromkeys((p[0],p[1]) for p in record.locations):
++            self._by_file[file].append((line,i))
++
++    def _load_csv(self, data):
++        table = csv.reader(io.StringIO(data.decode('utf-8-sig'),newline=''))
++        width = len(next(table,()))
++        if width not in (7,8):
++            raise ValueError('Invalid RepositorySiteGraph CSV schema.')
++        for n,row in enumerate(table,2):
++            if len(row)!=width:
++                raise ValueError(f'Invalid CodeQL CSV record {n}.')
++            kind = row[0]
++            if kind not in PRIORITY or kind=='NATIVE_TAINT_PATH':
++                continue
++            left = point(row[1],int(row[2]),int(row[3]))
++            right = point(row[4],int(row[5]),int(row[6]))
++            self._add(Record(kind,(left,right),('csv_record',n),row[7] if width==8 else ''))
++
++    def _sarif_point(self, step, run):
++        physical = step.get('location',{}).get('physicalLocation',{})
++        item = physical.get('artifactLocation',{})
++        uri = item.get('uri')
++        index = item.get('index')
++        if uri is None and type(index) is int and 0<=index<len(run.get('artifacts',[])):
++            item = run['artifacts'][index].get('location',{})
++            uri = item.get('uri')
++        if not uri:
++            raise ValueError('Missing SARIF path URI.')
++        parsed = urlsplit(uri)
++        if parsed.scheme not in ('','file') or parsed.netloc or parsed.query or parsed.fragment:
++            raise ValueError('Unsupported SARIF path URI.')
++        uri_path = Path(unquote(parsed.path))
++        if uri_path.is_absolute():
++            uri_path = uri_path.relative_to(self.repository)
++        elif item.get('uriBaseId') not in (None,'%SRCROOT%'):
++            raise ValueError('Unbound SARIF base URI.')
++        region = physical.get('region',{})
++        return point(uri_path.as_posix(),region.get('startLine'),region.get('startColumn'))
++
++    def _load_sarif(self, sarif):
++        if sarif.get('version')!='2.1.0':
++            raise ValueError('Expected SARIF 2.1.0.')
++        for ri,run in enumerate(sarif['runs']):
++            if any(i.get('executionSuccessful') is not True for i in run.get('invocations',[])):
++                raise ValueError('Native SARIF contains an unsuccessful invocation.')
++            for ai,result in enumerate(run.get('results',[])):
++                if not result.get('codeFlows'):
++                    continue
++                rule = result.get('ruleId')
++                if rule not in self._native_queries or self._native_queries[rule]['kind']!='path-problem':
++                    raise ValueError('Native path rule is not bound to a frozen path query.')
++                for ci,flow in enumerate(result['codeFlows']):
++                    for ti,thread in enumerate(flow.get('threadFlows',[])):
++                        locations = []
++                        try:
++                            for step in thread.get('locations',[]):
++                                if 'index' in step:
++                                    i = step['index']
++                                    indexed = run.get('threadFlowLocations',[])
++                                    if type(i) is not int or not 0<=i<len(indexed):
++                                        raise ValueError('Invalid SARIF thread-flow location index.')
++                                    step = {**indexed[i],**step}
++                                locations.append(self._sarif_point(step,run))
++                        except ValueError:
++                            self._stats['native_paths_with_unbound_coordinates'] += 1
++                            continue
++                        if len(locations)<2:
++                            self._stats['native_paths_with_unbound_coordinates'] += 1
++                            continue
++                        self._add(Record('NATIVE_TAINT_PATH',tuple(locations),('sarif',ri,ai,ci,ti),rule_id=rule))
++
++    def _bind_methods(self, methods):
++        if self._methods is not None:
++            return
++        self._methods = dict(methods)
++        for identity,method in self._methods.items():
++            self._by_method_file[method.repository_relative_path].append((method.start_line,method.end_line,identity))
++
++    def _location(self, coord):
++        file,line,column = coord
++        result = {'file':file,'line':line,'column':column}
++        identity = self._method_at(file,line)
++        if identity is not None:
++            result['method_id'] = identity
++        return result
++
++    def _method_at(self, file, line):
++        key = file,line
++        if key in self._method_cache:
++            return self._method_cache[key]
++        hits = [i for lo,hi,i in self._by_method_file.get(file,()) if lo<=line<=hi]
++        self._method_cache[key] = hits[0] if len(hits)==1 else None
++        return self._method_cache[key]
++
++    def _fact(self, i):
++        if i in self._fact_cache:
++            self._stats['fact_cache_hits'] += 1
++            return json.loads(self._fact_cache[i])
++        record = self._records[i]
++        native = record.kind=='NATIVE_TAINT_PATH'
++        artifact = self._artifacts['sarif' if native else 'csv']
++        query = self._native_queries[record.rule_id] if native else self._graph_query
++        origin = (dict(zip(('run','result','code_flow','thread_flow'),record.locator[1:])) if native
++                  else {'csv_record':record.locator[1]})
++        fact_id = 'ceg-' + hashlib.sha256(canonical_json(
++            [self._database['table_sha256'],artifact['sha256'],record.locator]).encode()).hexdigest()
++        meaning,unknown = MEANING[record.kind]
++        fact = {'fact_id':fact_id,'type':record.kind,'from':self._location(record.locations[0]),
++                'to':self._location(record.locations[-1]),'meaning':meaning,'unknown':list(unknown),
++                'query':{'file':query.get('pack_relative_path') or Path(query['file']).name,
++                         'sha256':query['sha256'],'rule_id':record.rule_id or None},
++                'database':self._database,'artifact':{'file':Path(artifact['file']).name,'sha256':artifact['sha256']},
++                'origin':origin}
++        if record.detail:
++            fact['detail'] = record.detail
++        if native:
++            n = len(record.locations)
++            indices = (list(range(n)) if n<=MAX_PATH_POINTS else
++                       [*range(MAX_PATH_POINTS//2),*range(n-MAX_PATH_POINTS//2,n)])
++            fact['path_points'] = [{'step':j,**self._location(record.locations[j])} for j in indices]
++            fact['omitted_path_points'] = n-len(indices)
++        self._fact_cache[i] = canonical_json(fact)
++        return json.loads(self._fact_cache[i])
++
++    def pack(self, focus_id, visible_source, methods):
++        self._bind_methods(methods)
++        focus = methods.get(focus_id)
++        if focus is None or not any(
++                p.get('method_id')==focus_id and p.get('file')==focus.repository_relative_path
++                and focus.start_line<=p['start_line']<=p['end_line']<=focus.end_line
++                for p in visible_source):
++            return [],{'status':'FOCUS_SOURCE_NOT_VISIBLE','eligible':0,'selected':0,
++                       'truncated_count':0,'truncated_bytes':0,'omitted_path_points':0,'utf8_bytes':2}
++        key = focus.repository_relative_path,focus.start_line,focus.end_line,focus_id
++        if key not in self._focus_cache:
++            file,lo,hi,_ = key
++            hits = self._by_file.get(file,())
++            first,last = bisect_left(hits,(lo,-1)),bisect_right(hits,(hi,len(self._records)))
++            raw = hits[first:last]
++            indices = {i for line,i in raw if self._method_at(file,line)==focus_id}
++            unknown = len({i for _,i in raw}-indices)
++            self._focus_cache[key] = sorted(indices,key=lambda i:(PRIORITY[self._records[i].kind],i)),unknown
++        else:
++            self._stats['focus_cache_hits'] += 1
++        indices,unknown = self._focus_cache[key]
++        facts, size, dropped_bytes, dropped_count = [],2,0,0
++        for position,i in enumerate(indices):
++            if len(facts)>=MAX_FACTS:
++                dropped_count = len(indices)-position
++                break
++            fact = self._fact(i)
++            required = len(canonical_json(fact).encode()) + bool(facts)
++            if size+required>MAX_FACT_BYTES:
++                dropped_bytes += 1
++                continue
++            facts.append(fact)
++            size += required
++        return facts,{'status':'OK','eligible':len(indices),'selected':len(facts),
++                      'truncated_count':dropped_count,'truncated_bytes':dropped_bytes,'utf8_bytes':size,
++                      'focus_anchors_without_exact_owner':unknown,
++                      'eligible_by_type':dict(Counter(self._records[i].kind for i in indices)),
++                      'omitted_path_points':sum(f.get('omitted_path_points',0) for f in facts)}
++
++
++def fact_reference(fact):
++    return {'fact_id':fact['fact_id'],'type':fact['type'],'artifact_sha256':fact['artifact']['sha256'],
++            'from':fact['from'],'to':fact['to']}
++
++
++def verify_fact_refs(refs, active):
++    if not isinstance(refs,list) or len(refs)>MAX_FACTS:
++        raise ValueError('fact_refs must be a bounded list.')
++    accepted, seen = [],set()
++    for ref in refs:
++        if not isinstance(ref,dict) or not isinstance(ref.get('fact_id'),str):
++            raise ValueError('Invalid CodeQL fact reference.')
++        identity = ref['fact_id']
++        if identity not in active or identity in seen:
++            raise ValueError('CodeQL fact is unknown, duplicated or not visible in this request.')
++        expected = fact_reference(active[identity])
++        if canonical_json(ref)!=canonical_json(expected):
++            raise ValueError('CodeQL fact type, provenance or exact endpoint coordinates differ.')
++        accepted.append(json.loads(canonical_json(expected)))
++        seen.add(identity)
++    return accepted
+diff --git a/tests/unit/test_a1_ceg.py b/tests/unit/test_a1_ceg.py
+new file mode 100644
+--- /dev/null
++++ b/tests/unit/test_a1_ceg.py
+@@ -0,0 +1,145 @@
++import csv
++from copy import deepcopy
++import json
++from types import SimpleNamespace
++
++import pytest
++
++from java_vuln_research.work1_agent.a1_ceg import install_ceg
++from java_vuln_research.work1_agent.codeql_evidence import (
++    CodeQLEvidenceProvider, MAX_FACT_BYTES, MAX_FACTS, fact_reference,
++    sha, source_hash, table_hash, verify_fact_refs,
++)
++
++
++@pytest.fixture
++def frozen(tmp_path):
++    root, db = tmp_path/'source',tmp_path/'database'
++    root.mkdir()
++    (root/'F.java').write_text('fixture source')
++    (db/'db-java').mkdir(parents=True)
++    (db/'db-java'/'fixture').write_text('table')
++    files = {
++        'database_metadata':db/'codeql-database.yml', 'database_source_zip':db/'src.zip',
++        'graph_csv':tmp_path/'graph.csv','native_sarif':tmp_path/'native.sarif',
++        'native_report':tmp_path/'native.json','query_execution_receipt':tmp_path/'graph-receipt.json',
++        'native_execution_receipt':tmp_path/'native-receipt.json',
++    }
++    files['database_metadata'].write_text('finalised: true')
++    files['database_source_zip'].write_bytes(b'fixture archive')
++    files['native_report'].write_text('{"vulnerabilities":[]}')
++    graph_query,native_query = tmp_path/'Graph.ql',tmp_path/'Path.ql'
++    graph_query.write_text('fixture graph query')
++    native_query.write_text('fixture path query')
++    with files['graph_csv'].open('w',newline='') as stream:
++        writer = csv.writer(stream)
++        writer.writerow(range(8))
++        writer.writerow(['CODEQL_DIRECT_CALL','F.java',2,3,'F.java',10,4,''])
++        for i in range(30):
++            writer.writerow(['CODEQL_CFG','F.java',3,1,'F.java',4,i+1,''])
++    def loc(line):
++        return {'location':{'physicalLocation':{'artifactLocation':{'uri':'F.java'},
++                                                  'region':{'startLine':line,'startColumn':1}}}}
++    sarif = {'version':'2.1.0','runs':[{'invocations':[{'executionSuccessful':True}],
++        'results':[{'ruleId':'fixture/path','codeFlows':[{'threadFlows':[{
++            'locations':[loc(n) for n in range(1,11)]}]}]}]}]}
++    files['native_sarif'].write_text(json.dumps(sarif))
++    s_hash = source_hash(root)
++    files['query_execution_receipt'].write_text(json.dumps({
++        'source_tree_sha256':s_hash,'database':str(db),'graph_sha256':sha(files['graph_csv']),
++        'query_sha256':sha(graph_query)}))
++    files['native_execution_receipt'].write_text(json.dumps({
++        'source_tree_sha256':s_hash,'sarif_sha256':sha(files['native_sarif']),
++        'report_sha256':sha(files['native_report']),
++        'queries':[{'path':str(native_query),'sha256':sha(native_query)}]}))
++    item = {'source_root':str(root),'source_tree_sha256':s_hash,'database_finalised':True,
++            'native_status':'complete','database':str(db),
++            'database_table_fingerprint':{'directory':str(db/'db-java'),'tree_sha256':table_hash(db/'db-java')},
++            'native_queries':[{'file':str(native_query),'sha256':sha(native_query),'id':'fixture/path','kind':'path-problem'}],
++            **{k:{'file':str(p),'sha256':sha(p)} for k,p in files.items()}}
++    manifest = tmp_path/'inventory.json'
++    manifest.write_text(json.dumps({'navigation_query':{'file':str(graph_query),'sha256':sha(graph_query)},
++                                    'projects':{'fixture':item}}))
++    methods = {'main':SimpleNamespace(repository_relative_path='F.java',start_line=1,end_line=5),
++               'callee':SimpleNamespace(repository_relative_path='F.java',start_line=10,end_line=12)}
++    proof = {'method_id':'main','file':'F.java','start_line':1,'end_line':5,'source':'unchanged'}
++    return root, manifest, files, methods, proof
++
++
++def test_priority_cap_provenance_cache_and_unknown(frozen):
++    root, manifest, files, methods, proof = frozen
++    provider = CodeQLEvidenceProvider(manifest,sha(manifest),'fixture',root)
++    facts,stats = provider.pack('main',[proof],methods)
++    assert len(facts)==MAX_FACTS and stats['utf8_bytes']<=MAX_FACT_BYTES
++    assert stats['eligible']==32 and stats['truncated_count']+stats['truncated_bytes']==24
++    native,call = facts[:2]
++    assert native['type']=='NATIVE_TAINT_PATH' and native['omitted_path_points']==2
++    assert native['query']['rule_id']=='fixture/path'
++    assert native['artifact']['sha256']==sha(files['native_sarif'])
++    assert call['from']=={'file':'F.java','line':2,'column':3,'method_id':'main'}
++    assert call['to']=={'file':'F.java','line':10,'column':4,'method_id':'callee'}
++    assert call['origin']=={'csv_record':2}
++    assert all(f['unknown'] and f['database']['table_sha256'] and f['query']['sha256'] for f in facts)
++    saved = deepcopy(facts)
++    facts[0]['to']['line'] = 99
++    assert provider.pack('main',[proof],methods)[0]==saved
++    assert provider.stats['csv_reads']==provider.stats['sarif_reads']==1
++    assert provider.stats['focus_cache_hits']==1
++    assert provider.pack('main',[],methods)[1]['status']=='FOCUS_SOURCE_NOT_VISIBLE'
++
++
++def test_fact_refs_reject_unsupported_claims_and_mutation(frozen):
++    root, manifest, _, methods, proof = frozen
++    provider = CodeQLEvidenceProvider(manifest,sha(manifest),'fixture',root)
++    facts,_ = provider.pack('main',[proof],methods)
++    fact = facts[1]
++    ref = fact_reference(fact)
++    active = {fact['fact_id']:fact}
++    assert verify_fact_refs([ref],active)==[ref]
++    invalid = [
++        {**ref,'fact_id':'unknown'}, {**ref,'type':'NATIVE_TAINT_PATH'},
++        {**ref,'artifact_sha256':'wrong'}, {**ref,'to':{**ref['to'],'column':99}},
++        {**ref,'from':{**ref['from'],'line':True}},
++    ]
++    for value in invalid:
++        with pytest.raises(ValueError):
++            verify_fact_refs([value],active)
++    for refs,current in (([ref,ref],active),([ref],{})):
++        with pytest.raises(ValueError):
++            verify_fact_refs(refs,current)
++
++
++def test_input_drift_rejected(frozen):
++    root,manifest,files,_,_ = frozen
++    files['graph_csv'].write_text('tampered')
++    with pytest.raises(ValueError,match='input hash mismatch'):
++        CodeQLEvidenceProvider(manifest,sha(manifest),'fixture',root)
++
++
++def test_reasoning_only_and_sidecar_leave_legacy_candidate_intact(tmp_path, frozen):
++    root,manifest,_,methods,proof = frozen
++    provider = CodeQLEvidenceProvider(manifest,sha(manifest),'fixture',root)
++    calls, accepted = [],[]
++    def ask(role,context):
++        calls.append((role,context))
++        return {}
++    def candidate(draft):
++        accepted.append(draft['steps'])
++        return 'legacy-candidate'
++    runner = SimpleNamespace(ask=ask,candidate=candidate,methods=methods,output=tmp_path,event=lambda *a,**k:None)
++    install_ceg(runner,None)
++    assert runner.ask is ask and runner.candidate is candidate
++    install_ceg(runner,provider)
++    ctx = {'focus':{'method_id':'main'},'source_evidence':[proof]}
++    runner.ask('discovery',{})
++    runner.ask('reasoning',ctx)
++    assert calls[-1][1]['source_evidence']==ctx['source_evidence'] and 'codeql_facts' not in ctx
++    fact = calls[-1][1]['codeql_facts'][1]
++    draft = {'steps':['same legacy steps'],'fact_refs':[fact_reference(fact)]}
++    assert runner.candidate(draft)=='legacy-candidate'
++    assert accepted==[['same legacy steps']]
++    assert json.loads((tmp_path/'codeql-fact-refs.jsonl').read_bytes())['fact_refs']==draft['fact_refs']
++    runner.ask('verification',{'candidates':['legacy']})
++    assert calls[-1][1]=={'candidates':['legacy']}
++    with pytest.raises(ValueError):
++        runner.candidate(draft)

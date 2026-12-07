@@ -1,0 +1,1648 @@
+{
+  "cases": [
+    {
+      "arms": [
+        {
+          "actual_model_target_reads": 2,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A0",
+          "new_labeled_methods": 0,
+          "new_method_details": [],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 2,
+          "target_total": 3
+        },
+        {
+          "actual_model_target_reads": 2,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A1",
+          "new_labeled_methods": 0,
+          "new_method_details": [],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 2,
+          "target_total": 3
+        },
+        {
+          "actual_model_target_reads": 2,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A2",
+          "new_labeled_methods": 0,
+          "new_method_details": [
+            {
+              "callable": {
+                "end_line": 53,
+                "entity_id": "entity-0e57d4e4c26ebe13b596a194",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+                "method_id": "entity-0e57d4e4c26ebe13b596a194",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowMultiBranchProjectFactory.doCreateProject",
+                "signature": "doCreateProject(ItemGroup<?>,String,Map<String,Object>)",
+                "start_line": 48,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowMultiBranchProjectFactory"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 64,
+                "entity_id": "entity-9d98a644a1863051bbed79fd",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+                "method_id": "entity-9d98a644a1863051bbed79fd",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.SCMVar.getName",
+                "signature": "getName()",
+                "start_line": 61,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.SCMVar"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 82,
+                "entity_id": "entity-cb30bf5ca8524ca62c803380",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+                "method_id": "entity-cb30bf5ca8524ca62c803380",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.decorateACL",
+                "signature": "decorateACL(ACL)",
+                "start_line": 64,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 36,
+                "entity_id": "entity-cef1acd5349da6bf3b690671",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyTrackerAction.java",
+                "method_id": "entity-cef1acd5349da6bf3b690671",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyTrackerAction.toString",
+                "signature": "toString()",
+                "start_line": 33,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyTrackerAction"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 80,
+                "entity_id": "entity-f1155b6743340e851a142ae6",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+                "method_id": "entity-f1155b6743340e851a142ae6",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.$anon@66:26.hasPermission",
+                "signature": "hasPermission(Authentication,Permission)",
+                "start_line": 67,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.$anon@66:26"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 54,
+                "entity_id": "entity-fc2a7785d03784a44fb06286",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+                "method_id": "entity-fc2a7785d03784a44fb06286",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty.jobDecorator",
+                "signature": "jobDecorator(Class<P>)",
+                "start_line": 51,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            }
+          ],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 2,
+          "target_total": 3
+        },
+        {
+          "actual_model_target_reads": 2,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A3",
+          "new_labeled_methods": 0,
+          "new_method_details": [
+            {
+              "callable": {
+                "end_line": 53,
+                "entity_id": "entity-0e57d4e4c26ebe13b596a194",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+                "method_id": "entity-0e57d4e4c26ebe13b596a194",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowMultiBranchProjectFactory.doCreateProject",
+                "signature": "doCreateProject(ItemGroup<?>,String,Map<String,Object>)",
+                "start_line": 48,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowMultiBranchProjectFactory"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 64,
+                "entity_id": "entity-9d98a644a1863051bbed79fd",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+                "method_id": "entity-9d98a644a1863051bbed79fd",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.SCMVar.getName",
+                "signature": "getName()",
+                "start_line": 61,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.SCMVar"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 82,
+                "entity_id": "entity-cb30bf5ca8524ca62c803380",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+                "method_id": "entity-cb30bf5ca8524ca62c803380",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.decorateACL",
+                "signature": "decorateACL(ACL)",
+                "start_line": 64,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 36,
+                "entity_id": "entity-cef1acd5349da6bf3b690671",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyTrackerAction.java",
+                "method_id": "entity-cef1acd5349da6bf3b690671",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyTrackerAction.toString",
+                "signature": "toString()",
+                "start_line": 33,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyTrackerAction"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 80,
+                "entity_id": "entity-f1155b6743340e851a142ae6",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+                "method_id": "entity-f1155b6743340e851a142ae6",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.$anon@66:26.hasPermission",
+                "signature": "hasPermission(Authentication,Permission)",
+                "start_line": 67,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.$anon@66:26"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 54,
+                "entity_id": "entity-fc2a7785d03784a44fb06286",
+                "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+                "method_id": "entity-fc2a7785d03784a44fb06286",
+                "name": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty.jobDecorator",
+                "signature": "jobDecorator(Class<P>)",
+                "start_line": 51,
+                "type": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            }
+          ],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 2,
+          "target_total": 3
+        }
+      ],
+      "automatic_contracts": 0,
+      "baseline_primary": {
+        "alerts": 4,
+        "details": [
+          {
+            "benchmark_hit": true,
+            "fingerprint": "bcand-fdf632d439031af51e49d88c",
+            "matched_methods": [
+              [
+                "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+                "Execution",
+                "run"
+              ]
+            ],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 1
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-9af59ed0b0842ef4b38dd12a",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-3946d10cbe8bf22444979f7b",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-08bee643a65637fceddc4bcc",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          }
+        ],
+        "f1": 0.4,
+        "metric": "Unmodified hash-pinned IRIS method-intersection evaluator; existing independent declaration-table adapter.",
+        "paths": 4,
+        "precision": 0.25,
+        "raw_original_result": {
+          "num_paths": 4,
+          "num_results": 4,
+          "num_tp_paths_file": 1,
+          "num_tp_paths_method": 1,
+          "num_tp_results_file": 1,
+          "num_tp_results_method": 1,
+          "recall_file": true,
+          "recall_method": true
+        },
+        "recall": 1,
+        "reference_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+        "status": "available",
+        "targets": [
+          [
+            "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+            "Execution",
+            "getFilePathSuffix"
+          ],
+          [
+            "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+            "Execution",
+            "run"
+          ],
+          [
+            "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+            "ReadTrustedStep",
+            "getPath"
+          ]
+        ],
+        "tp_paths": 1
+      },
+      "baseline_requests": 24,
+      "baseline_target_reads": 2,
+      "baseline_tokens": 235545,
+      "baseline_typed": {
+        "alerts": 0,
+        "details": [],
+        "f1": 0,
+        "metric": "Unmodified hash-pinned IRIS method-intersection evaluator; existing independent declaration-table adapter.",
+        "paths": 0,
+        "precision": 0,
+        "raw_original_result": {
+          "num_paths": 0,
+          "num_results": 0,
+          "num_tp_paths_file": 0,
+          "num_tp_paths_method": 0,
+          "num_tp_results_file": 0,
+          "num_tp_results_method": 0,
+          "recall_file": false,
+          "recall_method": false
+        },
+        "recall": 0,
+        "reference_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+        "status": "available",
+        "targets": [
+          [
+            "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+            "Execution",
+            "getFilePathSuffix"
+          ],
+          [
+            "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+            "Execution",
+            "run"
+          ],
+          [
+            "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+            "ReadTrustedStep",
+            "getPath"
+          ]
+        ],
+        "tp_paths": 0
+      },
+      "context_controls": null,
+      "key": "project_fresh_fixed",
+      "target_methods": [
+        {
+          "end_line": 81,
+          "entity_id": "entity-3d7967ade31cabd0007fa689",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+          "method_id": "entity-3d7967ade31cabd0007fa689",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.getPath",
+          "signature": "getPath()",
+          "start_line": 79,
+          "type": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep"
+        },
+        {
+          "end_line": 216,
+          "entity_id": "entity-0155d1c06bd5b3898332b4be",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+          "method_id": "entity-0155d1c06bd5b3898332b4be",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+          "signature": "run()",
+          "start_line": 89,
+          "type": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution"
+        },
+        {
+          "end_line": 224,
+          "entity_id": "entity-1357d0e03234bfa326a7a246",
+          "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+          "method_id": "entity-1357d0e03234bfa326a7a246",
+          "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.getFilePathSuffix",
+          "signature": "getFilePathSuffix()",
+          "start_line": 222,
+          "type": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution"
+        }
+      ],
+      "target_total": 3
+    },
+    {
+      "arms": [
+        {
+          "actual_model_target_reads": 0,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A0",
+          "new_labeled_methods": 0,
+          "new_method_details": [],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 0,
+          "target_total": 2
+        },
+        {
+          "actual_model_target_reads": 0,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A1",
+          "new_labeled_methods": 0,
+          "new_method_details": [],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 0,
+          "target_total": 2
+        },
+        {
+          "actual_model_target_reads": 0,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A2",
+          "new_labeled_methods": 0,
+          "new_method_details": [
+            {
+              "callable": {
+                "end_line": 46,
+                "entity_id": "entity-08b739fab676e09586ec15c3",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+                "method_id": "entity-08b739fab676e09586ec15c3",
+                "name": "com.xxl.job.admin.controller.UserController.index",
+                "signature": "index(Model)",
+                "start_line": 37,
+                "type": "com.xxl.job.admin.controller.UserController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-0e5f3a375a95e5b5ce7bcc65"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 64,
+                "entity_id": "entity-4e4881a2248a802fbe1c525d",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+                "method_id": "entity-4e4881a2248a802fbe1c525d",
+                "name": "com.xxl.job.admin.controller.JobInfoController.index",
+                "signature": "index(HttpServletRequest,Model,int)",
+                "start_line": 43,
+                "type": "com.xxl.job.admin.controller.JobInfoController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-32af175b5128fe4d3fd20bef",
+                "risk-7723c0ec5656b6ba1afc479c",
+                "risk-7f1078a0489d9801b07d1ddc",
+                "risk-ffbd48e22798bbdd96a5c7f2",
+                "risk-01dd8d076da63207274a4648"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 39,
+                "entity_id": "entity-8bffa38683ec04aec5c4115d",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+                "method_id": "entity-8bffa38683ec04aec5c4115d",
+                "name": "com.xxl.job.admin.controller.JobGroupController.index",
+                "signature": "index(Model)",
+                "start_line": 36,
+                "type": "com.xxl.job.admin.controller.JobGroupController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 77,
+                "entity_id": "entity-aa06a38d2c8091eab4dc3952",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobLogController.java",
+                "method_id": "entity-aa06a38d2c8091eab4dc3952",
+                "name": "com.xxl.job.admin.controller.JobLogController.index",
+                "signature": "index(HttpServletRequest,Model,Integer)",
+                "start_line": 49,
+                "type": "com.xxl.job.admin.controller.JobLogController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-e4f3ddea632b18d97b1e5b38",
+                "risk-04edafebdec4fd2889aa8686"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 43,
+                "entity_id": "entity-bfb3c855871ad47f5fbc8416",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/IndexController.java",
+                "method_id": "entity-bfb3c855871ad47f5fbc8416",
+                "name": "com.xxl.job.admin.controller.IndexController.index",
+                "signature": "index(Model)",
+                "start_line": 36,
+                "type": "com.xxl.job.admin.controller.IndexController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 70,
+                "entity_id": "entity-dace99c80b9f8a7d3ba07814",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobApiController.java",
+                "method_id": "entity-dace99c80b9f8a7d3ba07814",
+                "name": "com.xxl.job.admin.controller.JobApiController.api",
+                "signature": "api(HttpServletRequest,String,String)",
+                "start_line": 38,
+                "type": "com.xxl.job.admin.controller.JobApiController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            }
+          ],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 0,
+          "target_total": 2
+        },
+        {
+          "actual_model_target_reads": 0,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A3",
+          "new_labeled_methods": 0,
+          "new_method_details": [
+            {
+              "callable": {
+                "end_line": 46,
+                "entity_id": "entity-08b739fab676e09586ec15c3",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+                "method_id": "entity-08b739fab676e09586ec15c3",
+                "name": "com.xxl.job.admin.controller.UserController.index",
+                "signature": "index(Model)",
+                "start_line": 37,
+                "type": "com.xxl.job.admin.controller.UserController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-0e5f3a375a95e5b5ce7bcc65"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 64,
+                "entity_id": "entity-4e4881a2248a802fbe1c525d",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+                "method_id": "entity-4e4881a2248a802fbe1c525d",
+                "name": "com.xxl.job.admin.controller.JobInfoController.index",
+                "signature": "index(HttpServletRequest,Model,int)",
+                "start_line": 43,
+                "type": "com.xxl.job.admin.controller.JobInfoController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-32af175b5128fe4d3fd20bef",
+                "risk-7723c0ec5656b6ba1afc479c",
+                "risk-7f1078a0489d9801b07d1ddc",
+                "risk-ffbd48e22798bbdd96a5c7f2",
+                "risk-01dd8d076da63207274a4648"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 39,
+                "entity_id": "entity-8bffa38683ec04aec5c4115d",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+                "method_id": "entity-8bffa38683ec04aec5c4115d",
+                "name": "com.xxl.job.admin.controller.JobGroupController.index",
+                "signature": "index(Model)",
+                "start_line": 36,
+                "type": "com.xxl.job.admin.controller.JobGroupController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 77,
+                "entity_id": "entity-aa06a38d2c8091eab4dc3952",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobLogController.java",
+                "method_id": "entity-aa06a38d2c8091eab4dc3952",
+                "name": "com.xxl.job.admin.controller.JobLogController.index",
+                "signature": "index(HttpServletRequest,Model,Integer)",
+                "start_line": 49,
+                "type": "com.xxl.job.admin.controller.JobLogController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-e4f3ddea632b18d97b1e5b38",
+                "risk-04edafebdec4fd2889aa8686"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 43,
+                "entity_id": "entity-bfb3c855871ad47f5fbc8416",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/IndexController.java",
+                "method_id": "entity-bfb3c855871ad47f5fbc8416",
+                "name": "com.xxl.job.admin.controller.IndexController.index",
+                "signature": "index(Model)",
+                "start_line": 36,
+                "type": "com.xxl.job.admin.controller.IndexController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 70,
+                "entity_id": "entity-dace99c80b9f8a7d3ba07814",
+                "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobApiController.java",
+                "method_id": "entity-dace99c80b9f8a7d3ba07814",
+                "name": "com.xxl.job.admin.controller.JobApiController.api",
+                "signature": "api(HttpServletRequest,String,String)",
+                "start_line": 38,
+                "type": "com.xxl.job.admin.controller.JobApiController"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            }
+          ],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 0,
+          "target_total": 2
+        }
+      ],
+      "automatic_contracts": 0,
+      "baseline_primary": {
+        "alerts": 8,
+        "details": [
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-2690133c391b18ad541ab018",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-da52e44e27b88209576bbf55",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-94d150868a04a84b9d5ce418",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-9627883b6438b0ebccf3a8b3",
+            "matched_methods": [],
+            "original_filter_applied": true,
+            "paths": 0,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-1d8ddfc5cfe84e9228e20744",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-e4ef29c7a89a1297723b3d6a",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-0af573022024933c8f8f7fd4",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-0cb9893a3cc8b600815325b9",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          }
+        ],
+        "f1": 0,
+        "metric": "Unmodified hash-pinned IRIS method-intersection evaluator; existing independent declaration-table adapter.",
+        "paths": 7,
+        "precision": 0.0,
+        "raw_original_result": {
+          "num_paths": 7,
+          "num_results": 8,
+          "num_tp_paths_file": 0,
+          "num_tp_paths_method": 0,
+          "num_tp_results_file": 0,
+          "num_tp_results_method": 0,
+          "recall_file": false,
+          "recall_method": false
+        },
+        "recall": 0,
+        "reference_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+        "status": "available",
+        "targets": [
+          [
+            "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+            "JobGroupController",
+            "save"
+          ],
+          [
+            "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+            "UserController",
+            "pageList"
+          ]
+        ],
+        "tp_paths": 0
+      },
+      "baseline_requests": 18,
+      "baseline_target_reads": 0,
+      "baseline_tokens": 295359,
+      "baseline_typed": {
+        "alerts": 2,
+        "details": [
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-94d150868a04a84b9d5ce418",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-9627883b6438b0ebccf3a8b3",
+            "matched_methods": [],
+            "original_filter_applied": true,
+            "paths": 0,
+            "tp_paths": 0
+          }
+        ],
+        "f1": 0,
+        "metric": "Unmodified hash-pinned IRIS method-intersection evaluator; existing independent declaration-table adapter.",
+        "paths": 1,
+        "precision": 0.0,
+        "raw_original_result": {
+          "num_paths": 1,
+          "num_results": 2,
+          "num_tp_paths_file": 0,
+          "num_tp_paths_method": 0,
+          "num_tp_results_file": 0,
+          "num_tp_results_method": 0,
+          "recall_file": false,
+          "recall_method": false
+        },
+        "recall": 0,
+        "reference_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+        "status": "available",
+        "targets": [
+          [
+            "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+            "JobGroupController",
+            "save"
+          ],
+          [
+            "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+            "UserController",
+            "pageList"
+          ]
+        ],
+        "tp_paths": 0
+      },
+      "context_controls": null,
+      "key": "case_j",
+      "target_methods": [
+        {
+          "end_line": 88,
+          "entity_id": "entity-4602f8ba5cf16bafa9dabad6",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+          "method_id": "entity-4602f8ba5cf16bafa9dabad6",
+          "name": "com.xxl.job.admin.controller.JobGroupController.save",
+          "signature": "save(XxlJobGroup)",
+          "start_line": 60,
+          "type": "com.xxl.job.admin.controller.JobGroupController"
+        },
+        {
+          "end_line": 65,
+          "entity_id": "entity-c144691a42162ab6f5abf0a8",
+          "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+          "method_id": "entity-c144691a42162ab6f5abf0a8",
+          "name": "com.xxl.job.admin.controller.UserController.pageList",
+          "signature": "pageList(int,int,String,int)",
+          "start_line": 48,
+          "type": "com.xxl.job.admin.controller.UserController"
+        }
+      ],
+      "target_total": 2
+    },
+    {
+      "arms": [
+        {
+          "actual_model_target_reads": 4,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A0",
+          "new_labeled_methods": 0,
+          "new_method_details": [],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 4,
+          "target_total": 6
+        },
+        {
+          "actual_model_target_reads": 4,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A1",
+          "new_labeled_methods": 0,
+          "new_method_details": [],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 4,
+          "target_total": 6
+        },
+        {
+          "actual_model_target_reads": 4,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A2",
+          "new_labeled_methods": 0,
+          "new_method_details": [
+            {
+              "callable": {
+                "end_line": 384,
+                "entity_id": "entity-0fa2d60342e366c246f5b317",
+                "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+                "method_id": "entity-0fa2d60342e366c246f5b317",
+                "name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForHTML",
+                "signature": "encodeForHTML(String)",
+                "start_line": 381,
+                "type": "org.apache.sling.xss.impl.XSSAPIImpl"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-1a7b44ada6901beed4ea183f"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 95,
+                "entity_id": "entity-29c928110504b5dc490c3818",
+                "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+                "method_id": "entity-29c928110504b5dc490c3818",
+                "name": "org.apache.sling.xss.impl.XSSFilterImpl.check",
+                "signature": "check(ProtectionContext,String)",
+                "start_line": 92,
+                "type": "org.apache.sling.xss.impl.XSSFilterImpl"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 110,
+                "entity_id": "entity-2fd0f5336b15e2100e953bff",
+                "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+                "method_id": "entity-2fd0f5336b15e2100e953bff",
+                "name": "org.apache.sling.xss.JSONUtil.writeProtected",
+                "signature": "writeProtected(JSONWriter,String,String[],XSSFilter)",
+                "start_line": 101,
+                "type": "org.apache.sling.xss.JSONUtil"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-7137bf317418d50b283a4fb2"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 392,
+                "entity_id": "entity-36a41713914094972e3972ad",
+                "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+                "method_id": "entity-36a41713914094972e3972ad",
+                "name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForHTMLAttr",
+                "signature": "encodeForHTMLAttr(String)",
+                "start_line": 389,
+                "type": "org.apache.sling.xss.impl.XSSAPIImpl"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-6368b3252292fdccc6ec2e26"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 152,
+                "entity_id": "entity-97003b448f28d1932c8538b0",
+                "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+                "method_id": "entity-97003b448f28d1932c8538b0",
+                "name": "org.apache.sling.xss.JSONUtil.writeWithProtected",
+                "signature": "writeWithProtected(JSONWriter,String,String[],XSSFilter)",
+                "start_line": 141,
+                "type": "org.apache.sling.xss.JSONUtil"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-8df367f6e3d6dd7cf6b3c8d2"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 113,
+                "entity_id": "entity-edbfd40ee3fffdb584866e4a",
+                "file": "src/main/java/org/apache/sling/xss/impl/LongValidationRule.java",
+                "method_id": "entity-edbfd40ee3fffdb584866e4a",
+                "name": "org.apache.sling.xss.impl.LongValidationRule.sanitize",
+                "signature": "sanitize(String,String)",
+                "start_line": 104,
+                "type": "org.apache.sling.xss.impl.LongValidationRule"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            }
+          ],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 4,
+          "target_total": 6
+        },
+        {
+          "actual_model_target_reads": 4,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A3",
+          "new_labeled_methods": 0,
+          "new_method_details": [
+            {
+              "callable": {
+                "end_line": 384,
+                "entity_id": "entity-0fa2d60342e366c246f5b317",
+                "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+                "method_id": "entity-0fa2d60342e366c246f5b317",
+                "name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForHTML",
+                "signature": "encodeForHTML(String)",
+                "start_line": 381,
+                "type": "org.apache.sling.xss.impl.XSSAPIImpl"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-1a7b44ada6901beed4ea183f"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 95,
+                "entity_id": "entity-29c928110504b5dc490c3818",
+                "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+                "method_id": "entity-29c928110504b5dc490c3818",
+                "name": "org.apache.sling.xss.impl.XSSFilterImpl.check",
+                "signature": "check(ProtectionContext,String)",
+                "start_line": 92,
+                "type": "org.apache.sling.xss.impl.XSSFilterImpl"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 110,
+                "entity_id": "entity-2fd0f5336b15e2100e953bff",
+                "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+                "method_id": "entity-2fd0f5336b15e2100e953bff",
+                "name": "org.apache.sling.xss.JSONUtil.writeProtected",
+                "signature": "writeProtected(JSONWriter,String,String[],XSSFilter)",
+                "start_line": 101,
+                "type": "org.apache.sling.xss.JSONUtil"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-7137bf317418d50b283a4fb2"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 392,
+                "entity_id": "entity-36a41713914094972e3972ad",
+                "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+                "method_id": "entity-36a41713914094972e3972ad",
+                "name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForHTMLAttr",
+                "signature": "encodeForHTMLAttr(String)",
+                "start_line": 389,
+                "type": "org.apache.sling.xss.impl.XSSAPIImpl"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-6368b3252292fdccc6ec2e26"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 152,
+                "entity_id": "entity-97003b448f28d1932c8538b0",
+                "file": "src/main/java/org/apache/sling/xss/JSONUtil.java",
+                "method_id": "entity-97003b448f28d1932c8538b0",
+                "name": "org.apache.sling.xss.JSONUtil.writeWithProtected",
+                "signature": "writeWithProtected(JSONWriter,String,String[],XSSFilter)",
+                "start_line": 141,
+                "type": "org.apache.sling.xss.JSONUtil"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-8df367f6e3d6dd7cf6b3c8d2"
+              ]
+            },
+            {
+              "callable": {
+                "end_line": 113,
+                "entity_id": "entity-edbfd40ee3fffdb584866e4a",
+                "file": "src/main/java/org/apache/sling/xss/impl/LongValidationRule.java",
+                "method_id": "entity-edbfd40ee3fffdb584866e4a",
+                "name": "org.apache.sling.xss.impl.LongValidationRule.sanitize",
+                "signature": "sanitize(String,String)",
+                "start_line": 104,
+                "type": "org.apache.sling.xss.impl.LongValidationRule"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            }
+          ],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 4,
+          "target_total": 6
+        }
+      ],
+      "automatic_contracts": 3,
+      "baseline_primary": {
+        "alerts": 3,
+        "details": [
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-51fc66b3ef8fdcda9b80005e",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-3a2f8666a4e7b63a32a2ad96",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-bd585dfc0d11ad68a3abc510",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          }
+        ],
+        "f1": 0,
+        "metric": "Unmodified hash-pinned IRIS method-intersection evaluator; existing independent declaration-table adapter.",
+        "paths": 3,
+        "precision": 0.0,
+        "raw_original_result": {
+          "num_paths": 3,
+          "num_results": 3,
+          "num_tp_paths_file": 2,
+          "num_tp_paths_method": 0,
+          "num_tp_results_file": 2,
+          "num_tp_results_method": 0,
+          "recall_file": true,
+          "recall_method": false
+        },
+        "recall": 0,
+        "reference_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+        "status": "available",
+        "targets": [
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "XSSAPIImpl",
+            "activate"
+          ],
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "XSSAPIImpl",
+            "encodeForJSString"
+          ],
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "XSSAPIImpl",
+            "getValidDimension"
+          ],
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+            "XSSFilterImpl",
+            "getFilterRule"
+          ],
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+            "XSSFilterImpl",
+            "handleEvent"
+          ],
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+            "XSSFilterImpl",
+            "updateDefaultHandler"
+          ]
+        ],
+        "tp_paths": 0
+      },
+      "baseline_requests": 28,
+      "baseline_target_reads": 4,
+      "baseline_tokens": 276557,
+      "baseline_typed": {
+        "alerts": 2,
+        "details": [
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-3a2f8666a4e7b63a32a2ad96",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-bd585dfc0d11ad68a3abc510",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          }
+        ],
+        "f1": 0,
+        "metric": "Unmodified hash-pinned IRIS method-intersection evaluator; existing independent declaration-table adapter.",
+        "paths": 2,
+        "precision": 0.0,
+        "raw_original_result": {
+          "num_paths": 2,
+          "num_results": 2,
+          "num_tp_paths_file": 1,
+          "num_tp_paths_method": 0,
+          "num_tp_results_file": 1,
+          "num_tp_results_method": 0,
+          "recall_file": true,
+          "recall_method": false
+        },
+        "recall": 0,
+        "reference_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+        "status": "available",
+        "targets": [
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "XSSAPIImpl",
+            "activate"
+          ],
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "XSSAPIImpl",
+            "encodeForJSString"
+          ],
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+            "XSSAPIImpl",
+            "getValidDimension"
+          ],
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+            "XSSFilterImpl",
+            "getFilterRule"
+          ],
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+            "XSSFilterImpl",
+            "handleEvent"
+          ],
+          [
+            "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+            "XSSFilterImpl",
+            "updateDefaultHandler"
+          ]
+        ],
+        "tp_paths": 0
+      },
+      "context_controls": {
+        "all_passed": true,
+        "binary_sha256": "45195faeb11e5ab6251da4f0f19f06748ab340f3477d2a5eef73bdf8a867c74d",
+        "checks": {
+          "negative_block_not_general_json_encoder": true,
+          "negative_source_not_html_script_boundary_safe": true,
+          "negative_source_not_quoted_html_attribute_safe": true,
+          "positive_block_removes_literal_html_script_end": true,
+          "positive_source_roundtrips_standalone_json": true
+        },
+        "output_sha256": "b4f9f9a6e68fcf87d11b79c80ec355408183191a93f58bac0ee821b46865bd07",
+        "scope": "Benign parser-boundary controls, not a project exploit or proof of a complete vulnerability chain.",
+        "source_sha256": "c341e040944b31f8364afec6184dc4cbf97211bcd7e28104c1c873f4c4d717a3",
+        "tool_calls": 2
+      },
+      "key": "case_k",
+      "target_methods": [
+        {
+          "end_line": 68,
+          "entity_id": "entity-78e15213c3b5a9ee84f94a3f",
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+          "method_id": "entity-78e15213c3b5a9ee84f94a3f",
+          "name": "org.apache.sling.xss.impl.XSSAPIImpl.activate",
+          "signature": "activate()",
+          "start_line": 62,
+          "type": "org.apache.sling.xss.impl.XSSAPIImpl"
+        },
+        {
+          "end_line": 135,
+          "entity_id": "entity-eddac20f891b7bccfefb52e2",
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+          "method_id": "entity-eddac20f891b7bccfefb52e2",
+          "name": "org.apache.sling.xss.impl.XSSAPIImpl.getValidDimension",
+          "signature": "getValidDimension(String,String)",
+          "start_line": 119,
+          "type": "org.apache.sling.xss.impl.XSSAPIImpl"
+        },
+        {
+          "end_line": 416,
+          "entity_id": "entity-603d9cf191ad53d26de33885",
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+          "method_id": "entity-603d9cf191ad53d26de33885",
+          "name": "org.apache.sling.xss.impl.XSSAPIImpl.encodeForJSString",
+          "signature": "encodeForJSString(String)",
+          "start_line": 413,
+          "type": "org.apache.sling.xss.impl.XSSAPIImpl"
+        },
+        {
+          "end_line": 90,
+          "entity_id": "entity-ddddfee0ca58a7ba400f9c12",
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+          "method_id": "entity-ddddfee0ca58a7ba400f9c12",
+          "name": "org.apache.sling.xss.impl.XSSFilterImpl.handleEvent",
+          "signature": "handleEvent(Event)",
+          "start_line": 83,
+          "type": "org.apache.sling.xss.impl.XSSFilterImpl"
+        },
+        {
+          "end_line": 157,
+          "entity_id": "entity-abec514cc2397c33a50db5d9",
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+          "method_id": "entity-abec514cc2397c33a50db5d9",
+          "name": "org.apache.sling.xss.impl.XSSFilterImpl.updateDefaultHandler",
+          "signature": "updateDefaultHandler()",
+          "start_line": 114,
+          "type": "org.apache.sling.xss.impl.XSSFilterImpl"
+        },
+        {
+          "end_line": 171,
+          "entity_id": "entity-df5ab557621efc33b19cc994",
+          "file": "src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java",
+          "method_id": "entity-df5ab557621efc33b19cc994",
+          "name": "org.apache.sling.xss.impl.XSSFilterImpl.getFilterRule",
+          "signature": "getFilterRule(ProtectionContext)",
+          "start_line": 163,
+          "type": "org.apache.sling.xss.impl.XSSFilterImpl"
+        }
+      ],
+      "target_total": 6
+    },
+    {
+      "arms": [
+        {
+          "actual_model_target_reads": 2,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A0",
+          "new_labeled_methods": 0,
+          "new_method_details": [],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 2,
+          "target_total": 2
+        },
+        {
+          "actual_model_target_reads": 2,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A1",
+          "new_labeled_methods": 0,
+          "new_method_details": [],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 2,
+          "target_total": 2
+        },
+        {
+          "actual_model_target_reads": 2,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A2",
+          "new_labeled_methods": 0,
+          "new_method_details": [
+            {
+              "callable": {
+                "end_line": 110,
+                "entity_id": "entity-02200b66dc743b1feadfdb10",
+                "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+                "method_id": "entity-02200b66dc743b1feadfdb10",
+                "name": "org.sqlite.SQLiteConfig.createConnection",
+                "signature": "createConnection(String)",
+                "start_line": 108,
+                "type": "org.sqlite.SQLiteConfig"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 49,
+                "entity_id": "entity-3cc221d2a875e6d3fc6f0977",
+                "file": "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+                "method_id": "entity-3cc221d2a875e6d3fc6f0977",
+                "name": "org.sqlite.javax.SQLiteConnectionPoolDataSource.getPooledConnection",
+                "signature": "getPooledConnection(String,String)",
+                "start_line": 47,
+                "type": "org.sqlite.javax.SQLiteConnectionPoolDataSource"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 465,
+                "entity_id": "entity-958679a515f35c16fdcec7ed",
+                "file": "src/main/java/org/sqlite/SQLiteDataSource.java",
+                "method_id": "entity-958679a515f35c16fdcec7ed",
+                "name": "org.sqlite.SQLiteDataSource.getConnection",
+                "signature": "getConnection(String,String)",
+                "start_line": 460,
+                "type": "org.sqlite.SQLiteDataSource"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 41,
+                "entity_id": "entity-d1201f4c9498cd355e417d63",
+                "file": "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+                "method_id": "entity-d1201f4c9498cd355e417d63",
+                "name": "org.sqlite.javax.SQLiteConnectionPoolDataSource.getPooledConnection",
+                "signature": "getPooledConnection()",
+                "start_line": 39,
+                "type": "org.sqlite.javax.SQLiteConnectionPoolDataSource"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 457,
+                "entity_id": "entity-e9e9062866b5d148f05f87cc",
+                "file": "src/main/java/org/sqlite/SQLiteDataSource.java",
+                "method_id": "entity-e9e9062866b5d148f05f87cc",
+                "name": "org.sqlite.SQLiteDataSource.getConnection",
+                "signature": "getConnection()",
+                "start_line": 455,
+                "type": "org.sqlite.SQLiteDataSource"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 334,
+                "entity_id": "entity-fe01b78b994c6633d0074a5c",
+                "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+                "method_id": "entity-fe01b78b994c6633d0074a5c",
+                "name": "org.sqlite.SQLiteConfig.toProperties",
+                "signature": "toProperties()",
+                "start_line": 318,
+                "type": "org.sqlite.SQLiteConfig"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-aaa76a5eb1f1442cade52660",
+                "risk-b2a08eba577111b7e80d0595",
+                "risk-c09d15622b556deec8c33de7"
+              ]
+            }
+          ],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 2,
+          "target_total": 2
+        },
+        {
+          "actual_model_target_reads": 2,
+          "actual_model_target_reads_unchanged": true,
+          "arm": "A3",
+          "new_labeled_methods": 0,
+          "new_method_details": [
+            {
+              "callable": {
+                "end_line": 110,
+                "entity_id": "entity-02200b66dc743b1feadfdb10",
+                "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+                "method_id": "entity-02200b66dc743b1feadfdb10",
+                "name": "org.sqlite.SQLiteConfig.createConnection",
+                "signature": "createConnection(String)",
+                "start_line": 108,
+                "type": "org.sqlite.SQLiteConfig"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 49,
+                "entity_id": "entity-3cc221d2a875e6d3fc6f0977",
+                "file": "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+                "method_id": "entity-3cc221d2a875e6d3fc6f0977",
+                "name": "org.sqlite.javax.SQLiteConnectionPoolDataSource.getPooledConnection",
+                "signature": "getPooledConnection(String,String)",
+                "start_line": 47,
+                "type": "org.sqlite.javax.SQLiteConnectionPoolDataSource"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 465,
+                "entity_id": "entity-958679a515f35c16fdcec7ed",
+                "file": "src/main/java/org/sqlite/SQLiteDataSource.java",
+                "method_id": "entity-958679a515f35c16fdcec7ed",
+                "name": "org.sqlite.SQLiteDataSource.getConnection",
+                "signature": "getConnection(String,String)",
+                "start_line": 460,
+                "type": "org.sqlite.SQLiteDataSource"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 41,
+                "entity_id": "entity-d1201f4c9498cd355e417d63",
+                "file": "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+                "method_id": "entity-d1201f4c9498cd355e417d63",
+                "name": "org.sqlite.javax.SQLiteConnectionPoolDataSource.getPooledConnection",
+                "signature": "getPooledConnection()",
+                "start_line": 39,
+                "type": "org.sqlite.javax.SQLiteConnectionPoolDataSource"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 457,
+                "entity_id": "entity-e9e9062866b5d148f05f87cc",
+                "file": "src/main/java/org/sqlite/SQLiteDataSource.java",
+                "method_id": "entity-e9e9062866b5d148f05f87cc",
+                "name": "org.sqlite.SQLiteDataSource.getConnection",
+                "signature": "getConnection()",
+                "start_line": 455,
+                "type": "org.sqlite.SQLiteDataSource"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": []
+            },
+            {
+              "callable": {
+                "end_line": 334,
+                "entity_id": "entity-fe01b78b994c6633d0074a5c",
+                "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+                "method_id": "entity-fe01b78b994c6633d0074a5c",
+                "name": "org.sqlite.SQLiteConfig.toProperties",
+                "signature": "toProperties()",
+                "start_line": 318,
+                "type": "org.sqlite.SQLiteConfig"
+              },
+              "matched_diagnostic_label": false,
+              "risk_sites": [
+                "risk-aaa76a5eb1f1442cade52660",
+                "risk-b2a08eba577111b7e80d0595",
+                "risk-c09d15622b556deec8c33de7"
+              ]
+            }
+          ],
+          "offline_tool_read_is_not_model_context": true,
+          "target_method_reads": 2,
+          "target_total": 2
+        }
+      ],
+      "automatic_contracts": 0,
+      "baseline_primary": {
+        "alerts": 6,
+        "details": [
+          {
+            "benchmark_hit": true,
+            "fingerprint": "bcand-8b1bf7c3f362cea7bbb3da39",
+            "matched_methods": [
+              [
+                "src/main/java/org/sqlite/SQLiteConnection.java",
+                "SQLiteConnection",
+                "open"
+              ]
+            ],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 1
+          },
+          {
+            "benchmark_hit": true,
+            "fingerprint": "bcand-fba7fc4ffb855e565a3153d6",
+            "matched_methods": [
+              [
+                "src/main/java/org/sqlite/SQLiteConnection.java",
+                "SQLiteConnection",
+                "open"
+              ]
+            ],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 1
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-99a93fe94ee24d890d1ca08a",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": true,
+            "fingerprint": "bcand-fd2f66ccf734d40134bfa01e",
+            "matched_methods": [
+              [
+                "src/main/java/org/sqlite/SQLiteConnection.java",
+                "SQLiteConnection",
+                "extractResource"
+              ],
+              [
+                "src/main/java/org/sqlite/SQLiteConnection.java",
+                "SQLiteConnection",
+                "open"
+              ]
+            ],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 1
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-36a38dd0e7acd8272c2c67f8",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          },
+          {
+            "benchmark_hit": false,
+            "fingerprint": "bcand-0c359ce23804d651a6e84797",
+            "matched_methods": [],
+            "original_filter_applied": false,
+            "paths": 1,
+            "tp_paths": 0
+          }
+        ],
+        "f1": 0.6666666666666666,
+        "metric": "Unmodified hash-pinned IRIS method-intersection evaluator; existing independent declaration-table adapter.",
+        "paths": 6,
+        "precision": 0.5,
+        "raw_original_result": {
+          "num_paths": 6,
+          "num_results": 6,
+          "num_tp_paths_file": 3,
+          "num_tp_paths_method": 3,
+          "num_tp_results_file": 3,
+          "num_tp_results_method": 3,
+          "recall_file": true,
+          "recall_method": true
+        },
+        "recall": 1,
+        "reference_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+        "status": "available",
+        "targets": [
+          [
+            "src/main/java/org/sqlite/SQLiteConnection.java",
+            "SQLiteConnection",
+            "extractResource"
+          ],
+          [
+            "src/main/java/org/sqlite/SQLiteConnection.java",
+            "SQLiteConnection",
+            "open"
+          ]
+        ],
+        "tp_paths": 3
+      },
+      "baseline_requests": 20,
+      "baseline_target_reads": 2,
+      "baseline_tokens": 287894,
+      "baseline_typed": {
+        "alerts": 0,
+        "details": [],
+        "f1": 0,
+        "metric": "Unmodified hash-pinned IRIS method-intersection evaluator; existing independent declaration-table adapter.",
+        "paths": 0,
+        "precision": 0,
+        "raw_original_result": {
+          "num_paths": 0,
+          "num_results": 0,
+          "num_tp_paths_file": 0,
+          "num_tp_paths_method": 0,
+          "num_tp_results_file": 0,
+          "num_tp_results_method": 0,
+          "recall_file": false,
+          "recall_method": false
+        },
+        "recall": 0,
+        "reference_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+        "status": "available",
+        "targets": [
+          [
+            "src/main/java/org/sqlite/SQLiteConnection.java",
+            "SQLiteConnection",
+            "extractResource"
+          ],
+          [
+            "src/main/java/org/sqlite/SQLiteConnection.java",
+            "SQLiteConnection",
+            "open"
+          ]
+        ],
+        "tp_paths": 0
+      },
+      "context_controls": null,
+      "key": "case_m",
+      "target_methods": [
+        {
+          "end_line": 288,
+          "entity_id": "entity-a6e5f5102a6ad28cba72879d",
+          "file": "src/main/java/org/sqlite/SQLiteConnection.java",
+          "method_id": "entity-a6e5f5102a6ad28cba72879d",
+          "name": "org.sqlite.SQLiteConnection.open",
+          "signature": "open(String,String,Properties)",
+          "start_line": 218,
+          "type": "org.sqlite.SQLiteConnection"
+        },
+        {
+          "end_line": 341,
+          "entity_id": "entity-02664d36f08832855a2300aa",
+          "file": "src/main/java/org/sqlite/SQLiteConnection.java",
+          "method_id": "entity-02664d36f08832855a2300aa",
+          "name": "org.sqlite.SQLiteConnection.extractResource",
+          "signature": "extractResource(URL)",
+          "start_line": 297,
+          "type": "org.sqlite.SQLiteConnection"
+        }
+      ],
+      "target_total": 2
+    }
+  ],
+  "detector_freeze_verified_files": 215,
+  "diagnostic_only": true,
+  "labels_not_used_by_detector": true,
+  "model_requests": 0,
+  "model_tokens": 0
+}

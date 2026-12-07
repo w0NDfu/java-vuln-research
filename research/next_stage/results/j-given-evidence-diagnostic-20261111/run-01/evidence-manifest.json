@@ -1,0 +1,464 @@
+[
+  {
+    "evidence_id": "bsrc-72239a21ad5dcf72fe68409c",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/WebMvcConfig.java",
+    "file_sha256": "f6e889f266424f44aaf973a3d6bdf474f8336cd7b784ac3ec8aa11e1b8b9f222",
+    "start_line": 22,
+    "end_line": 26,
+    "file_total_lines": 28,
+    "is_complete_method": true,
+    "omitted_ranges": [
+      [
+        1,
+        21
+      ],
+      [
+        27,
+        28
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-9e7a314e6f93d58ef494b148",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+    "file_sha256": "3e5ea1f535b930986f3e3ce826c21179215ed1e86bc54895fdeac2fbfaaa8683",
+    "start_line": 25,
+    "end_line": 39,
+    "file_total_lines": 181,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        1,
+        24
+      ],
+      [
+        40,
+        181
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-9c0fb1413f4c96921df32c2f",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+    "file_sha256": "3e5ea1f535b930986f3e3ce826c21179215ed1e86bc54895fdeac2fbfaaa8683",
+    "start_line": 41,
+    "end_line": 58,
+    "file_total_lines": 181,
+    "is_complete_method": true,
+    "omitted_ranges": [
+      [
+        1,
+        40
+      ],
+      [
+        59,
+        181
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-fd8cd1a702e9bb6def633db5",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+    "file_sha256": "3e5ea1f535b930986f3e3ce826c21179215ed1e86bc54895fdeac2fbfaaa8683",
+    "start_line": 60,
+    "end_line": 88,
+    "file_total_lines": 181,
+    "is_complete_method": true,
+    "omitted_ranges": [
+      [
+        1,
+        59
+      ],
+      [
+        89,
+        181
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-3a3f5d613f2c46845de48acd",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobGroup.java",
+    "file_sha256": "e0bf0c3c800f8a2725d752ffa69bb78e129db945c90440f8f5d2548dd78b2ecf",
+    "start_line": 43,
+    "end_line": 45,
+    "file_total_lines": 67,
+    "is_complete_method": true,
+    "omitted_ranges": [
+      [
+        1,
+        42
+      ],
+      [
+        46,
+        67
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-1962a68ab8adf97ec1fdd9eb",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobGroup.java",
+    "file_sha256": "e0bf0c3c800f8a2725d752ffa69bb78e129db945c90440f8f5d2548dd78b2ecf",
+    "start_line": 47,
+    "end_line": 49,
+    "file_total_lines": 67,
+    "is_complete_method": true,
+    "omitted_ranges": [
+      [
+        1,
+        46
+      ],
+      [
+        50,
+        67
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-5320d863ccaad16ff471bd79",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+    "file_sha256": "e387e5de78d476d0844541ef3ec6316fb639194df4313b64af94b04a0c667fcc",
+    "start_line": 28,
+    "end_line": 46,
+    "file_total_lines": 172,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        1,
+        27
+      ],
+      [
+        47,
+        172
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-8eb8c8227149578d7ac5b88e",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+    "file_sha256": "e387e5de78d476d0844541ef3ec6316fb639194df4313b64af94b04a0c667fcc",
+    "start_line": 48,
+    "end_line": 65,
+    "file_total_lines": 172,
+    "is_complete_method": true,
+    "omitted_ranges": [
+      [
+        1,
+        47
+      ],
+      [
+        66,
+        172
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-a48350ea8fcf7c16f68958c9",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+    "file_sha256": "e387e5de78d476d0844541ef3ec6316fb639194df4313b64af94b04a0c667fcc",
+    "start_line": 67,
+    "end_line": 100,
+    "file_total_lines": 172,
+    "is_complete_method": true,
+    "omitted_ranges": [
+      [
+        1,
+        66
+      ],
+      [
+        101,
+        172
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-e6789a7760233622c30cfc44",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+    "file_sha256": "e9848600b03c8d7627319151f2af6886b4d82b1073fc8d3fd989a2c5a29dc81f",
+    "start_line": 24,
+    "end_line": 26,
+    "file_total_lines": 73,
+    "is_complete_method": true,
+    "omitted_ranges": [
+      [
+        1,
+        23
+      ],
+      [
+        27,
+        73
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-5b86ec3295940c6232de3e5e",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+    "file_sha256": "e9848600b03c8d7627319151f2af6886b4d82b1073fc8d3fd989a2c5a29dc81f",
+    "start_line": 28,
+    "end_line": 30,
+    "file_total_lines": 73,
+    "is_complete_method": true,
+    "omitted_ranges": [
+      [
+        1,
+        27
+      ],
+      [
+        31,
+        73
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-da1aada4dd36e34f040f3eda",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/dao/XxlJobGroupDao.java",
+    "file_sha256": "4f565a593c80ae7e242cd35a8dd7da67221daa8186d2b352dc870d04c950fed0",
+    "start_line": 1,
+    "end_line": 37,
+    "file_total_lines": 37,
+    "is_complete_method": false,
+    "omitted_ranges": [],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-87a70a1a3bba1b5fe64f82d6",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/dao/XxlJobUserDao.java",
+    "file_sha256": "ef0d05e66fd06ba2c61524df9092f1de3cd2ef0c63c3a132e779a3e5781eb996",
+    "start_line": 1,
+    "end_line": 31,
+    "file_total_lines": 31,
+    "is_complete_method": false,
+    "omitted_ranges": [],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-a6f4138992f29274991d5fe9",
+    "file": "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobGroupMapper.xml",
+    "file_sha256": "c855aaef483cde4b37fe118c1e97ff5074f87ddcc7fba30fdd1a89f995818ca5",
+    "start_line": 1,
+    "end_line": 38,
+    "file_total_lines": 88,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        39,
+        88
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-6c7ac58d118dd1a4137ad74b",
+    "file": "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobGroupMapper.xml",
+    "file_sha256": "c855aaef483cde4b37fe118c1e97ff5074f87ddcc7fba30fdd1a89f995818ca5",
+    "start_line": 60,
+    "end_line": 73,
+    "file_total_lines": 88,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        1,
+        59
+      ],
+      [
+        74,
+        88
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-1e327cda8d2d1b334e0116fe",
+    "file": "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobUserMapper.xml",
+    "file_sha256": "183fc696ba0e7bdb26f3b73212267b24b89c0e5647118c8adaf9afed14b1fd26",
+    "start_line": 1,
+    "end_line": 35,
+    "file_total_lines": 87,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        36,
+        87
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-ce1e20c3ba000f227d399d11",
+    "file": "xxl-job-admin/src/main/resources/mybatis-mapper/XxlJobUserMapper.xml",
+    "file_sha256": "183fc696ba0e7bdb26f3b73212267b24b89c0e5647118c8adaf9afed14b1fd26",
+    "start_line": 56,
+    "end_line": 68,
+    "file_total_lines": 87,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        1,
+        55
+      ],
+      [
+        69,
+        87
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-7fadbbe39b0dfe7ed18bedd2",
+    "file": "xxl-job-admin/src/main/resources/application.properties",
+    "file_sha256": "5e27e103d6150ae4139113d26cf653d172b90fe450b2bedd203415971ffae153",
+    "start_line": 14,
+    "end_line": 23,
+    "file_total_lines": 63,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        1,
+        13
+      ],
+      [
+        24,
+        63
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-c5e7069c483c42cff03bdeaa",
+    "file": "xxl-job-admin/src/main/resources/static/js/jobgroup.index.1.js",
+    "file_sha256": "f3396b65a91da89228879b88af7154c6e0c534a32fc0babec0d567e962e99e88",
+    "start_line": 1,
+    "end_line": 111,
+    "file_total_lines": 359,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        112,
+        359
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-9136ce7d00e9d09671611ab0",
+    "file": "xxl-job-admin/src/main/resources/static/js/user.index.1.js",
+    "file_sha256": "57481c76f89be8175f69ab196f378521b3d6697a8d53889c627bc02bbf17aef0",
+    "start_line": 1,
+    "end_line": 100,
+    "file_total_lines": 328,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        101,
+        328
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-89bb9eda49408ceaf58c680c",
+    "file": "xxl-job-admin/src/main/resources/templates/jobgroup/jobgroup.index.ftl",
+    "file_sha256": "a9332866f779822a2b752f9d005cdd6c99cb8370bac10b7b75124e0ea589d382",
+    "start_line": 166,
+    "end_line": 170,
+    "file_total_lines": 172,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        1,
+        165
+      ],
+      [
+        171,
+        172
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-3aa2371a34c74c93d19078a1",
+    "file": "xxl-job-admin/src/main/resources/templates/user/user.index.ftl",
+    "file_sha256": "f8dfaf2b756364474c6246316503d507fcd0c61785f65571ccd033972db8ce6c",
+    "start_line": 182,
+    "end_line": 186,
+    "file_total_lines": 188,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        1,
+        181
+      ],
+      [
+        187,
+        188
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-d82704091caaa754871d2f22",
+    "file": "xxl-job-admin/src/main/resources/static/adminlte/bower_components/datatables.net/js/jquery.dataTables.min.js",
+    "file_sha256": "b796504d9b1b422f0dc6ccc2d740ac78a8c9e5078cc3934836d39742b1121925",
+    "start_line": 1,
+    "end_line": 25,
+    "file_total_lines": 166,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        26,
+        166
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-ad93d23975080dd98e842304",
+    "file": "xxl-job-admin/src/main/resources/static/adminlte/bower_components/datatables.net/js/jquery.dataTables.min.js",
+    "file_sha256": "b796504d9b1b422f0dc6ccc2d740ac78a8c9e5078cc3934836d39742b1121925",
+    "start_line": 38,
+    "end_line": 40,
+    "file_total_lines": 166,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        1,
+        37
+      ],
+      [
+        41,
+        166
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  },
+  {
+    "evidence_id": "bsrc-e5966e0e8ae1241504182b48",
+    "file": "xxl-job-admin/src/main/resources/static/adminlte/bower_components/datatables.net/js/jquery.dataTables.min.js",
+    "file_sha256": "b796504d9b1b422f0dc6ccc2d740ac78a8c9e5078cc3934836d39742b1121925",
+    "start_line": 146,
+    "end_line": 146,
+    "file_total_lines": 166,
+    "is_complete_method": false,
+    "omitted_ranges": [
+      [
+        1,
+        145
+      ],
+      [
+        147,
+        166
+      ]
+    ],
+    "scope": "exact raw excerpt; omitted code and deployment behavior not established"
+  }
+]

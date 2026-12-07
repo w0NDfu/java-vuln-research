@@ -1,0 +1,425 @@
+{
+  "scope": "FOUR_CASE_DEVELOPMENT_PILOT",
+  "reference_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+  "cases": [
+    {
+      "case": "negative_http",
+      "arm": "A0",
+      "negative_control": true,
+      "execution_failure": null,
+      "statistics": {
+        "physical_requests": 6,
+        "responses": 6,
+        "reported_tokens": 47367,
+        "unsettled_requests": 0,
+        "unsettled_reserved_tokens": 0,
+        "charged_or_reserved_tokens": 47367,
+        "reported_prompt_tokens": 44629,
+        "reported_completion_tokens": 2738,
+        "provider_finish_reasons": {
+          "stop": 6
+        },
+        "wall_seconds": 166.42010340299748,
+        "model_wait_seconds": 166.0492171900114,
+        "tool_calls": 3,
+        "a1_stop_reason": "GRAPH_COMPLETE",
+        "source_windows": 3,
+        "source_methods": 3,
+        "source_anchors": [
+          [
+            "Endpoint.java",
+            10,
+            14
+          ],
+          [
+            "Endpoint.java",
+            15,
+            27
+          ],
+          [
+            "Endpoint.java",
+            28,
+            30
+          ]
+        ],
+        "worker_statistics": [],
+        "candidate_total": 1,
+        "retained_candidates": 1,
+        "new_validated_candidates_vs_seed": null,
+        "candidate_status_counts": {
+          "UNCONFIRMED": 1
+        },
+        "runtime_status": "MODEL_EXECUTION",
+        "stop_error": null,
+        "stage_budget": {
+          "actual_usage_tokens": {
+            "exploration": 47367,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "charged_or_reserved_tokens": {
+            "exploration": 47367,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "initial_worker_reserves": {},
+          "provider_usage_overrun": false,
+          "remaining_tokens": {
+            "exploration": 167633,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "requests": {
+            "exploration": 6,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "stage_request_caps": {
+            "exploration": 28,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "stage_token_caps": {
+            "exploration": 215000,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "total_token_cap": 215000,
+          "unsettled_requests": 0,
+          "unsettled_reserved_tokens": {
+            "exploration": 0,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "worker_requests": {},
+          "worker_usage_tokens": {
+            "A1_discovery": 7140,
+            "A1_reasoning": 32274,
+            "A1_verification": 7953
+          }
+        },
+        "monetary_cost_usd": null,
+        "semantic_TP": null,
+        "semantic_review_status": "NOT_ESTABLISHED",
+        "rescan_tasks": []
+      },
+      "metric": {
+        "status": "available",
+        "paths": 1,
+        "tp_paths": 0,
+        "recall": 0,
+        "precision": 0.0,
+        "f1": 0,
+        "FDR": 1.0,
+        "alerts": 1,
+        "raw_original": {
+          "num_results": 1,
+          "num_paths": 1,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "details": [
+          {
+            "candidate_id": "bcand-a46b343b059c13cd26579b40",
+            "cwe": "CWE-79",
+            "position_hit": false,
+            "matched_methods": [],
+            "ignored_by_original_reference": false
+          }
+        ]
+      },
+      "target_cwe_metric": {
+        "status": "available",
+        "paths": 0,
+        "tp_paths": 0,
+        "recall": 0,
+        "precision": 0,
+        "f1": 0,
+        "FDR": null,
+        "alerts": 0,
+        "raw_original": {
+          "num_results": 0,
+          "num_paths": 0,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "details": []
+      },
+      "expected_cwe": null,
+      "false_alarm": true,
+      "non_target_cwe_candidates": null,
+      "wrong_cwe_position_hits": null
+    },
+    {
+      "case": "negative_http",
+      "arm": "A5",
+      "negative_control": true,
+      "execution_failure": null,
+      "statistics": {
+        "physical_requests": 11,
+        "responses": 11,
+        "reported_tokens": 92675,
+        "unsettled_requests": 0,
+        "unsettled_reserved_tokens": 0,
+        "charged_or_reserved_tokens": 92675,
+        "reported_prompt_tokens": 88836,
+        "reported_completion_tokens": 3839,
+        "provider_finish_reasons": {
+          "stop": 11
+        },
+        "wall_seconds": 246.93115330199362,
+        "model_wait_seconds": 246.43086128601863,
+        "tool_calls": 6,
+        "a1_stop_reason": "GRAPH_COMPLETE",
+        "source_windows": 3,
+        "source_methods": 3,
+        "source_anchors": [
+          [
+            "Endpoint.java",
+            10,
+            14
+          ],
+          [
+            "Endpoint.java",
+            15,
+            27
+          ],
+          [
+            "Endpoint.java",
+            28,
+            30
+          ]
+        ],
+        "worker_statistics": [
+          {
+            "worker": "CWE-22",
+            "starts": 1,
+            "requests": 2,
+            "reported_tokens": 19773,
+            "tool_action_attempts": 2,
+            "actual_tool_executions": 2,
+            "cache_hits": 0,
+            "invalid_actions_or_responses": 0,
+            "new_source_methods": [
+              "entity-2ee60197c6d829fa87dd7c20"
+            ],
+            "new_relation_evidence_ids": [],
+            "new_consumer_evidence_ids": [],
+            "candidate_ids": [],
+            "stop_reason": "SHARED_STAGE_ADMISSION_OR_REQUEST_CAP",
+            "done": false
+          },
+          {
+            "worker": "CWE-78",
+            "starts": 1,
+            "requests": 1,
+            "reported_tokens": 9267,
+            "tool_action_attempts": 1,
+            "actual_tool_executions": 1,
+            "cache_hits": 0,
+            "invalid_actions_or_responses": 0,
+            "new_source_methods": [
+              "entity-2ee60197c6d829fa87dd7c20"
+            ],
+            "new_relation_evidence_ids": [],
+            "new_consumer_evidence_ids": [],
+            "candidate_ids": [],
+            "stop_reason": "SHARED_STAGE_ADMISSION_OR_REQUEST_CAP",
+            "done": false
+          },
+          {
+            "worker": "CWE-79",
+            "starts": 1,
+            "requests": 2,
+            "reported_tokens": 19392,
+            "tool_action_attempts": 0,
+            "actual_tool_executions": 0,
+            "cache_hits": 0,
+            "invalid_actions_or_responses": 2,
+            "new_source_methods": [],
+            "new_relation_evidence_ids": [],
+            "new_consumer_evidence_ids": [],
+            "candidate_ids": [],
+            "stop_reason": "SHARED_STAGE_ADMISSION_OR_REQUEST_CAP",
+            "done": false
+          },
+          {
+            "worker": "CWE-94",
+            "starts": 1,
+            "requests": 1,
+            "reported_tokens": 9813,
+            "tool_action_attempts": 0,
+            "actual_tool_executions": 0,
+            "cache_hits": 0,
+            "invalid_actions_or_responses": 1,
+            "new_source_methods": [],
+            "new_relation_evidence_ids": [],
+            "new_consumer_evidence_ids": [],
+            "candidate_ids": [],
+            "stop_reason": "SHARED_STAGE_ADMISSION_OR_REQUEST_CAP",
+            "done": false
+          }
+        ],
+        "candidate_total": 0,
+        "retained_candidates": 0,
+        "new_validated_candidates_vs_seed": 0,
+        "candidate_status_counts": {},
+        "runtime_status": "MODEL_EXECUTION",
+        "stop_error": null,
+        "stage_budget": {
+          "actual_usage_tokens": {
+            "exploration": 58245,
+            "mapping": 34430,
+            "rescan": 0,
+            "verification": 0
+          },
+          "charged_or_reserved_tokens": {
+            "exploration": 58245,
+            "mapping": 34430,
+            "rescan": 0,
+            "verification": 0
+          },
+          "initial_worker_reserves": {},
+          "provider_usage_overrun": false,
+          "remaining_tokens": {
+            "exploration": 6755,
+            "mapping": 45570,
+            "rescan": 15000,
+            "verification": 55000
+          },
+          "requests": {
+            "exploration": 6,
+            "mapping": 5,
+            "rescan": 0,
+            "verification": 0
+          },
+          "stage_request_caps": {
+            "exploration": 10,
+            "mapping": 7,
+            "rescan": 3,
+            "verification": 8
+          },
+          "stage_token_caps": {
+            "exploration": 65000,
+            "mapping": 80000,
+            "rescan": 15000,
+            "verification": 55000
+          },
+          "total_token_cap": 215000,
+          "unsettled_requests": 0,
+          "unsettled_reserved_tokens": {
+            "exploration": 0,
+            "mapping": 0,
+            "rescan": 0,
+            "verification": 0
+          },
+          "worker_requests": {
+            "CWE-22": 2,
+            "CWE-78": 1,
+            "CWE-79": 2,
+            "CWE-94": 1
+          },
+          "worker_usage_tokens": {
+            "A1_discovery": 3327,
+            "A1_reasoning": 31103,
+            "CWE-22": 19773,
+            "CWE-78": 9267,
+            "CWE-79": 19392,
+            "CWE-94": 9813
+          }
+        },
+        "monetary_cost_usd": null,
+        "semantic_TP": null,
+        "semantic_review_status": "NOT_ESTABLISHED",
+        "rescan_tasks": []
+      },
+      "metric": {
+        "status": "available",
+        "paths": 0,
+        "tp_paths": 0,
+        "recall": 0,
+        "precision": 0,
+        "f1": 0,
+        "FDR": null,
+        "alerts": 0,
+        "raw_original": {
+          "num_results": 0,
+          "num_paths": 0,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "details": []
+      },
+      "target_cwe_metric": {
+        "status": "available",
+        "paths": 0,
+        "tp_paths": 0,
+        "recall": 0,
+        "precision": 0,
+        "f1": 0,
+        "FDR": null,
+        "alerts": 0,
+        "raw_original": {
+          "num_results": 0,
+          "num_paths": 0,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "details": []
+      },
+      "expected_cwe": null,
+      "false_alarm": false,
+      "non_target_cwe_candidates": null,
+      "wrong_cwe_position_hits": null
+    }
+  ],
+  "J_K_aggregate": {
+    "A0": {
+      "scorable": 0,
+      "expected": 0,
+      "#Detected": 0,
+      "AvgFDR": null,
+      "AvgF1": null,
+      "fdr_denominator": 0,
+      "failed_or_unscorable": 0
+    },
+    "A5": {
+      "scorable": 0,
+      "expected": 0,
+      "#Detected": 0,
+      "AvgFDR": null,
+      "AvgF1": null,
+      "fdr_denominator": 0,
+      "failed_or_unscorable": 0
+    }
+  },
+  "physical_requests": 17,
+  "reported_tokens": 140042,
+  "unsettled_reserved_tokens": 0,
+  "second_stage_started": false,
+  "full_120_started": false,
+  "monetary_cost_usd": null
+}

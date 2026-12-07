@@ -1,0 +1,37 @@
+{
+  "pair_hash": "8b3f2ef67f5e18e6ad1c067886373ad6f5fac85451ecff7df6fe03b7424f5f3f",
+  "offline_entry_reached": "discovery",
+  "real_model_requests": 0,
+  "graphs": {
+    "pool_0003": {
+      "mapped": 47527,
+      "rows": 50823,
+      "sha256": "e44bf8786a477044a44b7145ef20ae44786b77438de99eee5844c729f3b2d5dc",
+      "unmapped": 3296
+    },
+    "pool_0019": {
+      "mapped": 190127,
+      "rows": 200027,
+      "sha256": "e3c2d37b6698aa329562f66575079f2f1656e3977c0c6de915cb9f4ddc36ff6a",
+      "unmapped": 9900
+    },
+    "pool_0026": {
+      "mapped": 24774,
+      "rows": 26630,
+      "sha256": "3f83bae98fc6e04b3f270543361e735cb5f6141e525a59428b51ccb6c3194af8",
+      "unmapped": 1856
+    },
+    "pool_0030": {
+      "mapped": 50518,
+      "rows": 53292,
+      "sha256": "87468d9afce21716fc4fa97d34e665f1aa50c64a5ba766b18991a0c7d87d0d1b",
+      "unmapped": 2774
+    },
+    "J-0077": {
+      "mapped": 42495,
+      "rows": 49679,
+      "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773",
+      "unmapped": 7184
+    }
+  }
+}

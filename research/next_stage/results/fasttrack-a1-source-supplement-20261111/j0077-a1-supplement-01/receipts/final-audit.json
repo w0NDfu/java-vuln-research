@@ -1,0 +1,68 @@
+{
+  "run_id": "j0077-a1-supplement-01",
+  "code_files_verified": 251,
+  "detector_files_verified": 25,
+  "main_files_verified": 11,
+  "code_manifest_sha256": "b5324a3b31f332f6a0fa6e070ed49a5e4d2604c4895d2ce1d1d874a3f384d39f",
+  "changed_files_against_frozen_A1": [
+    "code/reproduction/agentic_detection/fasttrack_supplement_score.py",
+    "code/src/java_vuln_research/work1_agent/fasttrack.py",
+    "code/src/java_vuln_research/work1_agent/fasttrack_supplement.py",
+    "code/src/java_vuln_research/work1_agent/run_dag.py",
+    "code/tests/unit/test_fasttrack_supplement.py"
+  ],
+  "frozen_main_model_and_candidate_logic_unchanged": true,
+  "frozen_main_transport_and_budget_logic_unchanged": true,
+  "a1_plus_is_byte_identical_to_main_retained_candidates": true,
+  "incremental_verification_targets_only_new_candidates": true,
+  "source_evidence_present_in_incremental_reasoning_input": true,
+  "evidence_explicitly_cited_by_incremental_candidate": true,
+  "main_physical_roles": {
+    "discovery": 1,
+    "reasoning": 19
+  },
+  "incremental_physical_roles": {
+    "reasoning": 1,
+    "verification": 1
+  },
+  "main_resources": {
+    "physical_requests": 20,
+    "reported_tokens": 293038,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "incremental_resources": {
+    "physical_requests": 2,
+    "reported_tokens": 7236,
+    "unsettled_reserved_tokens": 6452,
+    "unsettled_requests": 1
+  },
+  "total_resources": {
+    "physical_requests": 22,
+    "reported_tokens": 300274,
+    "unsettled_reserved_tokens": 6452,
+    "unsettled_requests": 1
+  },
+  "live_detector_processes": [],
+  "automatic_restart_or_rerun": false,
+  "finished": {
+    "wall_seconds": 822.4254753280002,
+    "error": null,
+    "detection_sealed": true
+  },
+  "selected_entry": {
+    "method_id": "entity-20a85a28747e178ba336bf51",
+    "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+    "method_start_line": 55,
+    "method_end_line": 130
+  },
+  "source_window": {
+    "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+    "start_line": 55,
+    "end_line": 130,
+    "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+    "truncated": false,
+    "unread_lines": null,
+    "relation_scope": "NOT_QUERIED"
+  }
+}

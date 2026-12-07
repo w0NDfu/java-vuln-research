@@ -1,0 +1,14 @@
+{
+  "status": "DELIVERED_ONE_RUN",
+  "run_id": "j0077-wide1-01",
+  "runs": 1,
+  "new_model_probes": 0,
+  "post_run_model_requests": 0,
+  "resource_and_stage_cross_checks_passed": true,
+  "downloaded_server_artifacts_verified": 39,
+  "report_sha256": "2b4590438046f6ab728a687e7d4422e3df975ebd5ad9135a8e2b52f9e163ffda",
+  "server_manifest_sha256": "71ab449a6024760dccb3ecc25124f5c4c9a62bb3dc911a1b5288f684591c62e3",
+  "original_IRIS_detected": 0,
+  "target_body_coverage": "0/2",
+  "semantic_confirmed": 0
+}

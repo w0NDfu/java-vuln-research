@@ -1,0 +1,43 @@
+{
+  "basis": "User explicitly authorized this six-run R1 batch in the current chat.",
+  "runs": [
+    [
+      "J",
+      "BASE"
+    ],
+    [
+      "J",
+      "V2-R1"
+    ],
+    [
+      "K",
+      "BASE"
+    ],
+    [
+      "K",
+      "V2-R1"
+    ],
+    [
+      "negative_http",
+      "V2-R1"
+    ],
+    [
+      "negative_fixed",
+      "V2-R1"
+    ]
+  ],
+  "max_model_requests": 168,
+  "max_new_tokens": 1290000,
+  "per_run_tokens": 215000,
+  "per_run_requests": 28,
+  "per_run_tools": 128,
+  "per_run_wall_seconds": 1200,
+  "completion_tokens": 4096,
+  "transport_retries": 0,
+  "snapshot": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/discovery-v2-r1-20261111/run-01",
+  "code_manifest_sha256": "5150a69aa50ceb76256d18b395bf4a4b378e404f53c701cc6ec6f2c3f2c9c28d",
+  "protocol_sha256": "d624a92aa4866fdb6de5b8f51b53beaf5a235dea0fd2cbacf3c6194892f76740",
+  "tool_schema_sha256": "5461e38052c0c4a8bb25d6137bf64c787dea5ad74207534d0479c33eb54a3235",
+  "inputs_sha256": "7640e607cc6163c79edbe896af67467619ed1e4a88347c48c58864cb9ed34b63",
+  "created_unix": 1794366790.7162244
+}

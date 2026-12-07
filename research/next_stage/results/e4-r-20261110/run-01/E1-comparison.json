@@ -1,0 +1,164 @@
+{
+  "audit_sha256": "d7c43b235683c6dac3b872ddf9afebdfd56d162ce8c0a6046925ae8e66cc0d2a",
+  "cases": [
+    {
+      "arm": "A",
+      "candidate_validation": [],
+      "disposition": "No new grounded CWE-79 candidate can be established from the supplied evidence. In bsrc-eae566f9b179eeda932a0cd2, line 415 delegates non-null input to Encode.forJavaScriptSource(source); the encoder implementation and its handling of HTML script delimiters are unavailable. In bsrc-c28cbd1ee0e99c733a64d22c, line 229 checks matching surrounding quotes, line 230 extracts the literal, and line 231 reconstructs a quoted token using encodeForJSString(literal). This branch permits arbitrary literal content to reach the encoder, but does not demonstrate that a closing-script sequence survives encoding. The identifier branch at lines 232–233 excludes angle brackets and slashes. Retrieved callers show only this wrapper and tests, with no supplied inline HTML script rendering sink. Establishing the proposed context mismatch requires encoder behavior for script delimiters and a caller embedding attacker-controlled output into inline HTML script content. Neither unsafe delimiter preservation nor an end-to-end exploit was demonstrated; this is not a finding that the encoder is safe for that context. The existing unvalidated-fallback candidate is separate and is not duplicated here. Finalized this focus with no additional requests.",
+      "draft_count": 0,
+      "proposed_leads": [],
+      "proposed_tool_requests": [],
+      "status": "AUDITED",
+      "tools_dispatched": 0
+    },
+    {
+      "arm": "C",
+      "candidate_validation": [
+        {
+          "candidate_path_id": "bcand-c77665a84b3f26e3c9153fe5",
+          "state": "ACCEPTED_UNCONFIRMED"
+        }
+      ],
+      "disposition": "Retain one conditional CWE-79 candidate. The supplied dependency contract and observation support the concern that JavaScript source encoding does not protect an HTML-embedded script context; project caller and rendering evidence are absent, so exploitability depends on the stated conditions.",
+      "draft_count": 1,
+      "proposed_leads": [],
+      "proposed_tool_requests": [],
+      "status": "AUDITED",
+      "tools_dispatched": 0
+    },
+    {
+      "arm": "D",
+      "candidate_validation": [
+        {
+          "candidate_path_id": "bcand-ff7db9f5194b80653c5a29c4",
+          "state": "ACCEPTED_UNCONFIRMED"
+        }
+      ],
+      "disposition": "One conditional CWE-79 candidate is supported at the project-to-library boundary. The encoder receives unrestricted non-null text and delegates to a JavaScript-source encoder whose supplied contract is not safe for HTML embedding. The finding remains unconfirmed because no supplied project caller establishes attacker control or an inline HTML script consumer; the graph follow-up would determine whether that missing context exists.",
+      "draft_count": 1,
+      "proposed_leads": [],
+      "proposed_tool_requests": [
+        {
+          "action": "follow_graph",
+          "entity_id": "entity-603d9cf191ad53d26de33885"
+        }
+      ],
+      "status": "AUDITED",
+      "tools_dispatched": 0
+    }
+  ],
+  "manual_request_bodies_read": false,
+  "request_journals": [
+    {
+      "arm": "B",
+      "body_sha256": "4cd3bf86f4020ca8188efdb83533e26f8035fa41a15c1265e23f8868b9e811aa",
+      "event": "request_started",
+      "reserved_tokens": 18668,
+      "unix_time": 1794303216.764058
+    },
+    {
+      "arm": "B",
+      "body_sha256": "4cd3bf86f4020ca8188efdb83533e26f8035fa41a15c1265e23f8868b9e811aa",
+      "charged_or_reserved_tokens": 17271,
+      "duration_s": 12.57,
+      "event": "response_or_stop",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "logical_branch_tokens": 180582,
+      "model": "gpt-6.1-sol",
+      "reported_cost": null,
+      "reported_tokens": 17271,
+      "reserved_tokens": 18668,
+      "status": "COMPLETED",
+      "usage": {
+        "completion_tokens": 351,
+        "completion_tokens_details": {
+          "reasoning_tokens": 223
+        },
+        "prompt_tokens": 16920,
+        "prompt_tokens_details": {
+          "cached_tokens": 3844
+        },
+        "total_tokens": 17271
+      }
+    },
+    {
+      "arm": "C",
+      "body_sha256": "cd42ce5951db43b362ddaa4fa51025afdee830868b4ab6f36bd39295f0dec426",
+      "event": "request_started",
+      "reserved_tokens": 19934,
+      "unix_time": 1794303229.3355691
+    },
+    {
+      "arm": "C",
+      "body_sha256": "cd42ce5951db43b362ddaa4fa51025afdee830868b4ab6f36bd39295f0dec426",
+      "charged_or_reserved_tokens": 18843,
+      "duration_s": 17.069,
+      "event": "response_or_stop",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "logical_branch_tokens": 182154,
+      "model": "gpt-6.1-sol",
+      "reported_cost": null,
+      "reported_tokens": 18843,
+      "reserved_tokens": 19934,
+      "status": "COMPLETED",
+      "usage": {
+        "completion_tokens": 552,
+        "prompt_tokens": 18291,
+        "prompt_tokens_details": {
+          "cached_tokens": 3844
+        },
+        "total_tokens": 18843
+      }
+    },
+    {
+      "arm": "D",
+      "body_sha256": "9475c600ae5717faf1d6bddeea1e73e135551b6fbd812c61145c5948ff996b92",
+      "event": "request_started",
+      "reserved_tokens": 20119,
+      "unix_time": 1794303246.4068565
+    },
+    {
+      "arm": "D",
+      "body_sha256": "9475c600ae5717faf1d6bddeea1e73e135551b6fbd812c61145c5948ff996b92",
+      "charged_or_reserved_tokens": 20119,
+      "duration_s": 120.975,
+      "error_type": "TimeoutError",
+      "event": "response_or_stop",
+      "http_status": null,
+      "reported_tokens": null,
+      "reserved_tokens": 20119,
+      "status": "PROVIDER_FAILURE"
+    },
+    {
+      "arm": "D",
+      "body_sha256": "9475c600ae5717faf1d6bddeea1e73e135551b6fbd812c61145c5948ff996b92",
+      "event": "request_started",
+      "reserved_tokens": 20119,
+      "unix_time": 1794304452.1702728
+    },
+    {
+      "arm": "D",
+      "charged_or_reserved_tokens": 20113,
+      "duration_s": 73.621,
+      "event": "response_or_stop",
+      "finish_reason": "stop",
+      "logical_branch_tokens": 183424,
+      "model": "gpt-6.1-sol",
+      "reported_tokens": 20113,
+      "status": "COMPLETED",
+      "usage": {
+        "completion_tokens": 1622,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1034
+        },
+        "prompt_tokens": 18491,
+        "prompt_tokens_details": {
+          "cached_tokens": 3844
+        },
+        "total_tokens": 20113
+      }
+    }
+  ]
+}

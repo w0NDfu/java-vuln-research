@@ -1,0 +1,17 @@
+{
+  "projects": [
+    {
+      "sample": "pool_0003",
+      "unique_facts_checked": 8,
+      "native_paths_checked": 2,
+      "all_coordinates_and_origins_match": true
+    },
+    {
+      "sample": "pool_0077",
+      "unique_facts_checked": 17,
+      "native_paths_checked": 0,
+      "all_coordinates_and_origins_match": true
+    }
+  ],
+  "model_requests": 0
+}

@@ -1,0 +1,14 @@
+{
+  "version": "root21-consolidated-20261127",
+  "validation": "NOT_PASSED",
+  "remaining_failed_checks": 22,
+  "model_operation": "BLOCKED_FOR_HUMAN_REVIEW",
+  "model": "gpt-6-luna",
+  "limits": {
+    "requests": 28,
+    "tokens": 300000,
+    "seconds": 1200,
+    "tools": 128
+  },
+  "formal_120_case_experiment": "NOT_STARTED"
+}

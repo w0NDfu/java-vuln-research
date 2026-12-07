@@ -1,0 +1,92 @@
+{
+  "arm": "automatic_resources",
+  "sample": "pool_0003",
+  "split": "comparison",
+  "pair_sha256": "d2fa367b050e8907c8bf19d513cf5494912bf2c68e0f9e8f58c43d4a2cc28fd5",
+  "pair": {
+    "protocol": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-cross-resource-v2-20261111/protocol.json",
+    "protocol_sha256": "d87a89b409507381db08a2d7fc58164bbd28a0f0e9bd4eb9af873dc843b0764b",
+    "implementation": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-cross-resource-v2-20261111/frozen-r12-benchmark.py",
+    "a1_sha256": "f4bb22a4457742b99ae08ade40c079165ecc75aed8fb0cb483d1a529b7890034",
+    "sample_order": [
+      "pool_0003",
+      "pool_0019",
+      "pool_0026",
+      "pool_0030",
+      "J-0077"
+    ],
+    "samples": {
+      "pool_0003": {
+        "split": "comparison",
+        "inputs": {
+          "repository": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0003",
+          "static_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/native.canonical.json",
+          "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/graph.csv"
+        },
+        "bindings": {
+          "source_sha256": "404f0ab457a7757e269b9842b156986efdb348b93f42e405126b48d0a584f8c6",
+          "static_report_sha256": "10b7bf0f6374020cf9f8c89be0b79fd9acfafd6f5ec67ca0a4a16edc84b1ac5e",
+          "static_graph_sha256": "e44bf8786a477044a44b7145ef20ae44786b77438de99eee5844c729f3b2d5dc"
+        }
+      },
+      "pool_0019": {
+        "split": "comparison",
+        "inputs": {
+          "repository": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0019",
+          "static_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/native.canonical.json",
+          "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/graph.csv"
+        },
+        "bindings": {
+          "source_sha256": "2d4c5395ae04b1d91bcd54f99613eea884cdcf84f1d3f9ede1f3981051fdd9e3",
+          "static_report_sha256": "1301c9ae14b0bcbb1cccd606cd4d22040d9c54702b700a9a6f469771fca4a8d9",
+          "static_graph_sha256": "e3c2d37b6698aa329562f66575079f2f1656e3977c0c6de915cb9f4ddc36ff6a"
+        }
+      },
+      "pool_0026": {
+        "split": "comparison",
+        "inputs": {
+          "repository": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0026",
+          "static_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/native.canonical.json",
+          "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/graph.csv"
+        },
+        "bindings": {
+          "source_sha256": "7d5b3db86d2edab8f5aff4d83ad2b8133419895a98611d6bad1627c09448daf4",
+          "static_report_sha256": "842b661491b7885a6abe4ea878a954cb7bf0930e03780b22653c14c6a7a5f6a1",
+          "static_graph_sha256": "3f83bae98fc6e04b3f270543361e735cb5f6141e525a59428b51ccb6c3194af8"
+        }
+      },
+      "pool_0030": {
+        "split": "comparison",
+        "inputs": {
+          "repository": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0030",
+          "static_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/native.canonical.json",
+          "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/graph.csv"
+        },
+        "bindings": {
+          "source_sha256": "5f9843d6df679ab29c8424cdefb8331e657f67724ee8e8c766ea89c3fc2df184",
+          "static_report_sha256": "ea4182199575abda21e39d1d49d04be5bddc583d888e314949dacafeb0205767",
+          "static_graph_sha256": "87468d9afce21716fc4fa97d34e665f1aa50c64a5ba766b18991a0c7d87d0d1b"
+        }
+      },
+      "J-0077": {
+        "split": "development",
+        "inputs": {
+          "repository": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077",
+          "static_report": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native.canonical.json",
+          "static_graph": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/graph.csv"
+        },
+        "bindings": {
+          "source_sha256": "5d0ef06faf871f9ea4eeff1237283c7294e2d369113978fa54c94aec8655a9eb",
+          "static_report_sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+          "static_graph_sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+        }
+      }
+    },
+    "scorer": {
+      "reference": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r12-benchmark-first/scorer-reference/evaluation_pipeline.py",
+      "sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+      "adapter": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-cross-resource-v2-20261111/scorer_conformance.py",
+      "adapter_sha256": "61a63a30b3c5a55c40953361183339a68c79aebc78a004ee2c3c47517ba4c16b"
+    }
+  }
+}

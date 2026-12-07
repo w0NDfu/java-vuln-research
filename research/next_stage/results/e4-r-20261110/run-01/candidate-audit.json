@@ -1,0 +1,89 @@
+{
+  "candidate_validation": [
+    {
+      "candidate_path_id": "bcand-d16dd01b59223354b5505762",
+      "state": "ACCEPTED_UNCONFIRMED"
+    }
+  ],
+  "checker_module": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-20261109/comparison-02/code/src/java_vuln_research/work1_agent/fasttrack.py",
+  "disposition": "Retain one conditional CWE-79 source-based candidate. The supplied encoder contract identifies an HTML-context limitation, but no caller establishes that the encoded value reaches an inline HTML script or is attacker-controlled.",
+  "draft_count": 1,
+  "new_candidates": [
+    {
+      "candidate_path_id": "bcand-d16dd01b59223354b5505762",
+      "conditions": [
+        "Attacker-controlled or otherwise untrusted content reaches encodeForJSString or the quoted-literal branch of getValidJSToken.",
+        "A caller inserts the returned value into an inline HTML script element."
+      ],
+      "cwe": "CWE-79",
+      "effect_reason": "Encode.forJavaScriptSource is documented in the supplied dependency source as not safe for use in any context embedded in HTML. Its SOURCE mode does not apply the slash escaping used for script blocks, so a value containing a closing-script sequence may remain an HTML delimiter if inserted into an inline script.",
+      "evidence_refs": [
+        "bsrc-c28cbd1ee0e99c733a64d22c",
+        "bsrc-eae566f9b179eeda932a0cd2"
+      ],
+      "guard_analysis": "getValidJSToken only takes the quoted-literal branch when the token begins and ends with the same quote; that branch strips the surrounding quotes and encodes the literal. The encoder implementation returns the encoded result without additional HTML-context handling. No supplied source shows an actual HTML rendering consumer.",
+      "input_reason": "The public API accepts an arbitrary source string, and getValidJSToken also accepts a quoted token whose contents are passed to this encoder.",
+      "ordered_nodes": [
+        {
+          "content_sha256": "30880b7b3c24078748f9e25bc975a1db55fc1413cd7d3e84eb613d996cb23f6f",
+          "end_line": 225,
+          "entity_id": "entity-87742dacfa6e52aef8d0786e",
+          "evidence_id": "bsrc-c28cbd1ee0e99c733a64d22c",
+          "expression": "String token",
+          "repository_relative_path": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+          "role": "SOURCE",
+          "start_line": 225
+        },
+        {
+          "content_sha256": "30880b7b3c24078748f9e25bc975a1db55fc1413cd7d3e84eb613d996cb23f6f",
+          "end_line": 230,
+          "entity_id": "entity-87742dacfa6e52aef8d0786e",
+          "evidence_id": "bsrc-c28cbd1ee0e99c733a64d22c",
+          "expression": "String literal = token.substring(1, token.length() - 1);",
+          "repository_relative_path": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+          "role": "PROPAGATION",
+          "start_line": 230
+        },
+        {
+          "content_sha256": "30880b7b3c24078748f9e25bc975a1db55fc1413cd7d3e84eb613d996cb23f6f",
+          "end_line": 231,
+          "entity_id": "entity-87742dacfa6e52aef8d0786e",
+          "evidence_id": "bsrc-c28cbd1ee0e99c733a64d22c",
+          "expression": "encodeForJSString(literal)",
+          "repository_relative_path": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+          "role": "PROPAGATION",
+          "start_line": 231
+        },
+        {
+          "content_sha256": "06f2b45dc4553bac6afd228b41b61276a8b3c932716c61115bbdfa2149df945f",
+          "end_line": 415,
+          "entity_id": "entity-603d9cf191ad53d26de33885",
+          "evidence_id": "bsrc-eae566f9b179eeda932a0cd2",
+          "expression": "Encode.forJavaScriptSource(source)",
+          "repository_relative_path": "src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java",
+          "role": "SINK",
+          "start_line": 415
+        }
+      ],
+      "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+      "status": "UNCONFIRMED",
+      "title": "JavaScript source encoding may preserve HTML script delimiters",
+      "uncertainties": [
+        "No caller or rendering sink is supplied, so inline-script use and attacker control are unverified.",
+        "Runtime dependency mediation is unverified; the supplied dependency source documents encoder:1.1.1 behavior."
+      ]
+    }
+  ],
+  "new_model_requests": 0,
+  "not_processed_beyond_original_three_draft_limit": 0,
+  "prior_candidate_ids": [
+    "bcand-3a2f8666a4e7b63a32a2ad96",
+    "bcand-51fc66b3ef8fdcda9b80005e"
+  ],
+  "prior_source_windows": 14,
+  "proposed_leads": [],
+  "proposed_requests": [],
+  "semantic_status": "UNCONFIRMED; protocol acceptance does not verify propagation, attacker control or a production consumer.",
+  "status": "AUDITED",
+  "tools_dispatched": 0
+}

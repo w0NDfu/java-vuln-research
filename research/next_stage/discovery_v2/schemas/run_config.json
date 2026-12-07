@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["enabled", "arm"],
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {"type": "boolean", "default": false},
+    "arm": {"enum": ["A0", "A1", "A2", "A3", "A4", "A5"], "default": "A5"}
+  }
+}

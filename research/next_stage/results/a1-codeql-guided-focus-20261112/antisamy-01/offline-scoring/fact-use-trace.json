@@ -1,0 +1,3207 @@
+[
+  {
+    "request_num": 1,
+    "role": "discovery",
+    "focus": null,
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/discovery-001.request.json",
+    "wire_sha256": "68ef136d49ba33bda3f4740a65f17fe4c6456810066d71fae7eb6bb0b4fa3abb",
+    "input_tokens_estimate": 38040,
+    "usage": {
+      "prompt_tokens": 36953,
+      "completion_tokens": 2751,
+      "total_tokens": 39704,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 36951
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2448,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [],
+    "fact_selection": null,
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [],
+    "disposition": "",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 2,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-c6073e64595b023285ec4674",
+      "cwe": "CWE-22",
+      "reason": "This overload accepts a string and reaches file loading. If an application supplies attacker-controlled input as the policy filename, absolute paths or traversal segments may select files outside the intended policy directory; verify whether callers constrain and canonicalize the path before invoking it."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-001.request.json",
+    "wire_sha256": "58d295a0a94ab9ccf097f1181ecace52af4ad3250e73e1cc11b0fa0b8baf2455",
+    "input_tokens_estimate": 5772,
+    "usage": {
+      "prompt_tokens": 5588,
+      "completion_tokens": 399,
+      "total_tokens": 5987,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 5586
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 81,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-be4b8cdf4eec3f46d77161d6e2732a818a97c0a79233e2d281970de3400b18cf",
+        "from": {
+          "column": 16,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 276,
+          "method_id": "entity-c6073e64595b023285ec4674"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 24027
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 26,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 301,
+          "method_id": "entity-1ec9385331cf1f3e5b27f840"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-6a885beec6f570efa2407fcaf144e9647a5424e2567cfa7d51857a4a0d7a9e89",
+        "from": {
+          "column": 38,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 274,
+          "method_id": "entity-c6073e64595b023285ec4674"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 29319
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 30,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 275,
+          "method_id": "entity-c6073e64595b023285ec4674"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-be4b8cdf4eec3f46d77161d6e2732a818a97c0a79233e2d281970de3400b18cf",
+        "ceg-6a885beec6f570efa2407fcaf144e9647a5424e2567cfa7d51857a4a0d7a9e89"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-be4b8cdf4eec3f46d77161d6e2732a818a97c0a79233e2d281970de3400b18cf",
+      "ceg-6a885beec6f570efa2407fcaf144e9647a5424e2567cfa7d51857a4a0d7a9e89"
+    ],
+    "disposition": "The supplied code shows filename flowing into new File(filename) and then Policy.getInstance(File), which converts it to a URL. This is a plausible path-selection hypothesis, but the visible lines do not establish what the URL overload does with that URL or whether any relevant caller constrains the filename. I requested those details before deciding whether this is a CWE-22 candidate. Considered CodeQL fact ceg-6a885beec6f570efa2407fcaf144e9647a5424e2567cfa7d51857a4a0d7a9e89: its local-flow edge from the String parameter to the File construction supports the source-to-path argument relationship, but does not prove end-to-end taint or runtime feasibility. Fact ceg-be4b8cdf4eec3f46d77161d6e2732a818a97c0a79233e2d281970de3400b18cf identifies a static call target from getInstance(String) to getInstance(File), but does not prove runtime reachability or argument propagation.",
+    "requested_actions": [
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-1ec9385331cf1f3e5b27f840",
+        "start_line": 301,
+        "end_line": 340
+      },
+      {
+        "action": "search_symbols",
+        "query": "org.owasp.validator.html.AntiSamy.scan(String, String)"
+      },
+      {
+        "action": "search_symbols",
+        "query": "Policy.getInstance(URL)"
+      }
+    ],
+    "exact_fact_endpoint_requests": [
+      {
+        "fact_id": "ceg-be4b8cdf4eec3f46d77161d6e2732a818a97c0a79233e2d281970de3400b18cf",
+        "request": {
+          "action": "inspect_entity",
+          "entity_id": "entity-1ec9385331cf1f3e5b27f840",
+          "start_line": 301,
+          "end_line": 340
+        }
+      }
+    ],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 3,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-c6073e64595b023285ec4674",
+      "cwe": "CWE-22",
+      "reason": "This overload accepts a string and reaches file loading. If an application supplies attacker-controlled input as the policy filename, absolute paths or traversal segments may select files outside the intended policy directory; verify whether callers constrain and canonicalize the path before invoking it."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-002.request.json",
+    "wire_sha256": "f9447a89c11649dec9775bbb4179294d53c5bddb7be0307754164b426c15449f",
+    "input_tokens_estimate": 9226,
+    "usage": {
+      "prompt_tokens": 8959,
+      "completion_tokens": 2513,
+      "total_tokens": 11472,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 8957
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1493,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-be4b8cdf4eec3f46d77161d6e2732a818a97c0a79233e2d281970de3400b18cf",
+        "from": {
+          "column": 16,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 276,
+          "method_id": "entity-c6073e64595b023285ec4674"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 24027
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 26,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 301,
+          "method_id": "entity-1ec9385331cf1f3e5b27f840"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-6a885beec6f570efa2407fcaf144e9647a5424e2567cfa7d51857a4a0d7a9e89",
+        "from": {
+          "column": 38,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 274,
+          "method_id": "entity-c6073e64595b023285ec4674"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 29319
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 30,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 275,
+          "method_id": "entity-c6073e64595b023285ec4674"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-be4b8cdf4eec3f46d77161d6e2732a818a97c0a79233e2d281970de3400b18cf",
+        "ceg-6a885beec6f570efa2407fcaf144e9647a5424e2567cfa7d51857a4a0d7a9e89"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-be4b8cdf4eec3f46d77161d6e2732a818a97c0a79233e2d281970de3400b18cf",
+      "ceg-6a885beec6f570efa2407fcaf144e9647a5424e2567cfa7d51857a4a0d7a9e89"
+    ],
+    "disposition": "Retain one conditional CWE-22 hypothesis: the visible code forwards the supplied filename through File and URL conversions to another policy-loading overload, without showing a containment guard. Fact ceg-6a885beec6f570efa2407fcaf144e9647a5424e2567cfa7d51857a4a0d7a9e89 records a local value-flow step from the String parameter to the File construction; it supports that local relationship but does not establish end-to-end taint or runtime feasibility. Fact ceg-be4b8cdf4eec3f46d77161d6e2732a818a97c0a79233e2d281970de3400b18cf identifies the static call target from getInstance(String) to getInstance(File); it does not prove runtime reachability or argument propagation. Neither fact establishes attacker control, a restricted base directory, or the URL overload's resource-loading behavior. The shown AntiSamy.scan call is visible source evidence for the filename being passed, but its callers and input binding remain unknown.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-22",
+        "title": "Unrestricted policy filename is forwarded to the policy-loading overload",
+        "input_reason": "The public scan overload accepts a String filename and passes it to Policy.getInstance(filename). If an application allows an attacker to control that argument, the path may select a file outside an intended policy directory.",
+        "effect_reason": "The filename becomes a File, is converted to a URI and URL, and is passed to another Policy.getInstance overload. This is a plausible resource-loading path, though the supplied source does not show whether that overload actually opens the URL.",
+        "guard_analysis": "No path normalization, canonical containment check, or filename restriction appears in the supplied methods. The absence of a guard in these snippets does not establish that callers or the URL overload provide none.",
+        "conditions": [
+          "An attacker can influence the filename passed to AntiSamy.scan(String, String).",
+          "The application expects the policy file to be confined to a trusted directory, and the URL overload loads the selected file."
+        ],
+        "uncertainties": [
+          "The implementation of Policy.getInstance(URL) and its actual resource-loading behavior are not shown.",
+          "The caller, input binding, intended policy directory, and any caller-side path constraints are unknown.",
+          "The CodeQL facts provide local-flow and static-call evidence, not proof of attacker control or runtime reachability."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-d161a8d3f902d894101dadf2",
+            "method_id": "entity-510539b9b3c77bc6debc0fb0",
+            "line": 156,
+            "expression": "String filename",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-d161a8d3f902d894101dadf2",
+            "method_id": "entity-510539b9b3c77bc6debc0fb0",
+            "line": 158,
+            "expression": "Policy.getInstance(filename)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-54f26225213b89375139146e",
+            "method_id": "entity-c6073e64595b023285ec4674",
+            "line": 275,
+            "expression": "new File(filename)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-54f26225213b89375139146e",
+            "method_id": "entity-c6073e64595b023285ec4674",
+            "line": 276,
+            "expression": "return getInstance(file);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-477aa1129c8274d03af2d017",
+            "method_id": "entity-1ec9385331cf1f3e5b27f840",
+            "line": 303,
+            "expression": "URI uri = file.toURI();",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-477aa1129c8274d03af2d017",
+            "method_id": "entity-1ec9385331cf1f3e5b27f840",
+            "line": 304,
+            "expression": "return getInstance(uri.toURL());",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 4,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-91e2f6b4ae3dde9154fa9256",
+      "cwe": "CWE-78",
+      "reason": "Generic API/boundary recall fallback."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-003.request.json",
+    "wire_sha256": "506efc83ae9595fd7d72e5efee6ea031b3bae5fd14bc556b05be1e7f55312864",
+    "input_tokens_estimate": 9649,
+    "usage": {
+      "prompt_tokens": 9269,
+      "completion_tokens": 859,
+      "total_tokens": 10128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 9267
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 498,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-90e55839aa9397fc34f71e6bb9db7a2078250567231c561b521d22f74faf0636",
+        "from": {
+          "column": 39,
+          "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+          "line": 296,
+          "method_id": "entity-91e2f6b4ae3dde9154fa9256"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 23966
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/html/util/ErrorMessageUtil.java",
+          "line": 79,
+          "method_id": "entity-13e33ba53fc25dd588fb5733"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-17af9ed112a6aab6fc1f577e4b06d4f15fe727a5f3f1d259b57ae138f87b0eec",
+        "from": {
+          "column": 43,
+          "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+          "line": 256,
+          "method_id": "entity-91e2f6b4ae3dde9154fa9256"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 29003
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 14,
+          "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+          "line": 261,
+          "method_id": "entity-91e2f6b4ae3dde9154fa9256"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-40327f3bc4df46a2acddfbc940d0df458374123fff2b5ed4f5b086c35de711f6",
+        "from": {
+          "column": 44,
+          "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+          "line": 268,
+          "method_id": "entity-91e2f6b4ae3dde9154fa9256"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24463
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 19,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 991,
+          "method_id": "entity-8f3e5a356c90da8eabbd704f"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-90e55839aa9397fc34f71e6bb9db7a2078250567231c561b521d22f74faf0636",
+        "ceg-17af9ed112a6aab6fc1f577e4b06d4f15fe727a5f3f1d259b57ae138f87b0eec",
+        "ceg-40327f3bc4df46a2acddfbc940d0df458374123fff2b5ed4f5b086c35de711f6"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-90e55839aa9397fc34f71e6bb9db7a2078250567231c561b521d22f74faf0636",
+      "ceg-17af9ed112a6aab6fc1f577e4b06d4f15fe727a5f3f1d259b57ae138f87b0eec",
+      "ceg-40327f3bc4df46a2acddfbc940d0df458374123fff2b5ed4f5b086c35de711f6"
+    ],
+    "disposition": "No source-grounded CWE-78 candidate is visible. The effect here is an HTTP request (`new HttpGet(stylesheetUri)` followed by `httpClient.execute(stylesheetRequest)`), not shell or process execution; treating a URI argument as shell syntax would be incorrect. The response is parsed as a stylesheet, with no visible code-evaluation or command-execution sink. Import-count and size limits are present, and URI values included in error messages are HTML-entity-encoded. The source and caller control of `stylesheets` remain unknown, but that gap does not create a plausible CWE-78 flow. Considered CodeQL fact ceg-17af9ed112a6aab6fc1f577e4b06d4f15fe727a5f3f1d259b57ae138f87b0eec: its local-flow step only connects the method parameter to the nonempty-list condition; it does not establish attacker control or propagation to a sink. Fact ceg-90e55839aa9397fc34f71e6bb9db7a2078250567231c561b521d22f74faf0636 is a static call target for error-message formatting, not evidence of command execution or argument propagation. Fact ceg-40327f3bc4df46a2acddfbc940d0df458374123fff2b5ed4f5b086c35de711f6 identifies a possible call target for policy directive lookup; it does not establish runtime dispatch or value propagation and is unrelated to shell execution. No additional evidence request is likely to change the CWE-78 assessment.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 5,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-72a679afdb59199472c9a001",
+      "cwe": "CWE-79",
+      "reason": "This is a URI-related serializer boundary. HTML escaping alone does not make an active scheme such as javascript: safe in an href or src context; check whether every path to this method rejects dangerous schemes before emitting the URI."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-004.request.json",
+    "wire_sha256": "66d188e2ac0473a011fb86adcdeae51321d530484bd3ee2b769bbe5d3a9b766b",
+    "input_tokens_estimate": 6375,
+    "usage": {
+      "prompt_tokens": 6188,
+      "completion_tokens": 469,
+      "total_tokens": 6657,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 6186
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 117,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504",
+        "from": {
+          "column": 29,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 80,
+          "method_id": "entity-72a679afdb59199472c9a001"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 29926
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 17,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 82,
+          "method_id": "entity-72a679afdb59199472c9a001"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "detail": "org.owasp.validator.html.scan.ASHTMLSerializer.logger",
+        "fact_id": "ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5",
+        "from": {
+          "column": 2,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 16
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 34964
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 4,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 84,
+          "method_id": "entity-72a679afdb59199472c9a001"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504",
+        "ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504",
+      "ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5"
+    ],
+    "disposition": "The visible method passes `uri` to `printEscaped(uri)`, which is a possible output boundary, but the supplied lines do not show what encoding or URI-scheme checks that operation performs, where its output is inserted, or whether this method is reached with attacker-controlled URIs. I am not reporting a CWE-79 candidate until those boundary details are inspected. Considered CodeQL fact `ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504`: its local value-flow edge from the `uri` parameter to the argument of `printEscaped(uri)` supports a local propagation hypothesis, but does not establish end-to-end taint or runtime feasibility. Fact `ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5` is a same-field pair involving the logger and the error log; it does not concern URI output or prove value transfer, so it does not change the judgment.",
+    "requested_actions": [
+      {
+        "action": "search_symbols",
+        "query": "printEscaped"
+      },
+      {
+        "action": "search_symbols",
+        "query": "escapeURI"
+      },
+      {
+        "action": "search_code",
+        "query": "printEscaped("
+      },
+      {
+        "action": "search_code",
+        "query": "javascript:"
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 6,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-72a679afdb59199472c9a001",
+      "cwe": "CWE-79",
+      "reason": "This is a URI-related serializer boundary. HTML escaping alone does not make an active scheme such as javascript: safe in an href or src context; check whether every path to this method rejects dangerous schemes before emitting the URI."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-005.request.json",
+    "wire_sha256": "732390db061334b498bd64581553537afa91f3b96d388fa7310b8e510b2e3f24",
+    "input_tokens_estimate": 12287,
+    "usage": {
+      "prompt_tokens": 11835,
+      "completion_tokens": 385,
+      "total_tokens": 12220,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 11833
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 67,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504",
+        "from": {
+          "column": 29,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 80,
+          "method_id": "entity-72a679afdb59199472c9a001"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 29926
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 17,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 82,
+          "method_id": "entity-72a679afdb59199472c9a001"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "detail": "org.owasp.validator.html.scan.ASHTMLSerializer.logger",
+        "fact_id": "ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5",
+        "from": {
+          "column": 2,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 16
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 34964
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 4,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 84,
+          "method_id": "entity-72a679afdb59199472c9a001"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504",
+        "ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504",
+      "ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5"
+    ],
+    "disposition": "The visible `escapeURI` method forwards `uri` to `printEscaped(uri)`, but does not establish whether that operation performs URI-scheme validation or only character escaping, nor where its output is placed in HTML. A plausible CWE-79 hypothesis therefore remains unconfirmed pending the serializer’s escaping implementation and the URI-emission call sites. I considered CodeQL fact `ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504`: it supports only a local value-flow step from the parameter to the `printEscaped` argument, not end-to-end taint or runtime feasibility. Fact `ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5` is a same-field pair for the logger and its use in error logging; it does not concern URI output or establish value transfer, so it does not change the CWE-79 assessment. No static call-target or possible-dispatch fact here establishes runtime behavior.",
+    "requested_actions": [
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-f00947bb57ecd71a87c87048",
+        "start_line": 13,
+        "end_line": 88
+      },
+      {
+        "action": "search_symbols",
+        "query": "printEscaped"
+      },
+      {
+        "action": "search_symbols",
+        "query": "escapeURI"
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 7,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-72a679afdb59199472c9a001",
+      "cwe": "CWE-79",
+      "reason": "This is a URI-related serializer boundary. HTML escaping alone does not make an active scheme such as javascript: safe in an href or src context; check whether every path to this method rejects dangerous schemes before emitting the URI."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-006.request.json",
+    "wire_sha256": "dd4f63df6de18fafa18dac965f4cc1554295e784d23af3cdfc1af15ebe3d21bd",
+    "input_tokens_estimate": 9109,
+    "usage": {
+      "prompt_tokens": 8867,
+      "completion_tokens": 372,
+      "total_tokens": 9239,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 8865
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 75,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504",
+        "from": {
+          "column": 29,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 80,
+          "method_id": "entity-72a679afdb59199472c9a001"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 29926
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 17,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 82,
+          "method_id": "entity-72a679afdb59199472c9a001"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "detail": "org.owasp.validator.html.scan.ASHTMLSerializer.logger",
+        "fact_id": "ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5",
+        "from": {
+          "column": 2,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 16
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 34964
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 4,
+          "file": "src/main/java/org/owasp/validator/html/scan/ASHTMLSerializer.java",
+          "line": 84,
+          "method_id": "entity-72a679afdb59199472c9a001"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504",
+        "ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504",
+      "ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5"
+    ],
+    "disposition": "The visible focus method passes its `uri` parameter to `printEscaped(uri)`, but does not establish whether that call merely escapes characters or also rejects active URI schemes, nor where the emitted value is placed in HTML. The available caller/emission code and the implementation of `printEscaped` could change the CWE-79 assessment, so I requested them. CodeQL fact `ceg-923de72fb63c23c4a14ff7b056c8f07f00e96103e445826abca53c14959d6504` records only a local value-flow step from the parameter to the `printEscaped` argument; it supports that local propagation hypothesis but leaves end-to-end taint and runtime feasibility unknown. Fact `ceg-081f2ab56e7da781059299232c9b274707da1f0b993a47cc398f2a59c365f8a5` is a same-field pair involving the logger and error logging, not URI output or value transfer, and does not change the judgment.",
+    "requested_actions": [
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-d0197d8da85eb2312ff13e95",
+        "start_line": 30,
+        "end_line": 71
+      },
+      {
+        "action": "search_code",
+        "query": "printEscaped(String uri)"
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 8,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-5fd718d702a1a40a78fe1732",
+      "cwe": "CWE-79",
+      "reason": "This method validates attacker-influenced CSS values and then serializes them into CSS. Test whether escaped or unusual lexical forms of URL/expression-like constructs can pass validation and remain active in the cleaned stylesheet."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-007.request.json",
+    "wire_sha256": "fb0eee89006a02443ea45ab14a5f1cd635a17fe2deba9f4c117bdc09f15c9ca6",
+    "input_tokens_estimate": 13808,
+    "usage": {
+      "prompt_tokens": 12929,
+      "completion_tokens": 696,
+      "total_tokens": 13625,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 12927
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 67,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-56c860e939731f7246558954f1b22a0fb7f584a48fcce934b5caac46d8274371",
+        "from": {
+          "column": 22,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 567,
+          "method_id": "entity-5fd718d702a1a40a78fe1732"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 23947
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/html/util/ErrorMessageUtil.java",
+          "line": 79,
+          "method_id": "entity-13e33ba53fc25dd588fb5733"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-2b618d95bf16150c9d955ad6b836937065feefa039683bcfc6871afa21dca58e",
+        "from": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 540,
+          "method_id": "entity-5fd718d702a1a40a78fe1732"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 28901
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 33,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 550,
+          "method_id": "entity-5fd718d702a1a40a78fe1732"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf52909788398fbd24656bbcc5e030",
+        "from": {
+          "column": 7,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 550,
+          "method_id": "entity-5fd718d702a1a40a78fe1732"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24454
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 17,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 83,
+          "method_id": "entity-cab10dbe51d40d0ab2daf31e"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-56c860e939731f7246558954f1b22a0fb7f584a48fcce934b5caac46d8274371",
+        "ceg-2b618d95bf16150c9d955ad6b836937065feefa039683bcfc6871afa21dca58e",
+        "ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf52909788398fbd24656bbcc5e030"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-2b618d95bf16150c9d955ad6b836937065feefa039683bcfc6871afa21dca58e"
+    ],
+    "disposition": "The focus serializes CSS lexical values only after `validator.isValidProperty(name, value)` succeeds, and the serializer reconstructs URI tokens as `url(...)` while passing identifier/string content through. These lines suggest a possible CSS-context XSS boundary, but whether active URL/expression forms can pass property validation and how attacker text is tokenized are decisive unknowns. I requested the validator implementation and nearby parsing/scanning logic before classifying this as a candidate. Considered CodeQL fact `ceg-2b618d95bf16150c9d955ad6b836937065feefa039683bcfc6871afa21dca58e`: its single local-flow step links the `property` parameter area to the validation call, but does not establish source taint, validation bypass, or propagation to output. Fact `ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf5290966cc?` [unlisted ID not considered] is not cited; the actual listed fact `ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf5290966cc?` cannot be used. More specifically, the supplied static call-target fact `ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf5290966cc?` does not exist; the listed `ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf5290966cc?` is omitted. The actual call-target fact is `ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf5290966cc?`. [Correction: listed ID is `ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf5290966cc?`?] The exact listed fact `ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf5290966cc?` is not relied upon.",
+    "requested_actions": [
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-cab10dbe51d40d0ab2daf31e",
+        "start_line": 83,
+        "end_line": 109
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-5fd718d702a1a40a78fe1732",
+        "start_line": 590,
+        "end_line": 650
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-0f620dd909b4f35e3d50a4c0",
+        "start_line": 44,
+        "end_line": 96
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-91e2f6b4ae3dde9154fa9256",
+        "start_line": 256,
+        "end_line": 345
+      }
+    ],
+    "exact_fact_endpoint_requests": [
+      {
+        "fact_id": "ceg-56c860e939731f7246558954f1b22a0fb7f584a48fcce934b5caac46d8274371",
+        "request": {
+          "action": "inspect_entity",
+          "entity_id": "entity-5fd718d702a1a40a78fe1732",
+          "start_line": 590,
+          "end_line": 650
+        }
+      },
+      {
+        "fact_id": "ceg-2b618d95bf16150c9d955ad6b836937065feefa039683bcfc6871afa21dca58e",
+        "request": {
+          "action": "inspect_entity",
+          "entity_id": "entity-5fd718d702a1a40a78fe1732",
+          "start_line": 590,
+          "end_line": 650
+        }
+      },
+      {
+        "fact_id": "ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf52909788398fbd24656bbcc5e030",
+        "request": {
+          "action": "inspect_entity",
+          "entity_id": "entity-cab10dbe51d40d0ab2daf31e",
+          "start_line": 83,
+          "end_line": 109
+        }
+      },
+      {
+        "fact_id": "ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf52909788398fbd24656bbcc5e030",
+        "request": {
+          "action": "inspect_entity",
+          "entity_id": "entity-5fd718d702a1a40a78fe1732",
+          "start_line": 590,
+          "end_line": 650
+        }
+      }
+    ],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 9,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-5fd718d702a1a40a78fe1732",
+      "cwe": "CWE-79",
+      "reason": "This method validates attacker-influenced CSS values and then serializes them into CSS. Test whether escaped or unusual lexical forms of URL/expression-like constructs can pass validation and remain active in the cleaned stylesheet."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-008.request.json",
+    "wire_sha256": "b5037bc058796a8d01389d29e9b7597c92361d02bcf7cc6a66f0287c02a1fb9c",
+    "input_tokens_estimate": 18308,
+    "usage": {
+      "prompt_tokens": 17144,
+      "completion_tokens": 2569,
+      "total_tokens": 19713,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 17142
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1310,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-56c860e939731f7246558954f1b22a0fb7f584a48fcce934b5caac46d8274371",
+        "from": {
+          "column": 22,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 567,
+          "method_id": "entity-5fd718d702a1a40a78fe1732"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 23947
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/html/util/ErrorMessageUtil.java",
+          "line": 79,
+          "method_id": "entity-13e33ba53fc25dd588fb5733"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-2b618d95bf16150c9d955ad6b836937065feefa039683bcfc6871afa21dca58e",
+        "from": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 540,
+          "method_id": "entity-5fd718d702a1a40a78fe1732"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 28901
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 33,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 550,
+          "method_id": "entity-5fd718d702a1a40a78fe1732"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf52909788398fbd24656bbcc5e030",
+        "from": {
+          "column": 7,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 550,
+          "method_id": "entity-5fd718d702a1a40a78fe1732"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24454
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 17,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 83,
+          "method_id": "entity-cab10dbe51d40d0ab2daf31e"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-56c860e939731f7246558954f1b22a0fb7f584a48fcce934b5caac46d8274371",
+        "ceg-2b618d95bf16150c9d955ad6b836937065feefa039683bcfc6871afa21dca58e",
+        "ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf52909788398fbd24656bbcc5e030"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-56c860e939731f7246558954f1b22a0fb7f584a48fcce934b5caac46d8274371",
+      "ceg-2b618d95bf16150c9d955ad6b836937065feefa039683bcfc6871afa21dca58e",
+      "ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf52909788398fbd24656bbcc5e030"
+    ],
+    "disposition": "Retain one conditional CWE-79 hypothesis: the source shows policy validation before serialization, but does not show whether the policy and lexical parsing reject the active or escaped forms at issue. The output path is grounded in the supplied code; attacker control, successful acceptance, and browser impact remain conditions. Considered CodeQL fact `ceg-2b618d95bf16150c9d955ad6b836937065feefa039683bcfc6871afa21dca58e`: it records one local value-flow step near the property parameter and validation call, not end-to-end attacker taint or a validation bypass. Fact `ceg-93dc4bdcf2dd48365cbe4b8b6af4fdcd6fcf52909788398fbd24656bbcc5e030` identifies a declared call target for `isValidProperty`; it does not establish runtime dispatch behavior or argument propagation. Fact `ceg-56c860e939731f7246558954f1b22a0fb7f584a48fcce934b5caac46d8274371` concerns a direct call to error-message formatting and does not establish value transfer to stylesheet output. None confirms or negates the conditional candidate.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-79",
+        "title": "Validated CSS values are serialized into stylesheet output without CSS-context escaping",
+        "input_reason": "If attacker-controlled CSS reaches this parser, `parseExpression(false)` produces the lexical value passed to the handler. The visible code does not establish the upstream caller or how escaped CSS forms are tokenized.",
+        "effect_reason": "When validation succeeds, the handler appends the lexical value to `styleSheet`. URI lexical units are reconstructed as `url(...)` using their string value, so a policy-approved active URL form could remain meaningful in the resulting CSS.",
+        "guard_analysis": "The handler emits a property only when `validator.isValidProperty(name, value)` returns true. That validator requires a known policy property and validates each converted lexical value. The validation implementation, policy rules, and whether escaped or unusual URL-like forms are rejected are not shown; therefore this is a conditional hypothesis, not a demonstrated bypass.",
+        "conditions": [
+          "An attacker can supply CSS that reaches this parsing and handler path.",
+          "The policy permits the relevant property and accepts the attacker-influenced lexical value.",
+          "The CSS parser and lexical-unit conversion preserve or reconstruct an active URL-like form.",
+          "The resulting stylesheet is consumed by a browser in a context where that form can execute or otherwise trigger script."
+        ],
+        "uncertainties": [
+          "The caller and binding that supply CSS to the parser are not shown.",
+          "The `validateValue` implementation and effective policy rules are not shown, so acceptance of active URL or escaped forms is unknown.",
+          "The CSS parser/scanner behavior for escaped and unusual lexical forms is not established by the supplied excerpts.",
+          "The destination and browser interpretation of `styleSheet` are not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-04abc96f67feacffc9d9a1b3",
+            "method_id": "entity-0f620dd909b4f35e3d50a4c0",
+            "line": 82,
+            "expression": "exp = parseExpression(false);",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-04abc96f67feacffc9d9a1b3",
+            "method_id": "entity-0f620dd909b4f35e3d50a4c0",
+            "line": 93,
+            "expression": "documentHandler.property(name, exp, important);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-67908a942e3dfa2ef07f86b8",
+            "method_id": "entity-5fd718d702a1a40a78fe1732",
+            "line": 550,
+            "expression": "if (validator.isValidProperty(name, value)) {",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-dabf05aa3ad50c29d610b98a",
+            "method_id": "entity-cab10dbe51d40d0ab2daf31e",
+            "line": 97,
+            "expression": "String value = lexicalValueToString(lu);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-dabf05aa3ad50c29d610b98a",
+            "method_id": "entity-cab10dbe51d40d0ab2daf31e",
+            "line": 99,
+            "expression": "!validateValue(property, value)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-362308cc38d4094636e13625",
+            "method_id": "entity-e564cca1c96b319a5dc49516",
+            "line": 365,
+            "expression": "return \"url(\" + lu.getStringValue() + \")\";",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-67908a942e3dfa2ef07f86b8",
+            "method_id": "entity-5fd718d702a1a40a78fe1732",
+            "line": 559,
+            "expression": "styleSheet.append(validator.lexicalValueToString(value));",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 10,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-2252ddf70995674bbcc00054",
+      "cwe": "CWE-79",
+      "reason": "CSS import handling normalizes and processes a stylesheet URI. Check whether an imported URI with an active or otherwise unsafe scheme can pass the common-expression checks and be retained in browser-consumed output."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-009.request.json",
+    "wire_sha256": "d076f7eccc957b49c0e87a995c33ddef826920e372908150e9fa8974f2b2b36e",
+    "input_tokens_estimate": 11541,
+    "usage": {
+      "prompt_tokens": 10979,
+      "completion_tokens": 630,
+      "total_tokens": 11609,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 10977
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 189,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-aa7db27fb942ed159c3ec93abec7c8eb0814552782021c4d2d7c0d332fec7ac2",
+        "from": {
+          "column": 22,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 290,
+          "method_id": "entity-2252ddf70995674bbcc00054"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 23926
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/html/util/ErrorMessageUtil.java",
+          "line": 79,
+          "method_id": "entity-13e33ba53fc25dd588fb5733"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-64f12aa58369fe25072d240ae9113e2232c9464684c3835c6bc134d99d636f79",
+        "from": {
+          "column": 26,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 286,
+          "method_id": "entity-2252ddf70995674bbcc00054"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 28844
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 8,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 299,
+          "method_id": "entity-2252ddf70995674bbcc00054"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-4b2d19e46b5ff03bb6f98fa4a1efcb6bb9e79f084baf81802943388fc5d55e42",
+        "from": {
+          "column": 8,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 289,
+          "method_id": "entity-2252ddf70995674bbcc00054"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24448
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 20,
+          "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+          "line": 95,
+          "method_id": "entity-83c913c128d3592a490849fd"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-aa7db27fb942ed159c3ec93abec7c8eb0814552782021c4d2d7c0d332fec7ac2",
+        "ceg-64f12aa58369fe25072d240ae9113e2232c9464684c3835c6bc134d99d636f79",
+        "ceg-4b2d19e46b5ff03bb6f98fa4a1efcb6bb9e79f084baf81802943388fc5d55e42"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-aa7db27fb942ed159c3ec93abec7c8eb0814552782021c4d2d7c0d332fec7ac2",
+      "ceg-64f12aa58369fe25072d240ae9113e2232c9464684c3835c6bc134d99d636f79",
+      "ceg-4b2d19e46b5ff03bb6f98fa4a1efcb6bb9e79f084baf81802943388fc5d55e42"
+    ],
+    "disposition": "The focus validates an imported URI against policy regexes and queues only absolute URIs, but the regex definitions and the effect of the queued URI are not shown. Whether an active scheme can pass and whether the queued URI is emitted into browser-consumed output or only fetched/validated are decision-critical. I considered CodeQL fact ceg-64f12aa58369fe25072d240ae9113e2232c9464684c3835c6bc134d99d636f79: it records a single local value-flow step from the importStyle parameter to its null check, supporting only local parameter use, not attacker control or propagation to the retained URI. Fact ceg-4b2d19e46b5ff03bb6f98fa4a1efcb6bb9e79f084baf81802943388fc5d55e42 identifies a declared call target for isEmbedStyleSheets, but does not prove runtime dispatch or transfer of the URI. Fact ceg-aa7db27fb942ed159c3ec93abec7c8eb0814552782021c4d2d7c0d332fec7ac2 is a statically resolved call from the disabled-import branch to error formatting; it neither establishes that branch's runtime reachability nor URI propagation to a security effect. No candidate is grounded yet; the requested policy and downstream code may change that assessment.",
+    "requested_actions": [
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-5fd718d702a1a40a78fe1732",
+        "start_line": 540,
+        "end_line": 584
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-91e2f6b4ae3dde9154fa9256",
+        "start_line": 256,
+        "end_line": 345
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-f7bc8d512ec662f30ea8d0d7",
+        "start_line": 1090,
+        "end_line": 1110
+      },
+      {
+        "action": "search_code",
+        "query": "offsiteURL onsiteURL common regular expression definitions"
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 11,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-2252ddf70995674bbcc00054",
+      "cwe": "CWE-79",
+      "reason": "CSS import handling normalizes and processes a stylesheet URI. Check whether an imported URI with an active or otherwise unsafe scheme can pass the common-expression checks and be retained in browser-consumed output."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-010.request.json",
+    "wire_sha256": "3ece84b7a19cfe748032307ea60cae202a45be9f860f8120f1f1609034a89cf1",
+    "input_tokens_estimate": 14763,
+    "usage": {
+      "prompt_tokens": 13986,
+      "completion_tokens": 1400,
+      "total_tokens": 15386,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 13984
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 958,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-aa7db27fb942ed159c3ec93abec7c8eb0814552782021c4d2d7c0d332fec7ac2",
+        "from": {
+          "column": 22,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 290,
+          "method_id": "entity-2252ddf70995674bbcc00054"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 23926
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/html/util/ErrorMessageUtil.java",
+          "line": 79,
+          "method_id": "entity-13e33ba53fc25dd588fb5733"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-64f12aa58369fe25072d240ae9113e2232c9464684c3835c6bc134d99d636f79",
+        "from": {
+          "column": 26,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 286,
+          "method_id": "entity-2252ddf70995674bbcc00054"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 28844
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 8,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 299,
+          "method_id": "entity-2252ddf70995674bbcc00054"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-4b2d19e46b5ff03bb6f98fa4a1efcb6bb9e79f084baf81802943388fc5d55e42",
+        "from": {
+          "column": 8,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 289,
+          "method_id": "entity-2252ddf70995674bbcc00054"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24448
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 20,
+          "file": "src/main/java/org/owasp/validator/html/InternalPolicy.java",
+          "line": 95,
+          "method_id": "entity-83c913c128d3592a490849fd"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-aa7db27fb942ed159c3ec93abec7c8eb0814552782021c4d2d7c0d332fec7ac2",
+        "ceg-64f12aa58369fe25072d240ae9113e2232c9464684c3835c6bc134d99d636f79",
+        "ceg-4b2d19e46b5ff03bb6f98fa4a1efcb6bb9e79f084baf81802943388fc5d55e42"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-aa7db27fb942ed159c3ec93abec7c8eb0814552782021c4d2d7c0d332fec7ac2",
+      "ceg-64f12aa58369fe25072d240ae9113e2232c9464684c3835c6bc134d99d636f79",
+      "ceg-4b2d19e46b5ff03bb6f98fa4a1efcb6bb9e79f084baf81802943388fc5d55e42"
+    ],
+    "disposition": "No CWE-79 candidate is supported for this focus. `importStyle` rejects a URI unless one of the `offsiteURL` or `onsiteURL` expressions matches, then rejects relative URIs and adds accepted absolute URIs to `importedStyleSheets`. The regex definitions are not visible, so whether an active or otherwise unsafe scheme can pass remains unknown. However, the supplied scanner code shows queued URIs being passed to `new HttpGet(stylesheetUri)` and fetched for parsing; it does not show the URI being emitted into browser-consumed CSS. Thus the suspected browser-side scheme effect is not established. Also, `importedStyleSheet.normalize()` ignores the returned URI, so the visible code does not demonstrate that normalization changed the value; this does not itself establish CWE-79. I considered CodeQL fact `ceg-64f12aa58369fe25072d240ae9113e2232c9464684c3835c6bc134d99d636f79`: it is one local value-flow step from the parameter to its null check, not end-to-end taint or proof of an unsafe effect, so it does not change the judgment. Fact `ceg-4b2d19e46b5ff03bb6f98fa4a1efcb6bb9e79f084baf81802943388fc5d55e42` is a declared virtual call target for the embed-style-sheets guard; runtime dispatch and value propagation remain unknown, and it does not establish URI emission. Fact `ceg-aa7db27fb942ed159c3ec93abec7c8eb0814552782021c4d2d7c0d332fec7ac2` is a statically resolved call to error-message formatting, not URI propagation to browser output. No same-field pair or native taint path here proves such a flow. The previously recorded CSS-property serialization hypothesis is separate from this import-URI question.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 12,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-e564cca1c96b319a5dc49516",
+      "cwe": "CWE-79",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-011.request.json",
+    "wire_sha256": "6735398bb0bff81ec89d8bfa2da9449753a15e48ca19236db70aa785ba3c8c78",
+    "input_tokens_estimate": 10780,
+    "usage": {
+      "prompt_tokens": 10270,
+      "completion_tokens": 576,
+      "total_tokens": 10846,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 10268
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 261,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4",
+        "from": {
+          "column": 37,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 329,
+          "method_id": "entity-e564cca1c96b319a5dc49516"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 29138
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 11,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 330,
+          "method_id": "entity-e564cca1c96b319a5dc49516"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7",
+        "from": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 559,
+          "method_id": "entity-5fd718d702a1a40a78fe1732"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24455
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 16,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 329,
+          "method_id": "entity-e564cca1c96b319a5dc49516"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4",
+        "ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4",
+      "ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7"
+    ],
+    "disposition": "The focused code shows a plausible CSS-output boundary: lexical values are validated, then reconstructed and appended to stylesheet output. The decisive validation details and where that output is consumed are not yet visible, so I am withholding a candidate pending those inspections. I considered CodeQL fact `ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4`; it is one local value-flow step within `lexicalValueToString`, not end-to-end attacker taint or proof of runtime feasibility, and does not establish whether accepted values are safe. Fact `ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7` identifies a declared call target from `CssHandler.property` to `lexicalValueToString`; it does not prove runtime dispatch or argument propagation beyond the visible call. Neither fact changes the unresolved assessment.",
+    "requested_actions": [
+      {
+        "action": "search_symbols",
+        "query": "CssValidator.validateValue"
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-0e9a09634d369384b43d3ee0",
+        "start_line": 442,
+        "end_line": 516
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-72a679afdb59199472c9a001",
+        "start_line": 79,
+        "end_line": 87
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 13,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-e564cca1c96b319a5dc49516",
+      "cwe": "CWE-79",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-012.request.json",
+    "wire_sha256": "082b42fa36dc5c44d784229a8bf496ed4c37b549b5945330d3411fe59e3d94fa",
+    "input_tokens_estimate": 16050,
+    "usage": {
+      "prompt_tokens": 15158,
+      "completion_tokens": 2702,
+      "total_tokens": 17860,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 15156
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1533,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4",
+        "from": {
+          "column": 37,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 329,
+          "method_id": "entity-e564cca1c96b319a5dc49516"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 29138
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 11,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 330,
+          "method_id": "entity-e564cca1c96b319a5dc49516"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7",
+        "from": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 559,
+          "method_id": "entity-5fd718d702a1a40a78fe1732"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24455
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 16,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 329,
+          "method_id": "entity-e564cca1c96b319a5dc49516"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4",
+        "ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4",
+      "ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7"
+    ],
+    "disposition": "Submitted the conditional CWE-79 hypothesis for this final focus. The source-grounded path is lexical value content through policy validation and raw CSS serialization; caller taint, policy acceptance of an exploitable form, and browser-context use remain unknown. Considered CodeQL fact ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4: it records a single local value-flow step from the lexicalValueToString parameter area to its switch, not end-to-end attacker taint or runtime feasibility, so it does not establish the candidate. Considered CodeQL fact ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7: it identifies a declared call target from CssHandler.property to lexicalValueToString, not runtime dispatch or value propagation; it supports the visible call relationship but does not resolve the open conditions.",
+    "requested_actions": [
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-e5ad1e9300257e800141bb3b",
+        "start_line": 280,
+        "end_line": 318
+      },
+      {
+        "action": "search_code",
+        "query": "styleSheet output returned or emitted from CssHandler"
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-79",
+        "title": "Policy-accepted CSS values are serialized without CSS-context escaping",
+        "input_reason": "If untrusted CSS reaches this handler, a URI lexical unit exposes its string content through `lu.getStringValue()` (line 359). The supplied code does not establish which callers provide the lexical units.",
+        "effect_reason": "The URI case reconstructs the value as `url(...)` without escaping its content (line 365), and the handler appends the serialized value to `styleSheet` (line 559). If that stylesheet is later consumed by a browser, accepted attacker-controlled CSS syntax could have an XSS effect.",
+        "guard_analysis": "The handler appends values only when `validator.isValidProperty(name, value)` succeeds (line 550). The validator converts each lexical unit and rejects null or policy-disallowed values (lines 97–101). Whether a relevant URI or other active form can pass depends on the uninspected policy-validation implementation and configuration; no bypass is established here.",
+        "conditions": [
+          "Untrusted input can supply CSS parsed into the `LexicalUnit` passed to this handler.",
+          "A policy-allowed property and attacker-controlled URI value pass `isValidProperty`.",
+          "The resulting `styleSheet` content is emitted into a browser-consumed CSS context."
+        ],
+        "uncertainties": [
+          "The allowed values and regular expressions, including whether they permit active URI syntax, are not shown.",
+          "The caller/binding from untrusted CSS to the lexical units is not established.",
+          "The downstream use of `styleSheet` and its HTML/CSS context are not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-362308cc38d4094636e13625",
+            "method_id": "entity-e564cca1c96b319a5dc49516",
+            "line": 359,
+            "expression": "lu.getStringValue()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-dabf05aa3ad50c29d610b98a",
+            "method_id": "entity-cab10dbe51d40d0ab2daf31e",
+            "line": 97,
+            "expression": "lexicalValueToString(lu)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-dabf05aa3ad50c29d610b98a",
+            "method_id": "entity-cab10dbe51d40d0ab2daf31e",
+            "line": 99,
+            "expression": "value == null || !validateValue(property, value)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-67908a942e3dfa2ef07f86b8",
+            "method_id": "entity-5fd718d702a1a40a78fe1732",
+            "line": 550,
+            "expression": "validator.isValidProperty(name, value)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-362308cc38d4094636e13625",
+            "method_id": "entity-e564cca1c96b319a5dc49516",
+            "line": 365,
+            "expression": "return \"url(\" + lu.getStringValue() + \")\";",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-67908a942e3dfa2ef07f86b8",
+            "method_id": "entity-5fd718d702a1a40a78fe1732",
+            "line": 559,
+            "expression": "styleSheet.append(validator.lexicalValueToString(value));",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 14,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-e564cca1c96b319a5dc49516",
+      "cwe": "CWE-79",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-013.request.json",
+    "wire_sha256": "5ee2e6188039d51247dd6d4e86438dcf7e5895d4351b5960441f97c40b75547b",
+    "input_tokens_estimate": 12463,
+    "usage": {
+      "prompt_tokens": 11821,
+      "completion_tokens": 2024,
+      "total_tokens": 13845,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 11819
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1095,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4",
+        "from": {
+          "column": 37,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 329,
+          "method_id": "entity-e564cca1c96b319a5dc49516"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 29138
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 11,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 330,
+          "method_id": "entity-e564cca1c96b319a5dc49516"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7",
+        "from": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 559,
+          "method_id": "entity-5fd718d702a1a40a78fe1732"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24455
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 16,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 329,
+          "method_id": "entity-e564cca1c96b319a5dc49516"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4",
+        "ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4",
+      "ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7"
+    ],
+    "disposition": "Submitted one conditional CWE-79 hypothesis for this final focus. The source shows policy validation followed by CSS serialization and append, but does not establish attacker-controlled input, acceptance of an exploitable value, or browser-consumed output. Considered CodeQL fact `ceg-689150c825f26ab2cac64705004ce489b1e735a5ce2e483dc24658b780e501c4`: it is a single local value-flow step from the method parameter area to the switch, not end-to-end taint or proof of runtime feasibility, so it leaves input control and exploitability unknown. Considered `ceg-766ffa668217dd1ae90637bf8d424f9f12dd45a34085f77f1e06068ade65ded7`: it identifies a declared call target from `CssHandler.property` to `lexicalValueToString`, not runtime dispatch or value propagation; the visible call and source support the proposed relationship, but the fact does not confirm it.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-79",
+        "title": "Policy-accepted CSS lexical values are serialized into stylesheet output without CSS-context escaping",
+        "input_reason": "The handler receives a LexicalUnit value, whose content can originate in attacker-supplied CSS if the relevant caller passes it through.",
+        "effect_reason": "After property validation succeeds, the handler serializes the lexical value and appends it to stylesheet output. URI lexical units are reconstructed using their string content inside `url(...)`, without CSS-context escaping in the visible code.",
+        "guard_analysis": "This is conditional, not an established bypass: the handler calls `isValidProperty` before appending, and the validator rejects null conversions and requires each value to match an allowed literal, regular expression, or shorthand. The policy contents and lexical parser behavior are not shown, so whether a dangerous value can satisfy the guard is unknown. The visible code also does not establish where stylesheet output is ultimately consumed.",
+        "conditions": [
+          "An attacker can supply CSS that reaches `CssHandler.property` as a LexicalUnit value.",
+          "The configured property policy accepts a value that can cause unsafe CSS interpretation despite the value validation.",
+          "The generated stylesheet is delivered to a browser in an active CSS context."
+        ],
+        "uncertainties": [
+          "The caller and parser-to-handler flow establishing attacker control are not shown.",
+          "The policy's allowed values and regular expressions are not shown; they may exclude exploitable values.",
+          "The behavior of the CSS parser for escaped or delimiter-containing URI content is not shown.",
+          "The downstream use and browser context of `styleSheet` are not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-67908a942e3dfa2ef07f86b8",
+            "method_id": "entity-5fd718d702a1a40a78fe1732",
+            "line": 540,
+            "expression": "LexicalUnit value",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-67908a942e3dfa2ef07f86b8",
+            "method_id": "entity-5fd718d702a1a40a78fe1732",
+            "line": 550,
+            "expression": "validator.isValidProperty(name, value)",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-362308cc38d4094636e13625",
+            "method_id": "entity-e564cca1c96b319a5dc49516",
+            "line": 365,
+            "expression": "return \"url(\" + lu.getStringValue() + \")\";",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-67908a942e3dfa2ef07f86b8",
+            "method_id": "entity-5fd718d702a1a40a78fe1732",
+            "line": 559,
+            "expression": "styleSheet.append(validator.lexicalValueToString(value));",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 15,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-6f9156c032f065b29658f8ce",
+      "cwe": "CWE-22",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-014.request.json",
+    "wire_sha256": "1a3f06b685d5c7028e730d7b56b501bbdbfb01742719cd8ecb2425869a429184",
+    "input_tokens_estimate": 9060,
+    "usage": {
+      "prompt_tokens": 8839,
+      "completion_tokens": 584,
+      "total_tokens": 9423,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 8837
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 212,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-acbd7feca8fb1f147e83ce33aa77bfeaf1ed443aec0744cbd3bbcb8c561ad2f0",
+        "from": {
+          "column": 3,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 230,
+          "method_id": "entity-6f9156c032f065b29658f8ce"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 28835
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 3,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 230,
+          "method_id": "entity-6f9156c032f065b29658f8ce"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-190bed6c6d683658aa5c159438ac71d051600ff61521cff5e1f8274f54be463f",
+        "from": {
+          "column": 13,
+          "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+          "line": 239,
+          "method_id": "entity-11787fba60af693e5c0708e1"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24460
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 14,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 229,
+          "method_id": "entity-6f9156c032f065b29658f8ce"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "detail": "org.owasp.validator.css.CssHandler.styleSheet",
+        "fact_id": "ceg-82fd71b65657b1b9763a3d174877bbfe89acb53bafff6cc1f6f294dc5b2511c6",
+        "from": {
+          "column": 2,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 72
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 34194
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 3,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 230,
+          "method_id": "entity-6f9156c032f065b29658f8ce"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-acbd7feca8fb1f147e83ce33aa77bfeaf1ed443aec0744cbd3bbcb8c561ad2f0",
+        "ceg-190bed6c6d683658aa5c159438ac71d051600ff61521cff5e1f8274f54be463f",
+        "ceg-82fd71b65657b1b9763a3d174877bbfe89acb53bafff6cc1f6f294dc5b2511c6"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-190bed6c6d683658aa5c159438ac71d051600ff61521cff5e1f8274f54be463f",
+      "ceg-82fd71b65657b1b9763a3d174877bbfe89acb53bafff6cc1f6f294dc5b2511c6"
+    ],
+    "disposition": "No CWE-22 candidate is grounded in the focus: `emptyStyleSheet()` only clears the in-memory stylesheet buffer, and the adjacent scanner method uses it before processing imported stylesheets. The visible code does not show a filesystem path or other path-based effect. I considered CodeQL fact `ceg-acbd7feca8fb1f147e83ce33aa77bfeaf1ed443aec0744cbd3bb8c561ad2f0`; its local-flow endpoints are both on the buffer-clearing line and do not establish attacker-controlled data or a dangerous effect. Fact `ceg-190bed6c6d683658aa5c159438ac71d051600ff61521cff5e1f8274f54be463f` identifies the scanner's declared call target for `emptyStyleSheet()`, not runtime dispatch or value propagation. Fact `ceg-82fd71b65657b1b9763a3d174877bbfe89acb53bafff6cc1f6f294dc5b2511c6` pairs a field declaration with this use, but does not prove same-instance state transfer or execution order. I request the imported-stylesheet processing and URI-admission code because it is the nearby boundary that could change the assessment; this is not yet a candidate.",
+    "requested_actions": [
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-91e2f6b4ae3dde9154fa9256",
+        "start_line": 256,
+        "end_line": 345
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-2252ddf70995674bbcc00054",
+        "start_line": 286,
+        "end_line": 350
+      }
+    ],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 16,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-6f9156c032f065b29658f8ce",
+      "cwe": "CWE-22",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-015.request.json",
+    "wire_sha256": "b68749c9ee75031af2d673bdd6c26f078b6039ac78bea38b34ed668fe7d5b063",
+    "input_tokens_estimate": 11873,
+    "usage": {
+      "prompt_tokens": 11367,
+      "completion_tokens": 455,
+      "total_tokens": 11822,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 11365
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 139,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-acbd7feca8fb1f147e83ce33aa77bfeaf1ed443aec0744cbd3bbcb8c561ad2f0",
+        "from": {
+          "column": 3,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 230,
+          "method_id": "entity-6f9156c032f065b29658f8ce"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 28835
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 3,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 230,
+          "method_id": "entity-6f9156c032f065b29658f8ce"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-190bed6c6d683658aa5c159438ac71d051600ff61521cff5e1f8274f54be463f",
+        "from": {
+          "column": 13,
+          "file": "src/main/java/org/owasp/validator/css/CssScanner.java",
+          "line": 239,
+          "method_id": "entity-11787fba60af693e5c0708e1"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24460
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 14,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 229,
+          "method_id": "entity-6f9156c032f065b29658f8ce"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "detail": "org.owasp.validator.css.CssHandler.styleSheet",
+        "fact_id": "ceg-82fd71b65657b1b9763a3d174877bbfe89acb53bafff6cc1f6f294dc5b2511c6",
+        "from": {
+          "column": 2,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 72
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 34194
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 3,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 230,
+          "method_id": "entity-6f9156c032f065b29658f8ce"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-acbd7feca8fb1f147e83ce33aa77bfeaf1ed443aec0744cbd3bbcb8c561ad2f0",
+        "ceg-190bed6c6d683658aa5c159438ac71d051600ff61521cff5e1f8274f54be463f",
+        "ceg-82fd71b65657b1b9763a3d174877bbfe89acb53bafff6cc1f6f294dc5b2511c6"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-190bed6c6d683658aa5c159438ac71d051600ff61521cff5e1f8274f54be463f",
+      "ceg-82fd71b65657b1b9763a3d174877bbfe89acb53bafff6cc1f6f294dc5b2511c6"
+    ],
+    "disposition": "No CWE-22 candidate is grounded in this focus. `emptyStyleSheet()` only clears an in-memory buffer; the adjacent scanner code invokes it before parsing imported stylesheets, and the supplied import code fetches a URI rather than performing a filesystem path operation. The import path may warrant separate review for issues outside this focus, but it does not establish CWE-22 here. Considered CodeQL fact `ceg-190bed6c6d683658aa5c159438ac71d051600ff61521cff5e1f8274f54be463f`: it identifies a declared call target from the scanner, not proof of runtime dispatch or value propagation, and does not change the assessment. Fact `ceg-acbd7feca8fb1f147e83ce33aa77bfeaf1ed443aec0744cbd3bb8c561ad2f0` is a local value-flow step confined to the buffer-clearing expression; it establishes no attacker-controlled input or path-based effect. Fact `ceg-82fd71b65657b1b9763a3d174877bbfe89acb53bafff6cc1f6f294dc5b2511c6` pairs a field declaration with a read, but does not prove same-instance state transfer, execution order, or a dangerous effect. No source-grounded candidate remains for this final focus.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 17,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-583f7a0e9db2f51f4986f282",
+      "cwe": "CWE-78",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-016.request.json",
+    "wire_sha256": "e986cc7c9036dcd843ae89cd0e97c5eb5c75dd29a634ab17837ba53a1324d0fa",
+    "input_tokens_estimate": 13848,
+    "usage": {
+      "prompt_tokens": 13067,
+      "completion_tokens": 846,
+      "total_tokens": 13913,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 13065
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 497,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-f8439fb6a84dac87a4b483853f4eadea38e1f269f7973fe0addfc994c88df7e3",
+        "from": {
+          "column": 48,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 955,
+          "method_id": "entity-583f7a0e9db2f51f4986f282"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 29694
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 15,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 959,
+          "method_id": "entity-583f7a0e9db2f51f4986f282"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-0689732bf38c3b84ea398737b846f9cf9b314dc8bba139f92f2745d259ce53ae",
+        "from": {
+          "column": 28,
+          "file": "src/main/java/org/owasp/validator/html/scan/AntiSamyDOMScanner.java",
+          "line": 500,
+          "method_id": "entity-d2e6afc712dc766e468c108c"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24566
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 22,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 955,
+          "method_id": "entity-583f7a0e9db2f51f4986f282"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "detail": "org.owasp.validator.html.Policy.dynamicAttributes",
+        "fact_id": "ceg-1851cf9bfab8e4162c530487d76031e1d947e2c66c2132e260258504edecca31",
+        "from": {
+          "column": 9,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 341,
+          "method_id": "entity-197a0e0d30c04cfc2928d9e1"
+        },
+        "meaning": "Write and read of the same field declaration.",
+        "origin": {
+          "csv_record": 34884
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 53,
+          "file": "src/main/java/org/owasp/validator/html/Policy.java",
+          "line": 957,
+          "method_id": "entity-583f7a0e9db2f51f4986f282"
+        },
+        "type": "CODEQL_FIELD_STATE",
+        "unknown": [
+          "same object instance",
+          "execution order",
+          "observed value transfer"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-f8439fb6a84dac87a4b483853f4eadea38e1f269f7973fe0addfc994c88df7e3",
+        "ceg-0689732bf38c3b84ea398737b846f9cf9b314dc8bba139f92f2745d259ce53ae",
+        "ceg-1851cf9bfab8e4162c530487d76031e1d947e2c66c2132e260258504edecca31"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-f8439fb6a84dac87a4b483853f4eadea38e1f269f7973fe0addfc994c88df7e3",
+      "ceg-0689732bf38c3b84ea398737b846f9cf9b314dc8bba139f92f2745d259ce53ae",
+      "ceg-1851cf9bfab8e4162c530487d76031e1d947e2c66c2132e260258504edecca31"
+    ],
+    "disposition": "No CWE-78 candidate is supported by the supplied source. The visible code looks up policy attributes using an HTML attribute name, then validates attribute values or routes style values through the CSS scanner; it shows no command construction, process execution, or shell interpretation. I considered CodeQL fact `ceg-f8439fb6a84dac87a4b483853f4eadea38e1f269f7973fe0addfc994c88df7e3`: it records local flow within `getDynamicAttributeByName` to the `startsWith` check, not end-to-end attacker taint or a dangerous effect. Fact `ceg-0689732bf38c3b84ea398737b846f9cf9b314dc8bba139f92f2745d259ce53ae` is a declared call target from the DOM scanner, not proof of runtime dispatch or value propagation. Fact `ceg-1851cf9bfab8e4162c530487d76031e1d947e2c66c2132e260258504edecca31` pairs a field write and read, but does not establish the same object instance, execution order, or observed value transfer. The additional catalog call entry `ceg-002c6cb5e68eab933049028ebbcc2a009ce11abab4865578efbfde8e70c08f6c` likewise identifies a declared call target from the SAX filter, not a command-execution path. These facts do not change the assessment.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 18,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-0e9a09634d369384b43d3ee0",
+      "cwe": "CWE-79",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-017.request.json",
+    "wire_sha256": "1d9e608840d747dbd087ad6dfb99929c018c05cfd6015369cc9f1e76e8a21671",
+    "input_tokens_estimate": 13510,
+    "usage": {
+      "prompt_tokens": 12738,
+      "completion_tokens": 973,
+      "total_tokens": 13711,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 12736
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 473,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-a6b47c7f75d2da8cb88c417f4892a44b7a97674e1e239aa60f65b9c18e434b88",
+        "from": {
+          "column": 25,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 461,
+          "method_id": "entity-0e9a09634d369384b43d3ee0"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 23937
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/html/util/ErrorMessageUtil.java",
+          "line": 79,
+          "method_id": "entity-13e33ba53fc25dd588fb5733"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-9323f2725484f4ee2b2c68bb1b7dc37a6d543da54a1e23c05966349f8cb75529",
+        "from": {
+          "column": 28,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 442,
+          "method_id": "entity-0e9a09634d369384b43d3ee0"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 28863
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 448,
+          "method_id": "entity-0e9a09634d369384b43d3ee0"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-62622fe72782cd2b9d09743da3394e43dc82bf9f8fe126d6a798cb86d8a1c675",
+        "from": {
+          "column": 24,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 457,
+          "method_id": "entity-0e9a09634d369384b43d3ee0"
+        },
+        "meaning": "Declared virtual call target.",
+        "origin": {
+          "csv_record": 24453
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 17,
+          "file": "src/main/java/org/owasp/validator/css/CssValidator.java",
+          "line": 123,
+          "method_id": "entity-ff258a962c24d0c3603fbe20"
+        },
+        "type": "CODEQL_CALL",
+        "unknown": [
+          "runtime dispatch target",
+          "value propagation"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-a6b47c7f75d2da8cb88c417f4892a44b7a97674e1e239aa60f65b9c18e434b88",
+        "ceg-9323f2725484f4ee2b2c68bb1b7dc37a6d543da54a1e23c05966349f8cb75529",
+        "ceg-62622fe72782cd2b9d09743da3394e43dc82bf9f8fe126d6a798cb86d8a1c675"
+      ],
+      "whole_facts_not_admitted": []
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-a6b47c7f75d2da8cb88c417f4892a44b7a97674e1e239aa60f65b9c18e434b88",
+      "ceg-9323f2725484f4ee2b2c68bb1b7dc37a6d543da54a1e23c05966349f8cb75529",
+      "ceg-62622fe72782cd2b9d09743da3394e43dc82bf9f8fe126d6a798cb86d8a1c675"
+    ],
+    "disposition": "The focused method converts parsed selector objects to strings, validates them, and appends accepted selector text to a stylesheet buffer. That is a plausible CSS-output boundary, but the selector-validation constraints and whether this buffer is emitted in a browser-consumed context are not established, so I am not reporting a CWE-79 candidate yet. The error-message branches encode selector text with HTMLEntityEncoder, but that does not establish safety of the separate stylesheet append path. I considered ceg-9323f2725484f4ee2b2c68bb1b7dc37a6d543da54a1e23c05966349f8cb75529: it is one local flow step from the method parameter area to selector iteration, not end-to-end attacker taint or runtime feasibility, and does not change the assessment. I considered ceg-62622fe72782cd2b9d09743da3394e43dc82bf9f8fe126d6a798cb86d8a1c675: it identifies a declared call target for isValidSelector, not runtime dispatch or argument propagation; it supports the visible validation call but does not show what is accepted. I considered ceg-a6b47c7f75d2da8cb88c417f4892a44b7a97674e1e239aa60f65b9c18e434b88: it identifies a static call from an error branch to ErrorMessageUtil, not runtime reachability or argument propagation, and does not establish a stylesheet-output effect.",
+    "requested_actions": [
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-ff258a962c24d0c3603fbe20",
+        "start_line": 123,
+        "end_line": 166
+      },
+      {
+        "action": "search_symbols",
+        "query": "CssValidator.validateSimpleSelector"
+      },
+      {
+        "action": "search_symbols",
+        "query": "getStyleSheet"
+      },
+      {
+        "action": "inspect_entity",
+        "entity_id": "entity-72a679afdb59199472c9a001",
+        "start_line": 79,
+        "end_line": 87
+      }
+    ],
+    "exact_fact_endpoint_requests": [
+      {
+        "fact_id": "ceg-62622fe72782cd2b9d09743da3394e43dc82bf9f8fe126d6a798cb86d8a1c675",
+        "request": {
+          "action": "inspect_entity",
+          "entity_id": "entity-ff258a962c24d0c3603fbe20",
+          "start_line": 123,
+          "end_line": 166
+        }
+      }
+    ],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 19,
+    "role": "reasoning",
+    "focus": {
+      "method_id": "entity-0e9a09634d369384b43d3ee0",
+      "cwe": "CWE-79",
+      "reason": "Diverse static/boundary discovery prior."
+    },
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/reasoning-018.request.json",
+    "wire_sha256": "e4ff72b3a1847ce7912e4690a9feb2bc82dd6b7932bda589845c24e56e6abfe4",
+    "input_tokens_estimate": 17272,
+    "usage": {
+      "prompt_tokens": 16219,
+      "completion_tokens": 1550,
+      "total_tokens": 17769,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 16217
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 516,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-a6b47c7f75d2da8cb88c417f4892a44b7a97674e1e239aa60f65b9c18e434b88",
+        "from": {
+          "column": 25,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 461,
+          "method_id": "entity-0e9a09634d369384b43d3ee0"
+        },
+        "meaning": "Statically resolved direct call site and target declaration.",
+        "origin": {
+          "csv_record": 23937
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/html/util/ErrorMessageUtil.java",
+          "line": 79,
+          "method_id": "entity-13e33ba53fc25dd588fb5733"
+        },
+        "type": "CODEQL_DIRECT_CALL",
+        "unknown": [
+          "runtime reachability",
+          "argument value propagation"
+        ]
+      },
+      {
+        "artifact": {
+          "file": "graph.csv",
+          "sha256": "43866e52b7fbd1869e79047badd4d7eb38dd2286583909a653749a11a9a47fa7"
+        },
+        "database": {
+          "source_archive_sha256": "a71f41424184bcbab4912894e779f07bfe75a7296e4584395173b5573243c0b9",
+          "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+          "table_sha256": "0639668f9b0673e5f3aaaae7e552093c7386f228e44ecadc2fba7af80fe287d3"
+        },
+        "fact_id": "ceg-9323f2725484f4ee2b2c68bb1b7dc37a6d543da54a1e23c05966349f8cb75529",
+        "from": {
+          "column": 28,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 442,
+          "method_id": "entity-0e9a09634d369384b43d3ee0"
+        },
+        "meaning": "One CodeQL local value-flow step.",
+        "origin": {
+          "csv_record": 28863
+        },
+        "query": {
+          "file": "RepositorySiteGraph.ql",
+          "rule_id": null,
+          "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+        },
+        "to": {
+          "column": 23,
+          "file": "src/main/java/org/owasp/validator/css/CssHandler.java",
+          "line": 448,
+          "method_id": "entity-0e9a09634d369384b43d3ee0"
+        },
+        "type": "CODEQL_LOCAL_FLOW",
+        "unknown": [
+          "end-to-end taint",
+          "runtime feasibility"
+        ]
+      }
+    ],
+    "fact_selection": {
+      "automatic_fact_ids": [
+        "ceg-a6b47c7f75d2da8cb88c417f4892a44b7a97674e1e239aa60f65b9c18e434b88",
+        "ceg-9323f2725484f4ee2b2c68bb1b7dc37a6d543da54a1e23c05966349f8cb75529"
+      ],
+      "whole_facts_not_admitted": [
+        {
+          "fact_id": "ceg-62622fe72782cd2b9d09743da3394e43dc82bf9f8fe126d6a798cb86d8a1c675",
+          "type": "CODEQL_CALL",
+          "reason": "COMPLETE_FACT_NOT_ADMITTED",
+          "budget_reason": "VERIFICATION_TOKENS_PROTECTED"
+        },
+        {
+          "fact_id": "ceg-5818545ca167df289e3d603705bc5f45d6d39fcc008b150658e71d2b191d1b5c",
+          "type": "CODEQL_FIELD_STATE",
+          "reason": "COMPLETE_FACT_NOT_ADMITTED",
+          "budget_reason": "VERIFICATION_TOKENS_PROTECTED"
+        }
+      ]
+    },
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [
+      "ceg-a6b47c7f75d2da8cb88c417f4892a44b7a97674e1e239aa60f65b9c18e434b88",
+      "ceg-9323f2725484f4ee2b2c68bb1b7dc37a6d543da54a1e23c05966349f8cb75529"
+    ],
+    "disposition": "Submitted a conditional CWE-79 hypothesis for the selector serialization path. The method validates selectors before appending them, but the supplied source does not show the selector policy regexes/configuration or where the resulting stylesheet is emitted; these are material unresolved conditions, retained because this is the final focus. The error-message branches HTML-encode selector text, but they are separate from the raw stylesheet append. Considered CodeQL fact ceg-9323f2725484f4ee2b2c68bb1b7dc37a6d543da54a1e23c05966349f8cb75529: it records one local value-flow step from the method area to selector iteration, not end-to-end attacker taint or runtime feasibility, so it does not resolve input control. Considered CodeQL fact ceg-62622fe72782cd2b9d09743da3394e43dc82bf9f8fe126d6a798cb86d8a1c675: it identifies a static call target from isValidSelector to CssValidator.isValidSelector, not runtime reachability or argument propagation; it supports the visible validation call relationship but does not establish whether unsafe selector syntax passes. Considered CodeQL fact ceg-a6b47c7f75d2da8cb88c417f4892a44b7a97674e1e239aa60f65b9c18e434b88: it identifies a static call target to ErrorMessageUtil.getMessage on an error path, not propagation to the stylesheet sink, and does not change the assessment.",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": [
+      {
+        "cwe": "CWE-79",
+        "title": "Policy-accepted CSS selectors are appended to stylesheet output without CSS-context escaping",
+        "input_reason": "The method receives a SelectorList and obtains selector text with selector.toString(). If selectors originate from attacker-controlled CSS, that text is attacker-influenced; the caller and parser-to-argument flow are not established in the supplied evidence.",
+        "effect_reason": "When isValidSelector returns true, the selector text is appended directly to styleSheet. If the policy permits syntax that can alter the intended stylesheet structure, and this output is later consumed as CSS, the append could enable CSS injection.",
+        "guard_analysis": "The isValidSelector check is a meaningful gate: rejected selectors are not appended. The supplied validator excerpt shows selector-type handling and delegation to validateSimpleSelector, but not the selector policy expressions or their configuration, so it does not establish whether dangerous syntax can pass. HTML entity encoding in the error-message branches does not protect the separate stylesheet append branch.",
+        "conditions": [
+          "The SelectorList contains attacker-controlled or otherwise untrusted selector content.",
+          "The active policy permits selector text that can escape or alter the intended CSS context.",
+          "The resulting stylesheet buffer is emitted into a browser-consumed CSS context."
+        ],
+        "uncertainties": [
+          "The caller, parser input, and propagation of untrusted CSS into selectors are not shown.",
+          "The policy regexes and their runtime configuration are not shown, so acceptance of an exploitable selector is unknown.",
+          "The destination and browser-consumed context of styleSheet are not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-3e08a54d5cc004412de9e11a",
+            "method_id": "entity-0e9a09634d369384b43d3ee0",
+            "line": 448,
+            "expression": "selectors.getLength()",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-3e08a54d5cc004412de9e11a",
+            "method_id": "entity-0e9a09634d369384b43d3ee0",
+            "line": 452,
+            "expression": "String selectorName = selector.toString();",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-3e08a54d5cc004412de9e11a",
+            "method_id": "entity-0e9a09634d369384b43d3ee0",
+            "line": 457,
+            "expression": "validator.isValidSelector(selectorName,",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-3e08a54d5cc004412de9e11a",
+            "method_id": "entity-0e9a09634d369384b43d3ee0",
+            "line": 484,
+            "expression": "styleSheet.append(selectorName);",
+            "role": "SINK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_num": 20,
+    "role": "verification",
+    "focus": null,
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/verification-001.request.json",
+    "wire_sha256": "80c3e87fc8f22c8a3120781ca96bae88749087f8bc9679a946d7fbce699bd91a",
+    "input_tokens_estimate": 9880,
+    "usage": {
+      "prompt_tokens": 9365,
+      "completion_tokens": 617,
+      "total_tokens": 9982,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 9363
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 82,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [],
+    "fact_selection": null,
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [],
+    "disposition": "",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  },
+  {
+    "request_num": 21,
+    "role": "verification",
+    "focus": null,
+    "wire_file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-codeql-guided-focus-20261112/antisamy-01/runs/pool_0081/messages/verification-002.request.json",
+    "wire_sha256": "2f7cc328a1fe9604b782c40983c6545d5aa8e0e8fdef7efe24205497cb97d2a0",
+    "input_tokens_estimate": 2839,
+    "usage": {
+      "prompt_tokens": 2524,
+      "completion_tokens": 144,
+      "total_tokens": 2668,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "cache_write_tokens": 2522
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 29,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "response_received": true,
+    "provided_facts": [],
+    "fact_selection": null,
+    "omitted_packet": null,
+    "explicit_fact_ids_in_disposition": [],
+    "disposition": "",
+    "requested_actions": [],
+    "exact_fact_endpoint_requests": [],
+    "raw_proposals": []
+  }
+]

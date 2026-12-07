@@ -1,0 +1,22 @@
+{
+  "project": "pair-project-A",
+  "source_root": "/home/dcj/java_vuln_work1/fasttrack-open-world-20261120/experiments/behavior-first-v03-20261122/workspace/repositories/source-snapshots/pair-project-A",
+  "source_hash": "faf19c57af69682333b93b9b87ccf5fc0297d6b05e51eb223075956b47fbd9fe",
+  "graph_file": "/home/dcj/java_vuln_work1/fasttrack-open-world-20261120/experiments/behavior-first-v03-20261122/workspace/analysis/unified-program-facts/pair-project-A-unified-multifile.json",
+  "graph_hash": "a209c89f6f2546ac187853e2fae04d9936f6c2908c7180335c847cd3e8d43de5",
+  "graph_sha256": "01d26b0afc8a023e2ce97332326d53e455d1ca9e61a09b487a64429f4a5a7b47",
+  "database_root": "/home/dcj/java_vuln_work1/fasttrack-open-world-20261120/experiments/behavior-first-v03-20261122/workspace/analysis/codeql-databases/pair-project-A/faf19c57af69682333b93b9b87ccf5fc0297d6b05e51eb223075956b47fbd9fe",
+  "database_core_hash": "e967ba71621181580be37e333a03510c2cd5c34c12ce9882580506417ca87465",
+  "cpg_file": "/home/dcj/java_vuln_work1/fasttrack-open-world-20261120/experiments/round07-reviewed-20261121/pair/workspace-offline/analysis/joern-cpg/pair-project-A/faf19c57af69682333b93b9b87ccf5fc0297d6b05e51eb223075956b47fbd9fe/workspace/source.cpg.bin/cpg.bin",
+  "cpg_sha256": "df542dff165a3fbb48e91ec1721b19d25ea96276c230d37a1d036b3065211500",
+  "toolchain_binding": {
+    "cpg_hash": "df542dff165a3fbb48e91ec1721b19d25ea96276c230d37a1d036b3065211500",
+    "database_core_hash": "e967ba71621181580be37e333a03510c2cd5c34c12ce9882580506417ca87465",
+    "graph_hash": "a209c89f6f2546ac187853e2fae04d9936f6c2908c7180335c847cd3e8d43de5",
+    "model_hashes": [],
+    "source_hash": "faf19c57af69682333b93b9b87ccf5fc0297d6b05e51eb223075956b47fbd9fe"
+  },
+  "dependency_workspace": "/home/dcj/java_vuln_work1/fasttrack-open-world-20261120/experiments/static-review-navigation-20261127/public-static-inputs/case-p1-01",
+  "dependency_catalog": "/home/dcj/java_vuln_work1/fasttrack-open-world-20261120/experiments/static-review-navigation-20261127/public-static-inputs/case-p1-01/analysis/dependency-contracts/faf19c57af69682333b93b9b87ccf5fc0297d6b05e51eb223075956b47fbd9fe/catalog-combined.json",
+  "tokenizer_cache": "/home/dcj/java_vuln_work1/fasttrack-open-world-20261120/toolchain/tokenizer-cache"
+}

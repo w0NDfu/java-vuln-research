@@ -1,0 +1,12 @@
+{
+  "new_model_requests": 0,
+  "source_experiment": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-source-supplement-20261111/j0077-a1-supplement-01",
+  "recovery_reference": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-source-supplement-20261111/verification-recovery-01",
+  "historical_seals_verified_unchanged": true,
+  "original_code_manifest_sha256": "b5324a3b31f332f6a0fa6e070ed49a5e4d2604c4895d2ce1d1d874a3f384d39f",
+  "frozen_trace_archive_sha256": "c3358c725885be9a0904dfe98a76e6d067a78f99823499249dd76c3a942a7b8c",
+  "old_main_trace_sha256": "e0fe2e637c8440de04685016b8ab3c96b4a296482ee3463120a7bcd34c4f82b1",
+  "offline_tool_events_sha256": "273409a3c89c9868963600ef1f1dcdefcbf189c0510f2618e9e65b167c59e74d",
+  "old_detection_manifest_sha256": "61680226eaf08722beefaa11743a02d4675bff8db2c2aeb4134a4bb5a8a6327e",
+  "old_recovery_manifest_sha256": "7f90842960b7d390449b4c2843606a966029d83399c4ca2fa14d77a4a6ffbaa2"
+}

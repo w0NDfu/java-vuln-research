@@ -1,0 +1,30 @@
+{
+  "status": "VERIFIED",
+  "review": {
+    "candidate_path_id": "bcand-fea5bcacc1ddf89fb91f7179",
+    "verdict": "RETAIN_UNCONFIRMED",
+    "reason": "The supplied source shows that the caller-provided logFile argument is passed directly to FileOutputStream in append mode, with no visible path restriction before opening. However, the source does not establish that an untrusted actor controls logFile or that the resolved path is outside the intended directory. Missing caller and deployment context does not refute the candidate.",
+    "evidence_refs": [
+      "bsrc-da402be0e946e7fb9c474abe"
+    ],
+    "cwe": "CWE-22",
+    "strict_verification": false
+  },
+  "candidate_id": "bcand-fea5bcacc1ddf89fb91f7179",
+  "stop_reason": null,
+  "elapsed_seconds": 69.193,
+  "resources": {
+    "physical_requests": 1,
+    "reported_tokens": 8294,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "semantic_confirmed": false,
+  "original_A1_verification_reused": true,
+  "same_input_as_original": true,
+  "new_main_or_reasoning_requests": 0,
+  "previous_unsettled_reservation_retained": 6452,
+  "increment_total_reported_tokens": 15530,
+  "increment_total_unsettled_reserved_tokens": 6452,
+  "overall_task_reported_tokens": 308568
+}

@@ -1,0 +1,2809 @@
+{
+  "projects": [
+    {
+      "sample": "pool_0003",
+      "project_slug": "perwendel__spark_CVE-2016-9177_2.5.1",
+      "project": "https://github.com/perwendel/spark",
+      "version": "2.5.1",
+      "split": "pilot",
+      "finished": {
+        "sample": "pool_0003",
+        "status": "COMPLETE",
+        "error": null,
+        "elapsed_seconds": 182.01038620600593,
+        "result": {
+          "stage": "R12_BENCHMARK_FIRST",
+          "benchmark_first": true,
+          "limits": {
+            "max_focus": 12,
+            "calls_per_focus": 2,
+            "max_candidates": null,
+            "per_cwe": null,
+            "inventory_size": 360,
+            "light_review": true
+          },
+          "stop_reason": "GRAPH_COMPLETE",
+          "model_calls": 13,
+          "tool_calls": 17,
+          "reported_usage": {
+            "prompt_tokens": 232228,
+            "completion_tokens": 31766,
+            "total_tokens": 263994
+          },
+          "candidate_paths": 7,
+          "benchmark_candidates": 7,
+          "verifier_supported": 0,
+          "strict_verified": 0,
+          "protection_rejected": 0,
+          "protocol_failures": {},
+          "protocol_failed_nodes": [],
+          "source_windows": 14,
+          "source_methods": 11,
+          "focuses_explored": [
+            {
+              "method_id": "entity-312a994ae9c192ede24a2856",
+              "cwe": "CWE-78"
+            },
+            {
+              "method_id": "entity-40507fb43084394efd081428",
+              "cwe": "CWE-78"
+            },
+            {
+              "method_id": "entity-94d21fcee5c839e42fb7c48e",
+              "cwe": "CWE-22"
+            },
+            {
+              "method_id": "entity-f13ba0107024a666fd308fc9",
+              "cwe": "CWE-78"
+            }
+          ],
+          "cwe_scan_scope": [
+            "CWE-22",
+            "CWE-78",
+            "CWE-79",
+            "CWE-94"
+          ],
+          "queued_unexplored": 20,
+          "inventory_total": 738,
+          "inventory_visible": 360,
+          "codeql_graph": {
+            "sha256": "e44bf8786a477044a44b7145ef20ae44786b77438de99eee5844c729f3b2d5dc",
+            "rows": 50823,
+            "mapped": 47527,
+            "unmapped": 3296
+          },
+          "static_report_sha256": "10b7bf0f6374020cf9f8c89be0b79fd9acfafd6f5ec67ca0a4a16edc84b1ac5e",
+          "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+        },
+        "ledger": {
+          "requests": 13,
+          "reported_tokens": 263994,
+          "unknown_usage_reserved_tokens": 0,
+          "ceg_attributed_tokens_estimate": 92130,
+          "ceg_unknown_reserve": 0,
+          "verification_requests": 2,
+          "reported_cost_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "failed_requests": 0
+        },
+        "verification_incomplete": 0,
+        "selective_stats": {
+          "catalog_queries": 0,
+          "fact_requests": 0,
+          "path_requests": 0,
+          "record_requests": 0,
+          "returned_full_facts": 0,
+          "returned_native_paths": 0,
+          "duplicate_requests": 0,
+          "rejected_requests": 0,
+          "raw_proposals": 9,
+          "accepted_proposals": 7,
+          "duplicate_candidates": 1,
+          "source_requests_after_facts": 18
+        },
+        "fact_refs": []
+      },
+      "history": {
+        "A1": {
+          "score": {
+            "original_iris": {
+              "num_results": 10,
+              "num_paths": 10,
+              "recall_file": true,
+              "num_tp_paths_file": 10,
+              "num_tp_results_file": 10,
+              "recall_method": true,
+              "num_tp_paths_method": 10,
+              "num_tp_results_method": 10
+            },
+            "#Detected": 1,
+            "FDR": 0.0,
+            "F1": 1.0,
+            "scored_paths": 10,
+            "position_hits": [
+              {
+                "candidate_id": "bcand-8ace9d0684512378e4b6ec2c",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                  "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+                ]
+              },
+              {
+                "candidate_id": "bcand-642e73c0ee76823ed5ff1da1",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource",
+                  "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+                ]
+              },
+              {
+                "candidate_id": "bcand-4938730880e9fa9882c77158",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-f7eb92d7b7c39e1fb85ca0b8",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-b3d5ce6be578f19736fe703f",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-b227ccfd8be78f100255260b",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-b743a23a27fdb1e7b99a449e",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                  "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+                ]
+              },
+              {
+                "candidate_id": "bcand-845c4c982801a9eded4d49d7",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-d104091e575966693add9f0b",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-a076f787d8a7e84417ade8a9",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              }
+            ],
+            "cwe_aligned_hits": [
+              {
+                "candidate_id": "bcand-8ace9d0684512378e4b6ec2c",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                  "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+                ]
+              },
+              {
+                "candidate_id": "bcand-642e73c0ee76823ed5ff1da1",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource",
+                  "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+                ]
+              },
+              {
+                "candidate_id": "bcand-4938730880e9fa9882c77158",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-f7eb92d7b7c39e1fb85ca0b8",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-b3d5ce6be578f19736fe703f",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-b227ccfd8be78f100255260b",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-b743a23a27fdb1e7b99a449e",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource",
+                  "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+                ]
+              },
+              {
+                "candidate_id": "bcand-845c4c982801a9eded4d49d7",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-d104091e575966693add9f0b",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              },
+              {
+                "candidate_id": "bcand-a076f787d8a7e84417ade8a9",
+                "matched_methods": [
+                  "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+                ]
+              }
+            ],
+            "semantic_confirmed": 0,
+            "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+          },
+          "model": "gpt-6.1-sol",
+          "source": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-cross-resource-v3-20261111/batch-02/offline-scoring/results.json",
+          "sha256": "075a0a66f860ee877373d80ecd04be65bddff6b86f9b7a293c4707273b9e4150",
+          "ledger": {
+            "physical_requests": 15,
+            "reported_tokens": 284421,
+            "unsettled_reserved_tokens": 0,
+            "unsettled_requests": 0
+          }
+        },
+        "Full_Facts": {
+          "score": null,
+          "status": "NOT_RUN_FOR_THIS_PROJECT"
+        },
+        "Selective_CEG": {
+          "score": null,
+          "status": "NOT_RUN_FOR_THIS_PROJECT"
+        }
+      },
+      "score": {
+        "original_iris": {
+          "num_results": 7,
+          "num_paths": 7,
+          "recall_file": true,
+          "num_tp_paths_file": 7,
+          "num_tp_results_file": 7,
+          "recall_method": true,
+          "num_tp_paths_method": 7,
+          "num_tp_results_method": 7
+        },
+        "#Detected": 1,
+        "FDR": 0.0,
+        "F1": 1.0,
+        "scored_paths": 7,
+        "position_hits": [
+          {
+            "candidate_id": "bcand-22edc5aadb70076ccc260386",
+            "matched_methods": [
+              "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+            ]
+          },
+          {
+            "candidate_id": "bcand-e7a6ef98d82198279d8177b4",
+            "matched_methods": [
+              "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+            ]
+          },
+          {
+            "candidate_id": "bcand-f94d258d24b7d27705bbd4c2",
+            "matched_methods": [
+              "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource"
+            ]
+          },
+          {
+            "candidate_id": "bcand-8ace9d0684512378e4b6ec2c",
+            "matched_methods": [
+              "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource",
+              "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+            ]
+          },
+          {
+            "candidate_id": "bcand-642e73c0ee76823ed5ff1da1",
+            "matched_methods": [
+              "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource",
+              "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+            ]
+          },
+          {
+            "candidate_id": "bcand-ff7d228e8caa81ccbd324142",
+            "matched_methods": [
+              "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource"
+            ]
+          },
+          {
+            "candidate_id": "bcand-c492c89e7127977d84ac42c5",
+            "matched_methods": [
+              "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource"
+            ]
+          }
+        ],
+        "cwe_aligned_hits": [
+          {
+            "candidate_id": "bcand-22edc5aadb70076ccc260386",
+            "matched_methods": [
+              "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+            ]
+          },
+          {
+            "candidate_id": "bcand-e7a6ef98d82198279d8177b4",
+            "matched_methods": [
+              "src/main/java/spark/resource/ClassPathResourceHandler.java:ClassPathResourceHandler:getResource"
+            ]
+          },
+          {
+            "candidate_id": "bcand-f94d258d24b7d27705bbd4c2",
+            "matched_methods": [
+              "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource"
+            ]
+          },
+          {
+            "candidate_id": "bcand-8ace9d0684512378e4b6ec2c",
+            "matched_methods": [
+              "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource",
+              "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+            ]
+          },
+          {
+            "candidate_id": "bcand-642e73c0ee76823ed5ff1da1",
+            "matched_methods": [
+              "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource",
+              "src/main/java/spark/staticfiles/StaticFilesConfiguration.java:StaticFilesConfiguration:consumeWithFileResourceHandlers"
+            ]
+          },
+          {
+            "candidate_id": "bcand-ff7d228e8caa81ccbd324142",
+            "matched_methods": [
+              "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource"
+            ]
+          },
+          {
+            "candidate_id": "bcand-c492c89e7127977d84ac42c5",
+            "matched_methods": [
+              "src/main/java/spark/resource/ExternalResourceHandler.java:ExternalResourceHandler:getResource"
+            ]
+          }
+        ],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "fact_use": {
+        "reasoning_requests_with_facts": 10,
+        "successful_reasoning_with_facts": 10,
+        "unique_delivered": 8,
+        "delivered_by_type": {
+          "CODEQL_DIRECT_CALL": 2,
+          "CODEQL_LOCAL_FLOW": 4,
+          "NATIVE_TAINT_PATH": 2
+        },
+        "explicitly_discussed_ids": [
+          "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+          "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+          "ceg-4be5fb40a493b17f330eaa1d14297d9343d3ef60ebbc8194bc9e9483988bf740",
+          "ceg-a67148ab0522c711a7605784fd4a3b9b970cc087b087908b8331dffab31ab825",
+          "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+          "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "ceg-e16c45463a1714e1b89c8745eee65480526967406ed174fd52e2e480802650a4",
+          "ceg-fccc8e15e018583e922715cd9b5aa1d270553d3853ec39e069e39f8933e7ae37"
+        ],
+        "accepted_candidate_fact_refs": [],
+        "native_paths_delivered": 2,
+        "native_paths_discussed": 2,
+        "complete_native_path_point_counts": {
+          "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef": 39,
+          "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e": 53
+        },
+        "endpoint_requests": 19,
+        "source_requests_after_facts": [
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+              "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+              "ceg-e16c45463a1714e1b89c8745eee65480526967406ed174fd52e2e480802650a4"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 122,
+              "entity_id": "entity-40507fb43084394efd081428",
+              "start_line": 80
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+              "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+              "ceg-e16c45463a1714e1b89c8745eee65480526967406ed174fd52e2e480802650a4"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 165,
+              "entity_id": "entity-312a994ae9c192ede24a2856",
+              "start_line": 130
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+              "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+              "ceg-e16c45463a1714e1b89c8745eee65480526967406ed174fd52e2e480802650a4"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 100,
+              "entity_id": "entity-36afb187c85630f0ba971b4f",
+              "start_line": 61
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+              "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+              "ceg-e16c45463a1714e1b89c8745eee65480526967406ed174fd52e2e480802650a4"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 145,
+              "entity_id": "entity-0c9cf93eb6b7a8b05a5571c1",
+              "start_line": 116
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+              "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+              "ceg-e16c45463a1714e1b89c8745eee65480526967406ed174fd52e2e480802650a4"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 85,
+              "entity_id": "entity-ebde87cf6600726f8dc22a12",
+              "start_line": 75
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+              "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+              "ceg-e16c45463a1714e1b89c8745eee65480526967406ed174fd52e2e480802650a4"
+            ],
+            "request": {
+              "action": "search_code",
+              "query": "ClassPathResourceHandler registration serving resource contents"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+              "ceg-fccc8e15e018583e922715cd9b5aa1d270553d3853ec39e069e39f8933e7ae37"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 131,
+              "entity_id": "entity-312a994ae9c192ede24a2856",
+              "start_line": 32
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+              "ceg-fccc8e15e018583e922715cd9b5aa1d270553d3853ec39e069e39f8933e7ae37"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 85,
+              "entity_id": "entity-82f2228818fb072122073fe0",
+              "start_line": 30
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+              "ceg-fccc8e15e018583e922715cd9b5aa1d270553d3853ec39e069e39f8933e7ae37"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 120,
+              "entity_id": "entity-30a6c0289c33c0923ffdbda4",
+              "start_line": 90
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+              "ceg-fccc8e15e018583e922715cd9b5aa1d270553d3853ec39e069e39f8933e7ae37"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 100,
+              "entity_id": "entity-6e9b64ef81cb69e238949cb9",
+              "start_line": 70
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+              "ceg-fccc8e15e018583e922715cd9b5aa1d270553d3853ec39e069e39f8933e7ae37"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 165,
+              "entity_id": "entity-312a994ae9c192ede24a2856",
+              "start_line": 130
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+              "ceg-fccc8e15e018583e922715cd9b5aa1d270553d3853ec39e069e39f8933e7ae37"
+            ],
+            "request": {
+              "action": "search_code",
+              "query": "new ExternalResourceHandler"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+              "ceg-4be5fb40a493b17f330eaa1d14297d9343d3ef60ebbc8194bc9e9483988bf740"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 60,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "start_line": 40
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+              "ceg-4be5fb40a493b17f330eaa1d14297d9343d3ef60ebbc8194bc9e9483988bf740"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 122,
+              "entity_id": "entity-40507fb43084394efd081428",
+              "start_line": 80
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+              "ceg-4be5fb40a493b17f330eaa1d14297d9343d3ef60ebbc8194bc9e9483988bf740"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 50,
+              "entity_id": "entity-82f2228818fb072122073fe0",
+              "start_line": 35
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+              "ceg-a67148ab0522c711a7605784fd4a3b9b970cc087b087908b8331dffab31ab825"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 165,
+              "entity_id": "entity-312a994ae9c192ede24a2856",
+              "start_line": 32
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+              "ceg-a67148ab0522c711a7605784fd4a3b9b970cc087b087908b8331dffab31ab825"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 41,
+              "entity_id": "entity-82f2228818fb072122073fe0",
+              "start_line": 39
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+              "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+              "ceg-a67148ab0522c711a7605784fd4a3b9b970cc087b087908b8331dffab31ab825"
+            ],
+            "request": {
+              "action": "search_code",
+              "query": "new ExternalResourceHandler"
+            }
+          }
+        ],
+        "verification_handoffs": [],
+        "accepted_ref_records": [],
+        "whole_fact_not_admitted": [
+          {
+            "automatic_fact_ids": [],
+            "event": "guided_focus_selection",
+            "focus": "entity-f13ba0107024a666fd308fc9",
+            "whole_facts_not_admitted": [
+              {
+                "budget_reason": "VERIFICATION_TOKENS_PROTECTED",
+                "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+                "reason": "COMPLETE_FACT_NOT_ADMITTED",
+                "type": "NATIVE_TAINT_PATH"
+              },
+              {
+                "budget_reason": "VERIFICATION_TOKENS_PROTECTED",
+                "fact_id": "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+                "reason": "COMPLETE_FACT_NOT_ADMITTED",
+                "type": "CODEQL_DIRECT_CALL"
+              },
+              {
+                "budget_reason": "VERIFICATION_TOKENS_PROTECTED",
+                "fact_id": "ceg-a67148ab0522c711a7605784fd4a3b9b970cc087b087908b8331dffab31ab825",
+                "reason": "COMPLETE_FACT_NOT_ADMITTED",
+                "type": "CODEQL_LOCAL_FLOW"
+              },
+              {
+                "budget_reason": "VERIFICATION_TOKENS_PROTECTED",
+                "fact_id": "ceg-d3c999aa3dbd8443ecee3a3ea70c5fc1d6ae3197bc462cbeb2de1df96aaec3f9",
+                "reason": "COMPLETE_FACT_NOT_ADMITTED",
+                "type": "CODEQL_CALL"
+              },
+              {
+                "budget_reason": "VERIFICATION_TOKENS_PROTECTED",
+                "fact_id": "ceg-824484bf8e056a5349a907aa0736f948504ec70d2b61cea0b1e182ef511f77a7",
+                "reason": "COMPLETE_FACT_NOT_ADMITTED",
+                "type": "CODEQL_VIRTUAL_DISPATCH"
+              }
+            ]
+          }
+        ],
+        "facts_omitted_path_points": 0
+      },
+      "reviews": [
+        {
+          "candidate_path_id": "bcand-22edc5aadb70076ccc260386",
+          "cwe": "CWE-22",
+          "evidence_refs": [
+            "bsrc-351e0e84609138e5fec69d85"
+          ],
+          "reason": "The handler canonicalizes the request path, combines it with the configured base, and looks up the resulting classpath resource; the supplied source does not establish whether canonicalization prevents escape or whether lookup can reach outside the intended root.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-e7a6ef98d82198279d8177b4",
+          "cwe": "CWE-22",
+          "evidence_refs": [
+            "bsrc-58cd7854c55fe70cf0608bba",
+            "bsrc-351e0e84609138e5fec69d85",
+            "bsrc-68247e2465f0552a3954eb24"
+          ],
+          "reason": "Request-derived path components reach the handler, which canonicalizes the path before classpath lookup. The supplied source does not establish whether that canonicalization prevents access outside the configured resource area.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-f94d258d24b7d27705bbd4c2",
+          "cwe": "CWE-22",
+          "evidence_refs": [
+            "bsrc-58cd7854c55fe70cf0608bba",
+            "bsrc-7b479ac9b3537caa5b624bfd"
+          ],
+          "reason": "The external-resource handler canonicalizes and combines the path with its base before constructing a filesystem resource. The supplied source does not establish whether the resulting lookup can escape that base.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-8ace9d0684512378e4b6ec2c",
+          "cwe": "CWE-22",
+          "evidence_refs": [
+            "bsrc-7b479ac9b3537caa5b624bfd",
+            "bsrc-7c40daf9572e2a59211ac1ff",
+            "bsrc-572666da921adb55042530c8"
+          ],
+          "reason": "The handler constructs an external resource from the combined path, and the static-resource path copies readable resource contents to the response. The supplied source does not establish whether canonicalization prevents traversal beyond the configured base.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-642e73c0ee76823ed5ff1da1",
+          "cwe": "CWE-22",
+          "evidence_refs": [
+            "bsrc-58cd7854c55fe70cf0608bba",
+            "bsrc-7b479ac9b3537caa5b624bfd",
+            "bsrc-572666da921adb55042530c8"
+          ],
+          "reason": "The supplied source shows request path components flowing to external-resource lookup and readable resources being copied to the response. The leading-slash check and canonicalization are not shown to establish containment beneath baseResource; no source evidence definitively refutes the possible escape.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-ff7d228e8caa81ccbd324142",
+          "cwe": "CWE-22",
+          "evidence_refs": [
+            "bsrc-58cd7854c55fe70cf0608bba",
+            "bsrc-6158264b7318f95a7435bf2d",
+            "bsrc-7b479ac9b3537caa5b624bfd"
+          ],
+          "reason": "The source shows the request-derived path reaching canonicalization and being joined with baseResource before external-resource construction. Although the canonicalizer rejects some excessive parent traversal, the supplied evidence does not establish that every accepted path is confined to the base, so it does not refute the candidate.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-c492c89e7127977d84ac42c5",
+          "cwe": "CWE-22",
+          "evidence_refs": [
+            "bsrc-6158264b7318f95a7435bf2d",
+            "bsrc-7b479ac9b3537caa5b624bfd"
+          ],
+          "reason": "The source confirms that canonicalized paths are joined with baseResource and used in an external-resource lookup, while the canonicalizer rejects inputs with excessive parent segments. It does not show that the handler's argument is attacker-controlled or that all accepted paths are confined to the base; the visible guards therefore do not refute the hypothesis.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        }
+      ],
+      "retained_candidates": [
+        {
+          "candidate_path_id": "bcand-22edc5aadb70076ccc260386",
+          "conditions": [
+            "An attacker can influence the servlet path or path info used by this resource handler.",
+            "The base path combination and classpath lookup allow a resulting path outside the configured resource root to resolve."
+          ],
+          "cwe": "CWE-22",
+          "effect_reason": "The resulting path is combined with `baseResource` and supplied to `ClassPathResource`; if traversal remains after canonicalization and the classpath resource lookup permits it, a request could resolve a resource outside the configured root.",
+          "evidence_refs": [
+            "bsrc-351e0e84609138e5fec69d85",
+            "bsrc-58cd7854c55fe70cf0608bba"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "The handler rejects null paths and paths not beginning with `/`. It then canonicalizes the path. The shown method has no explicit check that the resolved resource remains beneath `baseResource`; the `exists()` checks only establish resource existence. The focus description's claimed `startsWith` check is not present in the supplied handler source.",
+          "input_reason": "The HTTP-facing method obtains servlet path/path info from the request and passes their combination to the resource resolver. The handler canonicalizes that path, but the supplied code does not show a root-boundary containment check.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 58,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "String pathInContext = addPaths(servletPath, pathInfo);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "SOURCE",
+              "start_line": 58
+            },
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 59,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "return getResource(pathInContext);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 59
+            },
+            {
+              "content_sha256": "7243e0a646ae4bc6987bed9b830bd67fc3520651e4a413d34413e7b518f243c6",
+              "end_line": 61,
+              "entity_id": "entity-94d21fcee5c839e42fb7c48e",
+              "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+              "expression": "if (path == null || !path.startsWith(\"/\"))",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+              "role": "GUARD",
+              "start_line": 61
+            },
+            {
+              "content_sha256": "7243e0a646ae4bc6987bed9b830bd67fc3520651e4a413d34413e7b518f243c6",
+              "end_line": 66,
+              "entity_id": "entity-94d21fcee5c839e42fb7c48e",
+              "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+              "expression": "path = UriPath.canonical(path);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 66
+            },
+            {
+              "content_sha256": "7243e0a646ae4bc6987bed9b830bd67fc3520651e4a413d34413e7b518f243c6",
+              "end_line": 68,
+              "entity_id": "entity-94d21fcee5c839e42fb7c48e",
+              "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+              "expression": "final String addedPath = addPaths(baseResource, path);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 68
+            },
+            {
+              "content_sha256": "7243e0a646ae4bc6987bed9b830bd67fc3520651e4a413d34413e7b518f243c6",
+              "end_line": 70,
+              "entity_id": "entity-94d21fcee5c839e42fb7c48e",
+              "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+              "expression": "ClassPathResource resource = new ClassPathResource(addedPath);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+              "role": "SINK",
+              "start_line": 70
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Request path may escape the configured classpath resource root",
+          "uncertainties": [
+            "The implementation of `addPaths` and the remaining canonicalization logic are not shown; they may alter or eliminate the suspected traversal.",
+            "The `ClassPathResource` lookup implementation and resource-serving behavior are not shown, so escape and disclosure are not established.",
+            "The resource handler's caller/configuration and whether the request components are attacker-controlled are not established."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-e7a6ef98d82198279d8177b4",
+          "conditions": [
+            "An attacker can influence servletPath or pathInfo for a request handled by this resource handler.",
+            "The configured handler and classpath resource lookup are reachable for that request.",
+            "A path transformation or resource-resolution behavior must allow access beyond the intended resource area despite canonicalization; this is not established by the supplied source.",
+            "The application must make the resolved resource or its contents externally observable for this to have a security impact."
+          ],
+          "cwe": "CWE-22",
+          "effect_reason": "The resulting name is combined with baseResource and passed to ClassPathResource; its exists() method calls ClassLoader.getResource with the stored path. If resolution permits escaping the configured resource area, or resources outside that area are otherwise exposed, this could enable path traversal or unintended resource access.",
+          "evidence_refs": [
+            "bsrc-351e0e84609138e5fec69d85",
+            "bsrc-58cd7854c55fe70cf0608bba",
+            "bsrc-68247e2465f0552a3954eb24"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "The focused handler has no startsWith containment check. It does call UriPath.canonical before combining the configured base and request path; the canonicalizer returns null when traversal exceeds the path root, which appears to block ordinary ../ traversal. The supplied evidence does not establish whether later resource resolution decodes or otherwise reinterprets the path, nor whether the resource name can escape the configured root. Thus the sibling-prefix scenario in the focus rationale is not shown by this source.",
+          "input_reason": "The handler receives a path assembled from HttpServletRequest servlet-path and path-info values, which may be request-controlled depending on routing and servlet-container behavior.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 54,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "servletPath = request.getServletPath();",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "SOURCE",
+              "start_line": 54
+            },
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 58,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "String pathInContext = addPaths(servletPath, pathInfo);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 58
+            },
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 59,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "return getResource(pathInContext);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 59
+            },
+            {
+              "content_sha256": "7243e0a646ae4bc6987bed9b830bd67fc3520651e4a413d34413e7b518f243c6",
+              "end_line": 66,
+              "entity_id": "entity-94d21fcee5c839e42fb7c48e",
+              "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+              "expression": "path = UriPath.canonical(path);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+              "role": "GUARD",
+              "start_line": 66
+            },
+            {
+              "content_sha256": "7243e0a646ae4bc6987bed9b830bd67fc3520651e4a413d34413e7b518f243c6",
+              "end_line": 68,
+              "entity_id": "entity-94d21fcee5c839e42fb7c48e",
+              "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+              "expression": "final String addedPath = addPaths(baseResource, path);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 68
+            },
+            {
+              "content_sha256": "7243e0a646ae4bc6987bed9b830bd67fc3520651e4a413d34413e7b518f243c6",
+              "end_line": 70,
+              "entity_id": "entity-94d21fcee5c839e42fb7c48e",
+              "evidence_id": "bsrc-351e0e84609138e5fec69d85",
+              "expression": "new ClassPathResource(addedPath)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 70
+            },
+            {
+              "content_sha256": "8eb8aeabaf459a5028c6c20347db9b0e583c18813b6b2f6ac9e3cb34f1e5fb1b",
+              "end_line": 122,
+              "entity_id": "entity-0c9cf93eb6b7a8b05a5571c1",
+              "evidence_id": "bsrc-68247e2465f0552a3954eb24",
+              "expression": "this.classLoader.getResource(this.path)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ClassPathResource.java",
+              "role": "SINK",
+              "start_line": 122
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Request-derived path reaches classpath resource lookup",
+          "uncertainties": [
+            "The actual handler registration, caller-controlled request mapping, and resource-content serving path are not shown.",
+            "The ClassPathResource constructor and underlying lookup behavior are not fully visible; in particular, post-canonicalization decoding or normalization is unknown.",
+            "The configured baseResource value and whether it is itself constrained are unknown.",
+            "The CodeQL path is a query-model result and does not establish runtime feasibility or successful traversal."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-f94d258d24b7d27705bbd4c2",
+          "conditions": [
+            "A caller or framework binding must route attacker-influenced request path information to this handler.",
+            "The runtime-selected handler must be ExternalResourceHandler for this path.",
+            "A path escaping baseResource must survive canonicalization and affect filesystem resolution."
+          ],
+          "cwe": "CWE-22",
+          "effect_reason": "ExternalResourceHandler combines the canonicalized request path with baseResource, constructs an ExternalResource, and checks whether it exists. This is a plausible filesystem-path effect; the supplied source does not establish that an escaping path is reachable or that file contents are disclosed.",
+          "evidence_refs": [
+            "bsrc-58cd7854c55fe70cf0608bba",
+            "bsrc-7b479ac9b3537caa5b624bfd"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "The external handler rejects null paths and paths not beginning with \"/\", then calls UriPath.canonical. The supplied handler shows no explicit containment check against baseResource. The canonicalizer implementation and later resource-loading behavior are not visible here, so whether traversal is prevented remains unknown.",
+          "input_reason": "The request path information is combined with the servlet path and passed to resource lookup. If an attacker can control the relevant request path and this request is handled by ExternalResourceHandler, it may influence the resulting filesystem path.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 55,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "pathInfo = request.getPathInfo();",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "SOURCE",
+              "start_line": 55
+            },
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 58,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "String pathInContext = addPaths(servletPath, pathInfo);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 58
+            },
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 59,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "return getResource(pathInContext);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 59
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 60,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "if (path == null || !path.startsWith(\"/\"))",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "GUARD",
+              "start_line": 60
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 65,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "path = UriPath.canonical(path);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 65
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 67,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "final String addedPath = addPaths(baseResource, path);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 67
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 69,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "ExternalResource resource = new ExternalResource(addedPath);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 69
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 71,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "resource.exists()",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "SINK",
+              "start_line": 71
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Request-derived path may reach external resource lookup without visible root containment",
+          "uncertainties": [
+            "The source does not show the caller/binding that selects ExternalResourceHandler or establish attacker control of servletPath/pathInfo.",
+            "The implementation and effectiveness of UriPath.canonical are not visible in the supplied source window.",
+            "The shown resource.exists() check establishes a filesystem-related lookup, but the supplied source does not show whether an escaping resource is subsequently opened or disclosed."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-8ace9d0684512378e4b6ec2c",
+          "conditions": [
+            "An attacker can cause a request to reach this external-resource handler with a path they control.",
+            "The handler is configured with a filesystem base intended to constrain served resources.",
+            "The canonicalization and cleanPath operations do not prevent the request from resolving outside that configured base."
+          ],
+          "cwe": "CWE-22",
+          "effect_reason": "The resulting resource can pass the readability check and have its input stream copied into the HTTP response. If path normalization permits traversal relative to baseResource, this could expose files outside the intended static-resource root.",
+          "evidence_refs": [
+            "bsrc-572666da921adb55042530c8",
+            "bsrc-58cd7854c55fe70cf0608bba",
+            "bsrc-7b479ac9b3537caa5b624bfd",
+            "bsrc-7c40daf9572e2a59211ac1ff"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "The handler rejects paths that are null or do not start with \"/\", then calls UriPath.canonical. The supplied code shows no containment check against baseResource after the paths are combined. Those checks may still prevent traversal; the canonicalizer's complete behavior and the configured base are unresolved.",
+          "input_reason": "The request's servlet path and path info are combined into a path that is passed to the external resource handler. That handler combines the canonicalized request path with baseResource and constructs an ExternalResource.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 54,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "servletPath = request.getServletPath()",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "SOURCE",
+              "start_line": 54
+            },
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 58,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "addPaths(servletPath, pathInfo)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 58
+            },
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 59,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "return getResource(pathInContext)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 59
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 60,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "path == null || !path.startsWith(\"/\")",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "GUARD",
+              "start_line": 60
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 65,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "path = UriPath.canonical(path)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "GUARD",
+              "start_line": 65
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 67,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "addPaths(baseResource, path)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 67
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 69,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "new ExternalResource(addedPath)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 69
+            },
+            {
+              "content_sha256": "d5e451b2a73320d04a9c901d8ef970f0f72463e8679fb718c9557a1b6eb3d016",
+              "end_line": 40,
+              "entity_id": "entity-82f2228818fb072122073fe0",
+              "evidence_id": "bsrc-7c40daf9572e2a59211ac1ff",
+              "expression": "new File(StringUtils.cleanPath(path))",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResource.java",
+              "role": "PROPAGATION",
+              "start_line": 40
+            },
+            {
+              "content_sha256": "4f8e6a79ba62d741f9ea91c224d381271acd0ff441aabc95f21426877d2d156d",
+              "end_line": 88,
+              "entity_id": "entity-6e9b64ef81cb69e238949cb9",
+              "evidence_id": "bsrc-572666da921adb55042530c8",
+              "expression": "resource != null && resource.isReadable()",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+              "role": "GUARD",
+              "start_line": 88
+            },
+            {
+              "content_sha256": "4f8e6a79ba62d741f9ea91c224d381271acd0ff441aabc95f21426877d2d156d",
+              "end_line": 92,
+              "entity_id": "entity-6e9b64ef81cb69e238949cb9",
+              "evidence_id": "bsrc-572666da921adb55042530c8",
+              "expression": "IOUtils.copy(resource.getInputStream(), wrappedOutputStream)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+              "role": "SINK",
+              "start_line": 92
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Request-derived static-resource path may resolve outside the configured external-resource base",
+          "uncertainties": [
+            "The supplied source does not show the full canonicalizer implementation or establish whether it rejects or neutralizes traversal before baseResource is appended.",
+            "The configured value and semantics of baseResource are not shown; an absolute or otherwise intentionally broad base could change the impact.",
+            "The source does not establish request routing, path decoding, or whether attacker-controlled traversal reaches this handler at runtime.",
+            "The static-resource response path is visible, but the exact ExternalResource input-stream implementation is not."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-642e73c0ee76823ed5ff1da1",
+          "conditions": [
+            "The request path component must be controllable by an attacker in the relevant servlet mapping.",
+            "A path accepted after canonicalization and combination must be able to resolve outside the intended external-resource base.",
+            "The external resource must exist and be readable for its contents to be returned."
+          ],
+          "cwe": "CWE-22",
+          "effect_reason": "The resulting path is passed to `ExternalResource`, converted to a `File`, and a readable resource is copied to the HTTP response. If the resolved file can escape the intended base, this could disclose files.",
+          "evidence_refs": [
+            "bsrc-572666da921adb55042530c8",
+            "bsrc-58cd7854c55fe70cf0608bba",
+            "bsrc-7b479ac9b3537caa5b624bfd",
+            "bsrc-7c40daf9572e2a59211ac1ff"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "The handler requires a leading slash and canonicalizes the path; the visible canonicalizer code also returns null when it detects too many `..` segments. These checks may prevent ordinary traversal, but the complete canonicalization behavior and its interaction with the configured base are not established here. No resolved-path containment check is visible in the supplied handler.",
+          "input_reason": "The resource path is assembled from servlet request path components, including `request.getPathInfo()`, which may be client-influenced depending on servlet routing and container behavior.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 55,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "request.getPathInfo()",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "SOURCE",
+              "start_line": 55
+            },
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 58,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "addPaths(servletPath, pathInfo)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 58
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 60,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "path == null || !path.startsWith(\"/\")",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "GUARD",
+              "start_line": 60
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 65,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "path = UriPath.canonical(path)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 65
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 67,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "addPaths(baseResource, path)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 67
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 69,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "new ExternalResource(addedPath)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 69
+            },
+            {
+              "content_sha256": "d5e451b2a73320d04a9c901d8ef970f0f72463e8679fb718c9557a1b6eb3d016",
+              "end_line": 40,
+              "entity_id": "entity-82f2228818fb072122073fe0",
+              "evidence_id": "bsrc-7c40daf9572e2a59211ac1ff",
+              "expression": "new File(StringUtils.cleanPath(path))",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResource.java",
+              "role": "PROPAGATION",
+              "start_line": 40
+            },
+            {
+              "content_sha256": "4f8e6a79ba62d741f9ea91c224d381271acd0ff441aabc95f21426877d2d156d",
+              "end_line": 88,
+              "entity_id": "entity-6e9b64ef81cb69e238949cb9",
+              "evidence_id": "bsrc-572666da921adb55042530c8",
+              "expression": "resource.isReadable()",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+              "role": "GUARD",
+              "start_line": 88
+            },
+            {
+              "content_sha256": "4f8e6a79ba62d741f9ea91c224d381271acd0ff441aabc95f21426877d2d156d",
+              "end_line": 92,
+              "entity_id": "entity-6e9b64ef81cb69e238949cb9",
+              "evidence_id": "bsrc-572666da921adb55042530c8",
+              "expression": "IOUtils.copy(resource.getInputStream(), wrappedOutputStream)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+              "role": "SINK",
+              "start_line": 92
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Request-derived path may resolve outside the configured external-resource base",
+          "uncertainties": [
+            "The supplied source does not show the complete `UriPath.canonical` implementation or prove that a traversal input survives it.",
+            "The configured `baseResource`, its origin, and any other containment controls are not shown.",
+            "Runtime routing and request-to-`pathInfo` binding are not established."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-ff7d228e8caa81ccbd324142",
+          "conditions": [
+            "The external-resource handler is active for a request path influenced by an attacker.",
+            "The configured `baseResource` is intended to restrict resources to a particular directory.",
+            "A path accepted by the canonicalization and joining logic can resolve outside that intended directory, and the resulting resource is accessible through the application."
+          ],
+          "cwe": "CWE-22",
+          "effect_reason": "The handler combines the canonicalized path with `baseResource` and constructs an `ExternalResource` from the result. The visible code does not establish that the resolved resource remains beneath the configured base.",
+          "evidence_refs": [
+            "bsrc-58cd7854c55fe70cf0608bba",
+            "bsrc-7b479ac9b3537caa5b624bfd"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "The handler rejects paths that are null or do not start with `/` before canonicalization. `UriPath.canonical` returns null when its `skip > 0` check detects too many parent segments, which appears to block ordinary upward traversal. The supplied code does not establish how all path forms are normalized or how a null canonical result is handled by `addPaths`; the later existence check is not visibly a containment check.",
+          "input_reason": "The request handler reads `pathInfo` from the servlet request, combines it into a context path, and passes that path to the external-resource handler.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 55,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "pathInfo = request.getPathInfo();",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "SOURCE",
+              "start_line": 55
+            },
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 58,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "String pathInContext = addPaths(servletPath, pathInfo);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 58
+            },
+            {
+              "content_sha256": "53633540c64f693295b07cac9efa03d86c5c5f3c62a9d5ab37af647c3efaea6e",
+              "end_line": 59,
+              "entity_id": "entity-f13ba0107024a666fd308fc9",
+              "evidence_id": "bsrc-58cd7854c55fe70cf0608bba",
+              "expression": "return getResource(pathInContext);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/AbstractResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 59
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 60,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "if (path == null || !path.startsWith(\"/\"))",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "GUARD",
+              "start_line": 60
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 65,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "path = UriPath.canonical(path);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 65
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 67,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "final String addedPath = addPaths(baseResource, path);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 67
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 69,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "ExternalResource resource = new ExternalResource(addedPath);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "SINK",
+              "start_line": 69
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Request-derived path may resolve outside the configured external-resource base",
+          "uncertainties": [
+            "Servlet-container path decoding and normalization behavior is not shown.",
+            "The visible canonicalizer rejects excessive parent segments, and no bypass is established by the supplied source.",
+            "The constructor and file-resolution behavior of `ExternalResource` are not visible in the supplied source window.",
+            "The configured value and semantics of `baseResource`, and whether the resulting resource is disclosed to the requester, are unknown."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-c492c89e7127977d84ac42c5",
+          "conditions": [
+            "The handler's path must be attacker-controlled or otherwise influenced by an untrusted request.",
+            "The combined path must be capable of resolving outside the intended resource base for at least one accepted input.",
+            "The resulting external-resource lookup must expose or otherwise affect a resource outside that base."
+          ],
+          "cwe": "CWE-22",
+          "effect_reason": "The canonicalized path is combined with baseResource, used to construct an ExternalResource, and then passed to resource.exists(), an external-resource lookup. No configured-root containment check is visible in this handler. The supplied evidence does not establish that the resulting lookup can escape the intended base.",
+          "evidence_refs": [
+            "bsrc-6158264b7318f95a7435bf2d",
+            "bsrc-7b479ac9b3537caa5b624bfd"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "The handler requires a leading slash, and UriPath.canonical returns null when it detects excessive parent segments. These are material guards; no traversal bypass is shown. Whether addPaths confines the result to baseResource, and how a null canonical result behaves, are unknown.",
+          "input_reason": "The handler accepts a path and passes it to UriPath.canonical. A native taint-query path also connects AbstractResourceHandler to external file resolution, but the request-origin source lines are not visible in this packet; whether this argument is attacker-controlled remains unconfirmed.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 65,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "path = UriPath.canonical(path);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "SOURCE",
+              "start_line": 65
+            },
+            {
+              "content_sha256": "4474d58be88452e57def166abfc400390958832cbdbd78f8abe4e6f9b2994534",
+              "end_line": 155,
+              "entity_id": "entity-312a994ae9c192ede24a2856",
+              "evidence_id": "bsrc-6158264b7318f95a7435bf2d",
+              "expression": "if (skip > 0)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/UriPath.java",
+              "role": "GUARD",
+              "start_line": 155
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 67,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "final String addedPath = addPaths(baseResource, path);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 67
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 69,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "new ExternalResource(addedPath)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "PROPAGATION",
+              "start_line": 69
+            },
+            {
+              "content_sha256": "ccf65557fb8d7c5cbc569bc14877a01096d202afce078ba2d1939b4c5f47f038",
+              "end_line": 80,
+              "entity_id": "entity-675a976f88f3e7021e673241",
+              "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd",
+              "expression": "resource.exists()",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "src/main/java/spark/resource/ExternalResourceHandler.java",
+              "role": "SINK",
+              "start_line": 80
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Conditional path-traversal hypothesis in external static-resource lookup",
+          "uncertainties": [
+            "The visible evidence does not show the caller or establish that the path argument is request-derived.",
+            "The implementation of addPaths and the configured baseResource value are not shown; they may prevent escape.",
+            "UriPath.canonical's excessive-parent-segment rejection is visible, but no bypass or escaping input is established.",
+            "The resource lookup's security impact and runtime reachability are not confirmed."
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "pool_0077",
+      "project_slug": "xuxueli__xxl-job_CVE-2020-29204_2.2.0",
+      "project": "https://github.com/xuxueli/xxl-job",
+      "version": "2.2.0",
+      "split": "development",
+      "finished": {
+        "sample": "pool_0077",
+        "status": "COMPLETE",
+        "error": null,
+        "elapsed_seconds": 179.21033354199608,
+        "result": {
+          "stage": "R12_BENCHMARK_FIRST",
+          "benchmark_first": true,
+          "limits": {
+            "max_focus": 12,
+            "calls_per_focus": 2,
+            "max_candidates": null,
+            "per_cwe": null,
+            "inventory_size": 360,
+            "light_review": true
+          },
+          "stop_reason": "GRAPH_COMPLETE",
+          "model_calls": 18,
+          "tool_calls": 34,
+          "reported_usage": {
+            "prompt_tokens": 237416,
+            "completion_tokens": 29635,
+            "total_tokens": 267051
+          },
+          "candidate_paths": 8,
+          "benchmark_candidates": 8,
+          "verifier_supported": 0,
+          "strict_verified": 0,
+          "protection_rejected": 0,
+          "protocol_failures": {},
+          "protocol_failed_nodes": [],
+          "source_windows": 19,
+          "source_methods": 19,
+          "focuses_explored": [
+            {
+              "method_id": "entity-041d8953747c69483996dd18",
+              "cwe": "CWE-78"
+            },
+            {
+              "method_id": "entity-20a85a28747e178ba336bf51",
+              "cwe": "CWE-78"
+            },
+            {
+              "method_id": "entity-2fda58fcb7db775b7ec3242e",
+              "cwe": "CWE-79"
+            },
+            {
+              "method_id": "entity-47d4e2b128ae93fb1235ea91",
+              "cwe": "CWE-94"
+            },
+            {
+              "method_id": "entity-c31076d6c655645ec6329cb0",
+              "cwe": "CWE-22"
+            },
+            {
+              "method_id": "entity-d511994373259f9cea690036",
+              "cwe": "CWE-79"
+            }
+          ],
+          "cwe_scan_scope": [
+            "CWE-22",
+            "CWE-78",
+            "CWE-79",
+            "CWE-94"
+          ],
+          "queued_unexplored": 13,
+          "inventory_total": 713,
+          "inventory_visible": 360,
+          "codeql_graph": {
+            "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773",
+            "rows": 49679,
+            "mapped": 42495,
+            "unmapped": 7184
+          },
+          "static_report_sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+          "eligible_for_detection_metric": "OFFLINE_SCORER_ONLY"
+        },
+        "ledger": {
+          "requests": 18,
+          "reported_tokens": 267051,
+          "unknown_usage_reserved_tokens": 0,
+          "ceg_attributed_tokens_estimate": 68523,
+          "ceg_unknown_reserve": 0,
+          "verification_requests": 2,
+          "reported_cost_values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "failed_requests": 0
+        },
+        "verification_incomplete": 0,
+        "selective_stats": {
+          "catalog_queries": 0,
+          "fact_requests": 0,
+          "path_requests": 0,
+          "record_requests": 0,
+          "returned_full_facts": 0,
+          "returned_native_paths": 0,
+          "duplicate_requests": 0,
+          "rejected_requests": 0,
+          "raw_proposals": 12,
+          "accepted_proposals": 8,
+          "duplicate_candidates": 3,
+          "source_requests_after_facts": 18
+        },
+        "fact_refs": []
+      },
+      "history": {
+        "A1": {
+          "score": {
+            "original_iris": {
+              "num_results": 12,
+              "num_paths": 10,
+              "recall_file": false,
+              "num_tp_paths_file": 0,
+              "num_tp_results_file": 0,
+              "recall_method": false,
+              "num_tp_paths_method": 0,
+              "num_tp_results_method": 0
+            },
+            "#Detected": 0,
+            "FDR": 1.0,
+            "F1": 0,
+            "scored_paths": 10,
+            "position_hits": [],
+            "cwe_aligned_hits": [],
+            "semantic_confirmed": 0,
+            "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+          },
+          "model": "gpt-6-luna",
+          "source": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-full-facts-20261112/offline-scoring-01/summary.json",
+          "sha256": "4dab6d9eab4c559dd7299bfce95f4862c91ba6b489bb9faccef380b43e2cddd4"
+        },
+        "Full_Facts": {
+          "score": {
+            "original_iris": {
+              "num_results": 2,
+              "num_paths": 2,
+              "recall_file": false,
+              "num_tp_paths_file": 0,
+              "num_tp_results_file": 0,
+              "recall_method": false,
+              "num_tp_paths_method": 0,
+              "num_tp_results_method": 0
+            },
+            "#Detected": 0,
+            "FDR": 1.0,
+            "F1": 0,
+            "scored_paths": 2,
+            "position_hits": [],
+            "cwe_aligned_hits": [],
+            "semantic_confirmed": 0,
+            "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+          },
+          "model": "gpt-6-luna",
+          "source": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/ceg-full-facts-20261112/offline-scoring-01/summary.json",
+          "sha256": "4dab6d9eab4c559dd7299bfce95f4862c91ba6b489bb9faccef380b43e2cddd4"
+        },
+        "Selective_CEG": {
+          "score": {
+            "original_iris": {
+              "num_results": 7,
+              "num_paths": 6,
+              "recall_file": false,
+              "num_tp_paths_file": 0,
+              "num_tp_results_file": 0,
+              "recall_method": false,
+              "num_tp_paths_method": 0,
+              "num_tp_results_method": 0
+            },
+            "#Detected": 0,
+            "FDR": 1.0,
+            "F1": 0,
+            "scored_paths": 6,
+            "position_hits": [],
+            "cwe_aligned_hits": [],
+            "semantic_confirmed": 0,
+            "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+          },
+          "model": "gpt-6-luna",
+          "source": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/a1-selective-ceg-20261112/final-01/offline-scoring/summary.json",
+          "sha256": "482c990036defa81029f45ca81668ae65627b27d262f7c757fe85ee3d5bd5ba0"
+        }
+      },
+      "score": {
+        "original_iris": {
+          "num_results": 8,
+          "num_paths": 8,
+          "recall_file": false,
+          "num_tp_paths_file": 0,
+          "num_tp_results_file": 0,
+          "recall_method": false,
+          "num_tp_paths_method": 0,
+          "num_tp_results_method": 0
+        },
+        "#Detected": 0,
+        "FDR": 1.0,
+        "F1": 0,
+        "scored_paths": 8,
+        "position_hits": [],
+        "cwe_aligned_hits": [],
+        "semantic_confirmed": 0,
+        "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+      },
+      "fact_use": {
+        "reasoning_requests_with_facts": 15,
+        "successful_reasoning_with_facts": 15,
+        "unique_delivered": 17,
+        "delivered_by_type": {
+          "CODEQL_CALL": 2,
+          "CODEQL_DIRECT_CALL": 6,
+          "CODEQL_FIELD_STATE": 3,
+          "CODEQL_LOCAL_FLOW": 6
+        },
+        "explicitly_discussed_ids": [
+          "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+          "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0",
+          "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85",
+          "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6",
+          "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461",
+          "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+          "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482",
+          "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c",
+          "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+          "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+          "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1",
+          "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca",
+          "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+          "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+          "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+          "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+          "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e"
+        ],
+        "accepted_candidate_fact_refs": [],
+        "native_paths_delivered": 0,
+        "native_paths_discussed": 0,
+        "complete_native_path_point_counts": {},
+        "endpoint_requests": 3,
+        "source_requests_after_facts": [
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+              "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+              "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+            ],
+            "request": {
+              "action": "search_symbols",
+              "query": "FileUtil.deleteRecursively"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+              "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+              "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "entity_id": "XxlJobFileAppender.initLogPath"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+              "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+              "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+            ],
+            "request": {
+              "action": "search_code",
+              "query": "deleteRecursively("
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-f3e8cba35730489ac62a4bec570d9dedf12622fbc31db0017167dd5031e7379e",
+              "ceg-87b5e9879a3c21ca3dd0fd5a36a20d36d44d0b4ebf7b4ff3cc9de143b3744fe4",
+              "ceg-b4dd5d02a02f60912e9e8d91ded0168172d44178366c2fd78ea231a3f46f42c1"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 39,
+              "entity_id": "entity-20d7f27e0bc285f226c9c39c",
+              "start_line": 26
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+              "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+              "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482"
+            ],
+            "request": {
+              "action": "follow_graph",
+              "entity_id": "entity-041d8953747c69483996dd18"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-d8d939c28c57dbd9842ba98ebf9a426c5913550638e87d1dac1471e0c666b7a7",
+              "ceg-e3ae95d3c02818370f36911e5323574ac96f80257743b81def4390957c985940",
+              "ceg-9e0ad0603cead3831bae6eee2c7a6636a82a66a3f328818ae3efc709e5905482"
+            ],
+            "request": {
+              "action": "search_code",
+              "query": "getJobParam"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6",
+              "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461",
+              "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0"
+            ],
+            "request": {
+              "action": "search_code",
+              "query": "setJobDesc("
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-77ab2893c1b6776b9571aee30cc832adb02be4b8c8bea864bcee33526edc60d6",
+              "ceg-818b20df55ad4d00719f86619fdb943d484763cc8a26124043d24e86917cc461",
+              "ceg-1936915b000b1285aae3835626e2671f0f434b449e78c3f6e50da773c79feeb0"
+            ],
+            "request": {
+              "action": "search_code",
+              "query": "setHandleMsg("
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+              "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+              "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+            ],
+            "request": {
+              "action": "search_symbols",
+              "query": "JobCodeController.save"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+              "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+              "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+            ],
+            "request": {
+              "action": "search_symbols",
+              "query": "loadNewInstance"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+              "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+              "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+            ],
+            "request": {
+              "action": "search_symbols",
+              "query": "getCodeSourceClass"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+              "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+              "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 94,
+              "entity_id": "entity-5e172aad1b1b42bd46251e0e",
+              "start_line": 56
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-adbfb93792f76e402b3ba23704cc14cc104acd3084a150f67e595f63814b13c5",
+              "ceg-d919b8e8810decd8fcd83248b10aa0be3789005b7d40cc60aedbafddd4626373",
+              "ceg-4954fce0637847f586ddd9a2fc92b5a159d1cd82bef9b4df77564412c51aad85"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 105,
+              "entity_id": "entity-5cae6f78637a7469678793a0",
+              "start_line": 82
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+              "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+            ],
+            "request": {
+              "action": "search_symbols",
+              "query": "GlueType getCmd"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+              "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+            ],
+            "request": {
+              "action": "search_code",
+              "query": "getCmd()"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-d35b417293c741340d862ade7b110def2597ea53a583aec7d41a6638eaf1db14",
+              "ceg-a27ff8561790b90b4c7da9a4540e48df9a992017a98d4396a467a1a1e282a96c"
+            ],
+            "request": {
+              "action": "inspect_entity",
+              "end_line": 47,
+              "entity_id": "entity-82a590c846a3c15e9586c11a",
+              "start_line": 1
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+              "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+              "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca"
+            ],
+            "request": {
+              "action": "search_code",
+              "query": "exceptionMsg"
+            }
+          },
+          {
+            "event": "source_request_after_codeql",
+            "fact_ids": [
+              "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+              "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+              "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca"
+            ],
+            "request": {
+              "action": "search_code",
+              "query": "exceptionMsg"
+            }
+          }
+        ],
+        "verification_handoffs": [],
+        "accepted_ref_records": [],
+        "whole_fact_not_admitted": [
+          {
+            "automatic_fact_ids": [],
+            "event": "guided_focus_selection",
+            "focus": "entity-d511994373259f9cea690036",
+            "whole_facts_not_admitted": [
+              {
+                "budget_reason": "VERIFICATION_TOKENS_PROTECTED",
+                "fact_id": "ceg-afae598d3751602076fd5cd70ed24e2f7551f404e4c08109119fe57ead60fbbc",
+                "reason": "COMPLETE_FACT_NOT_ADMITTED",
+                "type": "CODEQL_DIRECT_CALL"
+              },
+              {
+                "budget_reason": "VERIFICATION_TOKENS_PROTECTED",
+                "fact_id": "ceg-1201c82722fb73445cb364db767b86d411d8826a545cc932b2d822ee2f9a321e",
+                "reason": "COMPLETE_FACT_NOT_ADMITTED",
+                "type": "CODEQL_LOCAL_FLOW"
+              },
+              {
+                "budget_reason": "VERIFICATION_TOKENS_PROTECTED",
+                "fact_id": "ceg-bb9b06135af330476d1cec8c92b39001cb02deb474af4cdc37e6bbe5b22287ca",
+                "reason": "COMPLETE_FACT_NOT_ADMITTED",
+                "type": "CODEQL_FIELD_STATE"
+              }
+            ]
+          }
+        ],
+        "facts_omitted_path_points": 0
+      },
+      "reviews": [
+        {
+          "candidate_path_id": "bcand-029e5fdba374227122a284e0",
+          "cwe": "CWE-22",
+          "evidence_refs": [
+            "bsrc-de51f45df313e59cca2a9366",
+            "bsrc-42f7bb212afbe6ab345603c0"
+          ],
+          "reason": "The cleanup passes qualifying entries to recursive deletion, and the supplied helper recursively lists directory contents before deleting the root. The source does not establish whether an attacker can create such an entry, so the candidate remains unconfirmed.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-e69d3e4cbe11fa856b5e767a",
+          "cwe": "CWE-22",
+          "evidence_refs": [
+            "bsrc-de51f45df313e59cca2a9366",
+            "bsrc-42f7bb212afbe6ab345603c0"
+          ],
+          "reason": "The cleanup accepts directory entries that pass the name and age checks, and the supplied helper recursively lists directory contents before deleting the root. The source does not establish whether an attacker can create a qualifying symlink, so the candidate remains unconfirmed.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-4ea6ca8c7ae9842bd015df47",
+          "cwe": "CWE-78",
+          "evidence_refs": [
+            "bsrc-f8af8bd08c683ea7005ce95a"
+          ],
+          "reason": "The handler copies param into command and passes it to Runtime.exec. The supplied source does not establish who can control param or whether the handler is reachable, so the candidate remains unconfirmed.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-28ccdc919067bb31f9e1874b",
+          "cwe": "CWE-79",
+          "evidence_refs": [
+            "bsrc-89f20a5bb1a7e46b5f31a56f"
+          ],
+          "reason": "The supplied source inserts job and alarm data into the email content and sends it as HTML, without showing context-specific escaping. Whether an untrusted party can control those values is not established, so the candidate remains unconfirmed.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-a1e711443f5bd40c61d70926",
+          "cwe": "CWE-94",
+          "evidence_refs": [
+            "bsrc-f082575d2bd356f65d88d252",
+            "bsrc-55022c6de96c4313e4c83e48"
+          ],
+          "reason": "The supplied source shows nonblank codeSource passed to getCodeSourceClass and parsed as Groovy. It does not establish that untrusted users control this value, but no effective protection refutes the candidate.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-2353a41e742357279958c380",
+          "cwe": "CWE-94",
+          "evidence_refs": [
+            "bsrc-c03ddd4ba42f353cca1ad180",
+            "bsrc-1ccaf0619963f8764fe25b3b",
+            "bsrc-55022c6de96c4313e4c83e48"
+          ],
+          "reason": "The supplied source shows glueSource persisted by the controller and triggerParam.getGlueSource() passed to loadNewInstance, which parses the source. Authorization and the complete data-transfer path remain unestablished; no supplied source refutes the candidate.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-c2d89a75a37866d330c4599c",
+          "cwe": "CWE-94",
+          "evidence_refs": [
+            "bsrc-c03ddd4ba42f353cca1ad180",
+            "bsrc-1ccaf0619963f8764fe25b3b",
+            "bsrc-55022c6de96c4313e4c83e48"
+          ],
+          "reason": "The supplied source shows glueSource assigned to the job record and executor input passed to the factory's Groovy parser. The evidence does not settle authorization, transfer, or handler invocation, but does not refute the candidate.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        },
+        {
+          "candidate_path_id": "bcand-7d9e9eddf732956b9de1c9d2",
+          "cwe": "CWE-79",
+          "evidence_refs": [
+            "bsrc-8fab39c6e63a391cfed638c5"
+          ],
+          "reason": "The resolver places exception text, with newlines replaced by <br/>, in the exceptionMsg model attribute for the non-JSON view. The supplied source does not show the template or establish context-appropriate escaping, so it does not refute the candidate.",
+          "strict_verification": false,
+          "verdict": "RETAIN_UNCONFIRMED"
+        }
+      ],
+      "retained_candidates": [
+        {
+          "candidate_path_id": "bcand-029e5fdba374227122a284e0",
+          "conditions": [
+            "An old date-named symlink or equivalent filesystem entry exists directly under XxlJobFileAppender.getLogPath().",
+            "The symlink target is considered during recursive deletion.",
+            "FileUtil.deleteRecursively follows the target and does not enforce containment within the configured log directory."
+          ],
+          "cwe": "CWE-22",
+          "effect_reason": "For an entry that passes the directory, name, date-parse, and retention checks, the code calls FileUtil.deleteRecursively(childFile). If that helper traverses symlink targets without rejecting them or enforcing canonical containment, it could delete files outside the log directory.",
+          "evidence_refs": [
+            "bsrc-de51f45df313e59cca2a9366"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "The method checks that an entry is a directory, its name contains a hyphen, its name parses as yyyy-MM-dd, and its age exceeds the retention period. These checks constrain the entry name and age but do not visibly reject symbolic links or establish containment. Whether the recursive deletion helper follows links is unknown.",
+          "input_reason": "The cleanup enumerates entries in the configured log path, then uses each qualifying entry's filesystem-derived name and date to decide whether to delete it. A pre-existing or attacker-created old date-named symlink under the log directory is a plausible untrusted filesystem input.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "d03dc035b6f80f9c9bc2972a60ee3523e130dc8fb137d1eef2b88127ce58efb7",
+              "end_line": 43,
+              "entity_id": "entity-c31076d6c655645ec6329cb0",
+              "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+              "expression": "new File(XxlJobFileAppender.getLogPath()).listFiles()",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+              "role": "SOURCE",
+              "start_line": 43
+            },
+            {
+              "content_sha256": "d03dc035b6f80f9c9bc2972a60ee3523e130dc8fb137d1eef2b88127ce58efb7",
+              "end_line": 55,
+              "entity_id": "entity-c31076d6c655645ec6329cb0",
+              "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+              "expression": "for (File childFile: childDirs)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+              "role": "PROPAGATION",
+              "start_line": 55
+            },
+            {
+              "content_sha256": "d03dc035b6f80f9c9bc2972a60ee3523e130dc8fb137d1eef2b88127ce58efb7",
+              "end_line": 58,
+              "entity_id": "entity-c31076d6c655645ec6329cb0",
+              "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+              "expression": "if (!childFile.isDirectory())",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+              "role": "GUARD",
+              "start_line": 58
+            },
+            {
+              "content_sha256": "d03dc035b6f80f9c9bc2972a60ee3523e130dc8fb137d1eef2b88127ce58efb7",
+              "end_line": 69,
+              "entity_id": "entity-c31076d6c655645ec6329cb0",
+              "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+              "expression": "simpleDateFormat.parse(childFile.getName())",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+              "role": "PROPAGATION",
+              "start_line": 69
+            },
+            {
+              "content_sha256": "d03dc035b6f80f9c9bc2972a60ee3523e130dc8fb137d1eef2b88127ce58efb7",
+              "end_line": 77,
+              "entity_id": "entity-c31076d6c655645ec6329cb0",
+              "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+              "expression": "(todayDate.getTime()-logFileCreateDate.getTime()) >= logRetentionDays * (24 * 60 * 60 * 1000)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+              "role": "GUARD",
+              "start_line": 77
+            },
+            {
+              "content_sha256": "d03dc035b6f80f9c9bc2972a60ee3523e130dc8fb137d1eef2b88127ce58efb7",
+              "end_line": 78,
+              "entity_id": "entity-c31076d6c655645ec6329cb0",
+              "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+              "expression": "FileUtil.deleteRecursively(childFile)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+              "role": "SINK",
+              "start_line": 78
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Log cleanup may recursively delete outside the configured log directory through a symlink",
+          "uncertainties": [
+            "The implementation of FileUtil.deleteRecursively is not supplied; link handling and canonical-path checks are unknown.",
+            "The source and configuration control for entries in the log directory are unknown; an attacker may need filesystem write access or another way to create the symlink.",
+            "The configured log path's initialization and any filesystem protections are not shown."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-e69d3e4cbe11fa856b5e767a",
+          "conditions": [
+            "An actor or process capable of creating or replacing entries in the configured log directory can place a symlink there.",
+            "The symlink entry has a name that parses as a date and is older than logRetentionDays.",
+            "The symlink points to a directory containing files the cleanup process can delete."
+          ],
+          "cwe": "CWE-22",
+          "effect_reason": "The cleanup passes the entry to recursive deletion. The helper uses File.isDirectory() and listFiles(), which follow directory symlinks, recursively deletes the listed contents, and then deletes the original path. There is no visible canonical-path containment or link rejection.",
+          "evidence_refs": [
+            "bsrc-42f7bb212afbe6ab345603c0",
+            "bsrc-de51f45df313e59cca2a9366"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "The isDirectory check is not a symlink defense: for a symlink to a directory it can succeed. The name and date parsing checks, and the retention-age test, limit which entries are deleted but do not establish containment. The helper's root.exists() and root.isDirectory() checks likewise do not prevent traversal through a directory symlink.",
+          "input_reason": "The cleanup enumerates entries in the configured log directory. If an actor able to modify that directory creates or replaces an old, parseable date-named entry with a symlink to a directory outside the log root, that filesystem entry can influence the deletion target.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "d03dc035b6f80f9c9bc2972a60ee3523e130dc8fb137d1eef2b88127ce58efb7",
+              "end_line": 43,
+              "entity_id": "entity-c31076d6c655645ec6329cb0",
+              "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+              "expression": "File[] childDirs = new File(XxlJobFileAppender.getLogPath()).listFiles();",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+              "role": "SOURCE",
+              "start_line": 43
+            },
+            {
+              "content_sha256": "d03dc035b6f80f9c9bc2972a60ee3523e130dc8fb137d1eef2b88127ce58efb7",
+              "end_line": 58,
+              "entity_id": "entity-c31076d6c655645ec6329cb0",
+              "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+              "expression": "if (!childFile.isDirectory()) {",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+              "role": "GUARD",
+              "start_line": 58
+            },
+            {
+              "content_sha256": "d03dc035b6f80f9c9bc2972a60ee3523e130dc8fb137d1eef2b88127ce58efb7",
+              "end_line": 69,
+              "entity_id": "entity-c31076d6c655645ec6329cb0",
+              "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+              "expression": "logFileCreateDate = simpleDateFormat.parse(childFile.getName());",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+              "role": "GUARD",
+              "start_line": 69
+            },
+            {
+              "content_sha256": "d03dc035b6f80f9c9bc2972a60ee3523e130dc8fb137d1eef2b88127ce58efb7",
+              "end_line": 77,
+              "entity_id": "entity-c31076d6c655645ec6329cb0",
+              "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+              "expression": "if ((todayDate.getTime()-logFileCreateDate.getTime()) >= logRetentionDays * (24 * 60 * 60 * 1000) )",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+              "role": "GUARD",
+              "start_line": 77
+            },
+            {
+              "content_sha256": "d03dc035b6f80f9c9bc2972a60ee3523e130dc8fb137d1eef2b88127ce58efb7",
+              "end_line": 78,
+              "entity_id": "entity-c31076d6c655645ec6329cb0",
+              "evidence_id": "bsrc-de51f45df313e59cca2a9366",
+              "expression": "FileUtil.deleteRecursively(childFile);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+              "role": "PROPAGATION",
+              "start_line": 78
+            },
+            {
+              "content_sha256": "28258c345808047f0c3758aeb22bc581f92a0e05cd438747089c562b5cb4a0aa",
+              "end_line": 29,
+              "entity_id": "entity-20d7f27e0bc285f226c9c39c",
+              "evidence_id": "bsrc-42f7bb212afbe6ab345603c0",
+              "expression": "File[] children = root.listFiles();",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+              "role": "PROPAGATION",
+              "start_line": 29
+            },
+            {
+              "content_sha256": "28258c345808047f0c3758aeb22bc581f92a0e05cd438747089c562b5cb4a0aa",
+              "end_line": 32,
+              "entity_id": "entity-20d7f27e0bc285f226c9c39c",
+              "evidence_id": "bsrc-42f7bb212afbe6ab345603c0",
+              "expression": "deleteRecursively(child);",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+              "role": "PROPAGATION",
+              "start_line": 32
+            },
+            {
+              "content_sha256": "28258c345808047f0c3758aeb22bc581f92a0e05cd438747089c562b5cb4a0aa",
+              "end_line": 36,
+              "entity_id": "entity-20d7f27e0bc285f226c9c39c",
+              "evidence_id": "bsrc-42f7bb212afbe6ab345603c0",
+              "expression": "return root.delete();",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+              "role": "SINK",
+              "start_line": 36
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Log cleanup may recursively delete files outside the log directory through a date-named symlink",
+          "uncertainties": [
+            "The supplied code does not establish who can write to the configured log directory or whether untrusted actors can create symlinks there.",
+            "The exact runtime log path and deployment filesystem permissions are unknown.",
+            "The behavior depends on a filesystem that supports directory symlinks and on the cleanup process having deletion permissions outside the log root."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-4ea6ca8c7ae9842bd015df47",
+          "conditions": [
+            "A job submitter who is not authorized to choose arbitrary executables can control the handler's `param`.",
+            "The handler is registered and reachable in the deployed executor, and the selected executable is available to the executor."
+          ],
+          "cwe": "CWE-78",
+          "effect_reason": "The handler passes the string to `Runtime.getRuntime().exec(command)`, launching a process. Java's `Runtime.exec(String)` does not interpret shell metacharacters as shell syntax, but the supplied string can still select an executable (including through its first token) and provide arguments.",
+          "evidence_refs": [
+            "bsrc-f8af8bd08c683ea7005ce95a"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "No validation, executable allowlist, or authorization check is visible in this method. The exception handler and exit-value check do not restrict which process can be started.",
+          "input_reason": "The handler accepts `param` and copies it directly into `command`. If a job submitter who is not trusted to run arbitrary programs can control this parameter, it can supply the command string.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "83a381657ec8683461964fad486ff707f1ea6911c5b4a77e687a6a9b4bd0d8bd",
+              "end_line": 78,
+              "entity_id": "entity-041d8953747c69483996dd18",
+              "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+              "expression": "commandJobHandler(String param)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+              "role": "SOURCE",
+              "start_line": 78
+            },
+            {
+              "content_sha256": "83a381657ec8683461964fad486ff707f1ea6911c5b4a77e687a6a9b4bd0d8bd",
+              "end_line": 79,
+              "entity_id": "entity-041d8953747c69483996dd18",
+              "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+              "expression": "String command = param;",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+              "role": "PROPAGATION",
+              "start_line": 79
+            },
+            {
+              "content_sha256": "83a381657ec8683461964fad486ff707f1ea6911c5b4a77e687a6a9b4bd0d8bd",
+              "end_line": 85,
+              "entity_id": "entity-041d8953747c69483996dd18",
+              "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+              "expression": "Runtime.getRuntime().exec(command)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+              "role": "SINK",
+              "start_line": 85
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Job parameter may select an executable launched by the executor",
+          "uncertainties": [
+            "The supplied source does not establish who can submit or modify jobs, what authorization is enforced, or whether this sample handler is enabled in the deployment.",
+            "The framework binding and dispatch path from submitted job parameter to this method's `param` are not shown."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-28ccdc919067bb31f9e1874b",
+          "conditions": [
+            "An untrusted party must be able to influence the job description or an included execution message.",
+            "The alarm must be sent to a recipient whose mail client renders the HTML content."
+          ],
+          "cwe": "CWE-79",
+          "effect_reason": "The template places the description in an HTML table cell, MessageFormat does not perform HTML-context encoding, and the resulting content is passed to setText with its HTML flag enabled. A recipient's mail client may render injected markup.",
+          "evidence_refs": [
+            "bsrc-89f20a5bb1a7e46b5f31a56f"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "Email generation requires non-null info and a non-empty alarm-email value. The trigger and handler message paths also have status-code guards. These conditions govern whether the email or message is included, but no HTML escaping is visible in the supplied code.",
+          "input_reason": "The job description is inserted as a MessageFormat argument, and trigger/handler messages are concatenated into alarmContent. If job metadata or execution output can be influenced by an untrusted user, these values could contain HTML markup.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "e7a0d9acff03fb4a5ad5685abebeb612314cfc8cb450d444370a7ae30f5c1b44",
+              "end_line": 57,
+              "entity_id": "entity-2fda58fcb7db775b7ec3242e",
+              "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+              "expression": "info.getJobDesc()",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+              "role": "SOURCE",
+              "start_line": 57
+            },
+            {
+              "content_sha256": "e7a0d9acff03fb4a5ad5685abebeb612314cfc8cb450d444370a7ae30f5c1b44",
+              "end_line": 54,
+              "entity_id": "entity-2fda58fcb7db775b7ec3242e",
+              "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+              "expression": "MessageFormat.format(loadEmailJobAlarmTemplate(),",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+              "role": "PROPAGATION",
+              "start_line": 54
+            },
+            {
+              "content_sha256": "e7a0d9acff03fb4a5ad5685abebeb612314cfc8cb450d444370a7ae30f5c1b44",
+              "end_line": 71,
+              "entity_id": "entity-2fda58fcb7db775b7ec3242e",
+              "evidence_id": "bsrc-89f20a5bb1a7e46b5f31a56f",
+              "expression": "helper.setText(content, true)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/alarm/impl/EmailJobAlarm.java",
+              "role": "SINK",
+              "start_line": 71
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Unescaped job data may be inserted into HTML alarm email",
+          "uncertainties": [
+            "The supplied sources do not establish who can create or edit job descriptions, or whether those values are otherwise sanitized.",
+            "The supplied sources do not establish whether handler messages can contain attacker-controlled content.",
+            "Mail-client handling of the resulting markup and the actual alarm recipient are not shown."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-a1e711443f5bd40c61d70926",
+          "conditions": [
+            "An untrusted or insufficiently trusted principal can control the `codeSource` ultimately passed to `loadNewInstance`.",
+            "The method is reached in a runtime execution path for the submitted glue."
+          ],
+          "cwe": "CWE-94",
+          "effect_reason": "`groovyClassLoader.parseClass(codeSource)` parses the supplied text as Groovy code, and `loadNewInstance` then instantiates the resulting class. This is a plausible code-injection path, conditional on untrusted source reaching this method.",
+          "evidence_refs": [
+            "bsrc-55022c6de96c4313e4c83e48",
+            "bsrc-f082575d2bd356f65d88d252"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "`loadNewInstance` only rejects null or blank source. The MD5 cache is not a security check, and the exception fallback also parses the same source. No authorization or source validation is visible in these methods.",
+          "input_reason": "The `codeSource` parameter is passed through `loadNewInstance` to the Groovy parser. It could be attacker-controlled if untrusted users can submit or alter job glue source; that provenance and authorization are not established by the supplied code.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+              "end_line": 46,
+              "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+              "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+              "expression": "loadNewInstance(String codeSource)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "SOURCE",
+              "start_line": 46
+            },
+            {
+              "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+              "end_line": 47,
+              "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+              "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+              "expression": "codeSource!=null && codeSource.trim().length()>0",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "GUARD",
+              "start_line": 47
+            },
+            {
+              "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+              "end_line": 48,
+              "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+              "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+              "expression": "getCodeSourceClass(codeSource)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "PROPAGATION",
+              "start_line": 48
+            },
+            {
+              "content_sha256": "aab2a7f795b55e7cb66812559ec4a7b9adf12b433a2f547d85a97b1bb1fb9e13",
+              "end_line": 72,
+              "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+              "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+              "expression": "groovyClassLoader.parseClass(codeSource)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "SINK",
+              "start_line": 72
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Glue source is parsed as executable Groovy code",
+          "uncertainties": [
+            "The supplied source does not show the administrative save endpoint, its authorization checks, persistence, or how stored glue is later passed to `loadNewInstance`.",
+            "The visible direct-call fact identifies `loadNewInstance` as a static call target of `getCodeSourceClass`, but does not establish runtime reachability or argument propagation.",
+            "The visible local-flow facts show `codeSource` used in the MD5 computation and at the parser call, but do not establish external input provenance or runtime feasibility."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-2353a41e742357279958c380",
+          "conditions": [
+            "A caller able to submit or alter glue source is not adequately restricted to trusted principals.",
+            "Saved glue source reaches `ExecutorBizImpl.run` as `triggerParam.getGlueSource()` and is passed to this factory."
+          ],
+          "cwe": "CWE-94",
+          "effect_reason": "The executor-side factory passes `codeSource` to `groovyClassLoader.parseClass` (including its exception fallback), then instantiates the resulting class as an `IJobHandler`. Parsing attacker-controlled Groovy source can evaluate executable code; this is more than class loading alone.",
+          "evidence_refs": [
+            "bsrc-55022c6de96c4313e4c83e48",
+            "bsrc-f082575d2bd356f65d88d252"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "`loadNewInstance` only rejects null or blank source. The shown factory code has no source allowlist or trust check. The controller’s actual authorization/binding guards and the transfer from saved job data to the executor are not visible here.",
+          "input_reason": "`JobCodeController.save` is an identified inventory path with a `glueSource` parameter, and the executor-side factory accepts source text. Whether an external or insufficiently trusted principal can submit or modify that source is not established by the supplied source.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+              "end_line": 46,
+              "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+              "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+              "expression": "loadNewInstance(String codeSource)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "SOURCE",
+              "start_line": 46
+            },
+            {
+              "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+              "end_line": 47,
+              "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+              "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+              "expression": "codeSource!=null && codeSource.trim().length()>0",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "GUARD",
+              "start_line": 47
+            },
+            {
+              "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+              "end_line": 48,
+              "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+              "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+              "expression": "getCodeSourceClass(codeSource)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "PROPAGATION",
+              "start_line": 48
+            },
+            {
+              "content_sha256": "aab2a7f795b55e7cb66812559ec4a7b9adf12b433a2f547d85a97b1bb1fb9e13",
+              "end_line": 72,
+              "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+              "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+              "expression": "groovyClassLoader.parseClass(codeSource)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "SINK",
+              "start_line": 72
+            },
+            {
+              "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+              "end_line": 50,
+              "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+              "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+              "expression": "clazz.newInstance()",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "SINK",
+              "start_line": 50
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Persisted glue source is parsed as executable Groovy code on the executor",
+          "uncertainties": [
+            "The `JobCodeController.save` implementation, request binding, and any authorization/interceptor guards have not been inspected; caller control and authorization remain unknown.",
+            "The supplied evidence identifies an executor call to `loadNewInstance`, but does not show how job data is loaded into the trigger parameter or establish runtime reachability of this particular source.",
+            "Groovy parser semantics and runtime execution details are inferred from the executable-source parsing API; no source body or execution trace is supplied."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-c2d89a75a37866d330c4599c",
+          "conditions": [
+            "A caller can submit or modify `glueSource` through the controller, and no external authorization layer restricts this to trusted principals.",
+            "The persisted source is subsequently transferred into `triggerParam.getGlueSource()` and reaches the executor factory.",
+            "The compiled handler is invoked in a way that executes attacker-controlled code."
+          ],
+          "cwe": "CWE-94",
+          "effect_reason": "`getCodeSourceClass` passes `codeSource` directly to `groovyClassLoader.parseClass`, a dynamic source-compilation boundary. The resulting class is instantiated, but execution of its handler methods is not shown in the supplied evidence.",
+          "evidence_refs": [
+            "bsrc-1ccaf0619963f8764fe25b3b",
+            "bsrc-55022c6de96c4313e4c83e48",
+            "bsrc-c03ddd4ba42f353cca1ad180",
+            "bsrc-f082575d2bd356f65d88d252"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "The controller checks the remark and that the job exists, but the shown code does not validate `glueSource` or establish authorization. `loadNewInstance` rejects null or blank source; this does not constrain nonblank source content. The parse exception path also calls `parseClass(codeSource)` again.",
+          "input_reason": "The controller accepts `glueSource` as a method parameter and assigns it to the job record. If that value is later supplied as the executor's glue source, a user able to alter it can provide Groovy source.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "eea252ab2067d650dda1f7f8d1d180ad2435c893f23c2d49b168c60176a75381",
+              "end_line": 58,
+              "entity_id": "entity-5e172aad1b1b42bd46251e0e",
+              "evidence_id": "bsrc-c03ddd4ba42f353cca1ad180",
+              "expression": "String glueSource",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+              "role": "SOURCE",
+              "start_line": 58
+            },
+            {
+              "content_sha256": "eea252ab2067d650dda1f7f8d1d180ad2435c893f23c2d49b168c60176a75381",
+              "end_line": 72,
+              "entity_id": "entity-5e172aad1b1b42bd46251e0e",
+              "evidence_id": "bsrc-c03ddd4ba42f353cca1ad180",
+              "expression": "exists_jobInfo.setGlueSource(glueSource)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+              "role": "PROPAGATION",
+              "start_line": 72
+            },
+            {
+              "content_sha256": "0c14a712abded5c20bc1a55c474aaa4ab6d589f28c693e5336c7f4a84c210f8a",
+              "end_line": 93,
+              "entity_id": "entity-c4fbaf77e997703bba7653bb",
+              "evidence_id": "bsrc-1ccaf0619963f8764fe25b3b",
+              "expression": "GlueFactory.getInstance().loadNewInstance(triggerParam.getGlueSource())",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+              "role": "PROPAGATION",
+              "start_line": 93
+            },
+            {
+              "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+              "end_line": 47,
+              "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+              "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+              "expression": "codeSource!=null && codeSource.trim().length()>0",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "GUARD",
+              "start_line": 47
+            },
+            {
+              "content_sha256": "e193abfec8596d7bcc4bd51e9ccd7c176012de3c7d1e6a36ca25277269e2aca1",
+              "end_line": 48,
+              "entity_id": "entity-cf3abeaaebc2b8839f96938e",
+              "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+              "expression": "getCodeSourceClass(codeSource)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "PROPAGATION",
+              "start_line": 48
+            },
+            {
+              "content_sha256": "aab2a7f795b55e7cb66812559ec4a7b9adf12b433a2f547d85a97b1bb1fb9e13",
+              "end_line": 72,
+              "entity_id": "entity-47d4e2b128ae93fb1235ea91",
+              "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+              "expression": "groovyClassLoader.parseClass(codeSource)",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+              "role": "SINK",
+              "start_line": 72
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Persisted glue source may be compiled as Groovy code on the executor",
+          "uncertainties": [
+            "The supplied controller excerpt does not establish HTTP parameter binding or authorization; class-level or interceptor protections may apply.",
+            "The excerpts do not prove that the controller's persisted value is the value later carried by `triggerParam.getGlueSource()`.",
+            "The executor excerpt shows the factory call, but not the full reachability or triggering conditions.",
+            "Parsing and instantiating the class are visible; invocation of its handler code is not shown in these excerpts."
+          ]
+        },
+        {
+          "candidate_path_id": "bcand-7d9e9eddf732956b9de1c9d2",
+          "conditions": [
+            "An attacker can cause an exception whose text contains attacker-controlled content.",
+            "The affected handler takes the non-JSON branch.",
+            "The `/common/common.exception` view renders `exceptionMsg` in an HTML context without context-appropriate escaping."
+          ],
+          "cwe": "CWE-79",
+          "effect_reason": "The resolver places the message in the model attribute `exceptionMsg` for the `/common/common.exception` view. This is a plausible HTML-rendering boundary, but the view template and its escaping behavior are not supplied.",
+          "evidence_refs": [
+            "bsrc-8fab39c6e63a391cfed638c5"
+          ],
+          "filter_verdict": "RETAIN_UNCONFIRMED",
+          "guard_analysis": "The JSON branch serializes the result and returns. The candidate concerns only the `else` branch, where the message is added to the model. Whether that branch is used depends on the handler method's `@ResponseBody` annotation.",
+          "input_reason": "The resolver accepts an Exception parameter and converts it to text. If an exception message can contain attacker-controlled content, that content may reach the non-JSON response model.",
+          "ordered_nodes": [
+            {
+              "content_sha256": "ca4f157c92f8e2fbbdeb1532b4eb8ed99fb391a746d87977604a833826c15e1f",
+              "end_line": 29,
+              "entity_id": "entity-d511994373259f9cea690036",
+              "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+              "expression": "Exception ex",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+              "role": "SOURCE",
+              "start_line": 29
+            },
+            {
+              "content_sha256": "ca4f157c92f8e2fbbdeb1532b4eb8ed99fb391a746d87977604a833826c15e1f",
+              "end_line": 44,
+              "entity_id": "entity-d511994373259f9cea690036",
+              "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+              "expression": "ex.toString().replaceAll(\"\\n\", \"<br/>\")",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+              "role": "PROPAGATION",
+              "start_line": 44
+            },
+            {
+              "content_sha256": "ca4f157c92f8e2fbbdeb1532b4eb8ed99fb391a746d87977604a833826c15e1f",
+              "end_line": 58,
+              "entity_id": "entity-d511994373259f9cea690036",
+              "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+              "expression": "mv.addObject(\"exceptionMsg\", errorResult.getMsg())",
+              "location_kind": "JAVA_METHOD",
+              "repository_relative_path": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+              "role": "SINK",
+              "start_line": 58
+            }
+          ],
+          "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+          "status": "UNCONFIRMED",
+          "title": "Exception text may be rendered without HTML escaping",
+          "uncertainties": [
+            "The source and trust boundary of exceptions reaching this resolver are not shown.",
+            "The template's rendering context and escaping behavior are not shown; automatic escaping may prevent exploitation.",
+            "Runtime reachability of this resolver for an attacker-controlled exception is not established."
+          ]
+        }
+      ]
+    }
+  ],
+  "scorer_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+  "historical_comparison": true,
+  "independent_full_facts_or_selective_run_missing_for_pool_0003": true
+}

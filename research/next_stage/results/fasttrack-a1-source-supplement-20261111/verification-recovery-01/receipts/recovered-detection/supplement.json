@@ -1,0 +1,667 @@
+{
+  "status": "COMPLETE_AFTER_AUTHORIZED_VERIFICATION_RECOVERY",
+  "started": true,
+  "source_sent": true,
+  "main_scorable": true,
+  "plus_scorable": true,
+  "proposals": [
+    {
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Caller-supplied log path may create or append to files outside the intended log directory",
+        "input_reason": "execToFile accepts logFile as a String argument. If a caller passes a path influenced by an untrusted actor, that actor may supply traversal components or an absolute path.",
+        "effect_reason": "The method passes logFile directly to FileOutputStream in append mode, creating the file if absent or opening an existing file for appending. Process stdout and stderr are subsequently copied into that stream.",
+        "guard_analysis": "No path normalization, allowed-root containment check, or path restriction appears before the file is opened. The exception handler handles failures after the attempted open; it does not restrict successful writes.",
+        "conditions": [
+          "An untrusted actor can influence the logFile argument through a caller.",
+          "The supplied path resolves outside the intended logging directory, and the executor process has permission to create or append to that file.",
+          "Appending content requires the launched process to produce stdout or stderr; opening the stream can create an absent file even without process output."
+        ],
+        "uncertainties": [
+          "No caller is supplied, so external influence over logFile and any upstream validation remain unconfirmed.",
+          "The intended log root and filesystem permissions are not shown.",
+          "Control over the bytes emitted by the launched process is not established."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 55,
+            "expression": "public static int execToFile(String command, String scriptFile, String logFile, String... params) throws IOException {",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+            "method_id": "entity-20a85a28747e178ba336bf51",
+            "line": 62,
+            "expression": "new FileOutputStream(logFile, true)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "status": "RETAINED_UNCONFIRMED",
+      "candidate_id": "bcand-fea5bcacc1ddf89fb91f7179",
+      "historical_status": "VERIFICATION_INCOMPLETE"
+    }
+  ],
+  "unresolved_requests": [],
+  "new_source_evidence": [
+    {
+      "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+      "method_id": "entity-20a85a28747e178ba336bf51",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+      "start_line": 55,
+      "end_line": 130,
+      "source": "    55 |     public static int execToFile(String command, String scriptFile, String logFile, String... params) throws IOException {\n    56 | \n    57 |         FileOutputStream fileOutputStream = null;\n    58 |         Thread inputThread = null;\n    59 |         Thread errThread = null;\n    60 |         try {\n    61 |             // file\n    62 |             fileOutputStream = new FileOutputStream(logFile, true);\n    63 | \n    64 |             // command\n    65 |             List<String> cmdarray = new ArrayList<>();\n    66 |             cmdarray.add(command);\n    67 |             cmdarray.add(scriptFile);\n    68 |             if (params!=null && params.length>0) {\n    69 |                 for (String param:params) {\n    70 |                     cmdarray.add(param);\n    71 |                 }\n    72 |             }\n    73 |             String[] cmdarrayFinal = cmdarray.toArray(new String[cmdarray.size()]);\n    74 | \n    75 |             // process-exec\n    76 |             final Process process = Runtime.getRuntime().exec(cmdarrayFinal);\n    77 | \n    78 |             // log-thread\n    79 |             final FileOutputStream finalFileOutputStream = fileOutputStream;\n    80 |             inputThread = new Thread(new Runnable() {\n    81 |                 @Override\n    82 |                 public void run() {\n    83 |                     try {\n    84 |                         copy(process.getInputStream(), finalFileOutputStream, new byte[1024]);\n    85 |                     } catch (IOException e) {\n    86 |                         XxlJobLogger.log(e);\n    87 |                     }\n    88 |                 }\n    89 |             });\n    90 |             errThread = new Thread(new Runnable() {\n    91 |                 @Override\n    92 |                 public void run() {\n    93 |                     try {\n    94 |                         copy(process.getErrorStream(), finalFileOutputStream, new byte[1024]);\n    95 |                     } catch (IOException e) {\n    96 |                         XxlJobLogger.log(e);\n    97 |                     }\n    98 |                 }\n    99 |             });\n   100 |             inputThread.start();\n   101 |             errThread.start();\n   102 | \n   103 |             // process-wait\n   104 |             int exitValue = process.waitFor();      // exit code: 0=success, 1=error\n   105 | \n   106 |             // log-thread join\n   107 |             inputThread.join();\n   108 |             errThread.join();\n   109 | \n   110 |             return exitValue;\n   111 |         } catch (Exception e) {\n   112 |             XxlJobLogger.log(e);\n   113 |             return -1;\n   114 |         } finally {\n   115 |             if (fileOutputStream != null) {\n   116 |                 try {\n   117 |                     fileOutputStream.close();\n   118 |                 } catch (IOException e) {\n   119 |                     XxlJobLogger.log(e);\n   120 |                 }\n   121 | \n   122 |             }\n   123 |             if (inputThread != null && inputThread.isAlive()) {\n   124 |                 inputThread.interrupt();\n   125 |             }\n   126 |             if (errThread != null && errThread.isAlive()) {\n   127 |                 errThread.interrupt();\n   128 |             }\n   129 |         }\n   130 |     }",
+      "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280",
+      "truncated": false,
+      "unread_lines": null,
+      "relation_scope": "NOT_QUERIED"
+    }
+  ],
+  "retained_added": [
+    {
+      "candidate_path_id": "bcand-fea5bcacc1ddf89fb91f7179",
+      "cwe": "CWE-22",
+      "status": "UNCONFIRMED",
+      "title": "Caller-supplied log path may create or append to files outside the intended log directory",
+      "input_reason": "execToFile accepts logFile as a String argument. If a caller passes a path influenced by an untrusted actor, that actor may supply traversal components or an absolute path.",
+      "effect_reason": "The method passes logFile directly to FileOutputStream in append mode, creating the file if absent or opening an existing file for appending. Process stdout and stderr are subsequently copied into that stream.",
+      "guard_analysis": "No path normalization, allowed-root containment check, or path restriction appears before the file is opened. The exception handler handles failures after the attempted open; it does not restrict successful writes.",
+      "conditions": [
+        "An untrusted actor can influence the logFile argument through a caller.",
+        "The supplied path resolves outside the intended logging directory, and the executor process has permission to create or append to that file.",
+        "Appending content requires the launched process to produce stdout or stderr; opening the stream can create an absent file even without process output."
+      ],
+      "uncertainties": [
+        "No caller is supplied, so external influence over logFile and any upstream validation remain unconfirmed.",
+        "The intended log root and filesystem permissions are not shown.",
+        "Control over the bytes emitted by the launched process is not established."
+      ],
+      "ordered_nodes": [
+        {
+          "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "start_line": 55,
+          "end_line": 55,
+          "entity_id": "entity-20a85a28747e178ba336bf51",
+          "role": "SOURCE",
+          "expression": "public static int execToFile(String command, String scriptFile, String logFile, String... params) throws IOException {",
+          "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+          "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280"
+        },
+        {
+          "repository_relative_path": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+          "start_line": 62,
+          "end_line": 62,
+          "entity_id": "entity-20a85a28747e178ba336bf51",
+          "role": "SINK",
+          "expression": "new FileOutputStream(logFile, true)",
+          "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+          "content_sha256": "e6f03105a1dc88ee218a1c6b23f97a5894042bc6fde868b154d5d4ab6226b280"
+        }
+      ],
+      "evidence_refs": [
+        "bsrc-da402be0e946e7fb9c474abe"
+      ],
+      "path_semantics": "SOURCE_GROUNDED_HYPOTHESIS_NOT_INDEPENDENT_TAINT_PROOF",
+      "filter_verdict": "RETAIN_UNCONFIRMED"
+    }
+  ],
+  "main_stop_reason": "BENCHMARK_BUDGET_COMPLETE",
+  "main_source_windows_sent": [
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobApiController.java",
+      50,
+      50
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobApiController.java",
+      51,
+      51
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobApiController.java",
+      52,
+      52
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+      26,
+      26
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+      33,
+      54
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+      36,
+      36
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+      46,
+      46
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+      52,
+      52
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+      56,
+      94
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+      57,
+      57
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+      86,
+      86
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+      86,
+      91
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+      87,
+      87
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+      88,
+      88
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+      89,
+      89
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+      132,
+      132
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+      135,
+      135
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobInfoController.java",
+      141,
+      141
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobLogController.java",
+      58,
+      58
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobLogController.java",
+      73,
+      73
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobLogController.java",
+      94,
+      94
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+      21,
+      21
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+      26,
+      57
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+      27,
+      62
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+      58,
+      58
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/conf/XxlJobAdminConfig.java",
+      55,
+      55
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/conf/XxlJobAdminConfig.java",
+      56,
+      56
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/conf/XxlJobAdminConfig.java",
+      97,
+      97
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/conf/XxlJobAdminConfig.java",
+      98,
+      98
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+      43,
+      45
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+      51,
+      53
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobInfo.java",
+      87,
+      89
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      40,
+      42
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      57,
+      57
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      61,
+      61
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      62,
+      62
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/model/XxlJobUser.java",
+      63,
+      63
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/old/XxlJobDynamicScheduler.java",
+      106,
+      106
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/old/XxlJobDynamicScheduler.java",
+      149,
+      149
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/scheduler/XxlJobScheduler.java",
+      95,
+      95
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/trigger/XxlJobTrigger.java",
+      207,
+      224
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+      36,
+      47
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/service/LoginService.java",
+      34,
+      34
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/service/LoginService.java",
+      37,
+      37
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/service/LoginService.java",
+      38,
+      38
+    ],
+    [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/service/LoginService.java",
+      85,
+      104
+    ],
+    [
+      "xxl-job-admin/src/test/java/com/xxl/job/adminbiz/AdminBizTest.java",
+      24,
+      24
+    ],
+    [
+      "xxl-job-admin/src/test/java/com/xxl/job/adminbiz/AdminBizTest.java",
+      29,
+      29
+    ],
+    [
+      "xxl-job-admin/src/test/java/com/xxl/job/adminbiz/AdminBizTest.java",
+      49,
+      49
+    ],
+    [
+      "xxl-job-admin/src/test/java/com/xxl/job/adminbiz/AdminBizTest.java",
+      64,
+      64
+    ],
+    [
+      "xxl-job-admin/src/test/java/com/xxl/job/executorbiz/ExecutorBizTest.java",
+      20,
+      20
+    ],
+    [
+      "xxl-job-admin/src/test/java/com/xxl/job/executorbiz/ExecutorBizTest.java",
+      24,
+      24
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+      46,
+      149
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+      147,
+      147
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/TriggerParam.java",
+      45,
+      45
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/executor/XxlJobExecutor.java",
+      65,
+      82
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+      46,
+      63
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+      64,
+      79
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+      72,
+      72
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+      77,
+      77
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      23,
+      42
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      48,
+      48
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      49,
+      49
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      51,
+      51
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      52,
+      52
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      56,
+      56
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      59,
+      59
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      60,
+      60
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      61,
+      61
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      62,
+      62
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      63,
+      63
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      64,
+      64
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      65,
+      65
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+      66,
+      66
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      38,
+      38
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      38,
+      56
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      40,
+      40
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      44,
+      44
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      45,
+      45
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      46,
+      46
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      48,
+      48
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      51,
+      51
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      52,
+      52
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      53,
+      53
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+      55,
+      55
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java",
+      150,
+      175
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java",
+      177,
+      215
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+      30,
+      106
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobLogFileCleanThread.java",
+      108,
+      122
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobThread.java",
+      58,
+      58
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobThread.java",
+      124,
+      124
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobThread.java",
+      134,
+      134
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/thread/JobThread.java",
+      152,
+      152
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+      26,
+      26
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+      26,
+      39
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+      27,
+      27
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+      28,
+      28
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+      29,
+      29
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+      32,
+      32
+    ],
+    [
+      "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+      36,
+      36
+    ],
+    [
+      "xxl-job-executor-samples/xxl-job-executor-sample-springboot/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+      77,
+      111
+    ]
+  ],
+  "selected_entry": {
+    "method_id": "entity-20a85a28747e178ba336bf51",
+    "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+    "method_start_line": 55,
+    "method_end_line": 130
+  },
+  "incremental_tool_calls": 1,
+  "source_windows_sent": [
+    {
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+      "start_line": 55,
+      "end_line": 130
+    }
+  ],
+  "unresolved_leads": [],
+  "reasoning_disposition": "Final assessment of the supplied focus: one conditional path-containment candidate is grounded in the direct logFile-to-file-open flow. Runtime.exec receives an argument array, which does not itself interpret shell metacharacters. The supplied evidence does not establish untrusted executable selection, invocation of a script interpreter with attacker-controlled code, or an output context supporting an additional injection candidate. Caller validation and trust boundaries remain unresolved.",
+  "evidence_cited_in_disposition": false,
+  "evidence_cited_in_proposal": true,
+  "stop_reason": "MODEL_ERROR",
+  "incremental_resources": {
+    "physical_requests": 3,
+    "reported_tokens": 15530,
+    "unsettled_reserved_tokens": 6452,
+    "unsettled_requests": 1
+  },
+  "main_resources": {
+    "physical_requests": 20,
+    "reported_tokens": 293038,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "main_prefix_reuse": {
+    "requests": 0,
+    "tokens": 0
+  },
+  "total_resources": {
+    "physical_requests": 23,
+    "reported_tokens": 308568,
+    "unsettled_reserved_tokens": 6452,
+    "unsettled_requests": 1
+  },
+  "main_tool_calls": 51,
+  "total_tool_calls": 52,
+  "verification_recovery": {
+    "authorized_additional_requests": 1,
+    "new_reasoning": 0,
+    "source_run_unchanged": true,
+    "result_sha256": "81b4b0d5fdd31d202c9623e742ba791d481c79f9dbbc548c4fdd64fda476d908"
+  }
+}

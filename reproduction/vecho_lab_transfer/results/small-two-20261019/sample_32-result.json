@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "sample_identity": {
+    "slug": "whitesource__curekit_CVE-2022-23082_1.1.3",
+    "commit": "7b275a67a5992165deb186b2b3f7764ddd062d26"
+  },
+  "finished_at": "2026-10-19T03:31:14.332129+00:00",
+  "evaluation": {
+    "status": "available",
+    "metric": "IRIS path/method intersection, reconstructed with tree-sitter; not exact author evaluator",
+    "recall": 0,
+    "precision": 0,
+    "f1": 0,
+    "alerts": 1,
+    "paths": 0,
+    "tp_paths": 0,
+    "tp_alerts": 0,
+    "location_only_alerts": 1,
+    "targets": [
+      [
+        "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+        "FileSecurityUtils",
+        "isFileOutsideDir"
+      ]
+    ],
+    "parse_error_files": [],
+    "invalid_nodes": [],
+    "details": [
+      {
+        "fingerprint": "acf5de2772517eb10fc728d720a56c3bb25a2c0abe43e12eadab22369c591d84",
+        "benchmark_hit": false,
+        "paths": 0,
+        "tp_paths": 0,
+        "matched_methods": []
+      }
+    ],
+    "note": "Unmatched alerts are not independently proved false positives; no PoC verification implied.",
+    "label_selection": "exact_slug"
+  },
+  "stop_reason": "no_new_candidates",
+  "unknown_verdicts": 0,
+  "rounds": [
+    {
+      "round": 0,
+      "new_candidates": 1,
+      "accepted_total": 1,
+      "judged_total": 1
+    }
+  ],
+  "scan_coverage": {
+    "rescan-01": {
+      "case_total": 14,
+      "statuses": {
+        "blocked": 2,
+        "dead_end": 12
+      }
+    },
+    "initial-scan": {
+      "case_total": 9,
+      "statuses": {
+        "dead_end": 9
+      }
+    }
+  },
+  "coverage_note": "Blocked cases reached reasoning/tool limits; workflow completion does not mean exhaustive vulnerability inspection."
+}

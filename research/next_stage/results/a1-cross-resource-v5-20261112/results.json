@@ -1,0 +1,549 @@
+{
+  "pair_sha256": "7185f3bae8a3b741b56d2636c589fca6f3be4395b57805c4670b84549cb3d8f2",
+  "batch_status": "DETECTION_CLOSED",
+  "cases": {
+    "pool_0003": {
+      "split": "comparison",
+      "interface_only": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      },
+      "automatic_resources": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      }
+    },
+    "pool_0019": {
+      "split": "comparison",
+      "interface_only": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      },
+      "automatic_resources": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      }
+    },
+    "pool_0026": {
+      "split": "comparison",
+      "interface_only": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      },
+      "automatic_resources": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      }
+    },
+    "pool_0030": {
+      "split": "comparison",
+      "interface_only": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      },
+      "automatic_resources": {
+        "status": "NOT_STARTED",
+        "ledger": {},
+        "score": null
+      }
+    },
+    "J-0077": {
+      "split": "development",
+      "interface_only": {
+        "status": "PARTIAL",
+        "stop_reason": "MODEL_ERROR",
+        "ledger": {
+          "physical_requests": 12,
+          "reported_tokens": 218226,
+          "unsettled_reserved_tokens": 35935,
+          "unsettled_requests": 2
+        },
+        "elapsed_seconds": 1200.088,
+        "reported_model_cost": null,
+        "prompt_tokens_reported": 203357,
+        "completion_tokens_reported": 14869,
+        "tool_calls": 24,
+        "resource_exposure": {
+          "sample": "J-0077",
+          "split": "development",
+          "status": "INTERFACE_ONLY",
+          "roots": {},
+          "delivered": {},
+          "repeated_sends": 0,
+          "unconfirmed_sends": 0,
+          "integrity_reads": 0,
+          "reads": {}
+        },
+        "resource_deliveries": [],
+        "resource_candidates": [],
+        "retained_resource_candidates": [],
+        "accepted": 4,
+        "retained": 4,
+        "candidate_validation_failures": 0,
+        "reviews": {
+          "REJECTED": 0,
+          "RETAIN_UNCONFIRMED": 0
+        },
+        "unreviewed": 4,
+        "semantic_confirmed": null,
+        "score": null
+      },
+      "automatic_resources": {
+        "status": "PARTIAL",
+        "stop_reason": "MODEL_ERROR",
+        "ledger": {
+          "physical_requests": 12,
+          "reported_tokens": 191229,
+          "unsettled_reserved_tokens": 30134,
+          "unsettled_requests": 3
+        },
+        "elapsed_seconds": 1200.087,
+        "reported_model_cost": null,
+        "prompt_tokens_reported": 180724,
+        "completion_tokens_reported": 10505,
+        "tool_calls": 24,
+        "resource_exposure": {
+          "sample": "J-0077",
+          "split": "development",
+          "status": "NO_RESOURCE_EXPOSURE",
+          "roots": {
+            "entity-dfc6daf202b0a27fc1d1a744": {
+              "focus": {
+                "method_id": "entity-dfc6daf202b0a27fc1d1a744",
+                "cwe": "CWE-22",
+                "reason": "readLog constructs a FileInputStream from a log filename at an executor/admin boundary; attacker-controlled log identifiers, date strings, or wrapper-generated paths could escape the intended log directory if normalization and containment are incomplete."
+              },
+              "packages": [
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-09432b94386a0ea1a3120c09",
+                      "method_id": "entity-dfc6daf202b0a27fc1d1a744",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+                      "start_line": 143,
+                      "end_line": 192
+                    },
+                    {
+                      "evidence_id": "bsrc-63d3f30f1740ff8dc58e3ee4",
+                      "method_id": "entity-32bd0f6c71e73016a7178a02",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+                      "start_line": 163,
+                      "end_line": 170
+                    },
+                    {
+                      "evidence_id": "bsrc-1d4d6ca7691d002078b33de4",
+                      "method_id": "entity-68c9517a82d287f940ce2ac0",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/LogResult.java",
+                      "start_line": 13,
+                      "end_line": 18
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 3,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-09432b94386a0ea1a3120c09",
+                      "method_id": "entity-dfc6daf202b0a27fc1d1a744",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+                      "start_line": 143,
+                      "end_line": 192
+                    },
+                    {
+                      "evidence_id": "bsrc-63d3f30f1740ff8dc58e3ee4",
+                      "method_id": "entity-32bd0f6c71e73016a7178a02",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+                      "start_line": 163,
+                      "end_line": 170
+                    },
+                    {
+                      "evidence_id": "bsrc-1d4d6ca7691d002078b33de4",
+                      "method_id": "entity-68c9517a82d287f940ce2ac0",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/LogResult.java",
+                      "start_line": 13,
+                      "end_line": 18
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-09432b94386a0ea1a3120c09",
+                      "method_id": "entity-dfc6daf202b0a27fc1d1a744",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+                      "start_line": 143,
+                      "end_line": 192
+                    },
+                    {
+                      "evidence_id": "bsrc-63d3f30f1740ff8dc58e3ee4",
+                      "method_id": "entity-32bd0f6c71e73016a7178a02",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/impl/ExecutorBizImpl.java",
+                      "start_line": 163,
+                      "end_line": 170
+                    },
+                    {
+                      "evidence_id": "bsrc-1d4d6ca7691d002078b33de4",
+                      "method_id": "entity-68c9517a82d287f940ce2ac0",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/biz/model/LogResult.java",
+                      "start_line": 13,
+                      "end_line": 18
+                    },
+                    {
+                      "evidence_id": "bsrc-2eca8217bc52eca94c79f0cc",
+                      "method_id": "entity-c95e58ab549eb556363fd3f1",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobFileAppender.java",
+                      "start_line": 71,
+                      "end_line": 86
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                }
+              ]
+            },
+            "entity-20a85a28747e178ba336bf51": {
+              "focus": {
+                "method_id": "entity-20a85a28747e178ba336bf51",
+                "cwe": "CWE-78",
+                "reason": "execToFile invokes Runtime execution using a command assembled from caller-supplied script data; shell metacharacters or attacker-selected executable syntax may cross the wrapper without argument-level separation."
+              },
+              "packages": [
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                      "method_id": "entity-20a85a28747e178ba336bf51",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                      "start_line": 55,
+                      "end_line": 130
+                    },
+                    {
+                      "evidence_id": "bsrc-76ec99ec040dbe3b1d4cc381",
+                      "method_id": "entity-d52734c19242f3a8769432da",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+                      "start_line": 74,
+                      "end_line": 82
+                    },
+                    {
+                      "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                      "method_id": "entity-82a590c846a3c15e9586c11a",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                      "start_line": 48,
+                      "end_line": 90
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 3,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-da402be0e946e7fb9c474abe",
+                      "method_id": "entity-20a85a28747e178ba336bf51",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/ScriptUtil.java",
+                      "start_line": 55,
+                      "end_line": 130
+                    },
+                    {
+                      "evidence_id": "bsrc-76ec99ec040dbe3b1d4cc381",
+                      "method_id": "entity-d52734c19242f3a8769432da",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/log/XxlJobLogger.java",
+                      "start_line": 74,
+                      "end_line": 82
+                    },
+                    {
+                      "evidence_id": "bsrc-25b17a94074723a18fb32111",
+                      "method_id": "entity-82a590c846a3c15e9586c11a",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/ScriptJobHandler.java",
+                      "start_line": 48,
+                      "end_line": 90
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                }
+              ]
+            },
+            "entity-d511994373259f9cea690036": {
+              "focus": {
+                "method_id": "entity-d511994373259f9cea690036",
+                "cwe": "CWE-79",
+                "reason": "resolveException places exception messages into a ModelAndView and also writes serialized output to the HTTP response; attacker-controlled job or request errors may therefore reach a browser context without context-specific HTML encoding."
+              },
+              "packages": [
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                      "method_id": "entity-d511994373259f9cea690036",
+                      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+                      "start_line": 27,
+                      "end_line": 62
+                    },
+                    {
+                      "evidence_id": "bsrc-2b8c172e25028ce5a081d0cb",
+                      "method_id": "entity-2e37c9deba843de3bc1bb2f6",
+                      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+                      "start_line": 36,
+                      "end_line": 47
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 10,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                      "method_id": "entity-d511994373259f9cea690036",
+                      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+                      "start_line": 27,
+                      "end_line": 62
+                    },
+                    {
+                      "evidence_id": "bsrc-2b8c172e25028ce5a081d0cb",
+                      "method_id": "entity-2e37c9deba843de3bc1bb2f6",
+                      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+                      "start_line": 36,
+                      "end_line": 47
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                },
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-8fab39c6e63a391cfed638c5",
+                      "method_id": "entity-d511994373259f9cea690036",
+                      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/resolver/WebExceptionResolver.java",
+                      "start_line": 27,
+                      "end_line": 62
+                    },
+                    {
+                      "evidence_id": "bsrc-2b8c172e25028ce5a081d0cb",
+                      "method_id": "entity-2e37c9deba843de3bc1bb2f6",
+                      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/util/JacksonUtil.java",
+                      "start_line": 36,
+                      "end_line": 47
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 0,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                }
+              ]
+            },
+            "entity-47d4e2b128ae93fb1235ea91": {
+              "focus": {
+                "method_id": "entity-47d4e2b128ae93fb1235ea91",
+                "cwe": "CWE-94",
+                "reason": "getCodeSourceClass hashes source and calls parseClass, indicating attacker-influenced glue source is interpreted as class code; hashing is an identity/cache operation, not a code-safety guard."
+              },
+              "packages": [
+                {
+                  "java_roots": [
+                    {
+                      "evidence_id": "bsrc-55022c6de96c4313e4c83e48",
+                      "method_id": "entity-47d4e2b128ae93fb1235ea91",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                      "start_line": 64,
+                      "end_line": 79
+                    },
+                    {
+                      "evidence_id": "bsrc-f082575d2bd356f65d88d252",
+                      "method_id": "entity-cf3abeaaebc2b8839f96938e",
+                      "file": "xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueFactory.java",
+                      "start_line": 46,
+                      "end_line": 63
+                    }
+                  ],
+                  "offered": [],
+                  "window_reads": [],
+                  "window_cache_hits": [],
+                  "relations": [
+                    {
+                      "kind": "PROJECT_REFERENCE",
+                      "status": "UNKNOWN",
+                      "reason": "No reference in the supported static subset was resolved."
+                    }
+                  ],
+                  "truncations": [],
+                  "read_counts": {
+                    "file_reads": 1,
+                    "file_cache_hits": 0,
+                    "window_reads": 0,
+                    "window_cache_hits": 0
+                  }
+                }
+              ]
+            }
+          },
+          "delivered": {},
+          "repeated_sends": 0,
+          "unconfirmed_sends": 0,
+          "integrity_reads": 0,
+          "reads": {
+            "file_reads": 17,
+            "file_cache_hits": 0,
+            "window_reads": 0,
+            "window_cache_hits": 0
+          }
+        },
+        "resource_deliveries": [],
+        "resource_candidates": [],
+        "retained_resource_candidates": [],
+        "accepted": 4,
+        "retained": 4,
+        "candidate_validation_failures": 1,
+        "reviews": {
+          "REJECTED": 0,
+          "RETAIN_UNCONFIRMED": 0
+        },
+        "unreviewed": 4,
+        "semantic_confirmed": null,
+        "score": null
+      }
+    }
+  },
+  "comparison_groups": {
+    "gained": [],
+    "lost": [],
+    "same": [],
+    "not_paired": [
+      "pool_0003",
+      "pool_0019",
+      "pool_0026",
+      "pool_0030"
+    ]
+  }
+}

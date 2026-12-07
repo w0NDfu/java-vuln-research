@@ -1,0 +1,12 @@
+{
+  "status": "RECEIVED_JSON",
+  "ledger": {
+    "physical_requests": 1,
+    "reported_tokens": 34211,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "source_integrity_verified": true,
+  "followup_requests_executed": 0,
+  "scored": false
+}

@@ -1,0 +1,20 @@
+{
+  "original_iris": {
+    "num_results": 5,
+    "num_paths": 5,
+    "recall_file": false,
+    "num_tp_paths_file": 0,
+    "num_tp_results_file": 0,
+    "recall_method": false,
+    "num_tp_paths_method": 0,
+    "num_tp_results_method": 0
+  },
+  "#Detected": 0,
+  "FDR": 1.0,
+  "F1": 0,
+  "scored_paths": 5,
+  "position_hits": [],
+  "cwe_aligned_hits": [],
+  "semantic_confirmed": 0,
+  "semantic_basis": "A1 Verification retains unconfirmed candidates or rejects them."
+}

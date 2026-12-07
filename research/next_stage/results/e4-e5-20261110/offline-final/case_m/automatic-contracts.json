@@ -1,0 +1,105 @@
+{
+  "attempts": [],
+  "dependencies": [
+    {
+      "artifact": "junit-jupiter",
+      "coordinate": "org.junit.jupiter:junit-jupiter:5.9.1",
+      "group": "org.junit.jupiter",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0114/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "2f376ac04cd9d3f67fb83d97acc4a86738388a84b08045571d3c4f303b0749ee"
+      },
+      "scope": "test",
+      "version": "5.9.1",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "assertj-core",
+      "coordinate": "org.assertj:assertj-core:3.24.2",
+      "group": "org.assertj",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0114/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "2f376ac04cd9d3f67fb83d97acc4a86738388a84b08045571d3c4f303b0749ee"
+      },
+      "scope": "test",
+      "version": "3.24.2",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "junit-pioneer",
+      "coordinate": "org.junit-pioneer:junit-pioneer:2.0.0",
+      "group": "org.junit-pioneer",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0114/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "2f376ac04cd9d3f67fb83d97acc4a86738388a84b08045571d3c4f303b0749ee"
+      },
+      "scope": "test",
+      "version": "2.0.0",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "mockito-core",
+      "coordinate": "org.mockito:mockito-core:5.2.0",
+      "group": "org.mockito",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0114/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "2f376ac04cd9d3f67fb83d97acc4a86738388a84b08045571d3c4f303b0749ee"
+      },
+      "scope": "test",
+      "version": "5.2.0",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "archunit-junit5",
+      "coordinate": "com.tngtech.archunit:archunit-junit5:1.0.1",
+      "group": "com.tngtech.archunit",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0114/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "2f376ac04cd9d3f67fb83d97acc4a86738388a84b08045571d3c4f303b0749ee"
+      },
+      "scope": "test",
+      "version": "1.0.1",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "logback-classic",
+      "coordinate": "ch.qos.logback:logback-classic:1.4.5",
+      "group": "ch.qos.logback",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0114/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "2f376ac04cd9d3f67fb83d97acc4a86738388a84b08045571d3c4f303b0749ee"
+      },
+      "scope": "test",
+      "version": "1.4.5",
+      "version_status": "EXACT_DECLARATION"
+    }
+  ],
+  "manual_E1_payloads_read": false,
+  "packages": [],
+  "tool_calls": 0,
+  "tool_ledger": []
+}

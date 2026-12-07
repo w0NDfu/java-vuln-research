@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-11-11T05:07:00.030539+00:00",
+  "base_url": "https://api.openlux.ai/v1",
+  "requested_model": "gpt-6.1-sol",
+  "read_timeout_seconds": 180.0,
+  "transport_retries": 0,
+  "diagnostic_only": true,
+  "experiment_run": false,
+  "mode": "chat",
+  "requests_attempted": 1,
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 5711,
+    "total_tokens": 5716,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 3844
+    }
+  },
+  "reply": "OK",
+  "model": "gpt-6.1-sol",
+  "finish_reason": "stop",
+  "status": "ok",
+  "http_status": 200,
+  "request_id": "3326f577-8b2f-4028-821d-d688118675d6",
+  "elapsed_seconds": 63.52
+}

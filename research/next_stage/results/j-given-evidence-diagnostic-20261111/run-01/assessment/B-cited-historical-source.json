@@ -1,0 +1,20 @@
+[
+  {
+    "content_sha256": "c0c750c682241d2a3f46292cba9395d9046fb23808029820cb2110a0f4b4da36",
+    "end_line": 57,
+    "evidence_id": "bsrc-3fde9a1b3f6763221cbf7ba2",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+    "method_id": "entity-dd493ba616b3dfcf973a9c9f",
+    "source": "    26 | \t@Override\n    27 | \tpublic boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {\n    28 | \t\t\n    29 | \t\tif (!(handler instanceof HandlerMethod)) {\n    30 | \t\t\treturn super.preHandle(request, response, handler);\n    31 | \t\t}\n    32 | \n    33 | \t\t// if need login\n    34 | \t\tboolean needLogin = true;\n    35 | \t\tboolean needAdminuser = false;\n    36 | \t\tHandlerMethod method = (HandlerMethod)handler;\n    37 | \t\tPermissionLimit permission = method.getMethodAnnotation(PermissionLimit.class);\n    38 | \t\tif (permission!=null) {\n    39 | \t\t\tneedLogin = permission.limit();\n    40 | \t\t\tneedAdminuser = permission.adminuser();\n    41 | \t\t}\n    42 | \n    43 | \t\tif (needLogin) {\n    44 | \t\t\tXxlJobUser loginUser = loginService.ifLogin(request, response);\n    45 | \t\t\tif (loginUser == null) {\n    46 | \t\t\t\tresponse.sendRedirect(request.getContextPath() + \"/toLogin\");\n    47 | \t\t\t\t//request.getRequestDispatcher(\"/toLogin\").forward(request, response);\n    48 | \t\t\t\treturn false;\n    49 | \t\t\t}\n    50 | \t\t\tif (needAdminuser && loginUser.getRole()!=1) {\n    51 | \t\t\t\tthrow new RuntimeException(I18nUtil.getString(\"system_permission_limit\"));\n    52 | \t\t\t}\n    53 | \t\t\trequest.setAttribute(LoginService.LOGIN_IDENTITY_KEY, loginUser);\n    54 | \t\t}\n    55 | \n    56 | \t\treturn super.preHandle(request, response, handler);\n    57 | \t}",
+    "start_line": 26
+  },
+  {
+    "content_sha256": "eea252ab2067d650dda1f7f8d1d180ad2435c893f23c2d49b168c60176a75381",
+    "end_line": 94,
+    "evidence_id": "bsrc-c03ddd4ba42f353cca1ad180",
+    "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobCodeController.java",
+    "method_id": "entity-5e172aad1b1b42bd46251e0e",
+    "source": "    56 | \t@RequestMapping(\"/save\")\n    57 | \t@ResponseBody\n    58 | \tpublic ReturnT<String> save(Model model, int id, String glueSource, String glueRemark) {\n    59 | \t\t// valid\n    60 | \t\tif (glueRemark==null) {\n    61 | \t\t\treturn new ReturnT<String>(500, (I18nUtil.getString(\"system_please_input\") + I18nUtil.getString(\"jobinfo_glue_remark\")) );\n    62 | \t\t}\n    63 | \t\tif (glueRemark.length()<4 || glueRemark.length()>100) {\n    64 | \t\t\treturn new ReturnT<String>(500, I18nUtil.getString(\"jobinfo_glue_remark_limit\"));\n    65 | \t\t}\n    66 | \t\tXxlJobInfo exists_jobInfo = xxlJobInfoDao.loadById(id);\n    67 | \t\tif (exists_jobInfo == null) {\n    68 | \t\t\treturn new ReturnT<String>(500, I18nUtil.getString(\"jobinfo_glue_jobid_unvalid\"));\n    69 | \t\t}\n    70 | \t\t\n    71 | \t\t// update new code\n    72 | \t\texists_jobInfo.setGlueSource(glueSource);\n    73 | \t\texists_jobInfo.setGlueRemark(glueRemark);\n    74 | \t\texists_jobInfo.setGlueUpdatetime(new Date());\n    75 | \n    76 | \t\texists_jobInfo.setUpdateTime(new Date());\n    77 | \t\txxlJobInfoDao.update(exists_jobInfo);\n    78 | \n    79 | \t\t// log old code\n    80 | \t\tXxlJobLogGlue xxlJobLogGlue = new XxlJobLogGlue();\n    81 | \t\txxlJobLogGlue.setJobId(exists_jobInfo.getId());\n    82 | \t\txxlJobLogGlue.setGlueType(exists_jobInfo.getGlueType());\n    83 | \t\txxlJobLogGlue.setGlueSource(glueSource);\n    84 | \t\txxlJobLogGlue.setGlueRemark(glueRemark);\n    85 | \n    86 | \t\txxlJobLogGlue.setAddTime(new Date());\n    87 | \t\txxlJobLogGlue.setUpdateTime(new Date());\n    88 | \t\txxlJobLogGlueDao.save(xxlJobLogGlue);\n    89 | \n    90 | \t\t// remove code backup more than 30\n    91 | \t\txxlJobLogGlueDao.removeOld(exists_jobInfo.getId(), 30);\n    92 | \n    93 | \t\treturn ReturnT.SUCCESS;\n    94 | \t}",
+    "start_line": 56
+  }
+]

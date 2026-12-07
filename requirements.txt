@@ -1,1 +1,2 @@
-# Runtime dependencies: none (Python standard library only).
+# Base commands use the Python standard library.
+# Install the tested Agentic graph/runtime dependencies with pip install -e ".[agentic]".

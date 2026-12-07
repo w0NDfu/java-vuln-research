@@ -1,0 +1,9 @@
+{
+  "physical_requests": 20,
+  "reported_tokens": 293038,
+  "unsettled_reserved_tokens": 0,
+  "unsettled_requests": 0,
+  "tool_calls": 51,
+  "logical_reuse_requests": 0,
+  "logical_reuse_tokens": 0
+}

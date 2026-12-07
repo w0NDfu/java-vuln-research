@@ -1,0 +1,205 @@
+{
+  "model_requests_added": 0,
+  "cases": {
+    "C": {
+      "reasoning": {
+        "requests": 17,
+        "prompt": 224278,
+        "completion": 8086,
+        "charged": 232364
+      }
+    },
+    "D": {
+      "reasoning": {
+        "requests": 23,
+        "prompt": 210295,
+        "completion": 11807,
+        "charged": 222102
+      },
+      "verification": {
+        "requests": 1,
+        "prompt": 12782,
+        "completion": 661,
+        "charged": 13443
+      }
+    },
+    "E": {
+      "discovery": {
+        "requests": 1,
+        "prompt": 41169,
+        "completion": 1207,
+        "charged": 42376
+      },
+      "reasoning": {
+        "requests": 16,
+        "prompt": 241188,
+        "completion": 9731,
+        "charged": 250919
+      }
+    },
+    "F": {
+      "discovery": {
+        "requests": 1,
+        "prompt": 57970,
+        "completion": 231,
+        "charged": 58201
+      },
+      "reasoning": {
+        "requests": 20,
+        "prompt": 219710,
+        "completion": 8166,
+        "charged": 227876
+      },
+      "verification": {
+        "requests": 1,
+        "prompt": 7819,
+        "completion": 339,
+        "charged": 8158
+      }
+    },
+    "G": {
+      "discovery": {
+        "requests": 1,
+        "prompt": 59750,
+        "completion": 1016,
+        "charged": 60766
+      },
+      "reasoning": {
+        "requests": 17,
+        "prompt": 217985,
+        "completion": 19910,
+        "charged": 237895
+      }
+    },
+    "H": {
+      "discovery": {
+        "requests": 1,
+        "prompt": 9155,
+        "completion": 912,
+        "charged": 10067
+      },
+      "reasoning": {
+        "requests": 25,
+        "prompt": 216980,
+        "completion": 8678,
+        "charged": 225658
+      },
+      "verification": {
+        "requests": 1,
+        "prompt": 8379,
+        "completion": 425,
+        "charged": 8804
+      }
+    },
+    "I": {
+      "discovery": {
+        "requests": 1,
+        "prompt": 58030,
+        "completion": 1390,
+        "charged": 59420
+      },
+      "reasoning": {
+        "requests": 18,
+        "prompt": 212581,
+        "completion": 16093,
+        "charged": 228674
+      }
+    },
+    "J": {
+      "discovery": {
+        "requests": 1,
+        "prompt": 62111,
+        "completion": 1445,
+        "charged": 63556
+      },
+      "reasoning": {
+        "requests": 17,
+        "prompt": 216311,
+        "completion": 15492,
+        "charged": 231803
+      }
+    },
+    "K": {
+      "discovery": {
+        "requests": 1,
+        "prompt": 17529,
+        "completion": 1270,
+        "charged": 18799
+      },
+      "reasoning": {
+        "requests": 26,
+        "prompt": 238702,
+        "completion": 10816,
+        "charged": 249518
+      },
+      "verification": {
+        "requests": 1,
+        "prompt": 7821,
+        "completion": 419,
+        "charged": 8240
+      }
+    },
+    "L": {
+      "discovery": {
+        "requests": 1,
+        "prompt": 54506,
+        "completion": 917,
+        "charged": 55423
+      },
+      "reasoning": {
+        "requests": 19,
+        "prompt": 215822,
+        "completion": 15506,
+        "charged": 231328
+      }
+    },
+    "M": {
+      "discovery": {
+        "requests": 1,
+        "prompt": 53725,
+        "completion": 688,
+        "charged": 54413
+      },
+      "reasoning": {
+        "requests": 19,
+        "prompt": 219863,
+        "completion": 13618,
+        "charged": 233481
+      }
+    },
+    "N": {
+      "discovery": {
+        "requests": 1,
+        "prompt": 64338,
+        "completion": 843,
+        "charged": 65181
+      },
+      "reasoning": {
+        "requests": 17,
+        "prompt": 206139,
+        "completion": 11465,
+        "charged": 217604
+      }
+    }
+  },
+  "roles": {
+    "reasoning": {
+      "requests": 234,
+      "prompt": 2639854,
+      "completion": 149368,
+      "charged": 2789222
+    },
+    "verification": {
+      "requests": 4,
+      "prompt": 36801,
+      "completion": 1844,
+      "charged": 38645
+    },
+    "discovery": {
+      "requests": 10,
+      "prompt": 478283,
+      "completion": 9919,
+      "charged": 488202
+    }
+  }
+}

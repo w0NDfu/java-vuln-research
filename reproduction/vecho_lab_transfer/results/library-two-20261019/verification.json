@@ -1,0 +1,32 @@
+{
+  "runtime_hashes_verified": true,
+  "prior_evidence_unchanged": true,
+  "completed_metrics_recomputed_and_equal": true,
+  "unsettled_requests": 0,
+  "requests": 477,
+  "declared_cost_or_reservation_usd": 3.03803,
+  "request_states": [
+    [
+      "embedding",
+      "usage_received",
+      3,
+      3e-06
+    ],
+    [
+      "judge",
+      "usage_received",
+      181,
+      0.945505
+    ],
+    [
+      "scan",
+      "usage_received",
+      293,
+      2.092522
+    ]
+  ],
+  "opening_spend_usd": 8.432178,
+  "cumulative_declared_cost_or_reservation_usd": 11.470208,
+  "budget_limit_usd": 15,
+  "provider_quota_modified": false
+}

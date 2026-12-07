@@ -1,0 +1,17 @@
+{
+  "status": "FAILED",
+  "error": "AttributeError",
+  "inputs_unchanged": true,
+  "sample": "J-0077",
+  "split": "development",
+  "ledger": {
+    "physical_requests": 0,
+    "reported_tokens": 0,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "elapsed_seconds": 3.018,
+  "candidates": 0,
+  "reviews": 0,
+  "original_iris": "NOT_SCORED"
+}

@@ -5,7 +5,7 @@ from enum import Enum
 from typing import Any, Mapping, Sequence
 
 from java_vuln_research.work1_agent.proposal.model import EntityRole, EntityRoleRef, canonical_json, stable_digest
-from java_vuln_research.work1_agent.proposal.roles import validate_role
+from java_vuln_research.work1_agent.proposal.roles import canonical_role_ref, validate_role
 from java_vuln_research.work1_agent.repository.entity import ProgramEntity
 
 
@@ -102,6 +102,11 @@ class EvidenceNode:
         valid, reason = validate_role(ref, entities)
         if not valid:
             raise ValueError(reason or "INVALID_ROLE")
+        canonical = canonical_role_ref(ref, entities)
+        if canonical != ref:
+            provenance = {**provenance, "referenced_entity_id": ref.entity_id}
+            ref = canonical
+            entity = entities[ref.entity_id]
         material = {
             "schema_version": GRAPH_SCHEMA_VERSION,
             "project_id": project_id,

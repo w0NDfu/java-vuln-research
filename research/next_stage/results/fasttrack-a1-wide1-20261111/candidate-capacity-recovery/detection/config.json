@@ -1,0 +1,28 @@
+{
+  "version": "candidate-capacity-recovery",
+  "source_run": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-wide1-20261111/j0077-wide1-01",
+  "max_candidates": null,
+  "per_cwe": null,
+  "original_candidates": 12,
+  "capacity_refusals": 39,
+  "unique_new_candidates": 24,
+  "verification_batch_size": 4,
+  "max_physical_requests": 12,
+  "max_seconds": 7200,
+  "completion_cap": 4096,
+  "read": 180,
+  "connect": 15,
+  "write": 30,
+  "pool": 15,
+  "transport_retries": 0,
+  "model": "gpt-6.1-sol",
+  "new_source_reads": 0,
+  "generation_requests": 0,
+  "old_manifest_hashes": {
+    "RUN_SHA256SUMS": "71ab449a6024760dccb3ecc25124f5c4c9a62bb3dc911a1b5288f684591c62e3",
+    "code.sha256": "b29fed16f8113fc8e882986f0dbb32f04d0a0a813ca844b05a838da73f235fd6",
+    "detection/SHA256SUMS": "3fb032c347c3b17ac5900aaa044a057787afe000f7ab612fcb9982c1313e3f52",
+    "analysis/SHA256SUMS": "1983068925846c61afe7ed1c3351aabc569cfa4993986f7be9897eca3325f331"
+  },
+  "verification_prompt_sha256": "538b94a25b51bbe6369f5c2a605fc5bf802ef7da5dd3d499d8ee7971e29daf2b"
+}

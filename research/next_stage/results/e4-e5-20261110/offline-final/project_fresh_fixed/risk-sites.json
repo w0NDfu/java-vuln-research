@@ -1,0 +1,1241 @@
+{
+  "census": {
+    "callable_ast_calls": 427,
+    "resolved_callable_ast_calls": 160
+  },
+  "sites": [
+    {
+      "api_name": "loadClass",
+      "argument_positions": [],
+      "callable_end_line": 208,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.DescriptorImpl.newInstance",
+      "callable_start_line": 180,
+      "canonical_callable_id": "entity-21a5ea38e3ed9532b747b698",
+      "column": 36,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "java.lang.Class<?>",
+          "java.lang.ClassLoader"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 59,
+      "end_line": 195,
+      "expression": "cl.loadClass(className)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+      "line": 195,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-94",
+            "method_id": "entity-21a5ea38e3ed9532b747b698",
+            "reason": "newInstance(StaplerRequest,JSONObject) combines request JSON keys, class-name replacement, loadClass, asSubclass, descriptor lookup, and descriptor newInstance. Investigate whether crafted keys can select an unintended installed JobProperty implementation and invoke executable construction or binding behavior. The subclass check limits the class hierarchy but may not enforce the descriptor applicability and authorization restrictions intended by the form; class loading alone does not establish code injection."
+          },
+          "trace_index": 39
+        },
+        {
+          "focus": {
+            "cwe": "CWE-94",
+            "method_id": "entity-21a5ea38e3ed9532b747b698",
+            "reason": "newInstance(StaplerRequest,JSONObject) combines request JSON keys, class-name replacement, loadClass, asSubclass, descriptor lookup, and descriptor newInstance. Investigate whether crafted keys can select an unintended installed JobProperty implementation and invoke executable construction or binding behavior. The subclass check limits the class hierarchy but may not enforce the descriptor applicability and authorization restrictions intended by the form; class loading alone does not establish code injection."
+          },
+          "trace_index": 43
+        }
+      ],
+      "receiver_expression": "cl",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-2f768bc1423b96058f866007",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-a38271a206f55ffba9ce530f"
+      ],
+      "source_hash": "858a2d0329f852d9b9c3d7217eed426b9b55b63636b1705cc8d3c104fa0a31da",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "child",
+      "argument_positions": [],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 51,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 70,
+      "end_line": 105,
+      "expression": "fs.child(step.path)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 105,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "fs",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-422c71ff696a7e98b6f5b8ab",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "println",
+      "argument_positions": [],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 37,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "hudson.model.TaskListener",
+          "java.io.PrintStream"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 126,
+      "end_line": 106,
+      "expression": "listener.getLogger().println(\"Obtained \" + step.path + \" from \" + standaloneSCM.getKey())",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 106,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "listener.getLogger()",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-9a6979b71e9f6b96d3b3b483",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "println",
+      "argument_positions": [],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 37,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "hudson.model.TaskListener",
+          "java.io.PrintWriter"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 161,
+      "end_line": 109,
+      "expression": "listener.error(\"Could not do lightweight checkout, falling back to heavyweight\").println(Functions.printThrowable(x).trim())",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 109,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "listener.error(\"Could not do lightweight checkout, falling back to heavyweight\")",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-7dc9d6ac4cf992f68b389884",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "println",
+      "argument_positions": [],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 33,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "hudson.model.TaskListener",
+          "java.io.PrintStream"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 122,
+      "end_line": 112,
+      "expression": "listener.getLogger().println(\"No lightweight checkout support in this SCM configuration\")",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 112,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "listener.getLogger()",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-be1dbbbd5bd0741911b9ea01",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "child",
+      "argument_positions": [
+        {
+          "column": 39,
+          "constant": false,
+          "expression": "step.path",
+          "index": 0,
+          "line": 135,
+          "local_inbound_edges": []
+        }
+      ],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 29,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 1,
+        "codeql_owners_at_coordinate": [
+          "hudson.FilePath"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": true,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [
+        "CWE-22"
+      ],
+      "end_column_exclusive": 49,
+      "end_line": 135,
+      "expression": "dir.child(step.path)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 135,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "dir",
+      "receiver_type": "hudson.FilePath",
+      "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+      "resolved_api_signature": "hudson.FilePath#child(java.lang.String)",
+      "risk_site_id": "risk-c8ff455f7e4da200e9ff6d1e",
+      "signature_basis": "KNOWN_OWNER_API_AND_ARITY",
+      "sink_semantics": "PATH_RESOLUTION",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Follow the derived FilePath to its use.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "readToString",
+      "argument_positions": [],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 28,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 1,
+        "codeql_owners_at_coordinate": [
+          "hudson.FilePath"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": true,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [
+        {
+          "candidate_path_id": "bcand-fdf632d439031af51e49d88c",
+          "cwe": "CWE-22"
+        }
+      ],
+      "cwe_hypotheses": [
+        "CWE-22"
+      ],
+      "end_column_exclusive": 47,
+      "end_line": 152,
+      "expression": "file.readToString()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 152,
+      "navigation_targets": [],
+      "observed_arity": 0,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "file",
+      "receiver_type": "hudson.FilePath",
+      "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-185ca6d1ffd7f3df7b54957e",
+      "signature_basis": null,
+      "sink_semantics": "FILE_RESOURCE_ACCESS",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Trace the receiver path and applicable containment checks.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "child",
+      "argument_positions": [],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 41,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 63,
+      "end_line": 184,
+      "expression": "tipFS.child(step.path)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 184,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "tipFS",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-9f7fc52f3492f4db15ac1556",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "child",
+      "argument_positions": [],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 31,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 57,
+      "end_line": 186,
+      "expression": "trustedFS.child(step.path)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 186,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "trustedFS",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-b81484648b7b36b5198dada4",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "println",
+      "argument_positions": [],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 21,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "hudson.model.TaskListener",
+          "java.io.PrintStream"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 95,
+      "end_line": 187,
+      "expression": "listener.getLogger().println(\"Obtained \" + step.path + \" from \" + trusted)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 187,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "listener.getLogger()",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-4d4f9eb540544ee632d50fd0",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "println",
+      "argument_positions": [],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 21,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "hudson.model.TaskListener",
+          "java.io.PrintStream"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 109,
+      "end_line": 189,
+      "expression": "listener.getLogger().println(\"Checking out \" + head.getName() + \" to read \" + step.path)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 189,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "listener.getLogger()",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-c787d548c9d3b5bfb96dd853",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "readToString",
+      "argument_positions": [],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 45,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 1,
+        "codeql_owners_at_coordinate": [
+          "hudson.FilePath"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": true,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [
+        "CWE-22"
+      ],
+      "end_column_exclusive": 64,
+      "end_line": 199,
+      "expression": "file.readToString()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 199,
+      "navigation_targets": [],
+      "observed_arity": 0,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "file",
+      "receiver_type": "hudson.FilePath",
+      "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-7fde9eee54f1e07e5801c3d9",
+      "signature_basis": null,
+      "sink_semantics": "FILE_RESOURCE_ACCESS",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Trace the receiver path and applicable containment checks.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "readToString",
+      "argument_positions": [],
+      "callable_end_line": 216,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "callable_start_line": 89,
+      "canonical_callable_id": "entity-0155d1c06bd5b3898332b4be",
+      "column": 35,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 1,
+        "codeql_owners_at_coordinate": [
+          "hudson.FilePath"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": true,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [
+        "CWE-22"
+      ],
+      "end_column_exclusive": 54,
+      "end_line": 208,
+      "expression": "file.readToString()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "line": 208,
+      "navigation_targets": [],
+      "observed_arity": 0,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 16
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-0155d1c06bd5b3898332b4be",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 20
+        }
+      ],
+      "receiver_expression": "file",
+      "receiver_type": "hudson.FilePath",
+      "receiver_type_basis": "UNIQUE_CODEQL_OWNER_AND_AST_START",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-84179cdd5bdd07f447e2f4d0",
+      "signature_basis": null,
+      "sink_semantics": "FILE_RESOURCE_ACCESS",
+      "source_evidence_ids": [
+        "bsrc-bfcbae7b8b26332e0c05491c"
+      ],
+      "source_hash": "deec11b96b78726802c8a1cfd1aad8bb3ab4944c24a3aed6ef11277407aa4f26",
+      "unresolved_evidence": [
+        "Trace the receiver path and applicable containment checks.",
+        "Untrusted input control and feasible exploit context are unverified."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "child",
+      "argument_positions": [],
+      "callable_end_line": 146,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+      "callable_start_line": 79,
+      "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+      "column": 34,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 54,
+      "end_line": 110,
+      "expression": "fs.child(scriptPath)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "line": 110,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 62
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 66
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 70
+        }
+      ],
+      "receiver_expression": "fs",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-4fbd3071785fc203e93475b0",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-19843c968b06cd5c4a9b7d15"
+      ],
+      "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "println",
+      "argument_positions": [],
+      "callable_end_line": 146,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+      "callable_start_line": 79,
+      "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+      "column": 25,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "hudson.model.TaskListener",
+          "java.io.PrintStream"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 96,
+      "end_line": 111,
+      "expression": "listener.getLogger().println(\"Obtained \" + scriptPath + \" from \" + rev)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "line": 111,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 62
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 66
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 70
+        }
+      ],
+      "receiver_expression": "listener.getLogger()",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-f70f1801bb262ec490a82f71",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-19843c968b06cd5c4a9b7d15"
+      ],
+      "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "println",
+      "argument_positions": [],
+      "callable_end_line": 146,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+      "callable_start_line": 79,
+      "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+      "column": 25,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "hudson.model.TaskListener",
+          "java.io.PrintWriter"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 149,
+      "end_line": 113,
+      "expression": "listener.error(\"Could not do lightweight checkout, falling back to heavyweight\").println(Functions.printThrowable(x).trim())",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "line": 113,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 62
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 66
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 70
+        }
+      ],
+      "receiver_expression": "listener.error(\"Could not do lightweight checkout, falling back to heavyweight\")",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-9e23c945d766340b50b18dd4",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-19843c968b06cd5c4a9b7d15"
+      ],
+      "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "child",
+      "argument_positions": [],
+      "callable_end_line": 146,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+      "callable_start_line": 79,
+      "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+      "column": 49,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 72,
+      "end_line": 124,
+      "expression": "tipFS.child(scriptPath)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "line": 124,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 62
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 66
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 70
+        }
+      ],
+      "receiver_expression": "tipFS",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-7e61e677e0f80398d433697a",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-19843c968b06cd5c4a9b7d15"
+      ],
+      "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "println",
+      "argument_positions": [],
+      "callable_end_line": 146,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+      "callable_start_line": 79,
+      "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+      "column": 37,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "hudson.model.TaskListener",
+          "java.io.PrintWriter"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 157,
+      "end_line": 126,
+      "expression": "listener.error(\"Could not compare lightweight checkout of trusted revision\").println(Functions.printThrowable(x).trim())",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "line": 126,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 62
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 66
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 70
+        }
+      ],
+      "receiver_expression": "listener.error(\"Could not compare lightweight checkout of trusted revision\")",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-bbb15f0377d361ad9b2ec836",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-19843c968b06cd5c4a9b7d15"
+      ],
+      "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    },
+    {
+      "api_name": "println",
+      "argument_positions": [],
+      "callable_end_line": 146,
+      "callable_name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+      "callable_start_line": 79,
+      "canonical_callable_id": "entity-3a82c4e9992360a9634b48e5",
+      "column": 37,
+      "confidence_basis": {
+        "ast_calls_at_coordinate": 2,
+        "codeql_owners_at_coordinate": [
+          "hudson.model.TaskListener",
+          "java.io.PrintStream"
+        ],
+        "exact_servlet_writer_chain": false,
+        "matched_owner_api_rule": false,
+        "native_sink_rules": []
+      },
+      "context_cwe": null,
+      "covered_by": [],
+      "cwe_hypotheses": [],
+      "end_column_exclusive": 144,
+      "end_line": 130,
+      "expression": "listener.getLogger().println(Messages.ReadTrustedStep__has_been_modified_in_an_untrusted_revis(scriptPath))",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "line": 130,
+      "navigation_targets": [],
+      "observed_arity": 1,
+      "reasoning_deliveries": [
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 62
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 66
+        },
+        {
+          "focus": {
+            "cwe": "CWE-22",
+            "method_id": "entity-3a82c4e9992360a9634b48e5",
+            "reason": "Deferred targeted read from previous focus."
+          },
+          "trace_index": 70
+        }
+      ],
+      "receiver_expression": "listener.getLogger()",
+      "receiver_type": null,
+      "receiver_type_basis": "UNKNOWN",
+      "resolved_api_signature": null,
+      "risk_site_id": "risk-d29bf1230e057278dc9dfe7b",
+      "signature_basis": null,
+      "sink_semantics": "UNKNOWN",
+      "source_evidence_ids": [
+        "bsrc-19843c968b06cd5c4a9b7d15"
+      ],
+      "source_hash": "db82172f19b493712a0b8d6538d5f99539320365867153bb170500c42ee5c4ce",
+      "unresolved_evidence": [
+        "Resolve an unambiguous API target and effect."
+      ],
+      "web_context": null
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  "/home/dcj/java_vuln_work1/vecho-reproduction/.venv/bin/python",
+  "-B",
+  "-m",
+  "java_vuln_research.work1_agent.fasttrack_wide1",
+  "--repository",
+  "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077",
+  "--output",
+  "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-wide1-20261111/j0077-wide1-01/detection",
+  "--implementation",
+  "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-wide1-20261111/j0077-wide1-01/code/frozen-r12-benchmark.py",
+  "--static-graph",
+  "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/graph.csv",
+  "--static-report",
+  "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native.canonical.json"
+]

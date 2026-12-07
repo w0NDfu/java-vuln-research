@@ -1,0 +1,80 @@
+[
+  {
+    "index": 0,
+    "case": "J",
+    "arm": "BASE",
+    "execution_error": null,
+    "shared_defect": false,
+    "runtime_status": "COMPLETE",
+    "eligible_for_scoring": true,
+    "physical_requests": 12,
+    "charged_or_reserved_tokens": 198394,
+    "wall_seconds": 539.3581038340053,
+    "artifact_trustworthy": true
+  },
+  {
+    "index": 1,
+    "case": "J",
+    "arm": "V2-R1",
+    "execution_error": null,
+    "shared_defect": false,
+    "runtime_status": "PARTIAL_EXPLORATION",
+    "eligible_for_scoring": true,
+    "physical_requests": 9,
+    "charged_or_reserved_tokens": 150786,
+    "wall_seconds": 299.7214980520075,
+    "artifact_trustworthy": true
+  },
+  {
+    "index": 2,
+    "case": "K",
+    "arm": "BASE",
+    "execution_error": {
+      "kind": "ENVIRONMENT_RESTART",
+      "detail": "No valid final freeze"
+    },
+    "shared_defect": false,
+    "runtime_status": "INTERRUPTED_INVALID_FREEZE",
+    "eligible_for_scoring": false,
+    "physical_requests": 10,
+    "charged_or_reserved_tokens": 124006,
+    "wall_seconds": 628.5989224839868,
+    "artifact_trustworthy": false
+  },
+  {
+    "index": 3,
+    "case": "K",
+    "arm": "V2-R1",
+    "artifact_trustworthy": false,
+    "eligible_for_scoring": false,
+    "runtime_status": "INTERRUPTED_BY_RESTART",
+    "execution_error": {
+      "kind": "ENVIRONMENT_RESTART",
+      "detail": "No valid final freeze"
+    }
+  },
+  {
+    "index": 4,
+    "case": "negative_http",
+    "arm": "V2-R1",
+    "artifact_trustworthy": false,
+    "eligible_for_scoring": false,
+    "runtime_status": "NOT_STARTED",
+    "execution_error": {
+      "kind": "ENVIRONMENT_RESTART",
+      "detail": "Batch paused after shared artifact-integrity fault"
+    }
+  },
+  {
+    "index": 5,
+    "case": "negative_fixed",
+    "arm": "V2-R1",
+    "artifact_trustworthy": false,
+    "eligible_for_scoring": false,
+    "runtime_status": "NOT_STARTED",
+    "execution_error": {
+      "kind": "ENVIRONMENT_RESTART",
+      "detail": "Batch paused after shared artifact-integrity fault"
+    }
+  }
+]

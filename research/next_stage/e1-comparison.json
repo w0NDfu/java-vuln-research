@@ -1,0 +1,176 @@
+{
+  "status": "E1_COMPLETED_WITH_D_TIMEOUT_AND_EXPLICIT_RETRY",
+  "arm_A": "exact historical response reused",
+  "successful_model_responses": 3,
+  "physical_new_requests": 4,
+  "provider_reported_tokens": 56227,
+  "provider_usage_unknown_requests": 1,
+  "unknown_usage_reserved_tokens": 20119,
+  "charged_or_reserved_tokens": 76346,
+  "request_wait_seconds": 224.235,
+  "timeouts": 1,
+  "extra_retry_requests": 1,
+  "historical_prefix": {
+    "requests": 17,
+    "tokens": 163311,
+    "provider_seconds": 251.332
+  },
+  "D_total_logical_requests_including_failed_request": 19,
+  "D_logical_tokens_including_failed_reserve": 203543,
+  "D_total_logical_provider_seconds_including_failure": 445.928,
+  "per_arm_original_request_token_budgets_respected": true,
+  "A1_historical_case_k_cost": {
+    "requests": 28,
+    "tokens": 276557
+  },
+  "arm_outcomes": [
+    {
+      "arm": "A",
+      "status": "AUDITED",
+      "disposition": "No new grounded CWE-79 candidate can be established from the supplied evidence. In bsrc-eae566f9b179eeda932a0cd2, line 415 delegates non-null input to Encode.forJavaScriptSource(source); the encoder implementation and its handling of HTML script delimiters are unavailable. In bsrc-c28cbd1ee0e99c733a64d22c, line 229 checks matching surrounding quotes, line 230 extracts the literal, and line 231 reconstructs a quoted token using encodeForJSString(literal). This branch permits arbitrary literal content to reach the encoder, but does not demonstrate that a closing-script sequence survives encoding. The identifier branch at lines 232–233 excludes angle brackets and slashes. Retrieved callers show only this wrapper and tests, with no supplied inline HTML script rendering sink. Establishing the proposed context mismatch requires encoder behavior for script delimiters and a caller embedding attacker-controlled output into inline HTML script content. Neither unsafe delimiter preservation nor an end-to-end exploit was demonstrated; this is not a finding that the encoder is safe for that context. The existing unvalidated-fallback candidate is separate and is not duplicated here. Finalized this focus with no additional requests.",
+      "draft_count": 0,
+      "candidate_validation": [],
+      "proposed_tool_requests": [],
+      "proposed_leads": [],
+      "tools_dispatched": 0
+    },
+    {
+      "arm": "B",
+      "status": "AUDITED",
+      "disposition": "No new CWE-79 candidate is established for this focus. The supplied implementation delegates non-null input to Encode.forJavaScriptSource, but does not show that the result preserves an HTML script end tag; the dependency implementation/version is unavailable. getValidJSToken passes quoted literals through this encoder and returns the encoded value, but no supplied source shows an inline-script rendering caller or an unsafe encoder result. The existing multiline-comment candidate is not reassessed here because its relevant source expressions are not included in source_evidence.",
+      "draft_count": 0,
+      "candidate_validation": [],
+      "proposed_tool_requests": [],
+      "proposed_leads": [],
+      "tools_dispatched": 0
+    },
+    {
+      "arm": "C",
+      "status": "AUDITED",
+      "disposition": "Retain one conditional CWE-79 candidate. The supplied dependency contract and observation support the concern that JavaScript source encoding does not protect an HTML-embedded script context; project caller and rendering evidence are absent, so exploitability depends on the stated conditions.",
+      "draft_count": 1,
+      "candidate_validation": [
+        {
+          "candidate_path_id": "bcand-c77665a84b3f26e3c9153fe5",
+          "state": "ACCEPTED_UNCONFIRMED"
+        }
+      ],
+      "proposed_tool_requests": [],
+      "proposed_leads": [],
+      "tools_dispatched": 0
+    },
+    {
+      "arm": "D",
+      "status": "AUDITED",
+      "disposition": "One conditional CWE-79 candidate is supported at the project-to-library boundary. The encoder receives unrestricted non-null text and delegates to a JavaScript-source encoder whose supplied contract is not safe for HTML embedding. The finding remains unconfirmed because no supplied project caller establishes attacker control or an inline HTML script consumer; the graph follow-up would determine whether that missing context exists.",
+      "draft_count": 1,
+      "candidate_validation": [
+        {
+          "candidate_path_id": "bcand-ff7db9f5194b80653c5a29c4",
+          "state": "ACCEPTED_UNCONFIRMED"
+        }
+      ],
+      "proposed_tool_requests": [
+        {
+          "action": "follow_graph",
+          "entity_id": "entity-603d9cf191ad53d26de33885"
+        }
+      ],
+      "proposed_leads": [],
+      "tools_dispatched": 0
+    }
+  ],
+  "new_model_driven_tool_calls": 0,
+  "effect_readout": {
+    "gap_list_only": "No new candidate observed",
+    "dependency_supplement": "C and D explicitly used the pinned dependency fact and proposed a source-anchored conditional candidate",
+    "gap_list_increment_over_supplement": "One unexecuted graph proposal in D. Stable benefit not established.",
+    "causal_limitations": [
+      "One successful response per arm",
+      "D had a transport timeout and later independent retry",
+      "Versioned source, documentation and probe observation were combined as one supplement"
+    ],
+    "production_input_or_consumer_invented_on_manual_review": false,
+    "known_detection_metrics_changed": false
+  },
+  "E2": {
+    "queries": 455,
+    "production_framework_consumers_recovered": 0,
+    "template_bindings_closed": 0,
+    "full_new_navigation_semantic_truth_audited": false
+  },
+  "E3": {
+    "cache_off_executions": 910,
+    "cache_on_executions": 455,
+    "cache_result_equality": true,
+    "model_token_saving_measured": false,
+    "cache_graph_binding_version_outputs_equal": true,
+    "active_package_estimate": {
+      "original_context_estimated_tokens": 8015,
+      "package_estimated_tokens": 1083,
+      "estimated_reduction_fraction": 0.86487835308796,
+      "all_original_source_windows_preserved": true,
+      "candidate_summary_list_preserved": true,
+      "new_model_requests": 0,
+      "observed_model_token_saving": null,
+      "observed_detection_change": null,
+      "status": "OFFLINE_INPUT_SIZE_ESTIMATE_ONLY",
+      "limitation": "Recent observations and static navigation are replaced by archive references. A consumer model would need explicit on-demand retrieval and an authorized quality comparison."
+    }
+  },
+  "CWE": [
+    {
+      "hypothesis_id": "bcand-51fc66b3ef8fdcda9b80005e",
+      "type": "type_unresolved",
+      "effect_tested": "unneutralized_web_context",
+      "unknown_dimensions": [
+        "controllability",
+        "execution_effect"
+      ],
+      "action": "diagnostic_only",
+      "candidate_filtering": false
+    },
+    {
+      "hypothesis_id": "bcand-3a2f8666a4e7b63a32a2ad96",
+      "type": "type_unresolved",
+      "effect_tested": "unneutralized_web_context",
+      "unknown_dimensions": [
+        "controllability",
+        "execution_effect"
+      ],
+      "action": "diagnostic_only",
+      "candidate_filtering": false
+    },
+    {
+      "hypothesis_id": "bcand-bd585dfc0d11ad68a3abc510",
+      "type": "type_unresolved",
+      "effect_tested": "unneutralized_web_context",
+      "unknown_dimensions": [
+        "controllability",
+        "execution_effect"
+      ],
+      "action": "diagnostic_only",
+      "candidate_filtering": false
+    },
+    {
+      "hypothesis_id": "encoder-quoted-token-mechanism",
+      "type": "type_unresolved",
+      "effect_tested": "unneutralized_web_context",
+      "unknown_dimensions": [
+        "controllability",
+        "execution_effect"
+      ],
+      "action": "diagnostic_only",
+      "candidate_filtering": false
+    }
+  ],
+  "verified_artifact_counts": {
+    "input_files": 8,
+    "e1-online-01": 5,
+    "e1-d-retry-01": 4,
+    "candidate_audit": 5,
+    "e2-e3-offline-02": 465,
+    "e2-controls-and-package-01": 5
+  },
+  "decision": "Retain A1; retain contract retrieval and cache as opt-in prototypes. Do not advance to 120 cases."
+}

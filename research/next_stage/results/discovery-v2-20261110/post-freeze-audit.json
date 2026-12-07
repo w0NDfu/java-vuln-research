@@ -1,0 +1,127 @@
+{
+  "cases": [
+    {
+      "codeql_rows_outside_indexed_files": 2014,
+      "codeql_rows_unmatched_coordinates": 0,
+      "conditional_bindings": 0,
+      "effects": {
+        "DYNAMIC_COMPILATION": 2,
+        "FILE_OPEN": 7,
+        "OS_PROCESS_EXECUTION": 6,
+        "REFLECTIVE_INVOCATION": 3,
+        "TEMPLATE_MODEL_BINDING": 19,
+        "UNKNOWN": 37,
+        "WEB_RESPONSE_OUTPUT": 1
+      },
+      "initial_worker_reserve_total": 98960,
+      "key": "J",
+      "methods": 725,
+      "partitions": 10,
+      "production_java_files": 139,
+      "researcher_only_indexed_targets": 2,
+      "researcher_only_target_total": 2,
+      "researcher_only_targets_with_entries": 2,
+      "runtime_registered": 0,
+      "schema_checked_edges": 53814
+    },
+    {
+      "codeql_rows_outside_indexed_files": 2898,
+      "codeql_rows_unmatched_coordinates": 0,
+      "conditional_bindings": 0,
+      "effects": {
+        "CONTEXT_ENCODING": 3,
+        "JSON_SERIALIZATION_CONTEXT": 2,
+        "RESOURCE_RESOLUTION": 1,
+        "UNKNOWN": 4
+      },
+      "initial_worker_reserve_total": 76858,
+      "key": "K",
+      "methods": 91,
+      "partitions": 1,
+      "production_java_files": 13,
+      "researcher_only_indexed_targets": 6,
+      "researcher_only_target_total": 6,
+      "researcher_only_targets_with_entries": 6,
+      "runtime_registered": 0,
+      "schema_checked_edges": 4569
+    },
+    {
+      "codeql_rows_outside_indexed_files": 13076,
+      "codeql_rows_unmatched_coordinates": 0,
+      "conditional_bindings": 0,
+      "effects": {
+        "FILE_RESOURCE_ACCESS": 3,
+        "PATH_RESOLUTION": 1,
+        "UNKNOWN": 15
+      },
+      "initial_worker_reserve_total": 78285,
+      "key": "D",
+      "methods": 109,
+      "partitions": 1,
+      "production_java_files": 13,
+      "researcher_only_indexed_targets": 3,
+      "researcher_only_target_total": 3,
+      "researcher_only_targets_with_entries": 3,
+      "runtime_registered": 0,
+      "schema_checked_edges": 5859
+    },
+    {
+      "codeql_rows_outside_indexed_files": 58896,
+      "codeql_rows_unmatched_coordinates": 0,
+      "conditional_bindings": 0,
+      "effects": {
+        "FILE_RESOURCE_ACCESS": 4,
+        "FILE_TRANSFER": 2,
+        "NATIVE_CODE_LOADING": 1,
+        "OS_PROCESS_EXECUTION": 2,
+        "PATH_CANONICALIZATION": 1,
+        "REFLECTIVE_INVOCATION": 2,
+        "UNKNOWN": 81
+      },
+      "initial_worker_reserve_total": 76472,
+      "key": "M",
+      "methods": 1453,
+      "partitions": 1,
+      "production_java_files": 55,
+      "researcher_only_indexed_targets": 2,
+      "researcher_only_target_total": 2,
+      "researcher_only_targets_with_entries": 2,
+      "runtime_registered": 0,
+      "schema_checked_edges": 57896
+    },
+    {
+      "codeql_rows_outside_indexed_files": 0,
+      "codeql_rows_unmatched_coordinates": 0,
+      "conditional_bindings": 0,
+      "effects": {},
+      "initial_worker_reserve_total": 72798,
+      "key": "negative_http",
+      "methods": 3,
+      "partitions": 1,
+      "production_java_files": 1,
+      "runtime_registered": 0,
+      "schema_checked_edges": 174
+    },
+    {
+      "codeql_rows_outside_indexed_files": 0,
+      "codeql_rows_unmatched_coordinates": 0,
+      "conditional_bindings": 0,
+      "effects": {
+        "UNKNOWN": 1
+      },
+      "initial_worker_reserve_total": 69818,
+      "key": "negative_fixed",
+      "methods": 1,
+      "partitions": 1,
+      "production_java_files": 1,
+      "runtime_registered": 0,
+      "schema_checked_edges": 5
+    }
+  ],
+  "code_files_verified": 329,
+  "code_manifest_sha256": "4b95d67f9066ce4a0ce9c2a0be37da915f30148c9ee486941d8282b0cd40148d",
+  "detector_files_verified": 37,
+  "detector_manifest_sha256": "f24ed6422369720ec3a0b339bb98e596ebbf8be809e7b0c2e176d97a6e6eb6e8",
+  "new_model_requests": 0,
+  "new_model_tokens": 0
+}

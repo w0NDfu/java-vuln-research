@@ -1,0 +1,56 @@
+{
+  "parent_experiment_identity": "9205ef1d871c0101bf8bd9abd63c71fe7ed39e807fb4b2934f63417ff0568311",
+  "parent_evidence": {
+    "manifest_sha256": "08f733aa86bbc2e2af553fe822cb0e3045083c44684b79fba3b900be3f313dd8",
+    "projects_sha256": "08dc7f10aad135f2a46d6ca9fb2fb92fa3dac0e0f8a4dc27003f6fac6af5c3af",
+    "request_count": 100,
+    "charged_or_reserved_usd": 0.664658
+  },
+  "reused": [
+    {
+      "sample": 32,
+      "stage": "snapshot",
+      "tree_sha256": "f5b44d7c5fbd6b222da405256dc9526ecb273bc2f5adfe6b96e41731920a2cda",
+      "status": "complete"
+    },
+    {
+      "sample": 32,
+      "stage": "static-00",
+      "tree_sha256": "ba53df88f41894e177518a1c0d6461a0e19f9e97be2637595908967e20317bc6",
+      "status": "complete"
+    },
+    {
+      "sample": 32,
+      "stage": "initial-scan",
+      "tree_sha256": "ce089d4b660a16cf6068b970293c0382e51ca877e5d0490a0e0d345dbb19a958",
+      "status": "complete"
+    },
+    {
+      "sample": 78,
+      "stage": "snapshot",
+      "tree_sha256": "d9745241cc07e8a20f0bd7dfd924c8c28c5a6686d721725cb2d0aee4d83450f2",
+      "status": "complete"
+    },
+    {
+      "sample": 78,
+      "stage": "static-00",
+      "tree_sha256": "df0bc6b17378f4fc13a0726958d66476fdf2253f2a46e5b989e46e0ed6061ef1",
+      "status": "complete"
+    },
+    {
+      "sample": 78,
+      "stage": "initial-scan",
+      "tree_sha256": "edc5663ce057e715a651986a696f0f36019cb736a4805f5f4a23edfea0074658",
+      "status": "failed"
+    }
+  ],
+  "budget": {
+    "limit_usd": 15,
+    "opening_spend_usd": 7.000212,
+    "max_requests": 900
+  },
+  "token_available_before": 2.183426,
+  "provider_quota_modified": false,
+  "source_snapshots_remain_at_original_immutable_paths": true,
+  "judge_adapter": "Explicit save_result on final permitted turn; 10-turn cap unchanged"
+}

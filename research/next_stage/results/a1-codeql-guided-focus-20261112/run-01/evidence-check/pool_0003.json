@@ -1,0 +1,1075 @@
+{
+  "facts": {
+    "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef": {
+      "type": "NATIVE_TAINT_PATH",
+      "origin": {
+        "code_flow": 0,
+        "result": 2,
+        "run": 0,
+        "thread_flow": 0
+      },
+      "path_points": 39,
+      "checked": true
+    },
+    "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69": {
+      "type": "CODEQL_DIRECT_CALL",
+      "origin": {
+        "csv_record": 34575
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-e16c45463a1714e1b89c8745eee65480526967406ed174fd52e2e480802650a4": {
+      "type": "CODEQL_LOCAL_FLOW",
+      "origin": {
+        "csv_record": 42456
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e": {
+      "type": "NATIVE_TAINT_PATH",
+      "origin": {
+        "code_flow": 0,
+        "result": 0,
+        "run": 0,
+        "thread_flow": 0
+      },
+      "path_points": 53,
+      "checked": true
+    },
+    "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c": {
+      "type": "CODEQL_DIRECT_CALL",
+      "origin": {
+        "csv_record": 34560
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-fccc8e15e018583e922715cd9b5aa1d270553d3853ec39e069e39f8933e7ae37": {
+      "type": "CODEQL_LOCAL_FLOW",
+      "origin": {
+        "csv_record": 42319
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-4be5fb40a493b17f330eaa1d14297d9343d3ef60ebbc8194bc9e9483988bf740": {
+      "type": "CODEQL_LOCAL_FLOW",
+      "origin": {
+        "csv_record": 42557
+      },
+      "path_points": 0,
+      "checked": true
+    },
+    "ceg-a67148ab0522c711a7605784fd4a3b9b970cc087b087908b8331dffab31ab825": {
+      "type": "CODEQL_LOCAL_FLOW",
+      "origin": {
+        "csv_record": 42295
+      },
+      "path_points": 0,
+      "checked": true
+    }
+  },
+  "request_source_exposure": [
+    {
+      "request_num": 2,
+      "focus": "entity-94d21fcee5c839e42fb7c48e",
+      "source_windows": [
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 131
+        },
+        {
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 40,
+          "end_line": 60
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88,
+          "evidence_id": "bsrc-351e0e84609138e5fec69d85"
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 131,
+          "evidence_id": "bsrc-b9e56690796e7ed44025fbf6"
+        },
+        {
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 40,
+          "end_line": 60,
+          "evidence_id": "bsrc-58cd7854c55fe70cf0608bba"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+        "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+        "ceg-e16c45463a1714e1b89c8745eee65480526967406ed174fd52e2e480802650a4"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-40507fb43084394efd081428",
+          "start_line": 80,
+          "end_line": 122
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-312a994ae9c192ede24a2856",
+          "start_line": 130,
+          "end_line": 165
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-36afb187c85630f0ba971b4f",
+          "start_line": 61,
+          "end_line": 100
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-0c9cf93eb6b7a8b05a5571c1",
+          "start_line": 116,
+          "end_line": 145
+        }
+      ],
+      "fact_endpoint_requests": [
+        {
+          "fact_id": "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-40507fb43084394efd081428",
+            "start_line": 80,
+            "end_line": 122
+          }
+        },
+        {
+          "fact_id": "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-312a994ae9c192ede24a2856",
+            "start_line": 130,
+            "end_line": 165
+          }
+        },
+        {
+          "fact_id": "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-36afb187c85630f0ba971b4f",
+            "start_line": 61,
+            "end_line": 100
+          }
+        },
+        {
+          "fact_id": "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-0c9cf93eb6b7a8b05a5571c1",
+            "start_line": 116,
+            "end_line": 145
+          }
+        },
+        {
+          "fact_id": "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-312a994ae9c192ede24a2856",
+            "start_line": 130,
+            "end_line": 165
+          }
+        }
+      ]
+    },
+    {
+      "request_num": 3,
+      "focus": "entity-94d21fcee5c839e42fb7c48e",
+      "source_windows": [
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 131
+        },
+        {
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 40,
+          "end_line": 60
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 130,
+          "end_line": 165
+        },
+        {
+          "method_id": "entity-0c9cf93eb6b7a8b05a5571c1",
+          "file": "src/main/java/spark/resource/ClassPathResource.java",
+          "start_line": 116,
+          "end_line": 125
+        },
+        {
+          "method_id": "entity-40507fb43084394efd081428",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 80,
+          "end_line": 122
+        },
+        {
+          "method_id": "entity-36afb187c85630f0ba971b4f",
+          "file": "src/main/java/spark/resource/ClassPathResource.java",
+          "start_line": 61,
+          "end_line": 63
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 130,
+          "end_line": 165,
+          "evidence_id": "bsrc-6158264b7318f95a7435bf2d"
+        },
+        {
+          "method_id": "entity-0c9cf93eb6b7a8b05a5571c1",
+          "file": "src/main/java/spark/resource/ClassPathResource.java",
+          "start_line": 116,
+          "end_line": 125,
+          "evidence_id": "bsrc-68247e2465f0552a3954eb24"
+        },
+        {
+          "method_id": "entity-40507fb43084394efd081428",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 80,
+          "end_line": 122,
+          "evidence_id": "bsrc-a2b3d2528f66ed3f41eee2a3"
+        },
+        {
+          "method_id": "entity-36afb187c85630f0ba971b4f",
+          "file": "src/main/java/spark/resource/ClassPathResource.java",
+          "start_line": 61,
+          "end_line": 63,
+          "evidence_id": "bsrc-a74d71b4bb86a2e28f605357"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+        "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+        "ceg-e16c45463a1714e1b89c8745eee65480526967406ed174fd52e2e480802650a4"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-ebde87cf6600726f8dc22a12",
+          "start_line": 75,
+          "end_line": 85
+        },
+        {
+          "action": "search_code",
+          "query": "ClassPathResourceHandler registration serving resource contents"
+        }
+      ],
+      "fact_endpoint_requests": [
+        {
+          "fact_id": "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-ebde87cf6600726f8dc22a12",
+            "start_line": 75,
+            "end_line": 85
+          }
+        }
+      ]
+    },
+    {
+      "request_num": 4,
+      "focus": "entity-94d21fcee5c839e42fb7c48e",
+      "source_windows": [
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 131
+        },
+        {
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 40,
+          "end_line": 60
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 130,
+          "end_line": 165
+        },
+        {
+          "method_id": "entity-0c9cf93eb6b7a8b05a5571c1",
+          "file": "src/main/java/spark/resource/ClassPathResource.java",
+          "start_line": 116,
+          "end_line": 125
+        },
+        {
+          "method_id": "entity-40507fb43084394efd081428",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 80,
+          "end_line": 122
+        },
+        {
+          "method_id": "entity-36afb187c85630f0ba971b4f",
+          "file": "src/main/java/spark/resource/ClassPathResource.java",
+          "start_line": 61,
+          "end_line": 63
+        },
+        {
+          "method_id": "entity-ebde87cf6600726f8dc22a12",
+          "file": "src/main/java/spark/resource/ClassPathResource.java",
+          "start_line": 75,
+          "end_line": 83
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-ebde87cf6600726f8dc22a12",
+          "file": "src/main/java/spark/resource/ClassPathResource.java",
+          "start_line": 75,
+          "end_line": 83,
+          "evidence_id": "bsrc-2ca945515b17ef283fa1a9d7"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-3645244f1aa0371950fee3da0e5bd18d5524f14c8ec96a4a3f44990ae70849ef",
+        "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+        "ceg-e16c45463a1714e1b89c8745eee65480526967406ed174fd52e2e480802650a4"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-ecc1b57b038bf53b48af23ac5",
+          "start_line": 52,
+          "end_line": 57
+        },
+        {
+          "action": "search_code",
+          "query": "new ClassPathResourceHandler"
+        }
+      ],
+      "fact_endpoint_requests": []
+    },
+    {
+      "request_num": 5,
+      "focus": "entity-40507fb43084394efd081428",
+      "source_windows": [
+        {
+          "method_id": "entity-40507fb43084394efd081428",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 80,
+          "end_line": 122
+        },
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-675a976f88f3e7021e673241",
+          "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+          "start_line": 58,
+          "end_line": 87
+        },
+        {
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 40,
+          "end_line": 60
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-40507fb43084394efd081428",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 80,
+          "end_line": 122,
+          "evidence_id": "bsrc-a2b3d2528f66ed3f41eee2a3"
+        },
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88,
+          "evidence_id": "bsrc-351e0e84609138e5fec69d85"
+        },
+        {
+          "method_id": "entity-675a976f88f3e7021e673241",
+          "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+          "start_line": 58,
+          "end_line": 87,
+          "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd"
+        },
+        {
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 40,
+          "end_line": 60,
+          "evidence_id": "bsrc-58cd7854c55fe70cf0608bba"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+        "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+        "ceg-fccc8e15e018583e922715cd9b5aa1d270553d3853ec39e069e39f8933e7ae37"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-312a994ae9c192ede24a2856",
+          "start_line": 32,
+          "end_line": 131
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-82f2228818fb072122073fe0",
+          "start_line": 30,
+          "end_line": 85
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-30a6c0289c33c0923ffdbda4",
+          "start_line": 90,
+          "end_line": 120
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-6e9b64ef81cb69e238949cb9",
+          "start_line": 70,
+          "end_line": 100
+        }
+      ],
+      "fact_endpoint_requests": [
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-312a994ae9c192ede24a2856",
+            "start_line": 32,
+            "end_line": 131
+          }
+        },
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-82f2228818fb072122073fe0",
+            "start_line": 30,
+            "end_line": 85
+          }
+        },
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-30a6c0289c33c0923ffdbda4",
+            "start_line": 90,
+            "end_line": 120
+          }
+        },
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-6e9b64ef81cb69e238949cb9",
+            "start_line": 70,
+            "end_line": 100
+          }
+        }
+      ]
+    },
+    {
+      "request_num": 6,
+      "focus": "entity-40507fb43084394efd081428",
+      "source_windows": [
+        {
+          "method_id": "entity-40507fb43084394efd081428",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 80,
+          "end_line": 122
+        },
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-675a976f88f3e7021e673241",
+          "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+          "start_line": 58,
+          "end_line": 87
+        },
+        {
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 40,
+          "end_line": 60
+        },
+        {
+          "method_id": "entity-30a6c0289c33c0923ffdbda4",
+          "file": "src/main/java/spark/resource/AbstractFileResolvingResource.java",
+          "start_line": 105,
+          "end_line": 119
+        },
+        {
+          "method_id": "entity-6e9b64ef81cb69e238949cb9",
+          "file": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+          "start_line": 80,
+          "end_line": 100
+        },
+        {
+          "method_id": "entity-82f2228818fb072122073fe0",
+          "file": "src/main/java/spark/resource/ExternalResource.java",
+          "start_line": 39,
+          "end_line": 41
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-30a6c0289c33c0923ffdbda4",
+          "file": "src/main/java/spark/resource/AbstractFileResolvingResource.java",
+          "start_line": 105,
+          "end_line": 119,
+          "evidence_id": "bsrc-233b2596344936b6e5795712"
+        },
+        {
+          "method_id": "entity-6e9b64ef81cb69e238949cb9",
+          "file": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+          "start_line": 80,
+          "end_line": 100,
+          "evidence_id": "bsrc-572666da921adb55042530c8"
+        },
+        {
+          "method_id": "entity-82f2228818fb072122073fe0",
+          "file": "src/main/java/spark/resource/ExternalResource.java",
+          "start_line": 39,
+          "end_line": 41,
+          "evidence_id": "bsrc-7c40daf9572e2a59211ac1ff"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+        "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+        "ceg-fccc8e15e018583e922715cd9b5aa1d270553d3853ec39e069e39f8933e7ae37"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-312a994ae9c192ede24a2856",
+          "start_line": 130,
+          "end_line": 165
+        },
+        {
+          "action": "search_code",
+          "query": "new ExternalResourceHandler"
+        }
+      ],
+      "fact_endpoint_requests": [
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-312a994ae9c192ede24a2856",
+            "start_line": 130,
+            "end_line": 165
+          }
+        }
+      ]
+    },
+    {
+      "request_num": 7,
+      "focus": "entity-40507fb43084394efd081428",
+      "source_windows": [
+        {
+          "method_id": "entity-40507fb43084394efd081428",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 80,
+          "end_line": 122
+        },
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-675a976f88f3e7021e673241",
+          "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+          "start_line": 58,
+          "end_line": 87
+        },
+        {
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 40,
+          "end_line": 60
+        },
+        {
+          "method_id": "entity-30a6c0289c33c0923ffdbda4",
+          "file": "src/main/java/spark/resource/AbstractFileResolvingResource.java",
+          "start_line": 105,
+          "end_line": 119
+        },
+        {
+          "method_id": "entity-6e9b64ef81cb69e238949cb9",
+          "file": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+          "start_line": 80,
+          "end_line": 100
+        },
+        {
+          "method_id": "entity-82f2228818fb072122073fe0",
+          "file": "src/main/java/spark/resource/ExternalResource.java",
+          "start_line": 39,
+          "end_line": 41
+        }
+      ],
+      "newly_seen_windows_for_focus": [],
+      "explicitly_discussed_ids": [
+        "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+        "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+        "ceg-fccc8e15e018583e922715cd9b5aa1d270553d3853ec39e069e39f8933e7ae37"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-312a994ae9c192ede24a2856",
+          "start_line": 32,
+          "end_line": 131
+        },
+        {
+          "action": "search_code",
+          "query": "configureExternal"
+        },
+        {
+          "action": "search_symbols",
+          "query": "ExternalResourceHandler constructor"
+        }
+      ],
+      "fact_endpoint_requests": [
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-312a994ae9c192ede24a2856",
+            "start_line": 32,
+            "end_line": 131
+          }
+        }
+      ]
+    },
+    {
+      "request_num": 8,
+      "focus": "entity-312a994ae9c192ede24a2856",
+      "source_windows": [
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 165
+        },
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-675a976f88f3e7021e673241",
+          "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+          "start_line": 58,
+          "end_line": 87
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 131
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 130,
+          "end_line": 165
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 165,
+          "evidence_id": "bsrc-1bb5eb1bfab79b51e9564724"
+        },
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88,
+          "evidence_id": "bsrc-351e0e84609138e5fec69d85"
+        },
+        {
+          "method_id": "entity-675a976f88f3e7021e673241",
+          "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+          "start_line": 58,
+          "end_line": 87,
+          "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd"
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 131,
+          "evidence_id": "bsrc-b9e56690796e7ed44025fbf6"
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 130,
+          "end_line": 165,
+          "evidence_id": "bsrc-6158264b7318f95a7435bf2d"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+        "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+        "ceg-4be5fb40a493b17f330eaa1d14297d9343d3ef60ebbc8194bc9e9483988bf740"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-f13ba0107024a666fd308fc9",
+          "start_line": 40,
+          "end_line": 60
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-40507fb43084394efd081428",
+          "start_line": 80,
+          "end_line": 122
+        }
+      ],
+      "fact_endpoint_requests": [
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-f13ba0107024a666fd308fc9",
+            "start_line": 40,
+            "end_line": 60
+          }
+        },
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-40507fb43084394efd081428",
+            "start_line": 80,
+            "end_line": 122
+          }
+        }
+      ]
+    },
+    {
+      "request_num": 9,
+      "focus": "entity-312a994ae9c192ede24a2856",
+      "source_windows": [
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 165
+        },
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-675a976f88f3e7021e673241",
+          "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+          "start_line": 58,
+          "end_line": 87
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 131
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 130,
+          "end_line": 165
+        }
+      ],
+      "newly_seen_windows_for_focus": [],
+      "explicitly_discussed_ids": [
+        "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+        "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+        "ceg-4be5fb40a493b17f330eaa1d14297d9343d3ef60ebbc8194bc9e9483988bf740"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-82f2228818fb072122073fe0",
+          "start_line": 35,
+          "end_line": 50
+        }
+      ],
+      "fact_endpoint_requests": [
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-82f2228818fb072122073fe0",
+            "start_line": 35,
+            "end_line": 50
+          }
+        }
+      ]
+    },
+    {
+      "request_num": 10,
+      "focus": "entity-312a994ae9c192ede24a2856",
+      "source_windows": [
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 165
+        },
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-675a976f88f3e7021e673241",
+          "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+          "start_line": 58,
+          "end_line": 87
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 32,
+          "end_line": 131
+        },
+        {
+          "method_id": "entity-312a994ae9c192ede24a2856",
+          "file": "src/main/java/spark/resource/UriPath.java",
+          "start_line": 130,
+          "end_line": 165
+        }
+      ],
+      "newly_seen_windows_for_focus": [],
+      "explicitly_discussed_ids": [
+        "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+        "ceg-41860b08bf2a13aacb0306ce42e53bd040455182940e9b768aea1ca5fa252b69",
+        "ceg-4be5fb40a493b17f330eaa1d14297d9343d3ef60ebbc8194bc9e9483988bf740"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-40507fb43084394efd081428",
+          "start_line": 80,
+          "end_line": 122
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-f13ba0107024a666fd308fc9",
+          "start_line": 40,
+          "end_line": 60
+        }
+      ],
+      "fact_endpoint_requests": [
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-40507fb43084394efd081428",
+            "start_line": 80,
+            "end_line": 122
+          }
+        },
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-f13ba0107024a666fd308fc9",
+            "start_line": 40,
+            "end_line": 60
+          }
+        }
+      ]
+    },
+    {
+      "request_num": 11,
+      "focus": "entity-f13ba0107024a666fd308fc9",
+      "source_windows": [
+        {
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 40,
+          "end_line": 60
+        },
+        {
+          "method_id": "entity-6e9b64ef81cb69e238949cb9",
+          "file": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+          "start_line": 80,
+          "end_line": 101
+        },
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88
+        },
+        {
+          "method_id": "entity-40507fb43084394efd081428",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 80,
+          "end_line": 122
+        },
+        {
+          "method_id": "entity-675a976f88f3e7021e673241",
+          "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+          "start_line": 58,
+          "end_line": 87
+        },
+        {
+          "method_id": "entity-6e9b64ef81cb69e238949cb9",
+          "file": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+          "start_line": 80,
+          "end_line": 100
+        }
+      ],
+      "newly_seen_windows_for_focus": [
+        {
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 40,
+          "end_line": 60,
+          "evidence_id": "bsrc-58cd7854c55fe70cf0608bba"
+        },
+        {
+          "method_id": "entity-6e9b64ef81cb69e238949cb9",
+          "file": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+          "start_line": 80,
+          "end_line": 101,
+          "evidence_id": "bsrc-93c5967d973dd024238a1b5e"
+        },
+        {
+          "method_id": "entity-94d21fcee5c839e42fb7c48e",
+          "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+          "start_line": 59,
+          "end_line": 88,
+          "evidence_id": "bsrc-351e0e84609138e5fec69d85"
+        },
+        {
+          "method_id": "entity-40507fb43084394efd081428",
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "start_line": 80,
+          "end_line": 122,
+          "evidence_id": "bsrc-a2b3d2528f66ed3f41eee2a3"
+        },
+        {
+          "method_id": "entity-675a976f88f3e7021e673241",
+          "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+          "start_line": 58,
+          "end_line": 87,
+          "evidence_id": "bsrc-7b479ac9b3537caa5b624bfd"
+        },
+        {
+          "method_id": "entity-6e9b64ef81cb69e238949cb9",
+          "file": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+          "start_line": 80,
+          "end_line": 100,
+          "evidence_id": "bsrc-572666da921adb55042530c8"
+        }
+      ],
+      "explicitly_discussed_ids": [
+        "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+        "ceg-d645011c112840af9587010d09e50c9a548bacba5fb8f032b98ce7ecb30fd64c",
+        "ceg-a67148ab0522c711a7605784fd4a3b9b970cc087b087908b8331dffab31ab825"
+      ],
+      "requested_actions": [
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-312a994ae9c192ede24a2856",
+          "start_line": 32,
+          "end_line": 165
+        },
+        {
+          "action": "inspect_entity",
+          "entity_id": "entity-82f2228818fb072122073fe0",
+          "start_line": 39,
+          "end_line": 41
+        },
+        {
+          "action": "search_code",
+          "query": "new ExternalResourceHandler"
+        }
+      ],
+      "fact_endpoint_requests": [
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-312a994ae9c192ede24a2856",
+            "start_line": 32,
+            "end_line": 165
+          }
+        },
+        {
+          "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+          "request": {
+            "action": "inspect_entity",
+            "entity_id": "entity-82f2228818fb072122073fe0",
+            "start_line": 39,
+            "end_line": 41
+          }
+        }
+      ]
+    }
+  ]
+}

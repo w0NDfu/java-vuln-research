@@ -1,0 +1,25 @@
+{
+  "source_run": "j0077-wide1-01",
+  "scope": "recover 39 frozen proposals; only unique new candidates get original Verification",
+  "discovery_requests": 0,
+  "reasoning_requests": 0,
+  "source_tool_reads": 0,
+  "connection_probes": 0,
+  "maximum_normal_verification_batches": 10,
+  "maximum_requests_with_original_protocol_correction": 20,
+  "actual_batches_determined_by_validation_and_dedup": true,
+  "transport_retries": 0,
+  "read_connect_write_pool": [
+    180,
+    15,
+    30,
+    15
+  ],
+  "completion_cap": 4096,
+  "max_seconds": 7200,
+  "max_candidates": null,
+  "per_cwe": null,
+  "code_manifest_sha256": "e09752d6538724469220b31f48a2cb013b21f60c5838c2307d37474a949ca028",
+  "old_run_manifest_sha256": "71ab449a6024760dccb3ecc25124f5c4c9a62bb3dc911a1b5288f684591c62e3",
+  "old_fees_reused": false
+}

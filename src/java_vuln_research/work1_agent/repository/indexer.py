@@ -226,6 +226,7 @@ class RepositoryIndex:
 
 
 def _mask_non_code(source: str) -> str:
+    """Hide comments and literal contents, keeping one neutral token per literal for arity."""
     chars = list(source)
     state = "CODE"
     index = 0
@@ -245,17 +246,18 @@ def _mask_non_code(source: str) -> str:
                 index += 2
                 continue
             if current == '"' and following == '"' and third == '"':
-                chars[index] = chars[index + 1] = chars[index + 2] = " "
+                chars[index] = "0"
+                chars[index + 1] = chars[index + 2] = " "
                 state = "TEXT_BLOCK"
                 index += 3
                 continue
             if current == '"':
-                chars[index] = " "
+                chars[index] = "0"
                 state = "STRING"
                 index += 1
                 continue
             if current == "'":
-                chars[index] = " "
+                chars[index] = "0"
                 state = "CHAR"
                 index += 1
                 continue
@@ -814,6 +816,8 @@ def _extract_entities(
             )
         )
     for item in callables:
+        modifiers = {token.text for token in tokens[item.start_index:item.name_index]}
+        private = "private" in modifiers
         end_index = item.body_close_index if item.body_close_index is not None else item.terminator_index
         callable_identity = f"{item.qualified_name}{item.signature[len(item.name):]}"
         entities.append(
@@ -831,6 +835,9 @@ def _extract_entities(
                     "extractor": EXTRACTOR_NAME,
                     "declaration_kind": item.kind.value,
                     "body_status": "DECLARATION_ONLY" if item.body_open_index is None else "BODY_PRESENT",
+                    "private": private,
+                    "public": "public" in modifiers,
+                    "protected": "protected" in modifiers,
                 },
                 extraction_confidence=item.confidence,
                 identity_discriminator=tokens[item.name_index].start,
@@ -852,6 +859,7 @@ def _extract_entities(
                     provenance={
                         "extractor": EXTRACTOR_NAME,
                         "parameter_index": parameter.parameter_index,
+                        "private_callable": private,
                     },
                     extraction_confidence=item.confidence,
                     identity_discriminator=parameter.parameter_index,

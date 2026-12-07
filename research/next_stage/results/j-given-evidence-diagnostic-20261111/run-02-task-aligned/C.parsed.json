@@ -1,0 +1,145 @@
+{
+  "candidates": [
+    {
+      "cwe": "CWE-79",
+      "title": "Stored XSS through job group appname/title rendered by DataTables",
+      "input_reason": "The public save method accepts a request-bound XxlJobGroup object. Its appname and title values are only checked for presence and length, then persisted; HTML metacharacters are not rejected or encoded. The exact request binding is not shown, so attacker control depends on the framework binding this method parameter from HTTP fields.",
+      "effect_reason": "The persisted group is returned in the pageList response as data. DataTables configures the title column from row data, and its supplied library code assigns display values directly to innerHTML. An attacker-controlled title or appname can therefore become HTML/JavaScript in the rendered table, subject to the actual response/template path and browser behavior.",
+      "guard_analysis": "The save method checks appname for nonblank and length 4-64 and title for nonblank, but these guards do not provide HTML output encoding. WebMvcConfig applies the permission interceptor to /**, and the supplied interceptor requires login by default; the supplied save method has no shown admin-only annotation. Authentication and authorization may limit who can plant the value, but do not remove the stored-XSS sink for users who can access the endpoint.",
+      "conditions": [
+        "An HTTP request can bind attacker-controlled HTML into XxlJobGroup.appname or XxlJobGroup.title.",
+        "The value is successfully persisted by xxlJobGroupDao.save and later returned by the pageList query.",
+        "The pageList response is consumed by the shown DataTables instance and the default renderer reaches the supplied innerHTML assignment.",
+        "The resulting value is not encoded by an omitted serializer, template, or client-side wrapper."
+      ],
+      "uncertainties": [
+        "The request-to-bean binding and the exact save endpoint authorization are not included.",
+        "The supplied mapper excerpt shows title in the result map but does not include the full pageList result path; the controller and DataTables excerpts support the presumed response flow.",
+        "The DataTables library sink is generic and the supplied excerpts do not show whether a later application configuration overrides the default renderer for these columns."
+      ],
+      "steps": [
+        {
+          "evidence_id": "bsrc-fd8cd1a702e9bb6def633db5",
+          "method_id": "entity-4602f8ba5cf16bafa9dabad6",
+          "line": 62,
+          "expression": "XxlJobGroup xxlJobGroup",
+          "role": "SOURCE"
+        },
+        {
+          "evidence_id": "bsrc-fd8cd1a702e9bb6def633db5",
+          "method_id": "entity-4602f8ba5cf16bafa9dabad6",
+          "line": 68,
+          "expression": "xxlJobGroup.getAppname().length()<4 || xxlJobGroup.getAppname().length()>64",
+          "role": "GUARD"
+        },
+        {
+          "evidence_id": "bsrc-fd8cd1a702e9bb6def633db5",
+          "method_id": "entity-4602f8ba5cf16bafa9dabad6",
+          "line": 86,
+          "expression": "xxlJobGroupDao.save(xxlJobGroup)",
+          "role": "PROPAGATION"
+        },
+        {
+          "evidence_id": "bsrc-a6f4138992f29274991d5fe9",
+          "method_id": "entity-unknown",
+          "line": 9,
+          "expression": "t.title",
+          "role": "PROPAGATION"
+        },
+        {
+          "evidence_id": "bsrc-9c0fb1413f4c96921df32c2f",
+          "method_id": "entity-bbb7caa1effb9632709c554e",
+          "line": 56,
+          "expression": "maps.put(\"data\", list)",
+          "role": "PROPAGATION"
+        },
+        {
+          "evidence_id": "bsrc-c5e7069c483c42cff03bdeaa",
+          "method_id": "entity-unknown",
+          "line": 34,
+          "expression": "\"data\": 'title'",
+          "role": "PROPAGATION"
+        },
+        {
+          "evidence_id": "bsrc-d82704091caaa754871d2f22",
+          "method_id": "entity-unknown",
+          "line": 25,
+          "expression": "i.innerHTML=B(a,b,l,\"display\")",
+          "role": "SINK"
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-79",
+      "title": "Stored XSS through user username rendered by DataTables",
+      "input_reason": "The public add method accepts a request-bound XxlJobUser object and trims then persists the username. The only shown constraints are nonblank and length 4-20, so HTML syntax is not excluded. The HTTP-to-parameter binding is not supplied and remains an assumption.",
+      "effect_reason": "User records are returned by the pageList endpoint and the client configures a username column using row.username. DataTables' supplied rendering path writes the display value to innerHTML without visible encoding, creating a plausible stored-XSS flow for an attacker-controlled username.",
+      "guard_analysis": "The username validation enforces text presence and length only; trimming and MD5 hashing apply to the password, not the username. The page and add method are marked PermissionLimit(adminuser = true), and the global interceptor checks that annotation, so the planting capability appears restricted to an authenticated administrator. That restriction does not encode the username when displayed.",
+      "conditions": [
+        "An administrator or another caller permitted by the omitted binding/security details can submit a username containing markup within the 4-20 character limit.",
+        "The username is saved and subsequently included in the pageList response.",
+        "The shown DataTables instance renders the username through its default display path.",
+        "No omitted server-side or client-side output encoding intervenes before innerHTML assignment."
+      ],
+      "uncertainties": [
+        "The exact request binder and response serialization are not included.",
+        "The supplied DAO interface and mapper excerpts establish parameterized database operations and username mapping, but do not include the full pageList query result section.",
+        "The generic DataTables sink is shown, but the supplied application excerpt does not prove that no additional renderer or sanitization is configured elsewhere."
+      ],
+      "steps": [
+        {
+          "evidence_id": "bsrc-a48350ea8fcf7c16f68958c9",
+          "method_id": "entity-8b7ed55da0d4fde46bd40a92",
+          "line": 70,
+          "expression": "XxlJobUser xxlJobUser",
+          "role": "SOURCE"
+        },
+        {
+          "evidence_id": "bsrc-a48350ea8fcf7c16f68958c9",
+          "method_id": "entity-8b7ed55da0d4fde46bd40a92",
+          "line": 77,
+          "expression": "xxlJobUser.getUsername().length()>=4 && xxlJobUser.getUsername().length()<=20",
+          "role": "GUARD"
+        },
+        {
+          "evidence_id": "bsrc-a48350ea8fcf7c16f68958c9",
+          "method_id": "entity-8b7ed55da0d4fde46bd40a92",
+          "line": 98,
+          "expression": "xxlJobUserDao.save(xxlJobUser)",
+          "role": "PROPAGATION"
+        },
+        {
+          "evidence_id": "bsrc-1e327cda8d2d1b334e0116fe",
+          "method_id": "entity-unknown",
+          "line": 8,
+          "expression": "t.username",
+          "role": "PROPAGATION"
+        },
+        {
+          "evidence_id": "bsrc-8eb8c8227149578d7ac5b88e",
+          "method_id": "entity-c144691a42162ab6f5abf0a8",
+          "line": 63,
+          "expression": "maps.put(\"data\", list)",
+          "role": "PROPAGATION"
+        },
+        {
+          "evidence_id": "bsrc-9136ce7d00e9d09671611ab0",
+          "method_id": "entity-unknown",
+          "line": 30,
+          "expression": "\"data\": 'username'",
+          "role": "PROPAGATION"
+        },
+        {
+          "evidence_id": "bsrc-d82704091caaa754871d2f22",
+          "method_id": "entity-unknown",
+          "line": 25,
+          "expression": "i.innerHTML=B(a,b,l,\"display\")",
+          "role": "SINK"
+        }
+      ]
+    }
+  ],
+  "requests": [],
+  "leads": [],
+  "disposition": "Two plausible CWE-79 stored-XSS hypotheses are supported: job-group appname/title values and user usernames can pass length/presence validation, reach database-backed list responses, and be assigned through the supplied DataTables innerHTML path. The permission interceptor is registered for /** in bsrc-72239a21ad5dcf72fe68409c, and its shown logic requires login by default and enforces adminuser=true where annotated; this limits exploitability but is not output encoding. No grounded CWE-22, CWE-78, or CWE-94 candidate is present in the supplied evidence. The supplied Freemarker configuration in bsrc-7fadbbe39b0dfe7ed18bedd2 and script includes in bsrc-89bb9eda49408ceaf58c680c and bsrc-3aa2371a34c74c93d19078a1 identify resource loading but do not show attacker-controlled paths, shell interpretation, dynamic code evaluation, or unsafe template expression construction."
+}

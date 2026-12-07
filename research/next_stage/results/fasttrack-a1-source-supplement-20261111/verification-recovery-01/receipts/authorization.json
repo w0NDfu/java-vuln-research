@@ -1,0 +1,21 @@
+{
+  "basis": "User explicitly requested direct verification after the timeout fix.",
+  "maximum_model_requests": 1,
+  "tokens": 34312,
+  "seconds": 240,
+  "read_timeout": 180,
+  "connect_timeout": 15,
+  "write_timeout": 30,
+  "pool_timeout": 15,
+  "completion_tokens": 4096,
+  "automatic_retry": false,
+  "automatic_restart": false,
+  "historical_reported_increment_tokens": 7236,
+  "historical_unsettled_reserved_tokens": 6452,
+  "historical_output_modified": false,
+  "reexecute_main": false,
+  "additional_reasoning": false,
+  "candidate_id": "bcand-fea5bcacc1ddf89fb91f7179",
+  "input_file_sha256": "586cb8dc3c7f63b9e4aa9feab4cb83737313b5e5c9ed38bd3a10c1d9a7a09d64",
+  "repair_manifest_sha256": "08ff100c3e597e18af4762da3aff028a5af6f032878f1033c55491ea2b294c8d"
+}

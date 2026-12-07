@@ -1,0 +1,306 @@
+{
+  "phase": "batch-002",
+  "status": "COMPLETE",
+  "selected": [
+    {
+      "method_id": "entity-f0d17c18629e6cb2b110944a",
+      "name": "com.xuxueli.executor.sample.nutz.jobhandler.HttpJobHandler.execute",
+      "signature": "execute(String)",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-nutz/src/main/java/com/xuxueli/executor/sample/nutz/jobhandler/HttpJobHandler.java",
+      "start_line": 21,
+      "end_line": 118,
+      "calls": [
+        "BufferedReader",
+        "DataOutputStream",
+        "InputStreamReader",
+        "RuntimeException",
+        "StringBuilder",
+        "URL",
+        "append",
+        "asList",
+        "close",
+        "connect",
+        "contains",
+        "disconnect",
+        "flush",
+        "getBytes",
+        "getInputStream",
+        "getOutputStream",
+        "getResponseCode",
+        "indexOf",
+        "length",
+        "log",
+        "openConnection",
+        "readLine",
+        "setConnectTimeout",
+        "setDoInput"
+      ],
+      "scores": {
+        "CWE-22": 6,
+        "CWE-78": 6,
+        "CWE-79": 9,
+        "CWE-94": 2
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-1f7921b8ce2946c8c9894a5a",
+      "selection_group": "CWE-79",
+      "selection_rank": 6,
+      "declaration": {
+        "method_id": "entity-1f7921b8ce2946c8c9894a5a",
+        "entity_id": "entity-1f7921b8ce2946c8c9894a5a",
+        "file": "xxl-job-executor-samples/xxl-job-executor-sample-nutz/src/main/java/com/xuxueli/executor/sample/nutz/jobhandler/HttpJobHandler.java",
+        "type": "com.xuxueli.executor.sample.nutz.jobhandler.HttpJobHandler",
+        "name": "com.xuxueli.executor.sample.nutz.jobhandler.HttpJobHandler.execute",
+        "signature": "execute(String)",
+        "start_line": 21,
+        "end_line": 118
+      }
+    },
+    {
+      "method_id": "entity-32938b817ff931418c2ccd44",
+      "name": "com.xxl.job.core.handler.impl.MethodJobHandler.destroy",
+      "signature": "destroy()",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/MethodJobHandler.java",
+      "start_line": 39,
+      "end_line": 44,
+      "calls": [
+        "invoke"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 3
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-32938b817ff931418c2ccd44",
+      "selection_group": "CWE-94",
+      "selection_rank": 6,
+      "declaration": {
+        "method_id": "entity-32938b817ff931418c2ccd44",
+        "entity_id": "entity-32938b817ff931418c2ccd44",
+        "file": "xxl-job-core/src/main/java/com/xxl/job/core/handler/impl/MethodJobHandler.java",
+        "type": "com.xxl.job.core.handler.impl.MethodJobHandler",
+        "name": "com.xxl.job.core.handler.impl.MethodJobHandler.destroy",
+        "signature": "destroy()",
+        "start_line": 39,
+        "end_line": 44
+      }
+    },
+    {
+      "method_id": "entity-030eba8a34cb10b5ac687486",
+      "name": "com.xxl.job.core.util.FileUtil.deleteFile",
+      "signature": "deleteFile(String)",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+      "start_line": 42,
+      "end_line": 48,
+      "calls": [
+        "File",
+        "delete",
+        "exists"
+      ],
+      "scores": {
+        "CWE-22": 7,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-030eba8a34cb10b5ac687486",
+      "selection_group": "CWE-22",
+      "selection_rank": 7,
+      "declaration": {
+        "method_id": "entity-030eba8a34cb10b5ac687486",
+        "entity_id": "entity-030eba8a34cb10b5ac687486",
+        "file": "xxl-job-core/src/main/java/com/xxl/job/core/util/FileUtil.java",
+        "type": "com.xxl.job.core.util.FileUtil",
+        "name": "com.xxl.job.core.util.FileUtil.deleteFile",
+        "signature": "deleteFile(String)",
+        "start_line": 42,
+        "end_line": 48
+      }
+    },
+    {
+      "method_id": "entity-1783061d2d46f45a606ca8d7",
+      "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.httpJobHandler",
+      "signature": "httpJobHandler(String)",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+      "start_line": 121,
+      "end_line": 218,
+      "calls": [
+        "BufferedReader",
+        "DataOutputStream",
+        "InputStreamReader",
+        "RuntimeException",
+        "StringBuilder",
+        "URL",
+        "append",
+        "asList",
+        "close",
+        "connect",
+        "contains",
+        "disconnect",
+        "flush",
+        "getBytes",
+        "getInputStream",
+        "getOutputStream",
+        "getResponseCode",
+        "indexOf",
+        "length",
+        "log",
+        "openConnection",
+        "readLine",
+        "setConnectTimeout",
+        "setDoInput"
+      ],
+      "scores": {
+        "CWE-22": 6,
+        "CWE-78": 5,
+        "CWE-79": 9,
+        "CWE-94": 2
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-5b44acc2d8cfd40ef796157d",
+      "selection_group": "CWE-79",
+      "selection_rank": 7,
+      "declaration": {
+        "method_id": "entity-5b44acc2d8cfd40ef796157d",
+        "entity_id": "entity-5b44acc2d8cfd40ef796157d",
+        "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+        "type": "com.xxl.job.executor.service.jobhandler.SampleXxlJob",
+        "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.httpJobHandler",
+        "signature": "httpJobHandler(String)",
+        "start_line": 121,
+        "end_line": 218
+      }
+    }
+  ],
+  "detail": null,
+  "resources_total": {
+    "physical_requests": 72,
+    "reported_tokens": 1254127,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "resources_phase": {
+    "physical_requests": 9,
+    "reported_tokens": 153815,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "tool_calls_total": 124,
+  "tools_phase": 11,
+  "elapsed_seconds": 2235.2550529940017,
+  "pending_queue": [],
+  "proposals": [
+    {
+      "phase": "batch-002",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Caller-supplied filename reaches file deletion without path containment",
+        "input_reason": "The public utility accepts fileName from its caller. If a caller passes an untrusted pathname without restricting its resolved location, that input selects the deletion target.",
+        "effect_reason": "The method constructs a File directly from fileName and deletes it when it exists. Absolute paths or relative traversal segments could select an existing file outside an intended directory.",
+        "guard_analysis": "The sole visible guard, file.exists(), checks existence but does not restrict the pathname to an authorized directory. The complete supplied method contains no canonicalization, containment check, or filename allowlist.",
+        "conditions": [
+          "A caller allows an untrusted party to influence fileName.",
+          "The caller does not independently enforce containment within an authorized directory.",
+          "The selected target exists and the executor process has permission to delete it."
+        ],
+        "uncertainties": [
+          "No caller is supplied, so actual untrusted input reachability and upstream validation remain unknown.",
+          "The intended deletion directory and deployment filesystem permissions are unknown.",
+          "File.delete() can fail; the method ignores its return value."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-7cf898f4322889640d188f43",
+            "method_id": "entity-030eba8a34cb10b5ac687486",
+            "line": 42,
+            "expression": "public static void deleteFile(String fileName)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-7cf898f4322889640d188f43",
+            "method_id": "entity-030eba8a34cb10b5ac687486",
+            "line": 44,
+            "expression": "new File(fileName)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-7cf898f4322889640d188f43",
+            "method_id": "entity-030eba8a34cb10b5ac687486",
+            "line": 45,
+            "expression": "file.exists()",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-7cf898f4322889640d188f43",
+            "method_id": "entity-030eba8a34cb10b5ac687486",
+            "line": 46,
+            "expression": "file.delete()",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 68,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-002",
+      "draft": {
+        "cwe": "CWE-22",
+        "title": "Caller-controlled filename may permit deletion outside an intended directory",
+        "input_reason": "The public utility accepts fileName and uses it directly as a filesystem path. This is potentially unsafe if a caller supplies an untrusted filename expected to remain within a designated directory.",
+        "effect_reason": "The supplied path becomes a File and reaches file.delete(), allowing deletion of an existing filesystem entry accessible to the process without local path containment checks.",
+        "guard_analysis": "The file.exists() check at line 45 checks existence only. The method does not reject absolute paths or parent-directory segments, resolve a trusted base directory, or verify containment before deletion.",
+        "conditions": [
+          "A caller permits an attacker to influence fileName across a boundary where deletion should be confined to an intended directory.",
+          "The supplied path resolves to an existing entry outside that directory and the process has permission to delete it."
+        ],
+        "uncertainties": [
+          "No callers were identified by the supplied graph lookup or search for FileUtil.deleteFile(; runtime reachability and attacker influence are unconfirmed.",
+          "Caller-side validation, path construction, and any intended directory restriction are not shown.",
+          "The return value of file.delete() is ignored, so successful deletion depends on filesystem permissions and entry state."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-7cf898f4322889640d188f43",
+            "method_id": "entity-030eba8a34cb10b5ac687486",
+            "line": 42,
+            "expression": "public static void deleteFile(String fileName)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-7cf898f4322889640d188f43",
+            "method_id": "entity-030eba8a34cb10b5ac687486",
+            "line": 44,
+            "expression": "File file = new File(fileName);",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-7cf898f4322889640d188f43",
+            "method_id": "entity-030eba8a34cb10b5ac687486",
+            "line": 45,
+            "expression": "if (file.exists())",
+            "role": "GUARD"
+          },
+          {
+            "evidence_id": "bsrc-7cf898f4322889640d188f43",
+            "method_id": "entity-030eba8a34cb10b5ac687486",
+            "line": 46,
+            "expression": "file.delete();",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 69,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    }
+  ],
+  "unverified_candidates": [],
+  "retained": 12,
+  "stop": null,
+  "last_error": null
+}

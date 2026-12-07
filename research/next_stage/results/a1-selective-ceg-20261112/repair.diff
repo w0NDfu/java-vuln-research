@@ -1,0 +1,12 @@
+--- sealed-run-01/selective_ceg.py
++++ repaired/selective_ceg.py
+@@ -124,7 +124,8 @@
+             self.last_context = deepcopy(context)
+             body = self.augment(context)
+             self.event('selective_catalog', focus=focus, available=stats['eligible'],
+-                       index_bytes=len(canonical_json(body['codeql_catalog']).encode()),
++                       index_bytes=len(canonical_json(body.get('codeql_catalog', {})).encode())
++                                   if 'codeql_catalog' in body else 0,
+                        selected_full_fact_ids=list(self.delivered))
+             admitted = self.admit(body, reserve_verification=True, dry_run=True)
+             if not admitted and self.admit.last_denial == 'CEG_SUBBUDGET_EXHAUSTED':

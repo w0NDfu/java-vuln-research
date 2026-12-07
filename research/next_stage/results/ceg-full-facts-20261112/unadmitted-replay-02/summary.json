@@ -1,0 +1,543 @@
+{
+  "dispatches": 12,
+  "responses": 12,
+  "reported_tokens": 1420996,
+  "unknown_usage_estimates": 0,
+  "original_batch_unchanged": true,
+  "items": [
+    {
+      "sample": "pool_0030",
+      "model": "gpt-6-luna",
+      "request_key": "aef726acd446c28401033ef3ba9869ba5fa4597901e5047a94442b7d2f54915c",
+      "full_fact_count": 376,
+      "request_bytes": 468305,
+      "original_reserve_estimate": 228661,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 181692,
+        "completion_tokens": 544,
+        "total_tokens": 182236,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 181689
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 448,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "req_fd96a142fc8e411c861935be16956086",
+        "elapsed_seconds": 38.003
+      },
+      "seconds": 39.239
+    },
+    {
+      "sample": "pool_0032",
+      "model": "gpt-6-luna",
+      "request_key": "7a3a859306371f7630a3aba884a5db400b69968af03b40f6300145120ed49df0",
+      "full_fact_count": 40,
+      "request_bytes": 59092,
+      "original_reserve_estimate": 30548,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 21434,
+        "completion_tokens": 630,
+        "total_tokens": 22064,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 21432
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 386,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "708c03d2-909c-41ac-b62f-cec75d77871c",
+        "elapsed_seconds": 8.059
+      },
+      "seconds": 9.272
+    },
+    {
+      "sample": "pool_0055",
+      "model": "gpt-6-luna",
+      "request_key": "614fdb2d92bf59a3b73251954c1d3610d6b8d30144cfb321085f7f17a0adaf53",
+      "full_fact_count": 390,
+      "request_bytes": 533921,
+      "original_reserve_estimate": 241858,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 192062,
+        "completion_tokens": 450,
+        "total_tokens": 192512,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 192060
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 341,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "2831f029-d93c-4025-9860-513e47811a0d",
+        "elapsed_seconds": 14.514
+      },
+      "seconds": 15.741
+    },
+    {
+      "sample": "pool_0061",
+      "model": "gpt-6-luna",
+      "request_key": "51199c3b7f55c2a88c5d91512e29ecea3b7c3e8a37b2bb33b96819798d7088fc",
+      "full_fact_count": 541,
+      "request_bytes": 685893,
+      "original_reserve_estimate": 319363,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 254706,
+        "completion_tokens": 2780,
+        "total_tokens": 257486,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 254704
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1959,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "f45cd520-041a-429b-a0f9-3df4f769c286",
+        "elapsed_seconds": 24.739
+      },
+      "seconds": 25.953
+    },
+    {
+      "sample": "pool_0062",
+      "model": "gpt-6-luna",
+      "request_key": "1e92f26bd138259081e1f454a39bf3d1ef71e5bb9c6a1f8c2457ee9b930a3768",
+      "full_fact_count": 178,
+      "request_bytes": 229940,
+      "original_reserve_estimate": 111334,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 86779,
+        "completion_tokens": 351,
+        "total_tokens": 87130,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 86776
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 178,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 13,
+          "engine_ttft_ms": 419,
+          "engine_ttlt_ms": 4848,
+          "pre_inference_ms": 148,
+          "service_tbt_ms": 13,
+          "service_ttft_ms": 802,
+          "service_ttlt_ms": 5225,
+          "user_visible_ttft_ms": 654
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "7667e261-9366-4a22-a716-990bca82afd8",
+        "elapsed_seconds": 21.164
+      },
+      "seconds": 22.369
+    },
+    {
+      "sample": "pool_0064",
+      "model": "gpt-6-luna",
+      "request_key": "6de6bac09989e2b2e381b99eed4314d12872a465e4bfcdec1280028ac8e1a93e",
+      "full_fact_count": 140,
+      "request_bytes": 201651,
+      "original_reserve_estimate": 94794,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 73349,
+        "completion_tokens": 2176,
+        "total_tokens": 75525,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 73346
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1461,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 8,
+          "engine_ttft_ms": 1388,
+          "engine_ttlt_ms": 19547,
+          "pre_inference_ms": 120,
+          "service_tbt_ms": 8,
+          "service_ttft_ms": 1600,
+          "service_ttlt_ms": 19743,
+          "user_visible_ttft_ms": 1480
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "1cbcb157-52fd-45d3-9921-c9823db793ef",
+        "elapsed_seconds": 36.673
+      },
+      "seconds": 37.876
+    },
+    {
+      "sample": "pool_0077",
+      "model": "gpt-6-luna",
+      "request_key": "29fe9c06b059e23581e4e8c785dcc61f55c7bd247cef5e1450c667fabbd528a0",
+      "full_fact_count": 150,
+      "request_bytes": 198328,
+      "original_reserve_estimate": 91056,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 70228,
+        "completion_tokens": 159,
+        "total_tokens": 70387,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 70225
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 52,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 10,
+          "engine_ttft_ms": 588,
+          "engine_ttlt_ms": 2246,
+          "pre_inference_ms": 237,
+          "service_tbt_ms": 12,
+          "service_ttft_ms": 1108,
+          "service_ttlt_ms": 3040,
+          "user_visible_ttft_ms": 871
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "ced18488-9b3b-434e-93c9-86fa338b1d12",
+        "elapsed_seconds": 12.287
+      },
+      "seconds": 13.489
+    },
+    {
+      "sample": "pool_0081",
+      "model": "gpt-6-luna",
+      "request_key": "98cff13b8a8d3258aa96999bb02a5c8bbff4eb24448c2bc7982c6effc994187b",
+      "full_fact_count": 369,
+      "request_bytes": 453756,
+      "original_reserve_estimate": 218534,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 173274,
+        "completion_tokens": 802,
+        "total_tokens": 174076,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 173271
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 668,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "req_30be48ffa8dd4d89925b6b65258ca74a",
+        "elapsed_seconds": 31.484
+      },
+      "seconds": 32.669
+    },
+    {
+      "sample": "pool_0087",
+      "model": "gpt-6-luna",
+      "request_key": "60197eea8533eb6fb130927e5a17a9d28744c82273238670bca255e6e6bb75e4",
+      "full_fact_count": 116,
+      "request_bytes": 168547,
+      "original_reserve_estimate": 80710,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 61895,
+        "completion_tokens": 2498,
+        "total_tokens": 64393,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 61893
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1410,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "229a25e6-7383-443c-874d-0e9689678ccc",
+        "elapsed_seconds": 14.185
+      },
+      "seconds": 14.185
+    },
+    {
+      "sample": "pool_0106",
+      "model": "gpt-6-luna",
+      "request_key": "71642c364c9b05d8d27a66117672fcc34075c16a66d19c9f56f32cef2a11749c",
+      "full_fact_count": 289,
+      "request_bytes": 391958,
+      "original_reserve_estimate": 179644,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 141952,
+        "completion_tokens": 780,
+        "total_tokens": 142732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 141950
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 669,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "9a34d7ec-2e2b-4b04-96d5-0b068d2b3565",
+        "elapsed_seconds": 10.492
+      },
+      "seconds": 10.492
+    },
+    {
+      "sample": "pool_0111",
+      "model": "gpt-6-luna",
+      "request_key": "77d14ee7bb3fe5555f23486c382b7e421db2e6969d571c395d7a0ed091b89843",
+      "full_fact_count": 282,
+      "request_bytes": 365664,
+      "original_reserve_estimate": 170838,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 134862,
+        "completion_tokens": 379,
+        "total_tokens": 135241,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 134860
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 268,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "d811a627-7e50-45ae-8fa2-77c3b7c83b0c",
+        "elapsed_seconds": 8.794
+      },
+      "seconds": 8.794
+    },
+    {
+      "sample": "pool_0114",
+      "model": "gpt-6-luna",
+      "request_key": "7e6404be91ab5182862d969ca1836fd07b4c800f9d3ec6f947b562983eb4d3fd",
+      "full_fact_count": 32,
+      "request_bytes": 47760,
+      "original_reserve_estimate": 24883,
+      "status": "RESPONSE",
+      "usage": {
+        "prompt_tokens": 16810,
+        "completion_tokens": 404,
+        "total_tokens": 17214,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "cache_write_tokens": 16808
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 243,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "metadata": {
+        "finish_reason": "stop",
+        "returned_model": "gpt-6-luna",
+        "reported_cost": null,
+        "transport": "openai_sdk",
+        "max_retries": 0,
+        "timeout": {
+          "connect": 15.0,
+          "read": 180.0,
+          "write": 30.0,
+          "pool": 15.0
+        },
+        "http_status": 200,
+        "request_id": "b282f71d-c41a-4c2f-910a-ca4493ecce8e",
+        "elapsed_seconds": 7.054
+      },
+      "seconds": 7.054
+    }
+  ]
+}

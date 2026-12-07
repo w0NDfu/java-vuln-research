@@ -1,0 +1,2105 @@
+{
+  "strategy": "A1",
+  "rows": [
+    {
+      "method_id": "entity-5171ed68e8b72a685b631c03",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.DescriptorImpl.newInstance",
+      "signature": "newInstance(StaplerRequest,JSONObject)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 187,
+      "end_line": 213,
+      "calls": [
+        "ResolveScmStep",
+        "add",
+        "bindJSON",
+        "get",
+        "getJSONObject",
+        "getString",
+        "optBoolean",
+        "put",
+        "setIgnoreErrors",
+        "size"
+      ],
+      "scores": {
+        "CWE-22": 3,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-a76f10b290e7bdeec1098dcf",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.start",
+      "signature": "start(StepContext)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 139,
+      "end_line": 142,
+      "calls": [
+        "Execution"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 4,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-82ec465f5ca960f462ca4a6b",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.run",
+      "signature": "run()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 267,
+      "end_line": 284,
+      "calls": [
+        "AbortException",
+        "ObserverImpl",
+        "build",
+        "fetch",
+        "get",
+        "getContext",
+        "getHead",
+        "getLogger",
+        "getName",
+        "printf",
+        "println",
+        "result"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 7,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-21a5ea38e3ed9532b747b698",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.DescriptorImpl.newInstance",
+      "signature": "newInstance(StaplerRequest,JSONObject)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+      "start_line": 180,
+      "end_line": 208,
+      "calls": [
+        "FormException",
+        "JobPropertyStep",
+        "add",
+        "asSubclass",
+        "entrySet",
+        "get",
+        "getClassLoader",
+        "getDescriptorOrDie",
+        "getJSONObject",
+        "getKey",
+        "getStapler",
+        "getValue",
+        "getWebApp",
+        "loadClass",
+        "newInstance",
+        "replace"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 5
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-07c567221df58427283c0aa4",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.getSCMSourceCriteria",
+      "signature": "getSCMSourceCriteria(SCMSource)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+      "start_line": 72,
+      "end_line": 104,
+      "calls": [
+        "SCMSourceCriteria",
+        "equals",
+        "format",
+        "getAlternativePath",
+        "getClass",
+        "getLogger",
+        "getType",
+        "hashCode",
+        "isHead",
+        "isInstance",
+        "stat"
+      ],
+      "scores": {
+        "CWE-22": 3,
+        "CWE-78": 2,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7cc0ca1bd2a6866200be7eb7",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.SCMVar.getValue",
+      "signature": "getValue(CpsScript)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+      "start_line": 66,
+      "end_line": 112,
+      "calls": [
+        "$build",
+        "AbortException",
+        "IllegalStateException",
+        "SCMRevisionAction",
+        "addAction",
+        "asFlowExecutionOwner",
+        "build",
+        "fetch",
+        "get",
+        "getAction",
+        "getBranch",
+        "getDefinition",
+        "getDescriptorByType",
+        "getDisplayName",
+        "getHead",
+        "getListener",
+        "getName",
+        "getParent",
+        "getProperty",
+        "getRevision",
+        "getSCMSource",
+        "getScm",
+        "getSourceId"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 4,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-13ddee99b51542700d0b0783",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.newInstance",
+      "signature": "newInstance(Branch)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+      "start_line": 53,
+      "end_line": 57,
+      "calls": [
+        "WorkflowJob",
+        "getEncodedName",
+        "getOwner",
+        "setBranch"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 1,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f02ce860c8e70c8283feb461",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.getPropertiesMap",
+      "signature": "getPropertiesMap()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+      "start_line": 87,
+      "end_line": 89,
+      "calls": [
+        "toMap"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-64ec07480df15ffe9393d2f6",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.getFilePathWithSuffix",
+      "signature": "getFilePathWithSuffix(FilePath)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "start_line": 218,
+      "end_line": 220,
+      "calls": [
+        "getFilePathSuffix",
+        "withSuffix"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 2,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-58b8de654e3a052ea23a8d4e",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.Execution.run",
+      "signature": "run()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+      "start_line": 97,
+      "end_line": 159,
+      "calls": [
+        "AbortException",
+        "BulkChange",
+        "DepthFirstScanner",
+        "JobPropertyTrackerAction",
+        "NodeStepTypePredicate",
+        "abort",
+        "addProperty",
+        "asFlowExecutionOwner",
+        "commit",
+        "contains",
+        "findFirstMatch",
+        "get",
+        "getAction",
+        "getAllProperties",
+        "getClass",
+        "getDescriptor",
+        "getId",
+        "getJobPropertyDescriptors",
+        "getParent",
+        "getPreviousCompletedBuild",
+        "getSimpleName",
+        "isApplicable",
+        "log",
+        "removeProperty"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 2,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-9737e9e338e1f9ea9f772ce1",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.createDefinition",
+      "signature": "createDefinition()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+      "start_line": 49,
+      "end_line": 49,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-344c3e674209b0c6e5d0234e",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.getFilePathSuffix",
+      "signature": "getFilePathSuffix()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "start_line": 222,
+      "end_line": 224,
+      "calls": [
+        "getName",
+        "getProperty"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d642c492d5246af572506eb3",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.DescriptorImpl.DescriptorImpl",
+      "signature": "DescriptorImpl()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+      "start_line": 167,
+      "end_line": 169,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 2,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-101e773a398fb462be0c93ee",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.getSCMSourceCriteria",
+      "signature": "getSCMSourceCriteria(SCMSource)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+      "start_line": 51,
+      "end_line": 51,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-aa9589dbb1aceb3bc148581b",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.DescriptorImpl.getIconFilePathPattern",
+      "signature": "getIconFilePathPattern()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 148,
+      "end_line": 150,
+      "calls": [],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-bdf87ac786c0e0b4a1c92815",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.getBranch",
+      "signature": "getBranch(WorkflowJob)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+      "start_line": 59,
+      "end_line": 62,
+      "calls": [
+        "getBranch",
+        "getProperty"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5854a1630e4e675b87a9983e",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.DescriptorImpl.getPropertyDescriptors",
+      "signature": "getPropertyDescriptors()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+      "start_line": 210,
+      "end_line": 219,
+      "calls": [
+        "add",
+        "isApplicable",
+        "lookup"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-cb30bf5ca8524ca62c803380",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.decorateACL",
+      "signature": "decorateACL(ACL)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+      "start_line": 64,
+      "end_line": 82,
+      "calls": [
+        "ACL",
+        "equals",
+        "hasPermission"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-41f1495b3c53ed885eb3895e",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.DescriptorImpl.DescriptorImpl",
+      "signature": "DescriptorImpl()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "start_line": 232,
+      "end_line": 234,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 2,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-91b97084a2afefd88a1d085d",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.setBranch",
+      "signature": "setBranch(WorkflowJob,Branch)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+      "start_line": 64,
+      "end_line": 79,
+      "calls": [
+        "BranchJobProperty",
+        "addProperty",
+        "createDefinition",
+        "getProperty",
+        "log",
+        "save",
+        "setBranch",
+        "setDefinition"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-bc17dae5e9c589a191b2802e",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.HideSuperfluousBranchProperties.filter",
+      "signature": "filter(Object,Descriptor)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+      "start_line": 225,
+      "end_line": 231,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-cc24389fc31de41b6ea7a74a",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.Execution.Execution",
+      "signature": "Execution(StepContext,ResolveScmStep)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 257,
+      "end_line": 262,
+      "calls": [
+        "getSource",
+        "getTargets",
+        "isIgnoreErrors",
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 2,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-626b5ed67c58fc41b6d90a96",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.isProject",
+      "signature": "isProject(Item)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+      "start_line": 81,
+      "end_line": 83,
+      "calls": [
+        "getProperty"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-72c4e8fa90a45cffda02ef52",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyTrackerAction.JobPropertyTrackerAction",
+      "signature": "JobPropertyTrackerAction(List<JobProperty>)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyTrackerAction.java",
+      "start_line": 23,
+      "end_line": 27,
+      "calls": [
+        "add",
+        "getDescriptor",
+        "getId"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7287a487f664304a9da8d397",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.ReadTrustedStep",
+      "signature": "ReadTrustedStep(String)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "start_line": 75,
+      "end_line": 77,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-33de4d4a9d41977374bf6119",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.SCMBinder",
+      "signature": "SCMBinder(String)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "start_line": 75,
+      "end_line": 77,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 2,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-93c8340e24bb021b290de3bb",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowBranchProjectFactory.AbstractWorkflowBranchProjectFactoryDescriptor.isApplicable",
+      "signature": "isApplicable(Class<?extends MultiBranchProject>)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowBranchProjectFactory.java",
+      "start_line": 87,
+      "end_line": 90,
+      "calls": [
+        "isAssignableFrom"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f0e42e6e3c136e5dfbd9bedc",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyTrackerAction.getJobPropertyDescriptors",
+      "signature": "getJobPropertyDescriptors()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyTrackerAction.java",
+      "start_line": 29,
+      "end_line": 31,
+      "calls": [
+        "unmodifiableSet"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3d7967ade31cabd0007fa689",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.getPath",
+      "signature": "getPath()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "start_line": 79,
+      "end_line": 81,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-06af5964d11187017fd1ae2f",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.createDefinition",
+      "signature": "createDefinition()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+      "start_line": 68,
+      "end_line": 70,
+      "calls": [
+        "SCMBinder"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 2,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0e57d4e4c26ebe13b596a194",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowMultiBranchProjectFactory.doCreateProject",
+      "signature": "doCreateProject(ItemGroup<?>,String,Map<String,Object>)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+      "start_line": 48,
+      "end_line": 53,
+      "calls": [
+        "WorkflowMultiBranchProject",
+        "customize"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-cef1acd5349da6bf3b690671",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyTrackerAction.toString",
+      "signature": "toString()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyTrackerAction.java",
+      "start_line": 33,
+      "end_line": 36,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ffb31f61fad3abb3b6f40eeb",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.DescriptorImpl.getDisplayName",
+      "signature": "getDisplayName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "start_line": 240,
+      "end_line": 243,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-247508b4c508f2f6570ed092",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowMultiBranchProjectFactory.updateExistingProject",
+      "signature": "updateExistingProject(MultiBranchProject<?,?>,Map<String,Object>,TaskListener)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+      "start_line": 55,
+      "end_line": 59,
+      "calls": [
+        "customize"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-76e075b0f352177b2d50ead8",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.ObserverImpl.observe",
+      "signature": "observe(SCMHead,SCMRevision)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 330,
+      "end_line": 335,
+      "calls": [
+        "containsKey",
+        "getName",
+        "put"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e881168d9fc21c1d33d39320",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.DescriptorImpl.isApplicable",
+      "signature": "isApplicable(Descriptor)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 161,
+      "end_line": 174,
+      "calls": [
+        "WorkflowJob",
+        "isApplicable",
+        "log"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 2,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-79d005564be7343cfd385856",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowMultiBranchProjectFactory.customize",
+      "signature": "customize(WorkflowMultiBranchProject)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+      "start_line": 61,
+      "end_line": 61,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2ac9f7c7d234b608f25108b4",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.readResolve",
+      "signature": "readResolve()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "start_line": 68,
+      "end_line": 73,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-24c3fdd4ccd8d971f4853145",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowMultiBranchProjectFactory.PerFolderAdder.type",
+      "signature": "type()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+      "start_line": 65,
+      "end_line": 67,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3e023fe29ff3b1186650663b",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty.DescriptorImpl.suggestFor",
+      "signature": "suggestFor(Item)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+      "start_line": 83,
+      "end_line": 110,
+      "calls": [
+        "filter",
+        "findFirst",
+        "get",
+        "getBranch",
+        "getBranchPropertyStrategy",
+        "getHead",
+        "getHint",
+        "getParent",
+        "getPropertiesFor",
+        "getProperty",
+        "getSCMSource",
+        "getSourceId",
+        "isPresent",
+        "stream"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-911c42a62009da4e7c403c1b",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.AbstractWorkflowMultiBranchProjectFactory.PerFolderAdder.createFor",
+      "signature": "createFor(OrganizationFolder)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/AbstractWorkflowMultiBranchProjectFactory.java",
+      "start_line": 69,
+      "end_line": 76,
+      "calls": [
+        "LocalAction",
+        "emptySet",
+        "get",
+        "getProjectFactories",
+        "hasPermission",
+        "singleton"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8296aff3a56a7d390755c856",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.readResolve",
+      "signature": "readResolve()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+      "start_line": 46,
+      "end_line": 51,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-df58d705c41d52388d0c97d0",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.BranchJobProperty",
+      "signature": "BranchJobProperty(Branch)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+      "start_line": 50,
+      "end_line": 52,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-e3d1c05f9034e84ff27f025d",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.setScriptPath",
+      "signature": "setScriptPath(String)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+      "start_line": 55,
+      "end_line": 62,
+      "calls": [
+        "isEmpty"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ea125fd00f4708a2bcf80203",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.getBranch",
+      "signature": "getBranch()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+      "start_line": 54,
+      "end_line": 57,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0136f1479dc79349af6afd83",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.HideMeElsewhere.filter",
+      "signature": "filter(Object,Descriptor)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "start_line": 160,
+      "end_line": 166,
+      "calls": [
+        "getParent"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c3d5aa275c733f5aa97ce55d",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.getScriptPath",
+      "signature": "getScriptPath()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+      "start_line": 64,
+      "end_line": 66,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-2d51aa3a095b36cfbb845f96",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.setBranch",
+      "signature": "setBranch(Branch)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+      "start_line": 59,
+      "end_line": 62,
+      "calls": [
+        "getClass"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1cbae740094d9ea3227f65f1",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.readResolve",
+      "signature": "readResolve()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+      "start_line": 44,
+      "end_line": 49,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-56c77ad101f729d9bdfb1373",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.isBuildable",
+      "signature": "isBuildable()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+      "start_line": 84,
+      "end_line": 89,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-a6b67f783fd7a9c7a6b1d9b0",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.setScriptPath",
+      "signature": "setScriptPath(String)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+      "start_line": 51,
+      "end_line": 58,
+      "calls": [
+        "isEmpty"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-60a7be5fdc02c98f4241d62d",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.DescriptorImpl.getDisplayName",
+      "signature": "getDisplayName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+      "start_line": 93,
+      "end_line": 96,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7b2dac6ea3e42f37e3a729f4",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.getScriptPath",
+      "signature": "getScriptPath()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+      "start_line": 60,
+      "end_line": 60,
+      "calls": [],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-a2e865f9727f228452fcead2",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.AlternativeUiTextProviderImpl.getText",
+      "signature": "getText(Message<T>,T)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+      "start_line": 103,
+      "end_line": 113,
+      "calls": [
+        "getBranch",
+        "getHead",
+        "getPronoun",
+        "getProperty"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d9b25c6a5e488e0ea090dab0",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.newProjectFactory",
+      "signature": "newProjectFactory()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+      "start_line": 68,
+      "end_line": 72,
+      "calls": [
+        "WorkflowBranchProjectFactory",
+        "setScriptPath"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-304d2c36c29b622ec0b15cc3",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty.getHint",
+      "signature": "getHint()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+      "start_line": 41,
+      "end_line": 43,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-cd26563b41531f24f129e8fa",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty.DurabilityHintBranchProperty",
+      "signature": "DurabilityHintBranchProperty(FlowDurabilityHint)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+      "start_line": 45,
+      "end_line": 48,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-77b154a2bae7429ddaf9906d",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.DescriptorImpl.getDisplayName",
+      "signature": "getDisplayName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+      "start_line": 108,
+      "end_line": 111,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-c180a4808c8f555c447cc5ec",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.ResolveScmStep",
+      "signature": "ResolveScmStep(SCMSource,List<String>)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 91,
+      "end_line": 95,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b7d83c355687d1c84a4c1720",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty.jobDecorator",
+      "signature": "jobDecorator(Class<P>)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+      "start_line": 51,
+      "end_line": 54,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4c7bd0f5ae9318d91b302e4d",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.DescriptorImpl.getDescription",
+      "signature": "getDescription()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 143,
+      "end_line": 146,
+      "calls": [
+        "WorkflowMultiBranchProject_Description"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-271cb6bcc03014eb5476c94a",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.getSource",
+      "signature": "getSource()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 102,
+      "end_line": 105,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f015ae943493e132fce73ce1",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty.DescriptorImpl.getDisplayName",
+      "signature": "getDisplayName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+      "start_line": 59,
+      "end_line": 63,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-70648ca5702413a0d9a4666d",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.toString",
+      "signature": "toString()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 147,
+      "end_line": 154,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0a320b09cb19ab22de5a3d15",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty.DescriptorImpl.getDurabilityHintValues",
+      "signature": "getDurabilityHintValues()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+      "start_line": 65,
+      "end_line": 67,
+      "calls": [
+        "values"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-954bc79b0f1477b80b618d4d",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.DescriptorImpl.getFunctionName",
+      "signature": "getFunctionName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 173,
+      "end_line": 176,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-341638be70ea56586103eb9e",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty.DescriptorImpl.getDefaultDurabilityHint",
+      "signature": "getDefaultDurabilityHint()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+      "start_line": 69,
+      "end_line": 71,
+      "calls": [
+        "getDefaultDurabilityHint"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3e708e33cacb88a15b8671e6",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.DescriptorImpl.getDisplayName",
+      "signature": "getDisplayName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 181,
+      "end_line": 185,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0da58e73f84d56a87da732c8",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.DurabilityHintBranchProperty.DescriptorImpl.ordinal",
+      "signature": "ordinal()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/DurabilityHintBranchProperty.java",
+      "start_line": 74,
+      "end_line": 77,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f5eab86085418c107783ca77",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.JobPropertyStep",
+      "signature": "JobPropertyStep(List<JobProperty>)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+      "start_line": 77,
+      "end_line": 79,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-a3901ffbefe6731d5988ae96",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.DescriptorImpl.getDisplayName",
+      "signature": "getDisplayName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+      "start_line": 80,
+      "end_line": 83,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 1
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-1f0c561150bf6d946e45581d",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.ObserverImpl.result",
+      "signature": "result()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 317,
+      "end_line": 325,
+      "calls": [
+        "values"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-a0a3257e3c4eb81625784032",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.getProperties",
+      "signature": "getProperties()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+      "start_line": 81,
+      "end_line": 83,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-9d98a644a1863051bbed79fd",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.SCMVar.getName",
+      "signature": "getName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+      "start_line": 61,
+      "end_line": 64,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-02498590d87eb594410ad473",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.DescriptorImpl.getFunctionName",
+      "signature": "getFunctionName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+      "start_line": 171,
+      "end_line": 173,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-efbbd3c7b174d1d05dd1d2c3",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.SCMVar.Pickler.pickle",
+      "signature": "pickle(SCM)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMVar.java",
+      "start_line": 123,
+      "end_line": 126,
+      "calls": [
+        "XStreamPickle"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ee962fe667382f6696ff809d",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.JobPropertyStep.DescriptorImpl.getDisplayName",
+      "signature": "getDisplayName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/JobPropertyStep.java",
+      "start_line": 175,
+      "end_line": 178,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-24bf03bd4a47687b03b8a30f",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.getSCMSourceCriteria",
+      "signature": "getSCMSourceCriteria(SCMSource)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 78,
+      "end_line": 80,
+      "calls": [
+        "getProjectFactory",
+        "getSCMSourceCriteria"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8f63674f26ea8055bdbe5f9b",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.onLoad",
+      "signature": "onLoad(ItemGroup<?extends Item>,String)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 82,
+      "end_line": 112,
+      "calls": [
+        "addProperty",
+        "format",
+        "getAction",
+        "getFullName",
+        "getLastBuild",
+        "getNumber",
+        "getPreviousBuild",
+        "getProperty",
+        "log",
+        "onLoad",
+        "reconstructBranchJobProperty",
+        "values"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-fd6cb48e02e978ff7fbd0576",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.reconstructBranchJobProperty",
+      "signature": "reconstructBranchJobProperty(WorkflowJob,SCMRevisionAction)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 114,
+      "end_line": 134,
+      "calls": [
+        "Branch",
+        "BranchJobProperty",
+        "build",
+        "emptyList",
+        "equals",
+        "getHead",
+        "getId",
+        "getParent",
+        "getPropertiesFor",
+        "getRevision",
+        "getSource",
+        "getSourceId",
+        "getSources",
+        "getStrategy",
+        "isEmpty"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-5dfcfd179effd9b72c853c36",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.getSCMSourceCriteria",
+      "signature": "getSCMSourceCriteria(SCMSource)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+      "start_line": 64,
+      "end_line": 66,
+      "calls": [
+        "getSCMSourceCriteria",
+        "newProjectFactory"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 1,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-624fd3d77202e5db81459c10",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.DescriptorImpl.getFunctionName",
+      "signature": "getFunctionName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "start_line": 236,
+      "end_line": 238,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f630c9c80e207e16770b6439",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.getTargets",
+      "signature": "getTargets()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 112,
+      "end_line": 115,
+      "calls": [
+        "unmodifiableList"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8454deaace2fc1e445fe48b7",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.isIgnoreErrors",
+      "signature": "isIgnoreErrors()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 122,
+      "end_line": 124,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8c6afaa801d6edd77813bc27",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.setIgnoreErrors",
+      "signature": "setIgnoreErrors(boolean)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 131,
+      "end_line": 134,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-be545551134b53f04a5d6b72",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.DescriptorImpl.getRequiredContext",
+      "signature": "getRequiredContext()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 165,
+      "end_line": 168,
+      "calls": [
+        "singleton"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-00f624f76d2fa3e035da6e0d",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.DescriptorImpl.doCheckTarget",
+      "signature": "doCheckTarget(String)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 215,
+      "end_line": 220,
+      "calls": [
+        "error",
+        "isNotBlank",
+        "ok"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-9c45b83af3f19a17cae7e0c8",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.ObserverImpl.ObserverImpl",
+      "signature": "ObserverImpl(List<String>)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 303,
+      "end_line": 310,
+      "calls": [
+        "getClass",
+        "isNotBlank",
+        "put"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d7d9ef51208d6b44baf1c9d4",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ResolveScmStep.ObserverImpl.isObserving",
+      "signature": "isObserving()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ResolveScmStep.java",
+      "start_line": 340,
+      "end_line": 343,
+      "calls": [
+        "iterator",
+        "next",
+        "values"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b09cd201832115b0ba229084",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.DescriptorImpl.getDisplayName",
+      "signature": "getDisplayName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "start_line": 150,
+      "end_line": 153,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-d70a1c6002d82d1fa180a5dc",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.WarningNote.annotate",
+      "signature": "annotate(Object,MarkupText,int)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "start_line": 174,
+      "end_line": 177,
+      "calls": [
+        "addMarkup",
+        "length"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-49bed5abf1b3730e90e482c6",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.WarningNote.DescriptorImpl.getDisplayName",
+      "signature": "getDisplayName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "start_line": 180,
+      "end_line": 183,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-336433f854f8f76e1e7fbde4",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.WorkflowBranchProjectFactory",
+      "signature": "WorkflowBranchProjectFactory()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+      "start_line": 53,
+      "end_line": 53,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-84075f06c1eb2ee6f3c7fc81",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.WorkflowMultiBranchProject",
+      "signature": "WorkflowMultiBranchProject(ItemGroup,String)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 69,
+      "end_line": 71,
+      "calls": [
+        "super"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f53299305cf2c0baeb9f87a1",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.newProjectFactory",
+      "signature": "newProjectFactory()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 73,
+      "end_line": 76,
+      "calls": [
+        "WorkflowBranchProjectFactory"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ce4fb01f0da5187cb9835066",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.DescriptorImpl.getDisplayName",
+      "signature": "getDisplayName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 138,
+      "end_line": 141,
+      "calls": [
+        "WorkflowMultiBranchProject_DisplayName"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-7818701ab65db9a02ee54fbc",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.DescriptorImpl.getIconClassName",
+      "signature": "getIconClassName()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 152,
+      "end_line": 155,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4dfec021bddd8b6f9609ecc0",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.DescriptorImpl.newInstance",
+      "signature": "newInstance(ItemGroup,String)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 157,
+      "end_line": 159,
+      "calls": [
+        "WorkflowMultiBranchProject"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-4fa3ecf8272eac6076e6fae8",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.PerFolderAdder.type",
+      "signature": "type()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 198,
+      "end_line": 200,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-8d7b4df90ce64750b0c4c379",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject.PerFolderAdder.createFor",
+      "signature": "createFor(WorkflowMultiBranchProject)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProject.java",
+      "start_line": 202,
+      "end_line": 209,
+      "calls": [
+        "LocalAction",
+        "emptySet",
+        "hasPermission",
+        "singleton"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-458224bcc501be375611a7e6",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.WorkflowMultiBranchProjectFactory",
+      "signature": "WorkflowMultiBranchProjectFactory()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+      "start_line": 62,
+      "end_line": 62,
+      "calls": [],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-72c961d3d21c857d781f5d64",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.DescriptorImpl.newInstance",
+      "signature": "newInstance()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+      "start_line": 76,
+      "end_line": 78,
+      "calls": [
+        "WorkflowMultiBranchProjectFactory"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-983b35244ce8fcef5aa5dff8",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory.customize",
+      "signature": "customize(WorkflowMultiBranchProject)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowMultiBranchProjectFactory.java",
+      "start_line": 87,
+      "end_line": 90,
+      "calls": [
+        "newProjectFactory",
+        "setProjectFactory"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-f1155b6743340e851a142ae6",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty.$anon@66:26.hasPermission",
+      "signature": "hasPermission(Authentication,Permission)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/BranchJobProperty.java",
+      "start_line": 67,
+      "end_line": 80,
+      "calls": [
+        "equals",
+        "hasPermission"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-0155d1c06bd5b3898332b4be",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.ReadTrustedStep.Execution.run",
+      "signature": "run()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/ReadTrustedStep.java",
+      "start_line": 89,
+      "end_line": 216,
+      "calls": [
+        "AbortException",
+        "GenericSCMStep",
+        "IOException",
+        "IllegalStateException",
+        "ReadTrustedStep__has_been_modified_in_an_untrusted_revis",
+        "SCMRevisionAction",
+        "absolutize",
+        "acquire",
+        "addAction",
+        "build",
+        "checkout",
+        "child",
+        "contentAsString",
+        "createLauncher",
+        "equals",
+        "error",
+        "exists",
+        "fetch",
+        "get",
+        "getAction",
+        "getBranch",
+        "getDefinition",
+        "getDescriptorByType",
+        "getDisplayName"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-3a82c4e9992360a9634b48e5",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.SCMBinder.create",
+      "signature": "create(FlowExecutionOwner,TaskListener,List<?extendsAction>)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/SCMBinder.java",
+      "start_line": 79,
+      "end_line": 146,
+      "calls": [
+        "CpsFlowDefinition",
+        "CpsScmFlowDefinition",
+        "IllegalStateException",
+        "ReadTrustedStep__has_been_modified_in_an_untrusted_revis",
+        "SCMRevisionAction",
+        "WarningNote",
+        "addAction",
+        "annotate",
+        "build",
+        "child",
+        "contentAsString",
+        "create",
+        "equals",
+        "error",
+        "fetch",
+        "getBranch",
+        "getExecutable",
+        "getHead",
+        "getLogger",
+        "getName",
+        "getParent",
+        "getProperty",
+        "getSCMSource",
+        "getScm"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-b1890024465226d73ee01c87",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.$anon@73:40.isHead",
+      "signature": "isHead(SCMSourceCriteria.Probe,TaskListener)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+      "start_line": 74,
+      "end_line": 92,
+      "calls": [
+        "format",
+        "getAlternativePath",
+        "getLogger",
+        "getType",
+        "stat"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-47b53e5127af852189f7053b",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.$anon@73:40.hashCode",
+      "signature": "hashCode()",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+      "start_line": 94,
+      "end_line": 97,
+      "calls": [
+        "getClass",
+        "hashCode"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    },
+    {
+      "method_id": "entity-ad8427b05d1ba8232a5bb03c",
+      "name": "org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory.$anon@73:40.equals",
+      "signature": "equals(Object)",
+      "file": "src/main/java/org/jenkinsci/plugins/workflow/multibranch/WorkflowBranchProjectFactory.java",
+      "start_line": 99,
+      "end_line": 102,
+      "calls": [
+        "getClass",
+        "isInstance"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 0,
+        "CWE-94": 0
+      },
+      "codeql_alert": false
+    }
+  ]
+}

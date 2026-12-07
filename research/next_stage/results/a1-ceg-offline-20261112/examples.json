@@ -1,0 +1,149 @@
+{
+  "pool_0003_native_path": {
+    "trace_line": 6,
+    "focus": "entity-f13ba0107024a666fd308fc9",
+    "fact": {
+      "artifact": {
+        "file": "native.sarif",
+        "sha256": "64a871267831ad3eaddb815a4fe7d2595988e360676702013d1182a258fac607"
+      },
+      "database": {
+        "source_archive_sha256": "e124e9ce40f4714ce2374c867b14d8a172d71220c6bfda62737013bd28265644",
+        "source_tree_sha256": "a99b3d29cc15e79e4686b32b26ba647c5d45557ad2260b6f28f59b2a38f717d6",
+        "table_sha256": "6877a86f4dee3a60deae6d22f9bf7a239d1794433818de3b5a3218f953ec28b4"
+      },
+      "fact_id": "ceg-df534774fbc292e3104173583f3364f1d5d666e16bca59b8eeccdfb3bcb0033e",
+      "from": {
+        "column": 31,
+        "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+        "line": 50,
+        "method_id": "entity-f13ba0107024a666fd308fc9"
+      },
+      "meaning": "Path reported by the named Java taint query.",
+      "omitted_path_points": 45,
+      "origin": {
+        "code_flow": 0,
+        "result": 0,
+        "run": 0,
+        "thread_flow": 0
+      },
+      "path_points": [
+        {
+          "column": 31,
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "line": 50,
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "step": 0
+        },
+        {
+          "column": 41,
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "line": 58,
+          "method_id": "entity-f13ba0107024a666fd308fc9",
+          "step": 1
+        },
+        {
+          "column": 35,
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "line": 80,
+          "method_id": "entity-40507fb43084394efd081428",
+          "step": 2
+        },
+        {
+          "column": 24,
+          "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+          "line": 83,
+          "method_id": "entity-40507fb43084394efd081428",
+          "step": 3
+        },
+        {
+          "column": 20,
+          "file": "src/main/java/spark/utils/ResourceUtils.java",
+          "line": 222,
+          "method_id": "entity-a4e4f19d31fb087c9da721bf",
+          "step": 49
+        },
+        {
+          "column": 16,
+          "file": "src/main/java/spark/resource/AbstractFileResolvingResource.java",
+          "line": 46,
+          "method_id": "entity-4429e6d016bf53b48af23ac5",
+          "step": 50
+        },
+        {
+          "column": 29,
+          "file": "src/main/java/spark/resource/AbstractFileResolvingResource.java",
+          "line": 111,
+          "method_id": "entity-30a6c0289c33c0923ffdbda4",
+          "step": 51
+        },
+        {
+          "column": 25,
+          "file": "src/main/java/spark/resource/AbstractFileResolvingResource.java",
+          "line": 112,
+          "method_id": "entity-30a6c0289c33c0923ffdbda4",
+          "step": 52
+        }
+      ],
+      "query": {
+        "file": "Security/CWE/CWE-022/TaintedPath.ql",
+        "rule_id": "java/path-injection",
+        "sha256": "66da9f57532282d12b257f645f284bf7a357e9752f9b31bea6a27a6ba38fc1a1"
+      },
+      "to": {
+        "column": 25,
+        "file": "src/main/java/spark/resource/AbstractFileResolvingResource.java",
+        "line": 112,
+        "method_id": "entity-30a6c0289c33c0923ffdbda4"
+      },
+      "type": "NATIVE_TAINT_PATH",
+      "unknown": [
+        "runtime feasibility",
+        "guard effectiveness",
+        "security impact"
+      ]
+    }
+  },
+  "J_direct_call": {
+    "trace_line": 62,
+    "focus": "entity-472a951e8ff6fca6f64d7b37",
+    "fact": {
+      "artifact": {
+        "file": "graph.csv",
+        "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+      },
+      "database": {
+        "source_archive_sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0",
+        "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+        "table_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9"
+      },
+      "fact_id": "ceg-445a692e01eaa4bd92be700238eae8ea4a91237d28b8f28e3669f0a073d8aae3",
+      "from": {
+        "column": 51,
+        "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/core/trigger/XxlJobTrigger.java",
+        "line": 114,
+        "method_id": "entity-472a951e8ff6fca6f64d7b37"
+      },
+      "meaning": "Statically resolved direct call site and target declaration.",
+      "origin": {
+        "csv_record": 36101
+      },
+      "query": {
+        "file": "RepositorySiteGraph.ql",
+        "rule_id": null,
+        "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3"
+      },
+      "to": {
+        "column": 45,
+        "file": "xxl-job-core/src/main/java/com/xxl/job/core/enums/ExecutorBlockStrategyEnum.java",
+        "line": 25,
+        "method_id": "entity-1d8676cbd9cea5e1e80f8096"
+      },
+      "type": "CODEQL_DIRECT_CALL",
+      "unknown": [
+        "runtime reachability",
+        "argument value propagation"
+      ]
+    }
+  }
+}

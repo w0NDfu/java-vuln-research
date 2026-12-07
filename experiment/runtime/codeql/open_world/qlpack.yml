@@ -1,0 +1,4 @@
+name: fasttrack/open-world-facts
+version: 0.1.0
+dependencies:
+  codeql/java-all: 9.2.4

@@ -1,0 +1,61 @@
+{
+  "supplement": {
+    "selection": "first unseen canonical method in the original A1 discovery inventory order",
+    "entries": 1,
+    "source_reads": 1,
+    "relation_queries": 0,
+    "source_lines": 80,
+    "evidence_bytes": 12000,
+    "reasoning_requests": 1,
+    "verification_requests": 1,
+    "tokens": 48000,
+    "verification_reserve_tokens": 32000,
+    "seconds": 240
+  },
+  "input_binding": {
+    "source_sha256": "b3cfa9f5c43054d041ab5e26033e6e535ff071492b0450d4b0b9465e693cf0d4",
+    "files": {
+      "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native.canonical.json": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+      "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/graph.csv": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773",
+      "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-source-supplement-20261111/j0077-a1-supplement-01/code/frozen-r12-benchmark.py": "f4bb22a4457742b99ae08ade40c079165ecc75aed8fb0cb483d1a529b7890034"
+    }
+  },
+  "main": {
+    "requests": 28,
+    "tokens": 300000,
+    "seconds": 1200.0,
+    "tools": 128,
+    "exact_prefix": false,
+    "max_candidates": 12,
+    "light_review": true,
+    "max_focus": 12
+  },
+  "model_config": {
+    "endpoint": "https://api.openlux.ai/v1/chat/completions",
+    "output_tokens": 4096,
+    "request_timeout": 120,
+    "json_mode": true,
+    "roles": {
+      "discovery": {
+        "model": "gpt-6.1-sol",
+        "prompt_sha256": "bf1908d26e984859433f22ebd159bdcae0c0477c1422a2236e5f82ddf6f6f415"
+      },
+      "reasoning": {
+        "model": "gpt-6.1-sol",
+        "prompt_sha256": "90dd6c0de0cbf87af8123a6a3304545c5fa995cab8d3a308456fe84921d87a7b"
+      },
+      "verification": {
+        "model": "gpt-6.1-sol",
+        "prompt_sha256": "538b94a25b51bbe6369f5c2a605fc5bf802ef7da5dd3d499d8ee7971e29daf2b"
+      }
+    }
+  },
+  "verification_recovery": {
+    "separately_authorized": true,
+    "additional_model_requests": 1,
+    "read_timeout": 180,
+    "max_retries": 0,
+    "old_unsettled_reserved_tokens_retained": 6452,
+    "original_plan_sha256": "d32511984d34b65ca3b7c092624303ae4f26744008db1e550e02c7fe2eb8ef4e"
+  }
+}

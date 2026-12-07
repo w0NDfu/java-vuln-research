@@ -1,0 +1,29 @@
+{
+  "new_requests": 1,
+  "reported_tokens": 20113,
+  "charged_or_reserved_tokens": 20113,
+  "arms": [
+    {
+      "arm": "D",
+      "status": "COMPLETED",
+      "reported_tokens": 20113,
+      "charged_or_reserved_tokens": 20113,
+      "usage": {
+        "prompt_tokens": 18491,
+        "completion_tokens": 1622,
+        "total_tokens": 20113,
+        "prompt_tokens_details": {
+          "cached_tokens": 3844
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1034
+        }
+      },
+      "model": "gpt-6.1-sol",
+      "finish_reason": "stop",
+      "logical_branch_tokens": 183424,
+      "duration_s": 73.621
+    }
+  ],
+  "tools_dispatched": 0
+}

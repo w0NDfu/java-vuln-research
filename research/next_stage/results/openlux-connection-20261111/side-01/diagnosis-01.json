@@ -1,0 +1,37 @@
+{
+  "scope": "SIDE_CONVERSATION_OPENLUX_CONNECTIVITY_REPAIR",
+  "experiment_run": false,
+  "frozen_experiment_files_changed": false,
+  "account_or_token_settings_changed": false,
+  "api_base_url": "https://api.openlux.ai/v1",
+  "model": "gpt-6.1-sol",
+  "credential_verified_enabled_with_remaining_quota": true,
+  "token_model_or_ip_restrictions": false,
+  "models_check": {
+    "http_status": 200,
+    "elapsed_seconds": 3.18,
+    "model_count": 328,
+    "requested_model_present": true
+  },
+  "preceding_side_conversation_checks": [
+    {"client": "urllib", "read_timeout_seconds": 45, "elapsed_seconds": 45.69, "status": "ReadTimeout", "usage": null, "retries": 0},
+    {"client": "OpenAI SDK", "read_timeout_seconds": 45, "elapsed_seconds": 46.51, "status": "APITimeoutError", "usage": null, "retries": 0}
+  ],
+  "successful_extended_wait_check": {
+    "http_status": 200,
+    "read_timeout_seconds": 180,
+    "elapsed_seconds": 98.33,
+    "reply": "OK",
+    "finish_reason": "stop",
+    "request_id": "0eee5326-9981-48a5-9fcc-839ed742258e",
+    "usage": {"prompt_tokens": 4227, "completion_tokens": 5, "total_tokens": 4232, "cached_tokens": 3861},
+    "retries": 0
+  },
+  "saved_script_check": "check-01.json",
+  "successful_generation_requests_in_this_repair": 2,
+  "reported_generation_tokens_in_this_repair": 9948,
+  "prior_failed_generation_requests_with_unknown_usage": 2,
+  "assessment": "The previous 45-second client limit is shorter than both successful response waits. Authentication, URL, model availability and basic connectivity were verified. Platform latency and errors can still vary; no assertion that every historical failure will recover.",
+  "repair": {"connect_timeout_seconds": 15, "read_timeout_seconds": 180, "write_timeout_seconds": 30, "pool_timeout_seconds": 15, "max_retries": 0, "max_completion_tokens": 128},
+  "sources": ["https://www.openlux.ai/console/token", "https://www.openlux.ai/console/log", "https://doc.openlux.ai/en/tutorials/00-intro"]
+}

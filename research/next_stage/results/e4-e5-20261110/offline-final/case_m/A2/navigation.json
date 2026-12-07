@@ -1,0 +1,482 @@
+{
+  "candidates": [],
+  "elapsed_s": 0.06520807600099943,
+  "ledger": [
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-fe01b78b994c6633d0074a5c"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 334,
+          "entity_id": "entity-fe01b78b994c6633d0074a5c",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "method_id": "entity-fe01b78b994c6633d0074a5c",
+          "name": "org.sqlite.SQLiteConfig.toProperties",
+          "signature": "toProperties()",
+          "start_line": 318,
+          "type": "org.sqlite.SQLiteConfig"
+        },
+        "evidence": {
+          "end_line": 334,
+          "evidence_id": "expand-src-5ff5f813abe9c77bc673a06f",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "method_id": "entity-fe01b78b994c6633d0074a5c",
+          "source": "    public Properties toProperties() {\n        pragmaTable.setProperty(Pragma.OPEN_MODE.pragmaName, Integer.toString(openModeFlag));\n        pragmaTable.setProperty(\n                Pragma.TRANSACTION_MODE.pragmaName,\n                defaultConnectionConfig.getTransactionMode().getValue());\n        pragmaTable.setProperty(\n                Pragma.DATE_CLASS.pragmaName, defaultConnectionConfig.getDateClass().getValue());\n        pragmaTable.setProperty(\n                Pragma.DATE_PRECISION.pragmaName,\n                defaultConnectionConfig.getDatePrecision().getValue());\n        pragmaTable.setProperty(\n                Pragma.DATE_STRING_FORMAT.pragmaName,\n                defaultConnectionConfig.getDateStringFormat());\n        pragmaTable.setProperty(\n                Pragma.JDBC_EXPLICIT_READONLY.pragmaName, this.explicitReadOnly ? \"true\" : \"false\");\n        return pragmaTable;\n    }",
+          "source_hash": "fb59303c531f99f94ab0b12c7c312a33cd6464812778a0afa2d9c4d566303c7a",
+          "start_line": 318
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-fe01b78b994c6633d0074a5c"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [
+          {
+            "detail": "",
+            "evidence_id": "expand-edge-f8060b693d003f1016960468",
+            "graph_sha256": "ca146a17e75b788408570fa55e1729cb672ce70b4b4717eceacd4cfd80301119",
+            "kind": "CODEQL_CALL",
+            "source": [
+              "src/main/java/org/sqlite/SQLiteConfig.java",
+              109,
+              43
+            ],
+            "status": "STATIC_RELATION_NOT_END_TO_END_DATAFLOW",
+            "target": [
+              "src/main/java/org/sqlite/SQLiteConfig.java",
+              318,
+              23
+            ],
+            "target_callable": {
+              "end_line": 110,
+              "entity_id": "entity-02200b66dc743b1feadfdb10",
+              "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+              "method_id": "entity-02200b66dc743b1feadfdb10",
+              "name": "org.sqlite.SQLiteConfig.createConnection",
+              "signature": "createConnection(String)",
+              "start_line": 108,
+              "type": "org.sqlite.SQLiteConfig"
+            },
+            "target_method_id": "entity-02200b66dc743b1feadfdb10"
+          },
+          {
+            "detail": "",
+            "evidence_id": "expand-edge-d1d9983d5635d8c3399faa8d",
+            "graph_sha256": "ca146a17e75b788408570fa55e1729cb672ce70b4b4717eceacd4cfd80301119",
+            "kind": "CODEQL_CALL",
+            "source": [
+              "src/main/java/org/sqlite/SQLiteDataSource.java",
+              461,
+              24
+            ],
+            "status": "STATIC_RELATION_NOT_END_TO_END_DATAFLOW",
+            "target": [
+              "src/main/java/org/sqlite/SQLiteConfig.java",
+              318,
+              23
+            ],
+            "target_callable": {
+              "end_line": 465,
+              "entity_id": "entity-958679a515f35c16fdcec7ed",
+              "file": "src/main/java/org/sqlite/SQLiteDataSource.java",
+              "method_id": "entity-958679a515f35c16fdcec7ed",
+              "name": "org.sqlite.SQLiteDataSource.getConnection",
+              "signature": "getConnection(String,String)",
+              "start_line": 460,
+              "type": "org.sqlite.SQLiteDataSource"
+            },
+            "target_method_id": "entity-958679a515f35c16fdcec7ed"
+          }
+        ],
+        "status": "supported",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-02200b66dc743b1feadfdb10"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 110,
+          "entity_id": "entity-02200b66dc743b1feadfdb10",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "method_id": "entity-02200b66dc743b1feadfdb10",
+          "name": "org.sqlite.SQLiteConfig.createConnection",
+          "signature": "createConnection(String)",
+          "start_line": 108,
+          "type": "org.sqlite.SQLiteConfig"
+        },
+        "evidence": {
+          "end_line": 110,
+          "evidence_id": "expand-src-6212692258fda2a78e4fd6ef",
+          "file": "src/main/java/org/sqlite/SQLiteConfig.java",
+          "method_id": "entity-02200b66dc743b1feadfdb10",
+          "source": "    public Connection createConnection(String url) throws SQLException {\n        return JDBC.createConnection(url, toProperties());\n    }",
+          "source_hash": "fb59303c531f99f94ab0b12c7c312a33cd6464812778a0afa2d9c4d566303c7a",
+          "start_line": 108
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-02200b66dc743b1feadfdb10"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-958679a515f35c16fdcec7ed"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 465,
+          "entity_id": "entity-958679a515f35c16fdcec7ed",
+          "file": "src/main/java/org/sqlite/SQLiteDataSource.java",
+          "method_id": "entity-958679a515f35c16fdcec7ed",
+          "name": "org.sqlite.SQLiteDataSource.getConnection",
+          "signature": "getConnection(String,String)",
+          "start_line": 460,
+          "type": "org.sqlite.SQLiteDataSource"
+        },
+        "evidence": {
+          "end_line": 465,
+          "evidence_id": "expand-src-2cdd21ef5c6528c9b2be408c",
+          "file": "src/main/java/org/sqlite/SQLiteDataSource.java",
+          "method_id": "entity-958679a515f35c16fdcec7ed",
+          "source": "    public SQLiteConnection getConnection(String username, String password) throws SQLException {\n        Properties p = config.toProperties();\n        if (username != null) p.put(\"user\", username);\n        if (password != null) p.put(\"pass\", password);\n        return JDBC.createConnection(url, p);\n    }",
+          "source_hash": "edf241bb10cb25c6ba0c7040cf8f8855e41bcc17f2aa5e94bab412777f850868",
+          "start_line": 460
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-958679a515f35c16fdcec7ed"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [
+          {
+            "detail": "",
+            "evidence_id": "expand-edge-ed124ab311e0a1d7225601d3",
+            "graph_sha256": "ca146a17e75b788408570fa55e1729cb672ce70b4b4717eceacd4cfd80301119",
+            "kind": "CODEQL_CALL",
+            "source": [
+              "src/main/java/org/sqlite/SQLiteDataSource.java",
+              456,
+              16
+            ],
+            "status": "STATIC_RELATION_NOT_END_TO_END_DATAFLOW",
+            "target": [
+              "src/main/java/org/sqlite/SQLiteDataSource.java",
+              460,
+              29
+            ],
+            "target_callable": {
+              "end_line": 457,
+              "entity_id": "entity-e9e9062866b5d148f05f87cc",
+              "file": "src/main/java/org/sqlite/SQLiteDataSource.java",
+              "method_id": "entity-e9e9062866b5d148f05f87cc",
+              "name": "org.sqlite.SQLiteDataSource.getConnection",
+              "signature": "getConnection()",
+              "start_line": 455,
+              "type": "org.sqlite.SQLiteDataSource"
+            },
+            "target_method_id": "entity-e9e9062866b5d148f05f87cc"
+          },
+          {
+            "detail": "",
+            "evidence_id": "expand-edge-d27e5fcd6851ec2c04dd7063",
+            "graph_sha256": "ca146a17e75b788408570fa55e1729cb672ce70b4b4717eceacd4cfd80301119",
+            "kind": "CODEQL_CALL",
+            "source": [
+              "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+              48,
+              43
+            ],
+            "status": "STATIC_RELATION_NOT_END_TO_END_DATAFLOW",
+            "target": [
+              "src/main/java/org/sqlite/SQLiteDataSource.java",
+              460,
+              29
+            ],
+            "target_callable": {
+              "end_line": 49,
+              "entity_id": "entity-3cc221d2a875e6d3fc6f0977",
+              "file": "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+              "method_id": "entity-3cc221d2a875e6d3fc6f0977",
+              "name": "org.sqlite.javax.SQLiteConnectionPoolDataSource.getPooledConnection",
+              "signature": "getPooledConnection(String,String)",
+              "start_line": 47,
+              "type": "org.sqlite.javax.SQLiteConnectionPoolDataSource"
+            },
+            "target_method_id": "entity-3cc221d2a875e6d3fc6f0977"
+          }
+        ],
+        "status": "supported",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-e9e9062866b5d148f05f87cc"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 457,
+          "entity_id": "entity-e9e9062866b5d148f05f87cc",
+          "file": "src/main/java/org/sqlite/SQLiteDataSource.java",
+          "method_id": "entity-e9e9062866b5d148f05f87cc",
+          "name": "org.sqlite.SQLiteDataSource.getConnection",
+          "signature": "getConnection()",
+          "start_line": 455,
+          "type": "org.sqlite.SQLiteDataSource"
+        },
+        "evidence": {
+          "end_line": 457,
+          "evidence_id": "expand-src-129f6c4c0cbcdab80b6eabbb",
+          "file": "src/main/java/org/sqlite/SQLiteDataSource.java",
+          "method_id": "entity-e9e9062866b5d148f05f87cc",
+          "source": "    public Connection getConnection() throws SQLException {\n        return getConnection(null, null);\n    }",
+          "source_hash": "edf241bb10cb25c6ba0c7040cf8f8855e41bcc17f2aa5e94bab412777f850868",
+          "start_line": 455
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-e9e9062866b5d148f05f87cc"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-3cc221d2a875e6d3fc6f0977"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 49,
+          "entity_id": "entity-3cc221d2a875e6d3fc6f0977",
+          "file": "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+          "method_id": "entity-3cc221d2a875e6d3fc6f0977",
+          "name": "org.sqlite.javax.SQLiteConnectionPoolDataSource.getPooledConnection",
+          "signature": "getPooledConnection(String,String)",
+          "start_line": 47,
+          "type": "org.sqlite.javax.SQLiteConnectionPoolDataSource"
+        },
+        "evidence": {
+          "end_line": 49,
+          "evidence_id": "expand-src-32f31b44f3bd3c8beb4c8a4c",
+          "file": "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+          "method_id": "entity-3cc221d2a875e6d3fc6f0977",
+          "source": "    public PooledConnection getPooledConnection(String user, String password) throws SQLException {\n        return new SQLitePooledConnection(getConnection(user, password));\n    }",
+          "source_hash": "290d6940932bd9347e05a5c5272bd06d348e0c9138c727e4e1735aa4b4408ae2",
+          "start_line": 47
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-3cc221d2a875e6d3fc6f0977"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [
+          {
+            "detail": "",
+            "evidence_id": "expand-edge-6d251d3ef7fc1235b5b1cfd7",
+            "graph_sha256": "ca146a17e75b788408570fa55e1729cb672ce70b4b4717eceacd4cfd80301119",
+            "kind": "CODEQL_CALL",
+            "source": [
+              "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+              40,
+              16
+            ],
+            "status": "STATIC_RELATION_NOT_END_TO_END_DATAFLOW",
+            "target": [
+              "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+              47,
+              29
+            ],
+            "target_callable": {
+              "end_line": 41,
+              "entity_id": "entity-d1201f4c9498cd355e417d63",
+              "file": "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+              "method_id": "entity-d1201f4c9498cd355e417d63",
+              "name": "org.sqlite.javax.SQLiteConnectionPoolDataSource.getPooledConnection",
+              "signature": "getPooledConnection()",
+              "start_line": 39,
+              "type": "org.sqlite.javax.SQLiteConnectionPoolDataSource"
+            },
+            "target_method_id": "entity-d1201f4c9498cd355e417d63"
+          }
+        ],
+        "status": "supported",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-d1201f4c9498cd355e417d63"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_method"
+      },
+      "result": {
+        "callable": {
+          "end_line": 41,
+          "entity_id": "entity-d1201f4c9498cd355e417d63",
+          "file": "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+          "method_id": "entity-d1201f4c9498cd355e417d63",
+          "name": "org.sqlite.javax.SQLiteConnectionPoolDataSource.getPooledConnection",
+          "signature": "getPooledConnection()",
+          "start_line": 39,
+          "type": "org.sqlite.javax.SQLiteConnectionPoolDataSource"
+        },
+        "evidence": {
+          "end_line": 41,
+          "evidence_id": "expand-src-8b65fc48b12efa146aaaf025",
+          "file": "src/main/java/org/sqlite/javax/SQLiteConnectionPoolDataSource.java",
+          "method_id": "entity-d1201f4c9498cd355e417d63",
+          "source": "    public PooledConnection getPooledConnection() throws SQLException {\n        return getPooledConnection(null, null);\n    }",
+          "source_hash": "290d6940932bd9347e05a5c5272bd06d348e0c9138c727e4e1735aa4b4408ae2",
+          "start_line": 39
+        },
+        "status": "supported"
+      }
+    },
+    {
+      "action": {
+        "action": "tool",
+        "arguments": {
+          "method_id": "entity-d1201f4c9498cd355e417d63"
+        },
+        "expected_evidence": "Source-hashed method window or coordinate-anchored CodeQL relation.",
+        "hypothesis": "A concrete operation or framework entry may have an unexamined caller/consumer.",
+        "missing_fact": "Exact implementation and static caller linkage; input and security context remain unknown.",
+        "purpose": "Read a distinct structural entry or follow a returned call relationship.",
+        "tool": "inspect_callers"
+      },
+      "result": {
+        "relations": [],
+        "status": "unknown",
+        "unresolved": [
+          "Dispatch feasibility, receiver identity and value continuity require separate evidence."
+        ]
+      }
+    }
+  ],
+  "model_usage": "Owned by the shared Harness journal; never inferred from tool turns.",
+  "status": "stopped",
+  "tool_calls": 12
+}

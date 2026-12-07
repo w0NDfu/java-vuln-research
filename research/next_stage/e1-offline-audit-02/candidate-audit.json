@@ -1,0 +1,66 @@
+{
+  "prior_candidate_ids": [
+    "bcand-3a2f8666a4e7b63a32a2ad96",
+    "bcand-51fc66b3ef8fdcda9b80005e"
+  ],
+  "prior_source_windows": 14,
+  "frozen_trace_sha256": "0f6226497e718c88c28630696d50683dc142d1c058d36d124f9f48e267056aca",
+  "cases": [
+    {
+      "arm": "A",
+      "status": "AUDITED",
+      "disposition": "No new grounded CWE-79 candidate can be established from the supplied evidence. In bsrc-eae566f9b179eeda932a0cd2, line 415 delegates non-null input to Encode.forJavaScriptSource(source); the encoder implementation and its handling of HTML script delimiters are unavailable. In bsrc-c28cbd1ee0e99c733a64d22c, line 229 checks matching surrounding quotes, line 230 extracts the literal, and line 231 reconstructs a quoted token using encodeForJSString(literal). This branch permits arbitrary literal content to reach the encoder, but does not demonstrate that a closing-script sequence survives encoding. The identifier branch at lines 232–233 excludes angle brackets and slashes. Retrieved callers show only this wrapper and tests, with no supplied inline HTML script rendering sink. Establishing the proposed context mismatch requires encoder behavior for script delimiters and a caller embedding attacker-controlled output into inline HTML script content. Neither unsafe delimiter preservation nor an end-to-end exploit was demonstrated; this is not a finding that the encoder is safe for that context. The existing unvalidated-fallback candidate is separate and is not duplicated here. Finalized this focus with no additional requests.",
+      "draft_count": 0,
+      "candidate_validation": [],
+      "proposed_tool_requests": [],
+      "proposed_leads": [],
+      "tools_dispatched": 0
+    },
+    {
+      "arm": "B",
+      "status": "AUDITED",
+      "disposition": "No new CWE-79 candidate is established for this focus. The supplied implementation delegates non-null input to Encode.forJavaScriptSource, but does not show that the result preserves an HTML script end tag; the dependency implementation/version is unavailable. getValidJSToken passes quoted literals through this encoder and returns the encoded value, but no supplied source shows an inline-script rendering caller or an unsafe encoder result. The existing multiline-comment candidate is not reassessed here because its relevant source expressions are not included in source_evidence.",
+      "draft_count": 0,
+      "candidate_validation": [],
+      "proposed_tool_requests": [],
+      "proposed_leads": [],
+      "tools_dispatched": 0
+    },
+    {
+      "arm": "C",
+      "status": "AUDITED",
+      "disposition": "Retain one conditional CWE-79 candidate. The supplied dependency contract and observation support the concern that JavaScript source encoding does not protect an HTML-embedded script context; project caller and rendering evidence are absent, so exploitability depends on the stated conditions.",
+      "draft_count": 1,
+      "candidate_validation": [
+        {
+          "candidate_path_id": "bcand-c77665a84b3f26e3c9153fe5",
+          "state": "ACCEPTED_UNCONFIRMED"
+        }
+      ],
+      "proposed_tool_requests": [],
+      "proposed_leads": [],
+      "tools_dispatched": 0
+    },
+    {
+      "arm": "D",
+      "status": "AUDITED",
+      "disposition": "One conditional CWE-79 candidate is supported at the project-to-library boundary. The encoder receives unrestricted non-null text and delegates to a JavaScript-source encoder whose supplied contract is not safe for HTML embedding. The finding remains unconfirmed because no supplied project caller establishes attacker control or an inline HTML script consumer; the graph follow-up would determine whether that missing context exists.",
+      "draft_count": 1,
+      "candidate_validation": [
+        {
+          "candidate_path_id": "bcand-ff7db9f5194b80653c5a29c4",
+          "state": "ACCEPTED_UNCONFIRMED"
+        }
+      ],
+      "proposed_tool_requests": [
+        {
+          "action": "follow_graph",
+          "entity_id": "entity-603d9cf191ad53d26de33885"
+        }
+      ],
+      "proposed_leads": [],
+      "tools_dispatched": 0
+    }
+  ],
+  "new_model_requests": 0
+}

@@ -1,0 +1,42 @@
+{
+  "paired_samples": [
+    32,
+    78
+  ],
+  "left_only_or_right_missing": [],
+  "right_only_or_left_missing": [],
+  "improvements": [],
+  "regressions": [],
+  "net_detected_change": 0,
+  "left_paired_means": {
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0
+  },
+  "right_paired_means": {
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0
+  },
+  "left_budget": {
+    "requests": 197,
+    "opening_spend_usd": 7.000212,
+    "charged_or_reserved_usd": 8.432178,
+    "limit_usd": 15.0,
+    "states": {
+      "usage_received": 197
+    },
+    "cost_basis": "declared prices; uncertain requests retain full reservation"
+  },
+  "right_budget": {
+    "requests": 477,
+    "opening_spend_usd": 8.432178,
+    "charged_or_reserved_usd": 11.470208,
+    "limit_usd": 15.0,
+    "states": {
+      "usage_received": 477
+    },
+    "cost_basis": "declared prices; uncertain requests retain full reservation"
+  },
+  "note": "Paired descriptive comparison; not a claim of statistical significance or exceeding the authors' experiment."
+}

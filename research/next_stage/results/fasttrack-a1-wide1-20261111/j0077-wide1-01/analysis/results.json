@@ -1,0 +1,207 @@
+{
+  "run_id": "j0077-wide1-01",
+  "detection_status": "NORMAL_LIMIT_STOP",
+  "resources": {
+    "physical_requests": 115,
+    "reported_tokens": 2143226,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "elapsed_seconds": 4031.7425334069994,
+  "tool_calls": 202,
+  "stages": {
+    "initial": {
+      "status": "SCORED",
+      "pending_queue_count": 0,
+      "candidate_count": 12,
+      "original_iris": {
+        "num_results": 12,
+        "num_paths": 11,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_position_hits": [],
+      "semantic_confirmed": 0,
+      "unverified_candidates": []
+    },
+    "batch-001": {
+      "status": "SCORED",
+      "pending_queue_count": 0,
+      "candidate_count": 12,
+      "original_iris": {
+        "num_results": 12,
+        "num_paths": 11,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_position_hits": [],
+      "semantic_confirmed": 0,
+      "unverified_candidates": []
+    },
+    "batch-002": {
+      "status": "SCORED",
+      "pending_queue_count": 0,
+      "candidate_count": 12,
+      "original_iris": {
+        "num_results": 12,
+        "num_paths": 11,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_position_hits": [],
+      "semantic_confirmed": 0,
+      "unverified_candidates": []
+    },
+    "batch-003": {
+      "status": "SCORED",
+      "pending_queue_count": 0,
+      "candidate_count": 12,
+      "original_iris": {
+        "num_results": 12,
+        "num_paths": 11,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_position_hits": [],
+      "semantic_confirmed": 0,
+      "unverified_candidates": []
+    },
+    "batch-004": {
+      "status": "SCORED",
+      "pending_queue_count": 0,
+      "candidate_count": 12,
+      "original_iris": {
+        "num_results": 12,
+        "num_paths": 11,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_position_hits": [],
+      "semantic_confirmed": 0,
+      "unverified_candidates": []
+    },
+    "batch-005": {
+      "status": "SCORED",
+      "pending_queue_count": 0,
+      "candidate_count": 12,
+      "original_iris": {
+        "num_results": 12,
+        "num_paths": 11,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_position_hits": [],
+      "semantic_confirmed": 0,
+      "unverified_candidates": []
+    },
+    "batch-006": {
+      "status": "SCORED",
+      "pending_queue_count": 0,
+      "candidate_count": 12,
+      "original_iris": {
+        "num_results": 12,
+        "num_paths": 11,
+        "recall_file": false,
+        "num_tp_paths_file": 0,
+        "num_tp_results_file": 0,
+        "recall_method": false,
+        "num_tp_paths_method": 0,
+        "num_tp_results_method": 0
+      },
+      "#Detected": 0,
+      "FDR": 1.0,
+      "F1": 0,
+      "position_hits": [],
+      "cwe_aligned_position_hits": [],
+      "semantic_confirmed": 0,
+      "unverified_candidates": []
+    }
+  },
+  "target_coverage": [
+    {
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobGroupController.java",
+      "class": "JobGroupController",
+      "method": "save",
+      "indexed": true,
+      "snippet_returned_and_sent": false,
+      "body_actually_sent": false,
+      "complete_body_sent": false,
+      "body_requests": []
+    },
+    {
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/UserController.java",
+      "class": "UserController",
+      "method": "pageList",
+      "indexed": true,
+      "snippet_returned_and_sent": false,
+      "body_actually_sent": false,
+      "complete_body_sent": false,
+      "body_requests": []
+    }
+  ],
+  "target_body_coverage": "0/2",
+  "target_complete_coverage": "0/2",
+  "offline_only_expected_cwe": "CWE-79",
+  "semantic_confirmed": 0,
+  "original_iris_sha256": "9556b699be88e0c33201f53291dc584d5a93994fa15bfb5704eee44bfee86404",
+  "labels_read_after_seal": true,
+  "label_read_started_unix": 1794395054.9769003,
+  "proposal_statuses": {
+    "ACCEPTED_UNCONFIRMED": 12,
+    "REJECTED_PROTOCOL": 2,
+    "DUPLICATE": 5,
+    "CAPACITY": 39
+  },
+  "raw_model_proposals": 58,
+  "processed_proposals": 58,
+  "frozen_detection_manifest_sha256": "3fb032c347c3b17ac5900aaa044a057787afe000f7ab612fcb9982c1313e3f52",
+  "no_same_config_BASE": true
+}

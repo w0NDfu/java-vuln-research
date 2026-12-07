@@ -1,0 +1,452 @@
+{
+  "phase": "batch-005",
+  "status": "COMPLETE",
+  "selected": [
+    {
+      "method_id": "entity-041d8953747c69483996dd18",
+      "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.commandJobHandler",
+      "signature": "commandJobHandler(String)",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+      "start_line": 77,
+      "end_line": 111,
+      "calls": [
+        "BufferedInputStream",
+        "BufferedReader",
+        "InputStreamReader",
+        "close",
+        "exec",
+        "exitValue",
+        "getCode",
+        "getInputStream",
+        "getRuntime",
+        "log",
+        "readLine",
+        "waitFor"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 8,
+        "CWE-79": 2,
+        "CWE-94": 2
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-8a481280c6b214757675d8eb",
+      "selection_group": "CWE-78",
+      "selection_rank": 11,
+      "declaration": {
+        "method_id": "entity-8a481280c6b214757675d8eb",
+        "entity_id": "entity-8a481280c6b214757675d8eb",
+        "file": "xxl-job-executor-samples/xxl-job-executor-sample-spring/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+        "type": "com.xxl.job.executor.service.jobhandler.SampleXxlJob",
+        "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.commandJobHandler",
+        "signature": "commandJobHandler(String)",
+        "start_line": 77,
+        "end_line": 111
+      }
+    },
+    {
+      "method_id": "entity-892e50c4c3dd86d83a2a2db2",
+      "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.commandJobHandler",
+      "signature": "commandJobHandler(String)",
+      "file": "xxl-job-executor-samples/xxl-job-executor-sample-springboot/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+      "start_line": 77,
+      "end_line": 111,
+      "calls": [
+        "BufferedInputStream",
+        "BufferedReader",
+        "InputStreamReader",
+        "close",
+        "exec",
+        "exitValue",
+        "getCode",
+        "getInputStream",
+        "getRuntime",
+        "log",
+        "readLine",
+        "waitFor"
+      ],
+      "scores": {
+        "CWE-22": 2,
+        "CWE-78": 8,
+        "CWE-79": 2,
+        "CWE-94": 2
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-1dc03cb70d4930348247aeaf",
+      "selection_group": "CWE-78",
+      "selection_rank": 12,
+      "declaration": {
+        "method_id": "entity-1dc03cb70d4930348247aeaf",
+        "entity_id": "entity-1dc03cb70d4930348247aeaf",
+        "file": "xxl-job-executor-samples/xxl-job-executor-sample-springboot/src/main/java/com/xxl/job/executor/service/jobhandler/SampleXxlJob.java",
+        "type": "com.xxl.job.executor.service.jobhandler.SampleXxlJob",
+        "name": "com.xxl.job.executor.service.jobhandler.SampleXxlJob.commandJobHandler",
+        "signature": "commandJobHandler(String)",
+        "start_line": 77,
+        "end_line": 111
+      }
+    },
+    {
+      "method_id": "entity-87d5db4534d9edafc88f94bc",
+      "name": "com.xxl.job.core.server.EmbedServer.EmbedHttpServerHandler.writeResponse",
+      "signature": "writeResponse(ChannelHandlerContext,boolean,String)",
+      "file": "xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java",
+      "start_line": 220,
+      "end_line": 229,
+      "calls": [
+        "DefaultFullHttpResponse",
+        "content",
+        "copiedBuffer",
+        "headers",
+        "readableBytes",
+        "set",
+        "writeAndFlush"
+      ],
+      "scores": {
+        "CWE-22": 0,
+        "CWE-78": 0,
+        "CWE-79": 6,
+        "CWE-94": 0
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-87d5db4534d9edafc88f94bc",
+      "selection_group": "CWE-79",
+      "selection_rank": 12,
+      "declaration": {
+        "method_id": "entity-87d5db4534d9edafc88f94bc",
+        "entity_id": "entity-87d5db4534d9edafc88f94bc",
+        "file": "xxl-job-core/src/main/java/com/xxl/job/core/server/EmbedServer.java",
+        "type": "com.xxl.job.core.server.EmbedServer.EmbedHttpServerHandler",
+        "name": "com.xxl.job.core.server.EmbedServer.EmbedHttpServerHandler.writeResponse",
+        "signature": "writeResponse(ChannelHandlerContext,boolean,String)",
+        "start_line": 220,
+        "end_line": 229
+      }
+    },
+    {
+      "method_id": "entity-dd493ba616b3dfcf973a9c9f",
+      "name": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor.preHandle",
+      "signature": "preHandle(HttpServletRequest,HttpServletResponse,Object)",
+      "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+      "start_line": 26,
+      "end_line": 57,
+      "calls": [
+        "RuntimeException",
+        "adminuser",
+        "getContextPath",
+        "getMethodAnnotation",
+        "getRole",
+        "getString",
+        "ifLogin",
+        "limit",
+        "preHandle",
+        "sendRedirect",
+        "setAttribute"
+      ],
+      "scores": {
+        "CWE-22": 1,
+        "CWE-78": 0,
+        "CWE-79": 4,
+        "CWE-94": 0
+      },
+      "codeql_alert": false,
+      "canonical_id": "entity-d7146247473dd7140560838f",
+      "selection_group": "CWE-79",
+      "selection_rank": 14,
+      "declaration": {
+        "method_id": "entity-d7146247473dd7140560838f",
+        "entity_id": "entity-d7146247473dd7140560838f",
+        "file": "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/interceptor/PermissionInterceptor.java",
+        "type": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor",
+        "name": "com.xxl.job.admin.controller.interceptor.PermissionInterceptor.preHandle",
+        "signature": "preHandle(HttpServletRequest,HttpServletResponse,Object)",
+        "start_line": 26,
+        "end_line": 57
+      }
+    }
+  ],
+  "detail": null,
+  "resources_total": {
+    "physical_requests": 99,
+    "reported_tokens": 1816933,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "resources_phase": {
+    "physical_requests": 8,
+    "reported_tokens": 137768,
+    "unsettled_reserved_tokens": 0,
+    "unsettled_requests": 0
+  },
+  "tool_calls_total": 171,
+  "tools_phase": 11,
+  "elapsed_seconds": 3285.751921184001,
+  "pending_queue": [],
+  "proposals": [
+    {
+      "phase": "batch-005",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Job parameter reaches direct operating-system process execution without validation",
+        "input_reason": "The handler assigns its job parameter directly to the command value: `String command = param;`. The supplied source does not show validation, allowlisting, or a fixed executable, and the external binding of `param` remains unconfirmed.",
+        "effect_reason": "The command value is passed to `Runtime.getRuntime().exec(command)`, which launches an operating-system process. This is direct process execution; the evidence does not establish shell parsing or shell metacharacter interpretation.",
+        "guard_analysis": "No input validation, executable allowlist, path confinement, or other guard is present between the parameter assignment and process launch. The try/catch only handles exceptions after attempting execution and does not constrain the command.",
+        "conditions": [
+          "A caller or framework binding must allow an attacker or lower-trust user to control the `param` argument.",
+          "The handler must be registered and invocable in the deployed executor.",
+          "The selected command must be executable in the executor environment."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show the caller or RPC/job binding that supplies `param`.",
+          "The exact Runtime.exec overload behavior and platform command resolution are library/runtime facts not shown here; shell syntax should not be inferred from this evidence.",
+          "The sample handler's deployment exposure and authorization are not shown."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+            "method_id": "entity-041d8953747c69483996dd18",
+            "line": 79,
+            "expression": "String command = param;",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+            "method_id": "entity-041d8953747c69483996dd18",
+            "line": 85,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 92,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-005",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Job parameter reaches operating-system process execution without visible confinement",
+        "input_reason": "The handler copies its `param` argument directly into `command`; under the framework's job-parameter binding, this value may be selected by a caller or job administrator.",
+        "effect_reason": "The command value is passed directly to `Runtime.getRuntime().exec(command)`, causing operating-system process execution. This supports process-selection/argument control, but does not by itself prove shell metacharacter interpretation.",
+        "guard_analysis": "No validation, allowlist, authorization check, or command confinement is visible between the parameter assignment and `Runtime.exec`. The surrounding try/catch only handles exceptions after execution is attempted.",
+        "conditions": [
+          "The XxlJob framework binds attacker- or lower-privileged-user-controlled job parameters to `param`.",
+          "The handler is registered and reachable in a deployed executor.",
+          "The caller can invoke this sample handler or configure a job using it."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show the caller, RPC/request binding, authorization policy, or deployment exposure of this sample handler.",
+          "`Runtime.exec(String)` does not imply shell interpretation; shell metacharacter injection is not established without evidence that a shell is invoked or that command parsing permits the relevant syntax."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+            "method_id": "entity-041d8953747c69483996dd18",
+            "line": 79,
+            "expression": "String command = param;",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-f8af8bd08c683ea7005ce95a",
+            "method_id": "entity-041d8953747c69483996dd18",
+            "line": 85,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 93,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-005",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Job parameter reaches operating-system process execution without input confinement",
+        "input_reason": "The handler accepts a String parameter and assigns it directly to the command value used for execution. If the job parameter is caller-controlled through the job framework or RPC path, it can select the executable and its arguments.",
+        "effect_reason": "The command value is passed to Runtime.getRuntime().exec(command), creating an operating-system process. This supports process execution, but the supplied source does not establish shell interpretation or shell metacharacter processing.",
+        "guard_analysis": "No validation, allowlist, path confinement, or authorization check is visible between parameter receipt and execution. The try/catch only logs exceptions and does not constrain the command.",
+        "conditions": [
+          "The framework or an upstream caller binds attacker-influenced job data to param.",
+          "The handler is reachable by a principal able to submit or trigger this job.",
+          "The deployment permits the selected executable and arguments to run under the executor account."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show the caller or framework binding for param.",
+          "Authorization and exposure of this sample handler are not shown.",
+          "Runtime.exec(String) is not equivalent to shell evaluation; shell metacharacter injection is not established by this evidence."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-6828b8bef3918053f4ea49ae",
+            "method_id": "entity-892e50c4c3dd86d83a2a2db2",
+            "line": 78,
+            "expression": "commandJobHandler(String param)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-6828b8bef3918053f4ea49ae",
+            "method_id": "entity-892e50c4c3dd86d83a2a2db2",
+            "line": 79,
+            "expression": "String command = param;",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-6828b8bef3918053f4ea49ae",
+            "method_id": "entity-892e50c4c3dd86d83a2a2db2",
+            "line": 85,
+            "expression": "Runtime.getRuntime().exec(command)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 94,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-005",
+      "draft": {
+        "cwe": "CWE-78",
+        "title": "Job parameter reaches operating-system process execution without a visible input guard",
+        "input_reason": "The method parameter is copied directly into the command string, so caller-supplied job input may determine the value passed for process execution.",
+        "effect_reason": "The command value is passed to Runtime.getRuntime().exec(command), creating a potentially unsafe operating-system process execution boundary. This supports direct executable/argument selection, but does not by itself establish shell metacharacter interpretation.",
+        "guard_analysis": "No validation, allowlist, authorization check, or confinement guard is visible between the parameter assignment and Runtime.exec call. The supplied code only handles process output, waits for completion, and reports the exit value after execution.",
+        "conditions": [
+          "The job framework or a caller must be able to bind attacker-influenced data to param.",
+          "The deployed executor must expose this handler to an attacker or to a lower-trust job author.",
+          "The resulting command must have security-relevant executable or argument effects in the deployment environment."
+        ],
+        "uncertainties": [
+          "The supplied evidence does not show the caller/framework binding, authorization requirements, or whether param is attacker-controlled.",
+          "Runtime.exec is not shell interpretation; shell metacharacter injection is not established without evidence that a shell is invoked or that command parsing has equivalent semantics.",
+          "The supplied source does not show the target operating system, executable resolution behavior, or deployment permissions."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-6828b8bef3918053f4ea49ae",
+            "method_id": "entity-892e50c4c3dd86d83a2a2db2",
+            "line": 79,
+            "expression": "String command = param;",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-6828b8bef3918053f4ea49ae",
+            "method_id": "entity-892e50c4c3dd86d83a2a2db2",
+            "line": 85,
+            "expression": "Process process = Runtime.getRuntime().exec(command);",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 95,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-005",
+      "draft": {
+        "cwe": "CWE-79",
+        "title": "Response content is written as HTML without visible context-specific output encoding",
+        "input_reason": "The method accepts responseJson and uses it directly as the response body. If an upstream request-controlled value reaches this parameter, attacker-controlled markup or script could enter the body.",
+        "effect_reason": "The response is labeled text/html and the constructed response is flushed to the client without visible HTML encoding or sanitization, creating a potential reflected or stored XSS boundary.",
+        "guard_analysis": "No input validation or output encoding guard is visible in the supplied method. Setting the content type to text/html establishes an HTML interpretation context rather than mitigating it. Caller binding, authorization, and whether responseJson is attacker-influenced remain unconfirmed.",
+        "conditions": [
+          "An upstream caller or framework binding can place attacker-controlled data in responseJson.",
+          "The response reaches a browser or other HTML-interpreting client.",
+          "No encoding or sanitization occurs before this method is called."
+        ],
+        "uncertainties": [
+          "No caller or request-to-response data flow for responseJson is supplied.",
+          "The surrounding response construction and any framework-level encoding are not shown.",
+          "The client-side rendering behavior is not confirmed."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-d13e50c5ed4f49069953be0c",
+            "method_id": "entity-87d5db4534d9edafc88f94bc",
+            "line": 222,
+            "expression": "responseJson",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-d13e50c5ed4f49069953be0c",
+            "method_id": "entity-87d5db4534d9edafc88f94bc",
+            "line": 222,
+            "expression": "Unpooled.copiedBuffer(responseJson, CharsetUtil.UTF_8)",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-d13e50c5ed4f49069953be0c",
+            "method_id": "entity-87d5db4534d9edafc88f94bc",
+            "line": 223,
+            "expression": "response.headers().set(HttpHeaderNames.CONTENT_TYPE, \"text/html;charset=UTF-8\")",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-d13e50c5ed4f49069953be0c",
+            "method_id": "entity-87d5db4534d9edafc88f94bc",
+            "line": 228,
+            "expression": "ctx.writeAndFlush(response)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 96,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    },
+    {
+      "phase": "batch-005",
+      "draft": {
+        "cwe": "CWE-79",
+        "title": "Response content may reach an HTML rendering context without visible output encoding",
+        "input_reason": "The method accepts responseJson and copies it directly into the HTTP response body; caller control and any upstream encoding are not shown.",
+        "effect_reason": "The response is explicitly declared as text/html and flushed to the client without visible HTML-context encoding, so responseJson could be interpreted as markup or script if it contains attacker-controlled content.",
+        "guard_analysis": "No input validation or output encoding guard is visible in the supplied method. The evidence does not establish whether callers pre-encode responseJson, whether the value is attacker-controlled, or whether clients render the response as active HTML.",
+        "conditions": [
+          "A caller or framework binding must allow attacker-influenced data to reach responseJson.",
+          "responseJson must not already be safely encoded for an HTML response context.",
+          "A client must interpret the response body as HTML rather than treating it as inert JSON or text."
+        ],
+        "uncertainties": [
+          "No caller, request binding, or upstream construction of responseJson is supplied.",
+          "The response body may be JSON despite the text/html content type, and client behavior is not shown.",
+          "No evidence establishes whether responseJson is encoded before this method is called."
+        ],
+        "steps": [
+          {
+            "evidence_id": "bsrc-d13e50c5ed4f49069953be0c",
+            "method_id": "entity-87d5db4534d9edafc88f94bc",
+            "line": 222,
+            "expression": "Unpooled.copiedBuffer(responseJson, CharsetUtil.UTF_8)",
+            "role": "SOURCE"
+          },
+          {
+            "evidence_id": "bsrc-d13e50c5ed4f49069953be0c",
+            "method_id": "entity-87d5db4534d9edafc88f94bc",
+            "line": 223,
+            "expression": "response.headers().set(HttpHeaderNames.CONTENT_TYPE, \"text/html;charset=UTF-8\")",
+            "role": "PROPAGATION"
+          },
+          {
+            "evidence_id": "bsrc-d13e50c5ed4f49069953be0c",
+            "method_id": "entity-87d5db4534d9edafc88f94bc",
+            "line": 228,
+            "expression": "ctx.writeAndFlush(response)",
+            "role": "SINK"
+          }
+        ]
+      },
+      "request": 97,
+      "candidate_id": null,
+      "status": "CAPACITY"
+    }
+  ],
+  "unverified_candidates": [],
+  "retained": 12,
+  "stop": null,
+  "last_error": null
+}

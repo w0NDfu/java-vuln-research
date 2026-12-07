@@ -1,0 +1,14 @@
+{
+  "vulnerabilities": [],
+  "verdicts": [],
+  "rounds": [
+    {
+      "round": 0,
+      "new_candidates": 0,
+      "accepted_total": 0,
+      "judged_total": 0
+    }
+  ],
+  "stop_reason": "no_actionable_guidance",
+  "unknown_verdicts": 0
+}

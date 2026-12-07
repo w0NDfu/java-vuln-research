@@ -1,0 +1,123 @@
+{
+  "status": "DETECTION_CLOSED",
+  "pair_sha256": "8b3f2ef67f5e18e6ad1c067886373ad6f5fac85451ecff7df6fe03b7424f5f3f",
+  "started_at": 1794447846.8724446,
+  "closed_at": 1794451512.799764,
+  "reason": null,
+  "active": null,
+  "active_parallel": [],
+  "completed": [
+    {
+      "sample": "pool_0019",
+      "arm": "interface_only",
+      "exit_code": 2,
+      "status": "PARTIAL",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 13,
+        "reported_tokens": 240190,
+        "unsettled_reserved_tokens": 18935,
+        "unsettled_requests": 1
+      },
+      "elapsed_seconds": 1200.107
+    },
+    {
+      "sample": "pool_0019",
+      "arm": "automatic_resources",
+      "exit_code": 0,
+      "status": "COMPLETE",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 15,
+        "reported_tokens": 280240,
+        "unsettled_reserved_tokens": 0,
+        "unsettled_requests": 0
+      },
+      "elapsed_seconds": 1185.275
+    },
+    {
+      "sample": "pool_0030",
+      "arm": "interface_only",
+      "exit_code": 2,
+      "status": "PARTIAL",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 2,
+        "reported_tokens": 79230,
+        "unsettled_reserved_tokens": 8977,
+        "unsettled_requests": 1
+      },
+      "elapsed_seconds": 332.604
+    },
+    {
+      "sample": "pool_0026",
+      "arm": "interface_only",
+      "exit_code": 2,
+      "status": "PARTIAL",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 5,
+        "reported_tokens": 111314,
+        "unsettled_reserved_tokens": 15184,
+        "unsettled_requests": 1
+      },
+      "elapsed_seconds": 684.819
+    },
+    {
+      "sample": "pool_0030",
+      "arm": "automatic_resources",
+      "exit_code": 2,
+      "status": "PARTIAL",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 3,
+        "reported_tokens": 91766,
+        "unsettled_reserved_tokens": 10916,
+        "unsettled_requests": 1
+      },
+      "elapsed_seconds": 411.257
+    },
+    {
+      "sample": "pool_0026",
+      "arm": "automatic_resources",
+      "exit_code": 2,
+      "status": "PARTIAL",
+      "sealed": true,
+      "ledger": {
+        "physical_requests": 6,
+        "reported_tokens": 125685,
+        "unsettled_reserved_tokens": 20605,
+        "unsettled_requests": 1
+      },
+      "elapsed_seconds": 507.573
+    }
+  ],
+  "reused": [
+    {
+      "sample": "pool_0003",
+      "arm": "interface_only"
+    },
+    {
+      "sample": "pool_0003",
+      "arm": "automatic_resources"
+    }
+  ],
+  "not_started": [
+    {
+      "sample": "pool_0003",
+      "arm": "interface_only"
+    },
+    {
+      "sample": "pool_0003",
+      "arm": "automatic_resources"
+    },
+    {
+      "sample": "J-0077",
+      "arm": "interface_only"
+    },
+    {
+      "sample": "J-0077",
+      "arm": "automatic_resources"
+    }
+  ]
+}

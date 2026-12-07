@@ -1,0 +1,21 @@
+{
+  "status": "VERIFICATION_AND_OFFLINE_SCORING_COMPLETE",
+  "model_requests": 1,
+  "reported_tokens": 8294,
+  "http_status": 200,
+  "read_timeout": 180,
+  "max_retries": 0,
+  "actual_seconds": 69.193,
+  "candidate_id": "bcand-fea5bcacc1ddf89fb91f7179",
+  "verdict": "RETAIN_UNCONFIRMED",
+  "original_output_seal_verified": true,
+  "recovered_output_seal_verified": true,
+  "old_unsettled_reserved_tokens_retained": 6452,
+  "scoring_delta": {
+    "new_position_hits": [],
+    "new_cwe_aligned_position_hits": [],
+    "retained_added": 1,
+    "verified_as_unconfirmed": true,
+    "old_unsettled_reserved_tokens": 6452
+  }
+}

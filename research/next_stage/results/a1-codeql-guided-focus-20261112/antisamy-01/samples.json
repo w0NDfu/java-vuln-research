@@ -1,0 +1,24 @@
+{
+  "projects": [
+    {
+      "buggy_commit_id": "b7c151112dd19928e700ee48639942fd1079d1e3",
+      "build": {
+        "gradle_version": "n/a",
+        "jdk_version": "8u202",
+        "mvn_version": "3.5.0",
+        "status": "success",
+        "use_gradlew": "n/a"
+      },
+      "github_tag": "1.6.5",
+      "github_url": "https://github.com/nahsra/antisamy",
+      "id": 81,
+      "java_files": 36,
+      "native_path_results": 0,
+      "old_case": "E",
+      "pool_id": "pool_0081",
+      "project_slug": "nahsra__antisamy_CVE-2022-28367_1.6.5",
+      "source_tree_sha256": "97ed27f9c3f2d22cc0ec87a7bda1740905f762c6691d0e3871c1a26c126aa814",
+      "split": "historical_A1_miss_diagnostic"
+    }
+  ]
+}

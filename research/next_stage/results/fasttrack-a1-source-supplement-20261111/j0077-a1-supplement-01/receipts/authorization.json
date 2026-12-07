@@ -1,0 +1,36 @@
+{
+  "sample": "J/0077",
+  "maximum_runs": 1,
+  "main_limits": {
+    "requests": 28,
+    "tokens": 300000,
+    "tools": 128,
+    "seconds": 1200,
+    "candidates": 12,
+    "per_cwe_candidates": 4,
+    "output_tokens": 4096,
+    "graph_read_bytes": 16777216
+  },
+  "supplement_limits": {
+    "selection": "first unseen canonical method in the original A1 discovery inventory order",
+    "entries": 1,
+    "source_reads": 1,
+    "relation_queries": 0,
+    "source_lines": 80,
+    "evidence_bytes": 12000,
+    "reasoning_requests": 1,
+    "verification_requests": 1,
+    "tokens": 48000,
+    "verification_reserve_tokens": 32000,
+    "seconds": 240
+  },
+  "model": "gpt-6.1-sol",
+  "endpoint": "https://api.openlux.ai/v1/chat/completions",
+  "timeout": 120,
+  "code_manifest_sha256": "b5324a3b31f332f6a0fa6e070ed49a5e4d2604c4895d2ce1d1d874a3f384d39f",
+  "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+  "static_graph_sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773",
+  "static_report_sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb",
+  "new_model_probes": 0,
+  "historic_model_reuse": false
+}

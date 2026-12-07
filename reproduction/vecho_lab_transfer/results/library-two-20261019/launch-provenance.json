@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-10-19T06:51:05.854464+00:00",
+  "code_version": "1a11a6b5ac7fe4a1086cec057e28877edb495ca4",
+  "prior_manifest_sha256": "0249bb8b7803fe8143e55065b9d786a73d3ca36da26b8e1712c69e7db0a25929",
+  "prior_projects_sha256": "7a09a67cef133ef141c555485991464e2207f6e0a5d632c628bc3f5037505914",
+  "prior_summary_sha256": "d94800a52d81f1f4d78b03fbec51e101a9196613d66f2c1bbfacf4295680f64a",
+  "prior_requests": 197,
+  "prior_cost_usd": 1.431966,
+  "budget": {
+    "limit_usd": 15,
+    "opening_spend_usd": 8.432178,
+    "max_requests": 703
+  },
+  "provider_token_used_before_usd": 6.973802,
+  "provider_token_available_before_usd": 1.678496,
+  "provider_quota_modified": false,
+  "model_stage_reuse": false,
+  "pricing_per_million": {
+    "scan": {
+      "input_usd_per_million": 1.4706,
+      "output_usd_per_million": 5.8824
+    },
+    "judge": {
+      "input_usd_per_million": 1.4706,
+      "output_usd_per_million": 5.8824
+    },
+    "memory": {
+      "input_usd_per_million": 0.3,
+      "output_usd_per_million": 0.8999999999999999
+    },
+    "embedding": {
+      "input_usd_per_million": 0.07353,
+      "output_usd_per_million": 0
+    }
+  }
+}

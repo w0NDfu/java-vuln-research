@@ -1,0 +1,58 @@
+{
+  "entries": [
+    {
+      "evidence": {
+        "api_name": "start",
+        "argument_positions": [],
+        "callable_end_line": 4,
+        "callable_name": "FixedCommand.main",
+        "callable_start_line": 2,
+        "canonical_callable_id": "entity-e2be87d8a851793fbfcb2990",
+        "column": 5,
+        "confidence_basis": {
+          "ast_calls_at_coordinate": 4,
+          "codeql_owners_at_coordinate": [],
+          "exact_servlet_writer_chain": false,
+          "matched_owner_api_rule": false,
+          "native_sink_rules": []
+        },
+        "context_cwe": null,
+        "covered_by": [],
+        "cwe_hypotheses": [],
+        "end_column_exclusive": 81,
+        "end_line": 3,
+        "expression": "new ProcessBuilder(\"printf\", \"%s\", \"e4e5-fixed-control\").inheritIO().start()",
+        "file": "FixedCommand.java",
+        "line": 3,
+        "navigation_targets": [],
+        "observed_arity": 0,
+        "reasoning_deliveries": [],
+        "receiver_expression": "new ProcessBuilder(\"printf\", \"%s\", \"e4e5-fixed-control\").inheritIO()",
+        "receiver_type": null,
+        "receiver_type_basis": "UNKNOWN",
+        "resolved_api_signature": null,
+        "risk_site_id": "risk-2b50576eef175f710703bca7",
+        "signature_basis": null,
+        "sink_semantics": "UNKNOWN",
+        "source_evidence_ids": [],
+        "source_hash": "28fbce749bd563b929ef31d02e65c1b7ce594aece304b91590a271a891c82c8f",
+        "unresolved_evidence": [
+          "Resolve an unambiguous API target and effect."
+        ],
+        "web_context": null
+      },
+      "kind": "unresolved_operation",
+      "method_id": "entity-e2be87d8a851793fbfcb2990",
+      "unresolved": [
+        "Resolve an unambiguous API target and effect."
+      ]
+    }
+  ],
+  "receipt": {
+    "native_alert_required": false,
+    "risk_census": {
+      "callable_ast_calls": 4
+    },
+    "unknown_operations_are_navigation_only": true
+  }
+}

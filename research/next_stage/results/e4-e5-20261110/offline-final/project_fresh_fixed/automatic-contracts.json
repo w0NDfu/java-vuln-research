@@ -1,0 +1,441 @@
+{
+  "attempts": [],
+  "dependencies": [
+    {
+      "artifact": "workflow-step-api",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-step-api:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "workflow-job",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-job:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "workflow-support",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-support:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "workflow-cps",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-cps:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "scm-api",
+      "coordinate": "org.jenkins-ci.plugins:scm-api:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "branch-api",
+      "coordinate": "org.jenkins-ci.plugins:branch-api:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "cloudbees-folder",
+      "coordinate": "org.jenkins-ci.plugins:cloudbees-folder:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "workflow-api",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-api:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "workflow-scm-step",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-scm-step:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "script-security",
+      "coordinate": "org.jenkins-ci.plugins:script-security:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "compile",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "scm-api",
+      "coordinate": "org.jenkins-ci.plugins:scm-api:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "workflow-basic-steps",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-basic-steps:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "workflow-durable-task-step",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-durable-task-step:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "workflow-cps-global-lib",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-cps-global-lib:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "workflow-step-api",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-step-api:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "workflow-support",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-support:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "workflow-cps",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-cps:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "git",
+      "coordinate": "org.jenkins-ci.plugins:git:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "subversion",
+      "coordinate": "org.jenkins-ci.plugins:subversion:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "git",
+      "coordinate": "org.jenkins-ci.plugins:git:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "subversion",
+      "coordinate": "org.jenkins-ci.plugins:subversion:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "svnkit-cli",
+      "coordinate": "org.tmatesoft.svnkit:svnkit-cli:1.10.1",
+      "group": "org.tmatesoft.svnkit",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "1.10.1",
+      "version_status": "EXACT_DECLARATION"
+    },
+    {
+      "artifact": "workflow-job",
+      "coordinate": "org.jenkins-ci.plugins.workflow:workflow-job:",
+      "group": "org.jenkins-ci.plugins.workflow",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "matrix-auth",
+      "coordinate": "org.jenkins-ci.plugins:matrix-auth:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "credentials",
+      "coordinate": "org.jenkins-ci.plugins:credentials:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "mailer",
+      "coordinate": "org.jenkins-ci.plugins:mailer:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    },
+    {
+      "artifact": "junit",
+      "coordinate": "org.jenkins-ci.plugins:junit:",
+      "group": "org.jenkins-ci.plugins",
+      "limitations": [
+        "Declared dependency; not a claim about the deployed classpath or transitive mediation."
+      ],
+      "origin": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/r1/sources/project_fresh/pom.xml",
+        "kind": "maven_declaration",
+        "sha256": "08cbc754b5ec1270c2bc320b562f4df9de742af4cff7151b8f262eae1f9933b7"
+      },
+      "scope": "test",
+      "version": "",
+      "version_status": "UNRESOLVED"
+    }
+  ],
+  "manual_E1_payloads_read": false,
+  "packages": [],
+  "tool_calls": 0,
+  "tool_ledger": []
+}

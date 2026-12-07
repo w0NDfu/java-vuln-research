@@ -1,0 +1,32 @@
+{
+  "experiment": "E1 K, one decision point, 2x2 diagnostic",
+  "status": "PENDING_EXPLICIT_PROVIDER_AUTHORIZATION",
+  "input_manifest": "e1-factorial-01/frozen.sha256",
+  "input_manifest_sha256": "ce6ede60dca7f012b3541dac6541ecbceb6a6a6530b0b5c17577e17c52d79c78",
+  "endpoint": "https://api.openlux.ai/v1/chat/completions",
+  "model": "gpt-6.1-sol",
+  "arms": {
+    "A": {"mode": "reuse_exact_frozen_response", "max_new_requests": 0},
+    "B": {"mode": "gap_list", "max_new_requests": 1, "admission_tokens_estimate": 18668},
+    "C": {"mode": "versioned_dependency_supplement", "max_new_requests": 1, "admission_tokens_estimate": 19934},
+    "D": {"mode": "gap_list_and_same_dependency_supplement", "max_new_requests": 1, "admission_tokens_estimate": 20119}
+  },
+  "max_new_requests": 3,
+  "total_admission_tokens_estimate": 58721,
+  "per_arm_original_limits": {"requests": 28, "tokens": 300000, "tools": 128, "seconds": 1200},
+  "shared_historical_prefix": {"requests": 17, "tokens": 163311, "provider_seconds": 251.332},
+  "max_completion_tokens_per_request": 4096,
+  "automatic_retry": false,
+  "new_retrieval_requests_executed": false,
+  "operator_approval_must_cover": "Send only the exact sealed B/C/D request bodies containing frozen project source windows, A1 context, gap questions and public dependency facts to the named endpoint.",
+  "readout": [
+    "Versioned source-mode and block-mode behavior correctly distinguished",
+    "Outer HTML interpretation condition identified",
+    "Production input and consumer remain unknown without direct evidence",
+    "New value relationships are backed by file, source line and observed binding",
+    "Candidate anchor is accepted by the unchanged A1 candidate protocol",
+    "Actual request count, usage, elapsed time and stop reason are recorded"
+  ],
+  "stop_conditions": ["One response per authorized arm", "Invalid JSON", "Provider failure", "Budget exceeded", "Unsupported production consumer or value edge"],
+  "next_stage_gate": "At least one supplemented arm demonstrably uses the dependency fact without inventing a production consumer. Treat one response per arm as a diagnostic, not a detection gain estimate."
+}

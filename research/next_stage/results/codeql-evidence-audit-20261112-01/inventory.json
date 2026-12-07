@@ -1,0 +1,2049 @@
+{
+  "navigation_query": {
+    "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/work1_agent/RepositorySiteGraph.ql",
+    "bytes": 3168,
+    "sha256": "82348bcd6ca495b6a5fe2ca164988b9c02febe30209f8616aae5847aafd4cbb3",
+    "id": null,
+    "kind": null,
+    "name": null,
+    "precision": null
+  },
+  "navigation_pack": {
+    "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/qlpack.yml",
+    "bytes": 75,
+    "sha256": "5bbbcbbeed2f8b5b74a0ff7efacfb763ef341376c538f7497731f75231573325"
+  },
+  "navigation_pack_lock": {
+    "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/codeql-pack.lock.yml",
+    "bytes": 588,
+    "sha256": "d807dd135fc0e08da0762ae5635c3b9b004f20c9fb2df654c7a0e715e4142d80"
+  },
+  "navigation_pack_lock_text": "lockVersion: 1.0.0\ndependencies:\n  codeql/controlflow:\n    version: 2.0.39\n  codeql/dataflow:\n    version: 2.1.11\n  codeql/java-all:\n    version: 9.2.3\n  codeql/mad:\n    version: 1.0.55\n  codeql/quantum:\n    version: 0.0.33\n  codeql/rangeanalysis:\n    version: 1.0.55\n  codeql/regex:\n    version: 1.0.55\n  codeql/ssa:\n    version: 2.0.31\n  codeql/threat-models:\n    version: 1.0.55\n  codeql/tutorial:\n    version: 1.0.55\n  codeql/typeflow:\n    version: 1.0.55\n  codeql/typetracking:\n    version: 2.0.39\n  codeql/util:\n    version: 2.0.42\n  codeql/xml:\n    version: 1.0.55\ncompiled: false\n",
+  "value_bridges_query_source": {
+    "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/code/codeql/work1_agent/ValueBridges.ql",
+    "bytes": 13955,
+    "sha256": "e3915327b7980abbe55eb2e530b157aadb96f0023c46b90047da9e05b40d2056"
+  },
+  "projects": {
+    "pool_0003": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0003",
+      "source_tree_sha256": "a99b3d29cc15e79e4686b32b26ba647c5d45557ad2260b6f28f59b2a38f717d6",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database",
+      "database_metadata": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/codeql-database.yml",
+        "bytes": 408,
+        "sha256": "a6d3d3eb02cd5e9fc6b19ff6ffe499a14c78edc938117bdd2dd31a34418d51c1"
+      },
+      "database_metadata_text": "---\nsourceLocationPrefix: /home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0003\nbaselineLinesOfCode: 9772\nunicodeNewlines: false\ncolumnKind: utf16\nprimaryLanguage: java\ncreationMetadata:\n  cliVersion: 2.26.4\n  creationTime: 2026-11-10T03:32:33.069466526Z\nbuildMode: none\noverlayBaseDatabase: false\noverlayDatabase: false\nfinalised: true\n",
+      "database_table_fingerprint": {
+        "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/db-java",
+        "file_count": 1723,
+        "total_bytes": 14359558,
+        "tree_sha256": "6877a86f4dee3a60deae6d22f9bf7a239d1794433818de3b5a3218f953ec28b4",
+        "scheme": "SHA256(sorted relative paths + NUL + per-file SHA256 bytes)"
+      },
+      "database_source_zip": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/database/src.zip",
+        "bytes": 242720,
+        "sha256": "e124e9ce40f4714ce2374c867b14d8a172d71220c6bfda62737013bd28265644"
+      },
+      "database_source_archive_java": {
+        "matching": 167,
+        "different": [],
+        "not_in_snapshot": [],
+        "outside_archive_prefix": []
+      },
+      "database_finalised": true,
+      "query_execution_receipt": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/receipt.json",
+        "bytes": 703,
+        "sha256": "397ae8bc3ba0e5652cf16df3f89c1f45ad89bb6544e807f8d6ce4669adaea8ea"
+      },
+      "query_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/query.log",
+        "bytes": 872,
+        "sha256": "921c6b0eb1ff944491f77bd067fee5f8d2b9dcc370dea03e3061013c019932fe"
+      },
+      "native_execution_receipt": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/native-receipt.json",
+        "bytes": 7907,
+        "sha256": "f0b47acfe57a9932bc45623e4066f6b660ac14de1d0a80505dcde1d29e42b16e"
+      },
+      "native_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/native.log",
+        "bytes": 16695,
+        "sha256": "1a4ab2e5ea4168ef24fd1ccf4d73e7f78183ebfa18996affd76da57e20c6df39"
+      },
+      "native_pack": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9",
+      "native_queries": [
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/TaintedPath.ql",
+          "bytes": 747,
+          "sha256": "66da9f57532282d12b257f645f284bf7a357e9752f9b31bea6a27a6ba38fc1a1",
+          "id": "java/path-injection",
+          "kind": "path-problem",
+          "name": "Uncontrolled data used in path expression",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-022/TaintedPath.ql",
+          "selected_directory_cwe": 22
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/ZipSlip.ql",
+          "bytes": 858,
+          "sha256": "ce1af262386b72e666861b07c1f28fe9e77aaee978592abac890d0c79f2f41a0",
+          "id": "java/zipslip",
+          "kind": "path-problem",
+          "name": "Arbitrary file access during archive extraction (\"Zip Slip\")",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-022/ZipSlip.ql",
+          "selected_directory_cwe": 22
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecRelative.ql",
+          "bytes": 790,
+          "sha256": "211f380959a89497c46ea06f9fdd0c1d369d391cffce5d2057bd758609e8b389",
+          "id": "java/relative-path-command",
+          "kind": "problem",
+          "name": "Executing a command with a relative path",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecRelative.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTainted.ql",
+          "bytes": 754,
+          "sha256": "bf864db0fc65b41e18b07e251076fbb7805e8ce4c584bba955b3fbb4d7b5c2a0",
+          "id": "java/command-line-injection",
+          "kind": "path-problem",
+          "name": "Uncontrolled command line",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecTainted.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "bytes": 894,
+          "sha256": "e485ce269c1d474a9e526a48da610f2d463a3617d757a2a8749c10a4ead5931d",
+          "id": "java/exec-tainted-environment",
+          "kind": "path-problem",
+          "name": "Building a command with an injected environment variable",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecUnescaped.ql",
+          "bytes": 1651,
+          "sha256": "55822bb97e1ca378b2761b8307c8b2a9a77c84e621e101cf1333e935df7ae1b2",
+          "id": "java/concatenated-command-line",
+          "kind": "problem",
+          "name": "Building a command line with string concatenation",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecUnescaped.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "bytes": 633,
+          "sha256": "fafe60b8a7b3bdd384f788433105109c488f56f0842cb18254a469bba086eeb4",
+          "id": "java/android/webview-addjavascriptinterface",
+          "kind": "problem",
+          "name": "Access Java object methods through JavaScript exposure",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "bytes": 617,
+          "sha256": "1e5adf20e88de8667c1ce7f365f89dc8665a9e5860eb61162a4805ce6e0b37fc",
+          "id": "java/android/websettings-javascript-enabled",
+          "kind": "problem",
+          "name": "Android WebView JavaScript settings",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/XSS.ql",
+          "bytes": 623,
+          "sha256": "db8ba1eeaf40cf74cf7a853c32bf264045d6c62fb87d8992c70ab07a947f2105",
+          "id": "java/xss",
+          "kind": "path-problem",
+          "name": "Cross-site scripting",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-079/XSS.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "bytes": 684,
+          "sha256": "716c5b8ad37421e7bcb03c152acc9da3aab6f845574e3b4b73a67e3569723e27",
+          "id": "java/android/arbitrary-apk-installation",
+          "kind": "path-problem",
+          "name": "Android APK installation",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/GroovyInjection.ql",
+          "bytes": 677,
+          "sha256": "96c0b53292a3a1d3c5bde9d1c3f6138f08f75c536e042c809018a6ab12cbfa93",
+          "id": "java/groovy-injection",
+          "kind": "path-problem",
+          "name": "Groovy Language injection",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/GroovyInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "bytes": 830,
+          "sha256": "f880692ade381fee3c94a51270281a049faf04eea33b03660136edbd3f10456c",
+          "id": "java/insecure-bean-validation",
+          "kind": "path-problem",
+          "name": "Insecure Bean Validation",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/JexlInjection.ql",
+          "bytes": 691,
+          "sha256": "27bb3ffa1b4610ddd4cf487c3003756a0e9e57696e07116fa46858592970b6be",
+          "id": "java/jexl-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (JEXL)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/JexlInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/MvelInjection.ql",
+          "bytes": 688,
+          "sha256": "12c2941d1e70421e000c2e94e0906956209ec4812f5b0a03a9914bdfeeec98a4",
+          "id": "java/mvel-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (MVEL)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/MvelInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/SpelInjection.ql",
+          "bytes": 761,
+          "sha256": "80331ce6bdb702138f87e7790ea11d936888c25b06d2ce7fb0402d87209da955",
+          "id": "java/spel-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (Spring)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/SpelInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/TemplateInjection.ql",
+          "bytes": 734,
+          "sha256": "608cb0de8fdbc085004d2b331164b491e99a9d2ba258836b5d915b18fcf81950",
+          "id": "java/server-side-template-injection",
+          "kind": "path-problem",
+          "name": "Server-side template injection",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/TemplateInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "bytes": 1212,
+          "sha256": "780b74d2a5c9f30216d18953bd42043cdc5b18275b2ebcdaacbc1c06d727f70d",
+          "id": "java/command-line-injection-extra",
+          "kind": "path-problem",
+          "name": "Command Injection into Runtime.exec() with dangerous command",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "bytes": 1218,
+          "sha256": "0279a79f5dfcc86a36f3e773f1f9db0beb6bbca348e04bc66da2333c2cc38f72",
+          "id": "java/command-line-injection-extra-local",
+          "kind": "path-problem",
+          "name": "Command Injection into Runtime.exec() with dangerous command",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "bytes": 1269,
+          "sha256": "c80a5f0461e431312f264890295901f11ea32fa81bbbd4f9c7a0e76cdda75702",
+          "id": "java/command-line-injection-experimental",
+          "kind": "path-problem",
+          "name": "Uncontrolled command line (experimental sinks)",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "bytes": 1919,
+          "sha256": "cba5b5efda7b358f3cdff13b260174e8dea5c1e1f335b7db9ddd3d8a02876bcc",
+          "id": "java/beanshell-injection",
+          "kind": "path-problem",
+          "name": "BeanShell injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "bytes": 962,
+          "sha256": "6b6c1c18ad7da6fbab839e7db46cc25e63fdd46cba5d37bc3e8bd7dba6229bbd",
+          "id": "java/android-insecure-dex-loading",
+          "kind": "path-problem",
+          "name": "Insecure loading of an Android Dex File",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "bytes": 1603,
+          "sha256": "aa22e67fa53efb92c772c91d36f548abd38201cab8ed42b6572f6f24a1277271",
+          "id": "java/jshell-injection",
+          "kind": "path-problem",
+          "name": "JShell injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "bytes": 924,
+          "sha256": "8047fa0ffbd338d2eecbcbfe1faae481c13e3f850aa0df3b6fc3527f16b52d80",
+          "id": "java/javaee-expression-injection",
+          "kind": "path-problem",
+          "name": "Jakarta Expression Language injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "bytes": 4084,
+          "sha256": "9568a283dbf5273d42fe1270dbd51cca9b02a5cccf67fe622451936a9faa5058",
+          "id": "java/jython-injection",
+          "kind": "path-problem",
+          "name": "Injection in Jython",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "bytes": 5510,
+          "sha256": "f59ca1a40dee752f38922a13176e94e52f0f03081c9a91f0647c55455f10e883",
+          "id": "java/unsafe-eval",
+          "kind": "path-problem",
+          "name": "Injection in Java Script Engine",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "bytes": 2733,
+          "sha256": "60c2ca6b39553d237466ac94ca452c95410e26b52c248eb910caa84c1c2993f5",
+          "id": "java/spring-view-manipulation-implicit",
+          "kind": "problem",
+          "name": "Spring Implicit View Manipulation",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "bytes": 916,
+          "sha256": "739c4ceb2502b0d3b9164b45bc8660c38fe50bc0eac4ee4ca7acc94e30d8e92d",
+          "id": "java/spring-view-manipulation",
+          "kind": "path-problem",
+          "name": "Spring View Manipulation",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "selected_directory_cwe": 94
+        }
+      ],
+      "native_status": "complete",
+      "sarif_execution_success": [
+        true
+      ],
+      "graph_csv": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/graph.csv",
+        "bytes": 6696337,
+        "sha256": "e44bf8786a477044a44b7145ef20ae44786b77438de99eee5844c729f3b2d5dc"
+      },
+      "graph_bqrs": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/graph.bqrs",
+        "bytes": 853872,
+        "sha256": "1486c7a4665761bcbcadba60a93c604462db3269f2fbd8998895d08e46bbc43c"
+      },
+      "native_sarif": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/native.sarif",
+        "bytes": 705948,
+        "sha256": "64a871267831ad3eaddb815a4fe7d2595988e360676702013d1182a258fac607"
+      },
+      "native_report": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0003/native.canonical.json",
+        "bytes": 422831,
+        "sha256": "10b7bf0f6374020cf9f8c89be0b79fd9acfafd6f5ec67ca0a4a16edc84b1ac5e"
+      },
+      "graph_counts": {
+        "CODEQL_CFG": 34108,
+        "CODEQL_DIRECT_CALL": 1299,
+        "CODEQL_CALL": 809,
+        "CODEQL_CALL_TARGET": 4672,
+        "CODEQL_LOCAL_FLOW": 4382,
+        "CODEQL_CONSTANT_ARGUMENT": 2013,
+        "CODEQL_RETURN_SITE": 610,
+        "CODEQL_VIRTUAL_DISPATCH": 742,
+        "CODEQL_FIELD_STATE": 2188
+      },
+      "native_alerts": 12,
+      "native_rule_counts": {
+        "java/path-injection": 12
+      },
+      "native_alerts_with_paths": 12,
+      "native_thread_flows": 48,
+      "native_path_steps": 2144,
+      "canonical_alerts_with_path": 12,
+      "existing_static_directory_files": [
+        "database.log",
+        "graph.bqrs",
+        "graph.csv",
+        "native-receipt.json",
+        "native.canonical.json",
+        "native.log",
+        "native.sarif",
+        "query.log",
+        "receipt.json"
+      ]
+    },
+    "pool_0019": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0019",
+      "source_tree_sha256": "a1b1e6cecf7ed1efd7584595b744b6bfbbc0f418236b6144394491cfaf29adcf",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database",
+      "database_metadata": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/codeql-database.yml",
+        "bytes": 409,
+        "sha256": "234dc5efa46f040dd2e480270d7e50a98f186d98706e9a1ec0b7c259fe5f2e2e"
+      },
+      "database_metadata_text": "---\nsourceLocationPrefix: /home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0019\nbaselineLinesOfCode: 29339\nunicodeNewlines: false\ncolumnKind: utf16\nprimaryLanguage: java\ncreationMetadata:\n  cliVersion: 2.26.4\n  creationTime: 2026-11-10T03:42:42.586541841Z\nbuildMode: none\noverlayBaseDatabase: false\noverlayDatabase: false\nfinalised: true\n",
+      "database_table_fingerprint": {
+        "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/db-java",
+        "file_count": 1653,
+        "total_bytes": 23228423,
+        "tree_sha256": "5272b8fff81df155b9190d72d1d9a154a9f364d2120061cdcae7f268bdd158bc",
+        "scheme": "SHA256(sorted relative paths + NUL + per-file SHA256 bytes)"
+      },
+      "database_source_zip": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/database/src.zip",
+        "bytes": 619669,
+        "sha256": "a36ca0e994a3b8ef4f628de5e6fe6dc43ba0da8d1a0cf60de2b8f4b23dd3c430"
+      },
+      "database_source_archive_java": {
+        "matching": 232,
+        "different": [],
+        "not_in_snapshot": [],
+        "outside_archive_prefix": []
+      },
+      "database_finalised": true,
+      "query_execution_receipt": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/receipt.json",
+        "bytes": 703,
+        "sha256": "d4c212ea0e76017bcdabc4988d924054ad35572399e2d4696f55b42f15e9f2e7"
+      },
+      "query_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/query.log",
+        "bytes": 872,
+        "sha256": "af862cff916ba2f3fa0dded4dc8fbad79196819f1a57b7c14a851978971da408"
+      },
+      "native_execution_receipt": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/native-receipt.json",
+        "bytes": 7906,
+        "sha256": "615d9dd73ee8d4270f60fd00b96b39e4449835dbabe6ad7a24b1ecebc4a5699f"
+      },
+      "native_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/native.log",
+        "bytes": 16702,
+        "sha256": "a2a05bc1ef448612d225f0f9f2065a81d791b50ab0ca46910fd3e081681b532c"
+      },
+      "native_pack": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9",
+      "native_queries": [
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/TaintedPath.ql",
+          "bytes": 747,
+          "sha256": "66da9f57532282d12b257f645f284bf7a357e9752f9b31bea6a27a6ba38fc1a1",
+          "id": "java/path-injection",
+          "kind": "path-problem",
+          "name": "Uncontrolled data used in path expression",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-022/TaintedPath.ql",
+          "selected_directory_cwe": 22
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/ZipSlip.ql",
+          "bytes": 858,
+          "sha256": "ce1af262386b72e666861b07c1f28fe9e77aaee978592abac890d0c79f2f41a0",
+          "id": "java/zipslip",
+          "kind": "path-problem",
+          "name": "Arbitrary file access during archive extraction (\"Zip Slip\")",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-022/ZipSlip.ql",
+          "selected_directory_cwe": 22
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecRelative.ql",
+          "bytes": 790,
+          "sha256": "211f380959a89497c46ea06f9fdd0c1d369d391cffce5d2057bd758609e8b389",
+          "id": "java/relative-path-command",
+          "kind": "problem",
+          "name": "Executing a command with a relative path",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecRelative.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTainted.ql",
+          "bytes": 754,
+          "sha256": "bf864db0fc65b41e18b07e251076fbb7805e8ce4c584bba955b3fbb4d7b5c2a0",
+          "id": "java/command-line-injection",
+          "kind": "path-problem",
+          "name": "Uncontrolled command line",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecTainted.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "bytes": 894,
+          "sha256": "e485ce269c1d474a9e526a48da610f2d463a3617d757a2a8749c10a4ead5931d",
+          "id": "java/exec-tainted-environment",
+          "kind": "path-problem",
+          "name": "Building a command with an injected environment variable",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecUnescaped.ql",
+          "bytes": 1651,
+          "sha256": "55822bb97e1ca378b2761b8307c8b2a9a77c84e621e101cf1333e935df7ae1b2",
+          "id": "java/concatenated-command-line",
+          "kind": "problem",
+          "name": "Building a command line with string concatenation",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecUnescaped.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "bytes": 633,
+          "sha256": "fafe60b8a7b3bdd384f788433105109c488f56f0842cb18254a469bba086eeb4",
+          "id": "java/android/webview-addjavascriptinterface",
+          "kind": "problem",
+          "name": "Access Java object methods through JavaScript exposure",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "bytes": 617,
+          "sha256": "1e5adf20e88de8667c1ce7f365f89dc8665a9e5860eb61162a4805ce6e0b37fc",
+          "id": "java/android/websettings-javascript-enabled",
+          "kind": "problem",
+          "name": "Android WebView JavaScript settings",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/XSS.ql",
+          "bytes": 623,
+          "sha256": "db8ba1eeaf40cf74cf7a853c32bf264045d6c62fb87d8992c70ab07a947f2105",
+          "id": "java/xss",
+          "kind": "path-problem",
+          "name": "Cross-site scripting",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-079/XSS.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "bytes": 684,
+          "sha256": "716c5b8ad37421e7bcb03c152acc9da3aab6f845574e3b4b73a67e3569723e27",
+          "id": "java/android/arbitrary-apk-installation",
+          "kind": "path-problem",
+          "name": "Android APK installation",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/GroovyInjection.ql",
+          "bytes": 677,
+          "sha256": "96c0b53292a3a1d3c5bde9d1c3f6138f08f75c536e042c809018a6ab12cbfa93",
+          "id": "java/groovy-injection",
+          "kind": "path-problem",
+          "name": "Groovy Language injection",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/GroovyInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "bytes": 830,
+          "sha256": "f880692ade381fee3c94a51270281a049faf04eea33b03660136edbd3f10456c",
+          "id": "java/insecure-bean-validation",
+          "kind": "path-problem",
+          "name": "Insecure Bean Validation",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/JexlInjection.ql",
+          "bytes": 691,
+          "sha256": "27bb3ffa1b4610ddd4cf487c3003756a0e9e57696e07116fa46858592970b6be",
+          "id": "java/jexl-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (JEXL)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/JexlInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/MvelInjection.ql",
+          "bytes": 688,
+          "sha256": "12c2941d1e70421e000c2e94e0906956209ec4812f5b0a03a9914bdfeeec98a4",
+          "id": "java/mvel-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (MVEL)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/MvelInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/SpelInjection.ql",
+          "bytes": 761,
+          "sha256": "80331ce6bdb702138f87e7790ea11d936888c25b06d2ce7fb0402d87209da955",
+          "id": "java/spel-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (Spring)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/SpelInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/TemplateInjection.ql",
+          "bytes": 734,
+          "sha256": "608cb0de8fdbc085004d2b331164b491e99a9d2ba258836b5d915b18fcf81950",
+          "id": "java/server-side-template-injection",
+          "kind": "path-problem",
+          "name": "Server-side template injection",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/TemplateInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "bytes": 1212,
+          "sha256": "780b74d2a5c9f30216d18953bd42043cdc5b18275b2ebcdaacbc1c06d727f70d",
+          "id": "java/command-line-injection-extra",
+          "kind": "path-problem",
+          "name": "Command Injection into Runtime.exec() with dangerous command",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "bytes": 1218,
+          "sha256": "0279a79f5dfcc86a36f3e773f1f9db0beb6bbca348e04bc66da2333c2cc38f72",
+          "id": "java/command-line-injection-extra-local",
+          "kind": "path-problem",
+          "name": "Command Injection into Runtime.exec() with dangerous command",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "bytes": 1269,
+          "sha256": "c80a5f0461e431312f264890295901f11ea32fa81bbbd4f9c7a0e76cdda75702",
+          "id": "java/command-line-injection-experimental",
+          "kind": "path-problem",
+          "name": "Uncontrolled command line (experimental sinks)",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "bytes": 1919,
+          "sha256": "cba5b5efda7b358f3cdff13b260174e8dea5c1e1f335b7db9ddd3d8a02876bcc",
+          "id": "java/beanshell-injection",
+          "kind": "path-problem",
+          "name": "BeanShell injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "bytes": 962,
+          "sha256": "6b6c1c18ad7da6fbab839e7db46cc25e63fdd46cba5d37bc3e8bd7dba6229bbd",
+          "id": "java/android-insecure-dex-loading",
+          "kind": "path-problem",
+          "name": "Insecure loading of an Android Dex File",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "bytes": 1603,
+          "sha256": "aa22e67fa53efb92c772c91d36f548abd38201cab8ed42b6572f6f24a1277271",
+          "id": "java/jshell-injection",
+          "kind": "path-problem",
+          "name": "JShell injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "bytes": 924,
+          "sha256": "8047fa0ffbd338d2eecbcbfe1faae481c13e3f850aa0df3b6fc3527f16b52d80",
+          "id": "java/javaee-expression-injection",
+          "kind": "path-problem",
+          "name": "Jakarta Expression Language injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "bytes": 4084,
+          "sha256": "9568a283dbf5273d42fe1270dbd51cca9b02a5cccf67fe622451936a9faa5058",
+          "id": "java/jython-injection",
+          "kind": "path-problem",
+          "name": "Injection in Jython",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "bytes": 5510,
+          "sha256": "f59ca1a40dee752f38922a13176e94e52f0f03081c9a91f0647c55455f10e883",
+          "id": "java/unsafe-eval",
+          "kind": "path-problem",
+          "name": "Injection in Java Script Engine",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "bytes": 2733,
+          "sha256": "60c2ca6b39553d237466ac94ca452c95410e26b52c248eb910caa84c1c2993f5",
+          "id": "java/spring-view-manipulation-implicit",
+          "kind": "problem",
+          "name": "Spring Implicit View Manipulation",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "bytes": 916,
+          "sha256": "739c4ceb2502b0d3b9164b45bc8660c38fe50bc0eac4ee4ca7acc94e30d8e92d",
+          "id": "java/spring-view-manipulation",
+          "kind": "path-problem",
+          "name": "Spring View Manipulation",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "selected_directory_cwe": 94
+        }
+      ],
+      "native_status": "complete",
+      "sarif_execution_success": [
+        true
+      ],
+      "graph_csv": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/graph.csv",
+        "bytes": 34177217,
+        "sha256": "e3c2d37b6698aa329562f66575079f2f1656e3977c0c6de915cb9f4ddc36ff6a"
+      },
+      "graph_bqrs": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/graph.bqrs",
+        "bytes": 2750929,
+        "sha256": "4d515b205d74fd5350140fd11f1eebd7f060db230a78f3d9309abfcd2a02bf54"
+      },
+      "native_sarif": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/native.sarif",
+        "bytes": 135205,
+        "sha256": "3d4c4bf214b9ed828280ea3003f95c614d523a1f3caa7cca880c96f5e9b0da16"
+      },
+      "native_report": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0019/native.canonical.json",
+        "bytes": 2934,
+        "sha256": "1301c9ae14b0bcbb1cccd606cd4d22040d9c54702b700a9a6f469771fca4a8d9"
+      },
+      "graph_counts": {
+        "CODEQL_CFG": 135436,
+        "CODEQL_DIRECT_CALL": 5117,
+        "CODEQL_CALL": 2092,
+        "CODEQL_CALL_TARGET": 17070,
+        "CODEQL_LOCAL_FLOW": 17091,
+        "CODEQL_CONSTANT_ARGUMENT": 8433,
+        "CODEQL_VIRTUAL_DISPATCH": 7971,
+        "CODEQL_RETURN_SITE": 971,
+        "CODEQL_FIELD_STATE": 5846
+      },
+      "native_alerts": 4,
+      "native_rule_counts": {
+        "java/relative-path-command": 2,
+        "java/concatenated-command-line": 2
+      },
+      "native_alerts_with_paths": 0,
+      "native_thread_flows": 0,
+      "native_path_steps": 0,
+      "canonical_alerts_with_path": 0,
+      "existing_static_directory_files": [
+        "database.log",
+        "graph.bqrs",
+        "graph.csv",
+        "native-receipt.json",
+        "native.canonical.json",
+        "native.log",
+        "native.sarif",
+        "query.log",
+        "receipt.json"
+      ]
+    },
+    "pool_0026": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0026",
+      "source_tree_sha256": "8051d6f1f9e08fd9983b3838d46db7bb84f5d30a06c5617997997511bbe7cd40",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database",
+      "database_metadata": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/codeql-database.yml",
+        "bytes": 408,
+        "sha256": "fd635b0b5df423a69b747b3032846537c80b898c7d43df072d14fe775a56499b"
+      },
+      "database_metadata_text": "---\nsourceLocationPrefix: /home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0026\nbaselineLinesOfCode: 5194\nunicodeNewlines: false\ncolumnKind: utf16\nprimaryLanguage: java\ncreationMetadata:\n  cliVersion: 2.26.4\n  creationTime: 2026-11-10T03:05:37.471460703Z\nbuildMode: none\noverlayBaseDatabase: false\noverlayDatabase: false\nfinalised: true\n",
+      "database_table_fingerprint": {
+        "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/db-java",
+        "file_count": 1608,
+        "total_bytes": 10746592,
+        "tree_sha256": "876ceda69d33f24e12422c0413a87f6b67ac45747359af15c632f0aebe1751fb",
+        "scheme": "SHA256(sorted relative paths + NUL + per-file SHA256 bytes)"
+      },
+      "database_source_zip": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/database/src.zip",
+        "bytes": 141934,
+        "sha256": "a5e205d28ef251e86727c170a3aba738fd56ae43371987b6e774184ac69c0f64"
+      },
+      "database_source_archive_java": {
+        "matching": 91,
+        "different": [],
+        "not_in_snapshot": [],
+        "outside_archive_prefix": []
+      },
+      "database_finalised": true,
+      "query_execution_receipt": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/receipt.json",
+        "bytes": 703,
+        "sha256": "57f55a3c44112d6e7735d07f1ed3bac97ccf2dedcfe099fa2f2b4f62a4e19f21"
+      },
+      "query_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/query.log",
+        "bytes": 872,
+        "sha256": "9e0bf0d2d2708cc16ee37fcd4bdeafc256d43467a227b44b183c58db84240088"
+      },
+      "native_execution_receipt": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/native-receipt.json",
+        "bytes": 7907,
+        "sha256": "3ee561e1a7d2487387031418c4391b7085894f68e26c0214b99a8054e9a08f9c"
+      },
+      "native_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/native.log",
+        "bytes": 17429,
+        "sha256": "563c9ef8d6780fd46a65e888b2b9f7639805cbc9ce304ea104e4f802b0e8191e"
+      },
+      "native_pack": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9",
+      "native_queries": [
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/TaintedPath.ql",
+          "bytes": 747,
+          "sha256": "66da9f57532282d12b257f645f284bf7a357e9752f9b31bea6a27a6ba38fc1a1",
+          "id": "java/path-injection",
+          "kind": "path-problem",
+          "name": "Uncontrolled data used in path expression",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-022/TaintedPath.ql",
+          "selected_directory_cwe": 22
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/ZipSlip.ql",
+          "bytes": 858,
+          "sha256": "ce1af262386b72e666861b07c1f28fe9e77aaee978592abac890d0c79f2f41a0",
+          "id": "java/zipslip",
+          "kind": "path-problem",
+          "name": "Arbitrary file access during archive extraction (\"Zip Slip\")",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-022/ZipSlip.ql",
+          "selected_directory_cwe": 22
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecRelative.ql",
+          "bytes": 790,
+          "sha256": "211f380959a89497c46ea06f9fdd0c1d369d391cffce5d2057bd758609e8b389",
+          "id": "java/relative-path-command",
+          "kind": "problem",
+          "name": "Executing a command with a relative path",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecRelative.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTainted.ql",
+          "bytes": 754,
+          "sha256": "bf864db0fc65b41e18b07e251076fbb7805e8ce4c584bba955b3fbb4d7b5c2a0",
+          "id": "java/command-line-injection",
+          "kind": "path-problem",
+          "name": "Uncontrolled command line",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecTainted.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "bytes": 894,
+          "sha256": "e485ce269c1d474a9e526a48da610f2d463a3617d757a2a8749c10a4ead5931d",
+          "id": "java/exec-tainted-environment",
+          "kind": "path-problem",
+          "name": "Building a command with an injected environment variable",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecUnescaped.ql",
+          "bytes": 1651,
+          "sha256": "55822bb97e1ca378b2761b8307c8b2a9a77c84e621e101cf1333e935df7ae1b2",
+          "id": "java/concatenated-command-line",
+          "kind": "problem",
+          "name": "Building a command line with string concatenation",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecUnescaped.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "bytes": 633,
+          "sha256": "fafe60b8a7b3bdd384f788433105109c488f56f0842cb18254a469bba086eeb4",
+          "id": "java/android/webview-addjavascriptinterface",
+          "kind": "problem",
+          "name": "Access Java object methods through JavaScript exposure",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "bytes": 617,
+          "sha256": "1e5adf20e88de8667c1ce7f365f89dc8665a9e5860eb61162a4805ce6e0b37fc",
+          "id": "java/android/websettings-javascript-enabled",
+          "kind": "problem",
+          "name": "Android WebView JavaScript settings",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/XSS.ql",
+          "bytes": 623,
+          "sha256": "db8ba1eeaf40cf74cf7a853c32bf264045d6c62fb87d8992c70ab07a947f2105",
+          "id": "java/xss",
+          "kind": "path-problem",
+          "name": "Cross-site scripting",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-079/XSS.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "bytes": 684,
+          "sha256": "716c5b8ad37421e7bcb03c152acc9da3aab6f845574e3b4b73a67e3569723e27",
+          "id": "java/android/arbitrary-apk-installation",
+          "kind": "path-problem",
+          "name": "Android APK installation",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/GroovyInjection.ql",
+          "bytes": 677,
+          "sha256": "96c0b53292a3a1d3c5bde9d1c3f6138f08f75c536e042c809018a6ab12cbfa93",
+          "id": "java/groovy-injection",
+          "kind": "path-problem",
+          "name": "Groovy Language injection",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/GroovyInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "bytes": 830,
+          "sha256": "f880692ade381fee3c94a51270281a049faf04eea33b03660136edbd3f10456c",
+          "id": "java/insecure-bean-validation",
+          "kind": "path-problem",
+          "name": "Insecure Bean Validation",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/JexlInjection.ql",
+          "bytes": 691,
+          "sha256": "27bb3ffa1b4610ddd4cf487c3003756a0e9e57696e07116fa46858592970b6be",
+          "id": "java/jexl-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (JEXL)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/JexlInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/MvelInjection.ql",
+          "bytes": 688,
+          "sha256": "12c2941d1e70421e000c2e94e0906956209ec4812f5b0a03a9914bdfeeec98a4",
+          "id": "java/mvel-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (MVEL)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/MvelInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/SpelInjection.ql",
+          "bytes": 761,
+          "sha256": "80331ce6bdb702138f87e7790ea11d936888c25b06d2ce7fb0402d87209da955",
+          "id": "java/spel-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (Spring)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/SpelInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/TemplateInjection.ql",
+          "bytes": 734,
+          "sha256": "608cb0de8fdbc085004d2b331164b491e99a9d2ba258836b5d915b18fcf81950",
+          "id": "java/server-side-template-injection",
+          "kind": "path-problem",
+          "name": "Server-side template injection",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/TemplateInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "bytes": 1212,
+          "sha256": "780b74d2a5c9f30216d18953bd42043cdc5b18275b2ebcdaacbc1c06d727f70d",
+          "id": "java/command-line-injection-extra",
+          "kind": "path-problem",
+          "name": "Command Injection into Runtime.exec() with dangerous command",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "bytes": 1218,
+          "sha256": "0279a79f5dfcc86a36f3e773f1f9db0beb6bbca348e04bc66da2333c2cc38f72",
+          "id": "java/command-line-injection-extra-local",
+          "kind": "path-problem",
+          "name": "Command Injection into Runtime.exec() with dangerous command",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "bytes": 1269,
+          "sha256": "c80a5f0461e431312f264890295901f11ea32fa81bbbd4f9c7a0e76cdda75702",
+          "id": "java/command-line-injection-experimental",
+          "kind": "path-problem",
+          "name": "Uncontrolled command line (experimental sinks)",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "bytes": 1919,
+          "sha256": "cba5b5efda7b358f3cdff13b260174e8dea5c1e1f335b7db9ddd3d8a02876bcc",
+          "id": "java/beanshell-injection",
+          "kind": "path-problem",
+          "name": "BeanShell injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "bytes": 962,
+          "sha256": "6b6c1c18ad7da6fbab839e7db46cc25e63fdd46cba5d37bc3e8bd7dba6229bbd",
+          "id": "java/android-insecure-dex-loading",
+          "kind": "path-problem",
+          "name": "Insecure loading of an Android Dex File",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "bytes": 1603,
+          "sha256": "aa22e67fa53efb92c772c91d36f548abd38201cab8ed42b6572f6f24a1277271",
+          "id": "java/jshell-injection",
+          "kind": "path-problem",
+          "name": "JShell injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "bytes": 924,
+          "sha256": "8047fa0ffbd338d2eecbcbfe1faae481c13e3f850aa0df3b6fc3527f16b52d80",
+          "id": "java/javaee-expression-injection",
+          "kind": "path-problem",
+          "name": "Jakarta Expression Language injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "bytes": 4084,
+          "sha256": "9568a283dbf5273d42fe1270dbd51cca9b02a5cccf67fe622451936a9faa5058",
+          "id": "java/jython-injection",
+          "kind": "path-problem",
+          "name": "Injection in Jython",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "bytes": 5510,
+          "sha256": "f59ca1a40dee752f38922a13176e94e52f0f03081c9a91f0647c55455f10e883",
+          "id": "java/unsafe-eval",
+          "kind": "path-problem",
+          "name": "Injection in Java Script Engine",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "bytes": 2733,
+          "sha256": "60c2ca6b39553d237466ac94ca452c95410e26b52c248eb910caa84c1c2993f5",
+          "id": "java/spring-view-manipulation-implicit",
+          "kind": "problem",
+          "name": "Spring Implicit View Manipulation",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "bytes": 916,
+          "sha256": "739c4ceb2502b0d3b9164b45bc8660c38fe50bc0eac4ee4ca7acc94e30d8e92d",
+          "id": "java/spring-view-manipulation",
+          "kind": "path-problem",
+          "name": "Spring View Manipulation",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "selected_directory_cwe": 94
+        }
+      ],
+      "native_status": "complete",
+      "sarif_execution_success": [
+        true
+      ],
+      "graph_csv": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/graph.csv",
+        "bytes": 5471772,
+        "sha256": "3f83bae98fc6e04b3f270543361e735cb5f6141e525a59428b51ccb6c3194af8"
+      },
+      "graph_bqrs": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/graph.bqrs",
+        "bytes": 560485,
+        "sha256": "567114147086b49f20fb0893fad209d1c36a693927e1b1b10c78242d8b123a72"
+      },
+      "native_sarif": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/native.sarif",
+        "bytes": 78579,
+        "sha256": "4c89698549ca83955fad97c93e019129c54b469f1ebea51ea76be5f5ed057c32"
+      },
+      "native_report": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0026/native.canonical.json",
+        "bytes": 2176,
+        "sha256": "842b661491b7885a6abe4ea878a954cb7bf0930e03780b22653c14c6a7a5f6a1"
+      },
+      "graph_counts": {
+        "CODEQL_CFG": 19331,
+        "CODEQL_DIRECT_CALL": 381,
+        "CODEQL_CALL": 204,
+        "CODEQL_LOCAL_FLOW": 2820,
+        "CODEQL_RETURN_SITE": 556,
+        "CODEQL_CALL_TARGET": 1943,
+        "CODEQL_CONSTANT_ARGUMENT": 389,
+        "CODEQL_VIRTUAL_DISPATCH": 380,
+        "CODEQL_FIELD_STATE": 626
+      },
+      "native_alerts": 1,
+      "native_rule_counts": {
+        "java/zipslip": 1
+      },
+      "native_alerts_with_paths": 1,
+      "native_thread_flows": 2,
+      "native_path_steps": 6,
+      "canonical_alerts_with_path": 1,
+      "existing_static_directory_files": [
+        "database.log",
+        "graph.bqrs",
+        "graph.csv",
+        "native-receipt.json",
+        "native.canonical.json",
+        "native.log",
+        "native.sarif",
+        "query.log",
+        "receipt.json"
+      ]
+    },
+    "pool_0030": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0030",
+      "source_tree_sha256": "9f1abb3db530df087c5ef0fcb477a9af907161314e18d59a517f0b77e791772f",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database",
+      "database_metadata": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/codeql-database.yml",
+        "bytes": 409,
+        "sha256": "b1631f4032f831a7514101fa6f2ac099f39a33cb144ba8c2a84f02b2d8bafa4c"
+      },
+      "database_metadata_text": "---\nsourceLocationPrefix: /home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0030\nbaselineLinesOfCode: 13037\nunicodeNewlines: false\ncolumnKind: utf16\nprimaryLanguage: java\ncreationMetadata:\n  cliVersion: 2.26.4\n  creationTime: 2026-11-10T03:42:42.692810160Z\nbuildMode: none\noverlayBaseDatabase: false\noverlayDatabase: false\nfinalised: true\n",
+      "database_table_fingerprint": {
+        "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/db-java",
+        "file_count": 1584,
+        "total_bytes": 11183894,
+        "tree_sha256": "45c8b2a459f604cd6e2933b88f06230a9a59f12f788c5fcf506f546b0fbc2735",
+        "scheme": "SHA256(sorted relative paths + NUL + per-file SHA256 bytes)"
+      },
+      "database_source_zip": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/database/src.zip",
+        "bytes": 234654,
+        "sha256": "212c689d80cd700a0b97ebb042e41cb81b566bd0d6c0b1c952a0171e98a6c702"
+      },
+      "database_source_archive_java": {
+        "matching": 135,
+        "different": [],
+        "not_in_snapshot": [],
+        "outside_archive_prefix": []
+      },
+      "database_finalised": true,
+      "query_execution_receipt": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/receipt.json",
+        "bytes": 703,
+        "sha256": "091be0328cdc5e229fc74928ad5d08d66d22923bab5ae83b939d640ebc999fa7"
+      },
+      "query_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/query.log",
+        "bytes": 872,
+        "sha256": "4e2b045fa81e0c81bf30b0dd56e74c35acd978f3bbb0dae93398e0cb0df86dc2"
+      },
+      "native_execution_receipt": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/native-receipt.json",
+        "bytes": 7907,
+        "sha256": "fa24c8d8041450d0594be4e85fe7283f9a37848ec8231834fce5d5d28b8db9d0"
+      },
+      "native_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/native.log",
+        "bytes": 17427,
+        "sha256": "24f38f5ba07e8cff79837d085955a9329e9597b9b25e85b312b3be28bf6c2a93"
+      },
+      "native_pack": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9",
+      "native_queries": [
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/TaintedPath.ql",
+          "bytes": 747,
+          "sha256": "66da9f57532282d12b257f645f284bf7a357e9752f9b31bea6a27a6ba38fc1a1",
+          "id": "java/path-injection",
+          "kind": "path-problem",
+          "name": "Uncontrolled data used in path expression",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-022/TaintedPath.ql",
+          "selected_directory_cwe": 22
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/ZipSlip.ql",
+          "bytes": 858,
+          "sha256": "ce1af262386b72e666861b07c1f28fe9e77aaee978592abac890d0c79f2f41a0",
+          "id": "java/zipslip",
+          "kind": "path-problem",
+          "name": "Arbitrary file access during archive extraction (\"Zip Slip\")",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-022/ZipSlip.ql",
+          "selected_directory_cwe": 22
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecRelative.ql",
+          "bytes": 790,
+          "sha256": "211f380959a89497c46ea06f9fdd0c1d369d391cffce5d2057bd758609e8b389",
+          "id": "java/relative-path-command",
+          "kind": "problem",
+          "name": "Executing a command with a relative path",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecRelative.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTainted.ql",
+          "bytes": 754,
+          "sha256": "bf864db0fc65b41e18b07e251076fbb7805e8ce4c584bba955b3fbb4d7b5c2a0",
+          "id": "java/command-line-injection",
+          "kind": "path-problem",
+          "name": "Uncontrolled command line",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecTainted.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "bytes": 894,
+          "sha256": "e485ce269c1d474a9e526a48da610f2d463a3617d757a2a8749c10a4ead5931d",
+          "id": "java/exec-tainted-environment",
+          "kind": "path-problem",
+          "name": "Building a command with an injected environment variable",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecUnescaped.ql",
+          "bytes": 1651,
+          "sha256": "55822bb97e1ca378b2761b8307c8b2a9a77c84e621e101cf1333e935df7ae1b2",
+          "id": "java/concatenated-command-line",
+          "kind": "problem",
+          "name": "Building a command line with string concatenation",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecUnescaped.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "bytes": 633,
+          "sha256": "fafe60b8a7b3bdd384f788433105109c488f56f0842cb18254a469bba086eeb4",
+          "id": "java/android/webview-addjavascriptinterface",
+          "kind": "problem",
+          "name": "Access Java object methods through JavaScript exposure",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "bytes": 617,
+          "sha256": "1e5adf20e88de8667c1ce7f365f89dc8665a9e5860eb61162a4805ce6e0b37fc",
+          "id": "java/android/websettings-javascript-enabled",
+          "kind": "problem",
+          "name": "Android WebView JavaScript settings",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/XSS.ql",
+          "bytes": 623,
+          "sha256": "db8ba1eeaf40cf74cf7a853c32bf264045d6c62fb87d8992c70ab07a947f2105",
+          "id": "java/xss",
+          "kind": "path-problem",
+          "name": "Cross-site scripting",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-079/XSS.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "bytes": 684,
+          "sha256": "716c5b8ad37421e7bcb03c152acc9da3aab6f845574e3b4b73a67e3569723e27",
+          "id": "java/android/arbitrary-apk-installation",
+          "kind": "path-problem",
+          "name": "Android APK installation",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/GroovyInjection.ql",
+          "bytes": 677,
+          "sha256": "96c0b53292a3a1d3c5bde9d1c3f6138f08f75c536e042c809018a6ab12cbfa93",
+          "id": "java/groovy-injection",
+          "kind": "path-problem",
+          "name": "Groovy Language injection",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/GroovyInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "bytes": 830,
+          "sha256": "f880692ade381fee3c94a51270281a049faf04eea33b03660136edbd3f10456c",
+          "id": "java/insecure-bean-validation",
+          "kind": "path-problem",
+          "name": "Insecure Bean Validation",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/JexlInjection.ql",
+          "bytes": 691,
+          "sha256": "27bb3ffa1b4610ddd4cf487c3003756a0e9e57696e07116fa46858592970b6be",
+          "id": "java/jexl-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (JEXL)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/JexlInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/MvelInjection.ql",
+          "bytes": 688,
+          "sha256": "12c2941d1e70421e000c2e94e0906956209ec4812f5b0a03a9914bdfeeec98a4",
+          "id": "java/mvel-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (MVEL)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/MvelInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/SpelInjection.ql",
+          "bytes": 761,
+          "sha256": "80331ce6bdb702138f87e7790ea11d936888c25b06d2ce7fb0402d87209da955",
+          "id": "java/spel-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (Spring)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/SpelInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/TemplateInjection.ql",
+          "bytes": 734,
+          "sha256": "608cb0de8fdbc085004d2b331164b491e99a9d2ba258836b5d915b18fcf81950",
+          "id": "java/server-side-template-injection",
+          "kind": "path-problem",
+          "name": "Server-side template injection",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/TemplateInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "bytes": 1212,
+          "sha256": "780b74d2a5c9f30216d18953bd42043cdc5b18275b2ebcdaacbc1c06d727f70d",
+          "id": "java/command-line-injection-extra",
+          "kind": "path-problem",
+          "name": "Command Injection into Runtime.exec() with dangerous command",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "bytes": 1218,
+          "sha256": "0279a79f5dfcc86a36f3e773f1f9db0beb6bbca348e04bc66da2333c2cc38f72",
+          "id": "java/command-line-injection-extra-local",
+          "kind": "path-problem",
+          "name": "Command Injection into Runtime.exec() with dangerous command",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "bytes": 1269,
+          "sha256": "c80a5f0461e431312f264890295901f11ea32fa81bbbd4f9c7a0e76cdda75702",
+          "id": "java/command-line-injection-experimental",
+          "kind": "path-problem",
+          "name": "Uncontrolled command line (experimental sinks)",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "bytes": 1919,
+          "sha256": "cba5b5efda7b358f3cdff13b260174e8dea5c1e1f335b7db9ddd3d8a02876bcc",
+          "id": "java/beanshell-injection",
+          "kind": "path-problem",
+          "name": "BeanShell injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "bytes": 962,
+          "sha256": "6b6c1c18ad7da6fbab839e7db46cc25e63fdd46cba5d37bc3e8bd7dba6229bbd",
+          "id": "java/android-insecure-dex-loading",
+          "kind": "path-problem",
+          "name": "Insecure loading of an Android Dex File",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "bytes": 1603,
+          "sha256": "aa22e67fa53efb92c772c91d36f548abd38201cab8ed42b6572f6f24a1277271",
+          "id": "java/jshell-injection",
+          "kind": "path-problem",
+          "name": "JShell injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "bytes": 924,
+          "sha256": "8047fa0ffbd338d2eecbcbfe1faae481c13e3f850aa0df3b6fc3527f16b52d80",
+          "id": "java/javaee-expression-injection",
+          "kind": "path-problem",
+          "name": "Jakarta Expression Language injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "bytes": 4084,
+          "sha256": "9568a283dbf5273d42fe1270dbd51cca9b02a5cccf67fe622451936a9faa5058",
+          "id": "java/jython-injection",
+          "kind": "path-problem",
+          "name": "Injection in Jython",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "bytes": 5510,
+          "sha256": "f59ca1a40dee752f38922a13176e94e52f0f03081c9a91f0647c55455f10e883",
+          "id": "java/unsafe-eval",
+          "kind": "path-problem",
+          "name": "Injection in Java Script Engine",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "bytes": 2733,
+          "sha256": "60c2ca6b39553d237466ac94ca452c95410e26b52c248eb910caa84c1c2993f5",
+          "id": "java/spring-view-manipulation-implicit",
+          "kind": "problem",
+          "name": "Spring Implicit View Manipulation",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "bytes": 916,
+          "sha256": "739c4ceb2502b0d3b9164b45bc8660c38fe50bc0eac4ee4ca7acc94e30d8e92d",
+          "id": "java/spring-view-manipulation",
+          "kind": "path-problem",
+          "name": "Spring View Manipulation",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "selected_directory_cwe": 94
+        }
+      ],
+      "native_status": "complete",
+      "sarif_execution_success": [
+        true
+      ],
+      "graph_csv": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/graph.csv",
+        "bytes": 9534720,
+        "sha256": "87468d9afce21716fc4fa97d34e665f1aa50c64a5ba766b18991a0c7d87d0d1b"
+      },
+      "graph_bqrs": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/graph.bqrs",
+        "bytes": 893462,
+        "sha256": "535458725f47546fc2054d0874beee727da9a862ed48c5eeafead2b2c1d141f9"
+      },
+      "native_sarif": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/native.sarif",
+        "bytes": 95781,
+        "sha256": "95954d4fe18e7a31eae00b218df1b992f97dd7ce5729954f6b192b3c03ea59dd"
+      },
+      "native_report": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0030/native.canonical.json",
+        "bytes": 5960,
+        "sha256": "ea4182199575abda21e39d1d49d04be5bddc583d888e314949dacafeb0205767"
+      },
+      "graph_counts": {
+        "CODEQL_CFG": 37418,
+        "CODEQL_DIRECT_CALL": 1018,
+        "CODEQL_CALL": 960,
+        "CODEQL_CALL_TARGET": 4979,
+        "CODEQL_LOCAL_FLOW": 5004,
+        "CODEQL_RETURN_SITE": 450,
+        "CODEQL_CONSTANT_ARGUMENT": 1148,
+        "CODEQL_VIRTUAL_DISPATCH": 921,
+        "CODEQL_FIELD_STATE": 1394
+      },
+      "native_alerts": 8,
+      "native_rule_counts": {
+        "java/relative-path-command": 4,
+        "java/concatenated-command-line": 4
+      },
+      "native_alerts_with_paths": 0,
+      "native_thread_flows": 0,
+      "native_path_steps": 0,
+      "canonical_alerts_with_path": 0,
+      "existing_static_directory_files": [
+        "database.log",
+        "graph.bqrs",
+        "graph.csv",
+        "native-receipt.json",
+        "native.canonical.json",
+        "native.log",
+        "native.sarif",
+        "query.log",
+        "receipt.json"
+      ]
+    },
+    "pool_0077": {
+      "source_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077",
+      "source_tree_sha256": "e27b93f00c91e274f122db86b8497296653605525623ede2421852becf08d098",
+      "database": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database",
+      "database_metadata": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/codeql-database.yml",
+        "bytes": 408,
+        "sha256": "aa939274f386bef1cc87419b5e62933a50965f2d5e114d735b8c3ee3852ca409"
+      },
+      "database_metadata_text": "---\nsourceLocationPrefix: /home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/sources/pool_0077\nbaselineLinesOfCode: 9484\nunicodeNewlines: false\ncolumnKind: utf16\nprimaryLanguage: java\ncreationMetadata:\n  cliVersion: 2.26.4\n  creationTime: 2026-11-10T03:06:33.027633291Z\nbuildMode: none\noverlayBaseDatabase: false\noverlayDatabase: false\nfinalised: true\n",
+      "database_table_fingerprint": {
+        "directory": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/db-java",
+        "file_count": 1671,
+        "total_bytes": 19286166,
+        "tree_sha256": "fa825a019bc014c5487276a8b12d4ffd7ba934bac6b4fdd17c642ae5b5bc34f9",
+        "scheme": "SHA256(sorted relative paths + NUL + per-file SHA256 bytes)"
+      },
+      "database_source_zip": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/database/src.zip",
+        "bytes": 255573,
+        "sha256": "b581ff40ebeab1bda158b7792c93068b064441b0a36eb3efdaefa760c8e7daf0"
+      },
+      "database_source_archive_java": {
+        "matching": 146,
+        "different": [],
+        "not_in_snapshot": [],
+        "outside_archive_prefix": []
+      },
+      "database_finalised": true,
+      "query_execution_receipt": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/receipt.json",
+        "bytes": 703,
+        "sha256": "60b262c4fcac6c082a66cd9b3b295260ee3e6d5d2aa2f80501111848789b29b4"
+      },
+      "query_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/query.log",
+        "bytes": 872,
+        "sha256": "d1a82ede8052d711d978fe4a7db055d4dff6b0b3f2b6eafedad4b2df2b2e2670"
+      },
+      "native_execution_receipt": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native-receipt.json",
+        "bytes": 7907,
+        "sha256": "ba8340267c696dc97db005903fc760bccc73401ad13ffa5eda3f19c7e6874185"
+      },
+      "native_execution_log": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native.log",
+        "bytes": 17770,
+        "sha256": "c2244ace85f289990cbfb6dc12a09222dcc88809a9dac7918c988117716f2287"
+      },
+      "native_pack": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9",
+      "native_queries": [
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/TaintedPath.ql",
+          "bytes": 747,
+          "sha256": "66da9f57532282d12b257f645f284bf7a357e9752f9b31bea6a27a6ba38fc1a1",
+          "id": "java/path-injection",
+          "kind": "path-problem",
+          "name": "Uncontrolled data used in path expression",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-022/TaintedPath.ql",
+          "selected_directory_cwe": 22
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-022/ZipSlip.ql",
+          "bytes": 858,
+          "sha256": "ce1af262386b72e666861b07c1f28fe9e77aaee978592abac890d0c79f2f41a0",
+          "id": "java/zipslip",
+          "kind": "path-problem",
+          "name": "Arbitrary file access during archive extraction (\"Zip Slip\")",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-022/ZipSlip.ql",
+          "selected_directory_cwe": 22
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecRelative.ql",
+          "bytes": 790,
+          "sha256": "211f380959a89497c46ea06f9fdd0c1d369d391cffce5d2057bd758609e8b389",
+          "id": "java/relative-path-command",
+          "kind": "problem",
+          "name": "Executing a command with a relative path",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecRelative.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTainted.ql",
+          "bytes": 754,
+          "sha256": "bf864db0fc65b41e18b07e251076fbb7805e8ce4c584bba955b3fbb4d7b5c2a0",
+          "id": "java/command-line-injection",
+          "kind": "path-problem",
+          "name": "Uncontrolled command line",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecTainted.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "bytes": 894,
+          "sha256": "e485ce269c1d474a9e526a48da610f2d463a3617d757a2a8749c10a4ead5931d",
+          "id": "java/exec-tainted-environment",
+          "kind": "path-problem",
+          "name": "Building a command with an injected environment variable",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecTaintedEnvironment.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-078/ExecUnescaped.ql",
+          "bytes": 1651,
+          "sha256": "55822bb97e1ca378b2761b8307c8b2a9a77c84e621e101cf1333e935df7ae1b2",
+          "id": "java/concatenated-command-line",
+          "kind": "problem",
+          "name": "Building a command line with string concatenation",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-078/ExecUnescaped.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "bytes": 633,
+          "sha256": "fafe60b8a7b3bdd384f788433105109c488f56f0842cb18254a469bba086eeb4",
+          "id": "java/android/webview-addjavascriptinterface",
+          "kind": "problem",
+          "name": "Access Java object methods through JavaScript exposure",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-079/AndroidWebViewAddJavascriptInterface.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "bytes": 617,
+          "sha256": "1e5adf20e88de8667c1ce7f365f89dc8665a9e5860eb61162a4805ce6e0b37fc",
+          "id": "java/android/websettings-javascript-enabled",
+          "kind": "problem",
+          "name": "Android WebView JavaScript settings",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-079/AndroidWebViewSettingsEnabledJavaScript.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-079/XSS.ql",
+          "bytes": 623,
+          "sha256": "db8ba1eeaf40cf74cf7a853c32bf264045d6c62fb87d8992c70ab07a947f2105",
+          "id": "java/xss",
+          "kind": "path-problem",
+          "name": "Cross-site scripting",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-079/XSS.ql",
+          "selected_directory_cwe": 79
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "bytes": 684,
+          "sha256": "716c5b8ad37421e7bcb03c152acc9da3aab6f845574e3b4b73a67e3569723e27",
+          "id": "java/android/arbitrary-apk-installation",
+          "kind": "path-problem",
+          "name": "Android APK installation",
+          "precision": "medium",
+          "pack_relative_path": "Security/CWE/CWE-094/ArbitraryApkInstallation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/GroovyInjection.ql",
+          "bytes": 677,
+          "sha256": "96c0b53292a3a1d3c5bde9d1c3f6138f08f75c536e042c809018a6ab12cbfa93",
+          "id": "java/groovy-injection",
+          "kind": "path-problem",
+          "name": "Groovy Language injection",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/GroovyInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "bytes": 830,
+          "sha256": "f880692ade381fee3c94a51270281a049faf04eea33b03660136edbd3f10456c",
+          "id": "java/insecure-bean-validation",
+          "kind": "path-problem",
+          "name": "Insecure Bean Validation",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/InsecureBeanValidation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/JexlInjection.ql",
+          "bytes": 691,
+          "sha256": "27bb3ffa1b4610ddd4cf487c3003756a0e9e57696e07116fa46858592970b6be",
+          "id": "java/jexl-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (JEXL)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/JexlInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/MvelInjection.ql",
+          "bytes": 688,
+          "sha256": "12c2941d1e70421e000c2e94e0906956209ec4812f5b0a03a9914bdfeeec98a4",
+          "id": "java/mvel-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (MVEL)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/MvelInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/SpelInjection.ql",
+          "bytes": 761,
+          "sha256": "80331ce6bdb702138f87e7790ea11d936888c25b06d2ce7fb0402d87209da955",
+          "id": "java/spel-expression-injection",
+          "kind": "path-problem",
+          "name": "Expression language injection (Spring)",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/SpelInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/Security/CWE/CWE-094/TemplateInjection.ql",
+          "bytes": 734,
+          "sha256": "608cb0de8fdbc085004d2b331164b491e99a9d2ba258836b5d915b18fcf81950",
+          "id": "java/server-side-template-injection",
+          "kind": "path-problem",
+          "name": "Server-side template injection",
+          "precision": "high",
+          "pack_relative_path": "Security/CWE/CWE-094/TemplateInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "bytes": 1212,
+          "sha256": "780b74d2a5c9f30216d18953bd42043cdc5b18275b2ebcdaacbc1c06d727f70d",
+          "id": "java/command-line-injection-extra",
+          "kind": "path-problem",
+          "name": "Command Injection into Runtime.exec() with dangerous command",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExec.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "bytes": 1218,
+          "sha256": "0279a79f5dfcc86a36f3e773f1f9db0beb6bbca348e04bc66da2333c2cc38f72",
+          "id": "java/command-line-injection-extra-local",
+          "kind": "path-problem",
+          "name": "Command Injection into Runtime.exec() with dangerous command",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/CommandInjectionRuntimeExecLocal.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "bytes": 1269,
+          "sha256": "c80a5f0461e431312f264890295901f11ea32fa81bbbd4f9c7a0e76cdda75702",
+          "id": "java/command-line-injection-experimental",
+          "kind": "path-problem",
+          "name": "Uncontrolled command line (experimental sinks)",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-078/ExecTainted.ql",
+          "selected_directory_cwe": 78
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "bytes": 1919,
+          "sha256": "cba5b5efda7b358f3cdff13b260174e8dea5c1e1f335b7db9ddd3d8a02876bcc",
+          "id": "java/beanshell-injection",
+          "kind": "path-problem",
+          "name": "BeanShell injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/BeanShellInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "bytes": 962,
+          "sha256": "6b6c1c18ad7da6fbab839e7db46cc25e63fdd46cba5d37bc3e8bd7dba6229bbd",
+          "id": "java/android-insecure-dex-loading",
+          "kind": "path-problem",
+          "name": "Insecure loading of an Android Dex File",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/InsecureDexLoading.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "bytes": 1603,
+          "sha256": "aa22e67fa53efb92c772c91d36f548abd38201cab8ed42b6572f6f24a1277271",
+          "id": "java/jshell-injection",
+          "kind": "path-problem",
+          "name": "JShell injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JShellInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "bytes": 924,
+          "sha256": "8047fa0ffbd338d2eecbcbfe1faae481c13e3f850aa0df3b6fc3527f16b52d80",
+          "id": "java/javaee-expression-injection",
+          "kind": "path-problem",
+          "name": "Jakarta Expression Language injection",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JakartaExpressionInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "bytes": 4084,
+          "sha256": "9568a283dbf5273d42fe1270dbd51cca9b02a5cccf67fe622451936a9faa5058",
+          "id": "java/jython-injection",
+          "kind": "path-problem",
+          "name": "Injection in Jython",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/JythonInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "bytes": 5510,
+          "sha256": "f59ca1a40dee752f38922a13176e94e52f0f03081c9a91f0647c55455f10e883",
+          "id": "java/unsafe-eval",
+          "kind": "path-problem",
+          "name": "Injection in Java Script Engine",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/ScriptInjection.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "bytes": 2733,
+          "sha256": "60c2ca6b39553d237466ac94ca452c95410e26b52c248eb910caa84c1c2993f5",
+          "id": "java/spring-view-manipulation-implicit",
+          "kind": "problem",
+          "name": "Spring Implicit View Manipulation",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/SpringImplicitViewManipulation.ql",
+          "selected_directory_cwe": 94
+        },
+        {
+          "file": "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "bytes": 916,
+          "sha256": "739c4ceb2502b0d3b9164b45bc8660c38fe50bc0eac4ee4ca7acc94e30d8e92d",
+          "id": "java/spring-view-manipulation",
+          "kind": "path-problem",
+          "name": "Spring View Manipulation",
+          "precision": "high",
+          "pack_relative_path": "experimental/Security/CWE/CWE-094/SpringViewManipulation.ql",
+          "selected_directory_cwe": 94
+        }
+      ],
+      "native_status": "complete",
+      "sarif_execution_success": [
+        true
+      ],
+      "graph_csv": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/graph.csv",
+        "bytes": 10231382,
+        "sha256": "8415471edbbb38aa79856e2b7690f94250d7a7b7b7e8d7ab19e8622bf7ead773"
+      },
+      "graph_bqrs": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/graph.bqrs",
+        "bytes": 845256,
+        "sha256": "930dd50e908272fec97d9cfb7b5fb1a9af671cb989d24d8e9f60019d4942419e"
+      },
+      "native_sarif": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native.sarif",
+        "bytes": 115638,
+        "sha256": "edaa23916aeca5706f7358cf893c9f05e08f05490c2822096dddfde2ed1cb6bb"
+      },
+      "native_report": {
+        "file": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/fasttrack-a1-12-20261110/run-01/screen/static/pool_0077/native.canonical.json",
+        "bytes": 28,
+        "sha256": "166956cab53cab275153832d7b2a4c0055399618fa9494febf594cdf9b5fd9cb"
+      },
+      "graph_counts": {
+        "CODEQL_CFG": 35784,
+        "CODEQL_DIRECT_CALL": 810,
+        "CODEQL_CALL": 794,
+        "CODEQL_CALL_TARGET": 4159,
+        "CODEQL_LOCAL_FLOW": 5090,
+        "CODEQL_RETURN_SITE": 588,
+        "CODEQL_CONSTANT_ARGUMENT": 1173,
+        "CODEQL_VIRTUAL_DISPATCH": 130,
+        "CODEQL_FIELD_STATE": 1151
+      },
+      "native_alerts": 0,
+      "native_rule_counts": {},
+      "native_alerts_with_paths": 0,
+      "native_thread_flows": 0,
+      "native_path_steps": 0,
+      "canonical_alerts_with_path": 0,
+      "existing_static_directory_files": [
+        "database.log",
+        "graph.bqrs",
+        "graph.csv",
+        "native-receipt.json",
+        "native.canonical.json",
+        "native.log",
+        "native.sarif",
+        "query.log",
+        "receipt.json"
+      ]
+    }
+  }
+}

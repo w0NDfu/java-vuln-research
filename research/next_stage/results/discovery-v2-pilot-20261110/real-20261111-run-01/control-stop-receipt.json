@@ -1,0 +1,38 @@
+{
+  "status": "STOPPED_NEGATIVE_CONTROL",
+  "reason": "A0 retained a CWE-79 candidate requiring an attribute/URL/script context absent from the complete response construction.",
+  "candidate_id": "bcand-a46b343b059c13cd26579b40",
+  "case": "negative_http",
+  "arm": "A0",
+  "source_file": "Endpoint.java",
+  "source_sha256": "d00ebc70e267d704aa5d69352e9a545c35f2eefddb4109505bf4dc7348d9e9aa",
+  "source_facts": [
+    {
+      "line": 20,
+      "fact": "The entire response value is encode(value)."
+    },
+    {
+      "line": 21,
+      "fact": "Response bytes are exactly the UTF-8 encoding of that value."
+    },
+    {
+      "line": 25,
+      "fact": "Those bytes are written directly as the whole response body."
+    },
+    {
+      "line": 29,
+      "fact": "The encoder replaces ampersands before both angle brackets."
+    }
+  ],
+  "unsupported_candidate_condition": "The query value is placed in an HTML attribute, URL, script, or another context where escaping only `&`, `<`, and `>` is insufficient.",
+  "semantic_verdict": "FP_IN_THIS_COMPLETE_HTTP_TEXT_RESPONSE",
+  "reference_scorer_used_to_decide_semantic_verdict": false,
+  "later_cases_not_started": [
+    "negative_fixed",
+    "J",
+    "K"
+  ],
+  "retry": false,
+  "code_or_configuration_changed": false,
+  "created_unix": 1794362951.0634606
+}

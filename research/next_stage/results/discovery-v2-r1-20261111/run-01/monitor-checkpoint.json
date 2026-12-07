@@ -1,0 +1,47 @@
+{
+  "status": "REMOTE_READBACK_TEMPORARILY_UNAVAILABLE",
+  "batch_started": true,
+  "batch_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/discovery-v2-r1-20261111/run-01/batch-01",
+  "snapshot_root": "/home/dcj/java_vuln_work1/vecho-reproduction/agentic-path-builder-20261109/discovery-v2-r1-20261111/run-01",
+  "supervisor_pid_at_launch": 3451233,
+  "last_confirmed_completed": [
+    {
+      "index": 0,
+      "case": "J",
+      "arm": "BASE",
+      "status": "COMPLETE",
+      "requests": 12,
+      "charged_or_reserved_tokens": 198394,
+      "wall_seconds": 539.3581038340053
+    },
+    {
+      "index": 1,
+      "case": "J",
+      "arm": "V2-R1",
+      "status": "PARTIAL_EXPLORATION",
+      "requests": 9,
+      "charged_or_reserved_tokens": 150786,
+      "wall_seconds": 299.7
+    }
+  ],
+  "last_confirmed_active": {
+    "index": 2,
+    "case": "K",
+    "arm": "BASE",
+    "requests_started": 9,
+    "responses": 8,
+    "reported_tokens": 101878
+  },
+  "last_confirmed_active_is_not_current_completion_status": true,
+  "batch_authorization": {
+    "runs": 6,
+    "max_requests": 168,
+    "max_new_tokens": 1290000,
+    "per_run_seconds": 1200,
+    "transport_retries": 0
+  },
+  "next_action": "Reconnect and read the existing status, outcomes and frozen ledger before any new execution.",
+  "engineering_regressions_passed": 568,
+  "historical_replay_legal_recoveries": 1,
+  "analysis_script": "research/next_stage/discovery_v2_r1_analysis.py"
+}

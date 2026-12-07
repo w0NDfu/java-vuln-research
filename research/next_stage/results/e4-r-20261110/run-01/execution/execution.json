@@ -1,0 +1,27 @@
+{
+  "body_sha256": "d90dce223dcb94326d208a55509aadb4e6e72022015ca4427717fdf914074583",
+  "charged_or_reserved_tokens": 21278,
+  "duration_s": 21.735,
+  "finish_reason": "stop",
+  "http_status": 200,
+  "logical_requests": 18,
+  "logical_tokens": 184589,
+  "model": "gpt-6.1-sol",
+  "new_model_tokens": 21278,
+  "new_requests": 1,
+  "response_sha256": "7c3637d428be89a85a5e22913322ce83b60e1296b09f36c043f940a46079b6d8",
+  "retry": false,
+  "status": "COMPLETED",
+  "tools_dispatched": 0,
+  "usage": {
+    "completion_tokens": 889,
+    "completion_tokens_details": {
+      "reasoning_tokens": 311
+    },
+    "prompt_tokens": 20389,
+    "prompt_tokens_details": {
+      "cached_tokens": 3844
+    },
+    "total_tokens": 21278
+  }
+}

@@ -1,0 +1,732 @@
+{
+  "codeql_raw_sha256": "99bdb29af05c6c22d97293623db180159e96d9ef1dc4a11dc12a5ad14a0f7746",
+  "codeql_raw_findings": [
+    {
+      "rule": "java/partial-path-traversal",
+      "codeFlows_present": false,
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "src/main/java/io/whitesource/cure/FileSecurityUtils.java",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+            },
+            "region": {
+              "startLine": 25,
+              "startColumn": 13,
+              "endColumn": 75
+            },
+            "contextRegion": {
+              "startLine": 23,
+              "endLine": 27,
+              "snippet": {
+                "text": "    File file = new File(filePath);\n    File baseDir = new File(baseDirPath);\n    return !file.getCanonicalPath().startsWith(baseDir.getCanonicalPath());\n  }\n\n"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "sample78_cases": [
+    {
+      "case_id": "case-000001",
+      "status": "dead_end",
+      "reason": "sanitizer_result effect=blocks prevents confirmation",
+      "next_question": "Is there any evidence of edge cases or bypasses in JsonSanitizer.sanitize() that could allow taint to survive? Are there any known issues or incomplete coverage in the sanitizer logic?",
+      "tool_calls": 14,
+      "read_windows": [
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 12,
+          "end_line": 131,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 1,
+          "end_line": 200,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 90,
+          "end_line": 289,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 1,
+          "end_line": 400,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 400,
+          "end_line": 599,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 350,
+          "end_line": 449,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 300,
+          "end_line": 349,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 100,
+          "end_line": 299,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 40,
+          "end_line": 99,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        },
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 70,
+          "end_line": 129,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        }
+      ],
+      "seed": {
+        "id": "seed-000001",
+        "kind": "sanitizer",
+        "subkind": "semantic_sanitizer_gap",
+        "confidence": "high",
+        "title": "JsonSanitizer.sanitize() called in EvalMinifier.minify()",
+        "location": {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "line": 52,
+          "symbol": "EvalMinifier.minify"
+        },
+        "module": "src/main/java",
+        "audit_focus": {
+          "sast_gap_focus": [
+            "dependency_framework_interaction",
+            "semantic_sanitizer_gap"
+          ],
+          "why_static_analysis_may_miss": "Static analysis may not model the semantic effectiveness of JsonSanitizer.sanitize(), nor its interaction with subsequent minification. Taint may survive if sanitizer is incomplete."
+        },
+        "evidence": [
+          {
+            "file": "src/main/java/com/google/json/EvalMinifier.java",
+            "line": 52,
+            "snippet": "s.sanitize();"
+          }
+        ],
+        "rationale": "Sanitizer boundary is invoked on external input, but its effectiveness depends on implementation and subsequent processing. This is a key semantic gap.",
+        "propagation_hint": "Does taint survive sanitize() and minify()? Is sanitizer complete?",
+        "downstream_questions": [
+          "Is JsonSanitizer.sanitize() a complete sanitizer?",
+          "Does minify() reintroduce taint or bypass sanitizer?",
+          "Is the input to minify() always external or user-controlled?"
+        ],
+        "scan_block_id": "block-002",
+        "discovered_at": "2026-10-19T03:19:09.120652023Z",
+        "quality_score": 100
+      },
+      "facts": [
+        {
+          "fact_id": "fact-000001",
+          "type": "open_question",
+          "content": {
+            "sast_gap_focus": [
+              "dependency_framework_interaction",
+              "semantic_sanitizer_gap"
+            ],
+            "why_static_analysis_may_miss": "Static analysis may not model the semantic effectiveness of JsonSanitizer.sanitize(), nor its interaction with subsequent minification. Taint may survive if sanitizer is incomplete."
+          },
+          "created_at": "2026-10-19T03:31:14.408407762Z"
+        },
+        {
+          "fact_id": "fact-000002",
+          "type": "open_question",
+          "content": {
+            "propagation_hint": "Does taint survive sanitize() and minify()? Is sanitizer complete?"
+          },
+          "created_at": "2026-10-19T03:31:14.408407762Z"
+        },
+        {
+          "fact_id": "fact-000003",
+          "type": "open_question",
+          "content": {
+            "downstream_questions": [
+              "Is JsonSanitizer.sanitize() a complete sanitizer?",
+              "Does minify() reintroduce taint or bypass sanitizer?",
+              "Is the input to minify() always external or user-controlled?"
+            ]
+          },
+          "created_at": "2026-10-19T03:31:14.408407762Z"
+        },
+        {
+          "fact_id": "fact-000004",
+          "type": "tracked_value",
+          "content": {
+            "symbol": "EvalMinifier.minify"
+          },
+          "created_at": "2026-10-19T03:31:14.408407762Z"
+        },
+        {
+          "fact_id": "fact-000005",
+          "type": "sanitizer_result",
+          "content": {
+            "effect": "unknown",
+            "reason": "The actual sanitization logic is encapsulated in the instance method s.sanitize(), whose implementation is not shown in the lines read so far. Documentation claims broad sanitization, but code-level effectiveness cannot be confirmed without inspecting s.sanitize()."
+          },
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "line": 122,
+          "snippet": "s.sanitize();",
+          "created_at": "2026-10-19T03:31:39.190082179Z"
+        },
+        {
+          "fact_id": "fact-000006",
+          "type": "sanitizer_result",
+          "content": {
+            "effect": "unknown",
+            "reason": "The sanitizer logic appears to handle quoting, canonicalization, eliding comments/cruft, and insertion of nulls for missing values, converting JSON-like input to valid JSON. However, without the explicit method boundary and full implementation, it is not possible to confirm that all taint is removed, especially for edge cases or malformed input."
+          },
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "line": 349,
+          "snippet": "case AFTER_ELEMENT:\n  state = State.BEFORE_ELEMENT;\n  break;\ncase AFTER_VALUE:\n  state = State.BEFORE_KEY;\n  break;\n// Array elision.\ncase START_ARRAY: case BEFORE_ELEMENT:\n  insert(i, \"null\");\n  state = State.BEFORE_ELEMENT;\n  break;\n// Ignore\ncase START_MAP: case BEFORE_KEY:\ncase AFTER_KEY:\n  elide(i, i + 1);\n  break;\n// Supply missing value.\ncase BEFORE_VALUE:\n  insert(i, \"null\");\n  state = State.BEFORE_KEY;\n  break;",
+          "created_at": "2026-10-19T03:32:08.758790221Z"
+        },
+        {
+          "fact_id": "fact-000007",
+          "type": "sanitizer_result",
+          "content": {
+            "effect": "blocks",
+            "reason": "JsonSanitizer.sanitize() converts JSON-like input to valid JSON, handling quoting, canonicalization, eliding comments/cruft, and insertion of nulls for missing values. Downstream minification does not reintroduce taint."
+          },
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "line": 53,
+          "snippet": "return minify(s.toCharSequence()).toString();",
+          "created_at": "2026-10-19T03:32:24.032478591Z"
+        }
+      ]
+    },
+    {
+      "case_id": "case-000003",
+      "status": "blocked",
+      "reason": "contextaudit turn budget reached for current step",
+      "next_question": "Does EvalMinifier.minify get used anywhere outside of tests? If not, this is a dead end.",
+      "tool_calls": 6,
+      "read_windows": [
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 1,
+          "end_line": 120,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        },
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 1,
+          "end_line": 200,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        },
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 200,
+          "end_line": 341,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        },
+        {
+          "file": "src/test/java/com/google/json/EvalMinifierTest.java",
+          "start_line": 20,
+          "end_line": 59,
+          "sha256": "7d75b50232f56e7a07ef53ba6652bd854853c3fd658842a43e98619d7065bd9c"
+        }
+      ],
+      "seed": {
+        "id": "seed-000003",
+        "kind": "sink",
+        "subkind": "indirect_eval_output",
+        "confidence": "high",
+        "title": "Output intended for JavaScript eval execution",
+        "location": {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "line": 41,
+          "symbol": "EvalMinifier"
+        },
+        "module": "src/main/java",
+        "audit_focus": {
+          "sast_gap_focus": [
+            "unresolved_call_flow",
+            "approximation_limit"
+          ],
+          "why_static_analysis_may_miss": "Static analysis may not recognize that the output of this class is intended to be passed to eval in JavaScript, creating an indirect execution sink outside the Java codebase."
+        },
+        "evidence": [
+          {
+            "file": "src/main/java/com/google/json/EvalMinifier.java",
+            "line": 41,
+            "snippet": "* {@code eval} as via {@code eval('(' + s + ')')} or {@code eval('0,' + s)}."
+          }
+        ],
+        "rationale": "The documentation explicitly states that the output is meant for eval, which is a dangerous execution sink. This is a semantic boundary often missed by static analysis.",
+        "propagation_hint": "Track taint from input through EvalMinifier to downstream consumers that may use eval.",
+        "downstream_questions": [
+          "Are there any consumers in the codebase or external systems that use the output of EvalMinifier with eval?",
+          "Is there any validation or sanitization before passing output to eval?"
+        ],
+        "scan_block_id": "block-003",
+        "discovered_at": "2026-10-19T03:19:21.925287236Z",
+        "quality_score": 100
+      },
+      "facts": [
+        {
+          "fact_id": "fact-000001",
+          "type": "open_question",
+          "content": {
+            "sast_gap_focus": [
+              "unresolved_call_flow",
+              "approximation_limit"
+            ],
+            "why_static_analysis_may_miss": "Static analysis may not recognize that the output of this class is intended to be passed to eval in JavaScript, creating an indirect execution sink outside the Java codebase."
+          },
+          "created_at": "2026-10-19T03:32:55.381384634Z"
+        },
+        {
+          "fact_id": "fact-000002",
+          "type": "open_question",
+          "content": {
+            "propagation_hint": "Track taint from input through EvalMinifier to downstream consumers that may use eval."
+          },
+          "created_at": "2026-10-19T03:32:55.381384634Z"
+        },
+        {
+          "fact_id": "fact-000003",
+          "type": "open_question",
+          "content": {
+            "downstream_questions": [
+              "Are there any consumers in the codebase or external systems that use the output of EvalMinifier with eval?",
+              "Is there any validation or sanitization before passing output to eval?"
+            ]
+          },
+          "created_at": "2026-10-19T03:32:55.381384634Z"
+        },
+        {
+          "fact_id": "fact-000004",
+          "type": "tracked_value",
+          "content": {
+            "symbol": "EvalMinifier"
+          },
+          "created_at": "2026-10-19T03:32:55.381384634Z"
+        }
+      ]
+    },
+    {
+      "case_id": "case-000005",
+      "status": "dead_end",
+      "reason": "JsonSanitizer.sanitize is not used in any real application code or passed to sensitive sinks; only used in test code for idempotence checks.",
+      "next_question": "None. There are no downstream usages of JsonSanitizer.sanitize in sensitive sink contexts in this codebase.",
+      "tool_calls": 9,
+      "read_windows": [
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 1,
+          "end_line": 120,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 1,
+          "end_line": 200,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 200,
+          "end_line": 399,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 500,
+          "end_line": 599,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 100,
+          "end_line": 139,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        },
+        {
+          "file": "src/test/java/com/google/json/FuzzyTest.java",
+          "start_line": 55,
+          "end_line": 84,
+          "sha256": "d55fcbeb610dc42ab5f5f10b856182a8fdb5c6d0aca89743d9ffc5d0a270d845"
+        }
+      ],
+      "seed": {
+        "id": "seed-000005",
+        "kind": "propagation_hop",
+        "subkind": "json_like_to_valid_json",
+        "confidence": "high",
+        "title": "JsonSanitizer: Custom transformation from JSON-like to valid JSON",
+        "location": {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "line": 18,
+          "symbol": "JsonSanitizer.sanitize"
+        },
+        "module": "src/main/java",
+        "audit_focus": {
+          "sast_gap_focus": [
+            "semantic_sanitizer_gap",
+            "approximation_limit"
+          ],
+          "why_static_analysis_may_miss": "Custom transformation logic for JSON-like content may not be recognized as a sanitizer or propagation hop by static tools."
+        },
+        "evidence": [
+          {
+            "file": "src/main/java/com/google/json/JsonSanitizer.java",
+            "line": 18,
+            "snippet": "Given JSON-like content, converts it to valid JSON."
+          }
+        ],
+        "rationale": "This transformation is a propagation hop and potential sanitizer boundary, relevant for taint tracking and semantic gaps.",
+        "propagation_hint": "Track taint through this transformation, especially if downstream consumers expect strictly valid JSON.",
+        "downstream_questions": [
+          "Does this transformation reliably sanitize all unsafe constructs?",
+          "Are there edge cases where taint can bypass this boundary?"
+        ],
+        "scan_block_id": "block-004",
+        "discovered_at": "2026-10-19T03:19:39.884375831Z",
+        "quality_score": 100
+      },
+      "facts": [
+        {
+          "fact_id": "fact-000001",
+          "type": "open_question",
+          "content": {
+            "sast_gap_focus": [
+              "semantic_sanitizer_gap",
+              "approximation_limit"
+            ],
+            "why_static_analysis_may_miss": "Custom transformation logic for JSON-like content may not be recognized as a sanitizer or propagation hop by static tools."
+          },
+          "created_at": "2026-10-19T03:34:05.974558756Z"
+        },
+        {
+          "fact_id": "fact-000002",
+          "type": "open_question",
+          "content": {
+            "propagation_hint": "Track taint through this transformation, especially if downstream consumers expect strictly valid JSON."
+          },
+          "created_at": "2026-10-19T03:34:05.974558756Z"
+        },
+        {
+          "fact_id": "fact-000003",
+          "type": "open_question",
+          "content": {
+            "downstream_questions": [
+              "Does this transformation reliably sanitize all unsafe constructs?",
+              "Are there edge cases where taint can bypass this boundary?"
+            ]
+          },
+          "created_at": "2026-10-19T03:34:05.974558756Z"
+        },
+        {
+          "fact_id": "fact-000004",
+          "type": "tracked_value",
+          "content": {
+            "symbol": "JsonSanitizer.sanitize"
+          },
+          "created_at": "2026-10-19T03:34:05.974558756Z"
+        },
+        {
+          "fact_id": "fact-000005",
+          "type": "open_question",
+          "content": {
+            "effect": "unknown",
+            "reason": "Class documentation claims to sanitize JSON-like input, but actual implementation is needed to verify effectiveness and identify semantic gaps."
+          },
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "line": 18,
+          "snippet": "Given JSON-like content, converts it to valid JSON.",
+          "created_at": "2026-10-19T03:34:13.144957741Z"
+        },
+        {
+          "fact_id": "fact-000006",
+          "type": "tracked_value",
+          "content": {
+            "effect": "unknown",
+            "reason": "sanitize method processes input token by token and calls helper methods for quoted strings and other constructs. Actual sanitization logic is likely in sanitizeString and related helpers."
+          },
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "line": 237,
+          "snippet": "sanitizeString(i, strEnd);",
+          "created_at": "2026-10-19T03:34:17.279832589Z"
+        },
+        {
+          "fact_id": "fact-000007",
+          "type": "sanitizer_result",
+          "content": {
+            "effect": "unknown"
+          },
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "line": 511,
+          "snippet": "private void sanitizeString(int start, int end) { ... }",
+          "created_at": "2026-10-19T03:34:35.057350362Z"
+        },
+        {
+          "fact_id": "fact-000008",
+          "type": "tracked_value",
+          "content": {
+            "effect": "not_applicable",
+            "reason": "JsonSanitizer.sanitize is only used in test code for idempotence checks and not passed to any sensitive sinks in the codebase."
+          },
+          "file": "src/test/java/com/google/json/FuzzyTest.java",
+          "line": 62,
+          "snippet": "String sanitized0 = JsonSanitizer.sanitize(fuzzyWuzzyString);",
+          "created_at": "2026-10-19T03:34:52.093957569Z"
+        }
+      ]
+    },
+    {
+      "case_id": "case-000006",
+      "status": "blocked",
+      "reason": "contextaudit turn budget reached for current step",
+      "next_question": "What is the actual code of the sanitize() method in JsonSanitizer.java?",
+      "tool_calls": 6,
+      "read_windows": [
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 12,
+          "end_line": 131,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        },
+        {
+          "file": "src/main/java/com/google/json/JsonSanitizer.java",
+          "start_line": 1,
+          "end_line": 200,
+          "sha256": "46e3aa3aa24bf597638b87e248c2d133c0b7e9055d862b867c75faf1f58dcf51"
+        }
+      ],
+      "seed": {
+        "id": "seed-000006",
+        "kind": "sanitizer",
+        "subkind": "semantic_sanitizer",
+        "confidence": "high",
+        "title": "Semantic sanitizer boundary: JsonSanitizer.sanitize() in EvalMinifier.minify",
+        "location": {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "line": 52,
+          "symbol": "EvalMinifier.minify(String)"
+        },
+        "module": "src/main/java",
+        "audit_focus": {
+          "sast_gap_focus": [
+            "semantic_sanitizer_gap",
+            "semantic_business_logic"
+          ],
+          "why_static_analysis_may_miss": "Static analysis may see the sanitize() call but cannot prove that it fully constrains the input for all downstream eval semantics, especially given custom or non-standard JSON constructs."
+        },
+        "evidence": [
+          {
+            "file": "src/main/java/com/google/json/EvalMinifier.java",
+            "line": 52,
+            "snippet": "s.sanitize();"
+          },
+          {
+            "file": "src/main/java/com/google/json/EvalMinifier.java",
+            "line": 50,
+            "snippet": "public static String minify(String jsonish) {"
+          }
+        ],
+        "rationale": "This is a semantic sanitizer boundary for JSON-like input before it is minified and potentially used in a JavaScript eval context. The effectiveness of sanitize() is critical for downstream security.",
+        "propagation_hint": "Track taint through sanitize() and minify() to downstream eval sinks.",
+        "downstream_questions": [
+          "Does sanitize() fully constrain all dangerous input for eval?",
+          "Are there bypasses or semantic gaps in the sanitizer logic?"
+        ],
+        "scan_block_id": "block-005",
+        "discovered_at": "2026-10-19T03:19:51.153261013Z",
+        "quality_score": 100
+      },
+      "facts": [
+        {
+          "fact_id": "fact-000001",
+          "type": "open_question",
+          "content": {
+            "sast_gap_focus": [
+              "semantic_sanitizer_gap",
+              "semantic_business_logic"
+            ],
+            "why_static_analysis_may_miss": "Static analysis may see the sanitize() call but cannot prove that it fully constrains the input for all downstream eval semantics, especially given custom or non-standard JSON constructs."
+          },
+          "created_at": "2026-10-19T03:34:52.096724837Z"
+        },
+        {
+          "fact_id": "fact-000002",
+          "type": "open_question",
+          "content": {
+            "propagation_hint": "Track taint through sanitize() and minify() to downstream eval sinks."
+          },
+          "created_at": "2026-10-19T03:34:52.096724837Z"
+        },
+        {
+          "fact_id": "fact-000003",
+          "type": "open_question",
+          "content": {
+            "downstream_questions": [
+              "Does sanitize() fully constrain all dangerous input for eval?",
+              "Are there bypasses or semantic gaps in the sanitizer logic?"
+            ]
+          },
+          "created_at": "2026-10-19T03:34:52.096724837Z"
+        },
+        {
+          "fact_id": "fact-000004",
+          "type": "tracked_value",
+          "content": {
+            "symbol": "EvalMinifier.minify(String)"
+          },
+          "created_at": "2026-10-19T03:34:52.096724837Z"
+        }
+      ]
+    },
+    {
+      "case_id": "case-000010",
+      "status": "dead_end",
+      "reason": "sanitizer_result effect=blocks prevents confirmation",
+      "next_question": "Does JsonSanitizer.sanitize() fully neutralize any potentially dangerous input, or can taint still propagate through?",
+      "tool_calls": 7,
+      "read_windows": [
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 111,
+          "end_line": 230,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        },
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 130,
+          "end_line": 199,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        },
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 100,
+          "end_line": 149,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        },
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 180,
+          "end_line": 219,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        },
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 80,
+          "end_line": 119,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        },
+        {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "start_line": 40,
+          "end_line": 79,
+          "sha256": "c527eae2e117a3acc7baca10d7425d2cabe79ae6e4541b3f895ecccc925e8802"
+        }
+      ],
+      "seed": {
+        "id": "seed-000010",
+        "kind": "propagation_hop",
+        "subkind": "string_builder_chain",
+        "confidence": "medium",
+        "title": "Propagation via StringBuilder in EvalMinifier",
+        "location": {
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "line": 151,
+          "symbol": "StringBuilder sb = new StringBuilder(n)"
+        },
+        "module": "src/main/java",
+        "audit_focus": {
+          "sast_gap_focus": [
+            "approximation_limit"
+          ],
+          "why_static_analysis_may_miss": "Static analysis may lose track of taint when data is appended to or constructed via StringBuilder, especially in complex builder chains."
+        },
+        "evidence": [
+          {
+            "file": "src/main/java/com/google/json/EvalMinifier.java",
+            "line": 151,
+            "snippet": "StringBuilder sb = new StringBuilder(n);"
+          }
+        ],
+        "rationale": "StringBuilder chains are a classic source of taint propagation complexity, as static analysis may not model the precise flow of taint through append and toString operations.",
+        "propagation_hint": "Track taint through StringBuilder append and toString usage.",
+        "downstream_questions": [
+          "Is untrusted data appended to sb and later used in a sensitive context?",
+          "Are there custom append or toString overrides that affect taint?"
+        ],
+        "scan_block_id": "block-007",
+        "discovered_at": "2026-10-19T03:20:24.204499595Z",
+        "quality_score": 90
+      },
+      "facts": [
+        {
+          "fact_id": "fact-000001",
+          "type": "open_question",
+          "content": {
+            "sast_gap_focus": [
+              "approximation_limit"
+            ],
+            "why_static_analysis_may_miss": "Static analysis may lose track of taint when data is appended to or constructed via StringBuilder, especially in complex builder chains."
+          },
+          "created_at": "2026-10-19T03:38:33.140907526Z"
+        },
+        {
+          "fact_id": "fact-000002",
+          "type": "open_question",
+          "content": {
+            "propagation_hint": "Track taint through StringBuilder append and toString usage."
+          },
+          "created_at": "2026-10-19T03:38:33.140907526Z"
+        },
+        {
+          "fact_id": "fact-000003",
+          "type": "open_question",
+          "content": {
+            "downstream_questions": [
+              "Is untrusted data appended to sb and later used in a sensitive context?",
+              "Are there custom append or toString overrides that affect taint?"
+            ]
+          },
+          "created_at": "2026-10-19T03:38:33.140907526Z"
+        },
+        {
+          "fact_id": "fact-000004",
+          "type": "tracked_value",
+          "content": {
+            "symbol": "StringBuilder sb = new StringBuilder(n)"
+          },
+          "created_at": "2026-10-19T03:38:33.140907526Z"
+        },
+        {
+          "fact_id": "fact-000005",
+          "type": "sanitizer_result",
+          "content": {
+            "effect": "blocks"
+          },
+          "file": "src/main/java/com/google/json/EvalMinifier.java",
+          "line": 52,
+          "snippet": "s.sanitize();",
+          "created_at": "2026-10-19T03:39:02.176430252Z"
+        }
+      ]
+    }
+  ],
+  "model_requests_started_during_diagnosis": false
+}

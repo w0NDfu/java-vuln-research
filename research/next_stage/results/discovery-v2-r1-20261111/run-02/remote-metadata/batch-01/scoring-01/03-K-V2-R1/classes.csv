@@ -1,0 +1,15 @@
+file,name,start_line,end_line
+src/main/java/org/apache/sling/xss/JSONUtil.java,JSONUtil,28,153
+src/main/java/org/apache/sling/xss/ProtectionContext.java,ProtectionContext,26,72
+src/main/java/org/apache/sling/xss/XSSAPI.java,XSSAPI,41,255
+src/main/java/org/apache/sling/xss/XSSFilter.java,XSSFilter,25,73
+src/main/java/org/apache/sling/xss/impl/HtmlToHtmlContentContext.java,HtmlToHtmlContentContext,34,83
+src/main/java/org/apache/sling/xss/impl/LongValidationRule.java,LongValidationRule,55,114
+src/main/java/org/apache/sling/xss/impl/PlainTextToHtmlContentContext.java,PlainTextToHtmlContentContext,26,77
+src/main/java/org/apache/sling/xss/impl/PolicyHandler.java,PolicyHandler,28,66
+src/main/java/org/apache/sling/xss/impl/XSSAPIAdapterFactory.java,XSSAPIAdapterFactory,36,94
+src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java,XSSAPIImpl,48,458
+src/main/java/org/apache/sling/xss/impl/XSSFilterImpl.java,XSSFilterImpl,50,253
+src/main/java/org/apache/sling/xss/impl/XSSFilterRule.java,XSSFilterRule,22,43
+src/test/java/org/apache/sling/xss/impl/XSSAPIImplTest.java,XSSAPIImplTest,43,663
+src/test/java/org/apache/sling/xss/impl/XSSProtectionServiceImplTest.java,XSSProtectionServiceImplTest,40,95

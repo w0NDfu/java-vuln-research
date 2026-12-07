@@ -1,0 +1,71 @@
+{
+  "index": 0,
+  "case": "J",
+  "arm": "BASE",
+  "wall_seconds": 538.7590726009948,
+  "result": {
+    "arm": "BASE",
+    "status": "COMPLETE",
+    "simulation": false,
+    "eligible_for_scoring": true,
+    "tool_calls": 22,
+    "partial_reasons": [],
+    "budget": {
+      "stage_request_caps": {
+        "mapping": 0,
+        "exploration": 28,
+        "verification": 0,
+        "rescan": 0
+      },
+      "stage_token_caps": {
+        "mapping": 0,
+        "exploration": 215000,
+        "verification": 0,
+        "rescan": 0
+      },
+      "total_token_cap": 215000,
+      "requests": {
+        "mapping": 0,
+        "exploration": 12,
+        "verification": 0,
+        "rescan": 0
+      },
+      "charged_or_reserved_tokens": {
+        "mapping": 0,
+        "exploration": 198394,
+        "verification": 0,
+        "rescan": 0
+      },
+      "actual_usage_tokens": {
+        "mapping": 0,
+        "exploration": 198394,
+        "verification": 0,
+        "rescan": 0
+      },
+      "remaining_tokens": {
+        "mapping": 0,
+        "exploration": 16606,
+        "verification": 0,
+        "rescan": 0
+      },
+      "initial_worker_reserves": {},
+      "worker_requests": {},
+      "worker_usage_tokens": {
+        "A1_discovery": 69434,
+        "A1_reasoning": 128960
+      },
+      "unsettled_requests": 0,
+      "unsettled_reserved_tokens": {
+        "mapping": 0,
+        "exploration": 0,
+        "verification": 0,
+        "rescan": 0
+      },
+      "provider_usage_overrun": false,
+      "followup_reservations": {},
+      "closing_start_reserves": {}
+    },
+    "new_model_requests": 12,
+    "new_model_tokens": 198394
+  }
+}

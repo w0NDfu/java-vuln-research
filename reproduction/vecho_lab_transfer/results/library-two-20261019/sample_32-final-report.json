@@ -1,0 +1,708 @@
+{
+  "vulnerabilities": [
+    {
+      "fingerprint": "7a63e8896904d01a8cf4fc5dbee5505e0b39bc1a7c97cd8c75a0e0597c0a9015",
+      "description": "Unsafe deserialization. ContextAudit confirmed an evidence-backed flow from /src/main/java/io/whitesource/cure/Encoder.java:34 to /src/main/java/io/whitesource/cure/Encoder.java:69. source-to-sink chain is present with code evidence",
+      "short_description": "Unsafe deserialization",
+      "affected_files": [
+        {
+          "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+          "line_numbers": [
+            34,
+            69,
+            75
+          ]
+        }
+      ],
+      "source_scanner": "vecho_scan",
+      "tainted_data_flow": [
+        [
+          {
+            "id": "case-000008-step-000001",
+            "description": "AllowListProperties is populated via deserialization from a file using ObjectMapper.readValue, making it a source for untrusted data.",
+            "serial": "1",
+            "parent_ids": [],
+            "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+            "file_name": "Encoder.java",
+            "line_number": 34,
+            "tag": "source"
+          },
+          {
+            "id": "case-000008-step-000002",
+            "description": "AllowListProperties acts as a propagation hop for data deserialized from external sources. Its private, nested nature and use with ObjectMapper make it a likely static analysis blind spot for taint propagation.",
+            "serial": "2",
+            "parent_ids": [
+              "case-000008-step-000001"
+            ],
+            "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+            "file_name": "Encoder.java",
+            "line_number": 75,
+            "tag": "propagator"
+          },
+          {
+            "id": "case-000008-step-000003",
+            "description": "Untrusted AllowListProperties fields are used to construct a regex and replacement string without validation, creating a potential injection sink.",
+            "serial": "3",
+            "parent_ids": [
+              "case-000008-step-000002"
+            ],
+            "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+            "file_name": "Encoder.java",
+            "line_number": 69,
+            "tag": "sink"
+          }
+        ]
+      ],
+      "cwe": "CWE-502",
+      "category": "unsafe_deserialization",
+      "severity": "high",
+      "score": 8.5,
+      "metadata": {
+        "case_id": "case-000008",
+        "commit": "abcfbeff",
+        "confidence": "high",
+        "contextaudit_reason": "source-to-sink chain is present with code evidence",
+        "contextaudit_status": "confirmed",
+        "dedup_key": "unsafe_deserialization|/src/main/java/io/whitesource/cure/Encoder.java|34|/src/main/java/io/whitesource/cure/Encoder.java|69",
+        "fact_count": 5,
+        "full_fingerprint_sha1": "5b04d839880bb235fdcc8c1b588477c62811cd43",
+        "quality_score": 100,
+        "run_id": "20261019T065109Z",
+        "sast_gap_focus": [
+          "approximation_limit",
+          "novel_or_custom_construct"
+        ],
+        "scan_block_id": "block-007",
+        "seed_id": "seed-000008",
+        "seed_kind": "propagation_hop",
+        "session_id": "20261019T065109Z",
+        "sink_step_id": "step-000003",
+        "source_step_id": "step-000001",
+        "step_count": 3,
+        "usage": {
+          "prompt_tokens": 191114,
+          "completion_tokens": 23330,
+          "total_tokens": 214444,
+          "prompt_cache_hit_tokens": 76160
+        },
+        "why_static_analysis_may_miss": "Private static inner class used as a DTO/model for ObjectMapper deserialization. Static analysis may not track taint through dynamic mapping or nested class boundaries.",
+        "origins": [
+          {
+            "tool": "vecho_scan",
+            "original_fingerprint": "5b04d839880bb235"
+          }
+        ]
+      }
+    },
+    {
+      "fingerprint": "b911796a16f98dae6cd2298982ca964d69246c7034b7931b4a02291bc4e9416e",
+      "description": "Unsafe deserialization. ContextAudit confirmed an evidence-backed flow from /src/main/java/io/whitesource/cure/Encoder.java:34 to /src/main/java/io/whitesource/cure/Encoder.java:72. The deserialized allowList field is used directly in regex construction and application, reaching a security-relevant sink without validation or sanitization.",
+      "short_description": "Unsafe deserialization",
+      "affected_files": [
+        {
+          "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+          "line_numbers": [
+            34,
+            35,
+            72
+          ]
+        }
+      ],
+      "source_scanner": "vecho_rescan",
+      "tainted_data_flow": [
+        [
+          {
+            "id": "case-000001-step-000001",
+            "description": "The deserialized AllowListProperties object is passed as an argument to replaceForbiddenCharsWithSafeChar.",
+            "serial": "1",
+            "parent_ids": [],
+            "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+            "file_name": "Encoder.java",
+            "line_number": 35,
+            "tag": "propagator"
+          },
+          {
+            "id": "case-000001-step-000002",
+            "description": "This line deserializes potentially untrusted data into an AllowListProperties object, which is then used in downstream logic.",
+            "serial": "2",
+            "parent_ids": [
+              "case-000001-step-000001"
+            ],
+            "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+            "file_name": "Encoder.java",
+            "line_number": 34,
+            "tag": "source"
+          },
+          {
+            "id": "case-000001-step-000003",
+            "description": "The allowList field from the deserialized AllowListProperties object is used to construct a regex, which is then used in String.replaceAll, a regex sink.",
+            "serial": "3",
+            "parent_ids": [
+              "case-000001-step-000002"
+            ],
+            "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+            "file_name": "Encoder.java",
+            "line_number": 72,
+            "tag": "sink"
+          }
+        ]
+      ],
+      "cwe": "CWE-502",
+      "category": "unsafe_deserialization",
+      "severity": "high",
+      "score": 8.5,
+      "metadata": {
+        "case_id": "case-000001",
+        "commit": "abcfbeff",
+        "confidence": "high",
+        "contextaudit_reason": "The deserialized allowList field is used directly in regex construction and application, reaching a security-relevant sink without validation or sanitization.",
+        "contextaudit_status": "confirmed",
+        "dedup_key": "unsafe_deserialization|/src/main/java/io/whitesource/cure/Encoder.java|34|/src/main/java/io/whitesource/cure/Encoder.java|72",
+        "fact_count": 5,
+        "full_fingerprint_sha1": "d96912e9fce43ecd2699cac38f5f1c0e0a5618f7",
+        "quality_score": 100,
+        "run_id": "20261019T070052Z",
+        "sast_gap_focus": [
+          "guided_rescan",
+          "dependency_framework_interaction",
+          "unresolved_call_flow"
+        ],
+        "scan_block_id": "rescan-guidance-001",
+        "seed_id": "seed-000001",
+        "seed_kind": "source",
+        "session_id": "20261019T070052Z",
+        "sink_step_id": "step-000003",
+        "source_step_id": "step-000002",
+        "step_count": 3,
+        "usage": {
+          "prompt_tokens": 347698,
+          "completion_tokens": 36503,
+          "total_tokens": 384201,
+          "prompt_cache_hit_tokens": 148352
+        },
+        "why_static_analysis_may_miss": "AllowListProperties may be a nested/private class, and deserialization entry points are often missed by static analysis when the data source is a file or external input.",
+        "origins": [
+          {
+            "tool": "vecho_rescan",
+            "original_fingerprint": "d96912e9fce43ecd"
+          }
+        ]
+      }
+    },
+    {
+      "fingerprint": "077a09e2f907c526d326e487f10eda0e09884e6d72c5fcd52e12c9aef1dc1470",
+      "description": "Unsafe deserialization. ContextAudit confirmed an evidence-backed flow from /src/main/java/io/whitesource/cure/Encoder.java:34 to /src/main/java/io/whitesource/cure/Encoder.java:69. There is a direct flow from deserialization of AllowListProperties (potentially attacker-controlled) to regex construction and replacement in replaceAll, with no evidence of validation or sanitization. This is a confirmed source-to-sink chain.",
+      "short_description": "Unsafe deserialization",
+      "affected_files": [
+        {
+          "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+          "line_numbers": [
+            34,
+            69
+          ]
+        }
+      ],
+      "source_scanner": "vecho_rescan",
+      "tainted_data_flow": [
+        [
+          {
+            "id": "case-000001-step-000001",
+            "description": "Deserialization of AllowListProperties from external sources is a taint entry point.",
+            "serial": "1",
+            "parent_ids": [],
+            "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+            "file_name": "Encoder.java",
+            "line_number": 34,
+            "tag": "source"
+          },
+          {
+            "id": "case-000001-step-000002",
+            "description": "User-controlled allowList and safeCharReplacement fields from deserialized AllowListProperties are used to construct a regex and replacement string in replaceAll, a security-relevant sink.",
+            "serial": "2",
+            "parent_ids": [
+              "case-000001-step-000001"
+            ],
+            "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+            "file_name": "Encoder.java",
+            "line_number": 69,
+            "tag": "sink"
+          }
+        ]
+      ],
+      "cwe": "CWE-502",
+      "category": "unsafe_deserialization",
+      "severity": "high",
+      "score": 8.5,
+      "metadata": {
+        "case_id": "case-000001",
+        "commit": "abcfbeff",
+        "confidence": "high",
+        "contextaudit_reason": "There is a direct flow from deserialization of AllowListProperties (potentially attacker-controlled) to regex construction and replacement in replaceAll, with no evidence of validation or sanitization. This is a confirmed source-to-sink chain.",
+        "contextaudit_status": "confirmed",
+        "dedup_key": "unsafe_deserialization|/src/main/java/io/whitesource/cure/Encoder.java|34|/src/main/java/io/whitesource/cure/Encoder.java|69",
+        "fact_count": 5,
+        "full_fingerprint_sha1": "d96912e9fce43ecd2699cac38f5f1c0e0a5618f7",
+        "quality_score": 100,
+        "run_id": "20261019T071331Z",
+        "sast_gap_focus": [
+          "dependency_framework_interaction",
+          "guided_rescan",
+          "unresolved_call_flow"
+        ],
+        "scan_block_id": "rescan-guidance-001",
+        "seed_id": "seed-000001",
+        "seed_kind": "source",
+        "session_id": "20261019T071331Z",
+        "sink_step_id": "step-000002",
+        "source_step_id": "step-000001",
+        "step_count": 2,
+        "usage": {
+          "prompt_tokens": 255279,
+          "completion_tokens": 31682,
+          "total_tokens": 286961,
+          "prompt_cache_hit_tokens": 128896
+        },
+        "why_static_analysis_may_miss": "Deserialization of a nested, private class via ObjectMapper may not be tracked as a source, especially when the input is file or string content.",
+        "origins": [
+          {
+            "tool": "vecho_rescan",
+            "original_fingerprint": "d96912e9fce43ecd"
+          }
+        ]
+      }
+    },
+    {
+      "fingerprint": "14ecee4483c52d3aeed702dd3f0a3321d334e8cdd9e7a1b493471d73e85e9464",
+      "description": "Unsafe deserialization. ContextAudit confirmed an evidence-backed flow from /src/main/java/io/whitesource/cure/Encoder.java:34 to /src/main/java/io/whitesource/cure/Encoder.java:72. The allowList field is attacker-controlled via deserialization, and its contents are used directly to construct a regex for replaceAll without validation or escaping, leading to a confirmed injection path.",
+      "short_description": "Unsafe deserialization",
+      "affected_files": [
+        {
+          "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+          "line_numbers": [
+            34,
+            69,
+            72
+          ]
+        }
+      ],
+      "source_scanner": "vecho_rescan",
+      "tainted_data_flow": [
+        [
+          {
+            "id": "case-000003-step-000001",
+            "description": "The allowList field is returned directly by getAllowList, which is used to build the regex.",
+            "serial": "1",
+            "parent_ids": [],
+            "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+            "file_name": "Encoder.java",
+            "line_number": 69,
+            "tag": "propagator"
+          },
+          {
+            "id": "case-000003-step-000002",
+            "description": "The allowList field is populated by deserialization from a user-supplied properties file.",
+            "serial": "2",
+            "parent_ids": [
+              "case-000003-step-000001"
+            ],
+            "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+            "file_name": "Encoder.java",
+            "line_number": 34,
+            "tag": "source"
+          },
+          {
+            "id": "case-000003-step-000003",
+            "description": "Untrusted regex used in replaceAll is a potential injection sink.",
+            "serial": "3",
+            "parent_ids": [
+              "case-000003-step-000002"
+            ],
+            "file_path": "src/main/java/io/whitesource/cure/Encoder.java",
+            "file_name": "Encoder.java",
+            "line_number": 72,
+            "tag": "sink"
+          }
+        ]
+      ],
+      "cwe": "CWE-502",
+      "category": "unsafe_deserialization",
+      "severity": "high",
+      "score": 8.5,
+      "metadata": {
+        "case_id": "case-000003",
+        "commit": "abcfbeff",
+        "confidence": "high",
+        "contextaudit_reason": "The allowList field is attacker-controlled via deserialization, and its contents are used directly to construct a regex for replaceAll without validation or escaping, leading to a confirmed injection path.",
+        "contextaudit_status": "confirmed",
+        "dedup_key": "unsafe_deserialization|/src/main/java/io/whitesource/cure/Encoder.java|34|/src/main/java/io/whitesource/cure/Encoder.java|72",
+        "fact_count": 5,
+        "full_fingerprint_sha1": "d96912e9fce43ecd2699cac38f5f1c0e0a5618f7",
+        "quality_score": 100,
+        "run_id": "20261019T071331Z",
+        "sast_gap_focus": [
+          "semantic_sanitizer_gap",
+          "guided_rescan"
+        ],
+        "scan_block_id": "rescan-guidance-001",
+        "seed_id": "seed-000003",
+        "seed_kind": "sink",
+        "session_id": "20261019T071331Z",
+        "sink_step_id": "step-000003",
+        "source_step_id": "step-000002",
+        "step_count": 3,
+        "usage": {
+          "prompt_tokens": 255279,
+          "completion_tokens": 31682,
+          "total_tokens": 286961,
+          "prompt_cache_hit_tokens": 128896
+        },
+        "why_static_analysis_may_miss": "Dynamic regex construction from deserialized fields may not be recognized as a sink for injection.",
+        "origins": [
+          {
+            "tool": "vecho_rescan",
+            "original_fingerprint": "d96912e9fce43ecd"
+          }
+        ]
+      }
+    }
+  ],
+  "verdicts": [
+    {
+      "fingerprint": "7a63e8896904d01a8cf4fc5dbee5505e0b39bc1a7c97cd8c75a0e0597c0a9015",
+      "vuln_status": "true",
+      "analysis": "The code in Encoder.java deserializes an AllowListProperties object from a file using ObjectMapper.readValue (line 34). The file is caller-supplied, making its contents attacker-controllable. The deserialized fields (allowList and safeCharReplacement) are then used directly to construct a regex and replacement string (line 69) without any validation or sanitization. This creates a risk of regex injection and unsafe replacement behavior. The propagation is direct and unguarded, and the sink is a meaningful security impact. The evidence supports the claim of unsafe deserialization leading to a dangerous sink.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unsafe_deserialization, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vecho_scan",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 12153,
+        "completion_tokens": 973,
+        "total_tokens": 13126
+      }
+    },
+    {
+      "fingerprint": "a1a79a72a64cdd82a6fb9be5e7f7c6199890d3074f5eba7e4241b8fc3413f3dd",
+      "vuln_status": "unknown",
+      "analysis": "The unresolved candidate concerns the use of ObjectMapper.readValue at Encoder.java:34, which deserializes a file into an AllowListProperties object. The scanner notes no evidence of attacker-controlled input or production usage, and only test usage is found. \n\nCode inspection confirms that the method escapeForbiddenCharacters(Object param, File pathToPropertiesFiles) is public and could be called with arbitrary File objects, but there is no evidence in the repository of production code or API contract that would allow attacker-controlled files to reach this sink. All usages found are in test code, which does not establish a real-world source-to-sink path. The deserialization target (AllowListProperties) is a simple POJO with string and list fields, not a dangerous type, and the deserialization is only used to configure character replacement for encoding.\n\nNo evidence is found of attacker-controlled input, nor is there a contract or usage pattern that would allow such control. The impact is not established, and the scanner's note is accurate: this is unresolved library evidence, not a confirmed vulnerability.\n\nVerdict: unknown, as there is insufficient evidence to confirm or refute a real vulnerability in the library context.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unresolved-library-evidence, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vEcho-unresolved",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 33084,
+        "completion_tokens": 677,
+        "total_tokens": 33761
+      }
+    },
+    {
+      "fingerprint": "a788c086cd8bcfb0c55220f16431d4861c63103fe4aa91a5cf8adf505ecbabcb",
+      "vuln_status": "unknown",
+      "analysis": "The method isFileOutsideDir in FileSecurityUtils.java implements a directory traversal check using File.getCanonicalPath() to determine if a file is outside a base directory. However, according to both the vulnerability record and the project memory, this method is only used in test code and has no production callers. No evidence was found in the codebase to contradict this: there are no production usages or invocations of isFileOutsideDir, and the directory listing confirms this file is a utility class with no direct application logic. Per the library evidence policy, the absence of production callers means exploitability cannot be established, but the contract is clear and the method could be used unsafely if exposed. Therefore, the correct status is 'unknown' due to insufficient evidence of real-world impact or reachability in the current codebase.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unresolved-library-evidence, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vEcho-unresolved",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 19404,
+        "completion_tokens": 449,
+        "total_tokens": 19853
+      }
+    },
+    {
+      "fingerprint": "acf5de2772517eb10fc728d720a56c3bb25a2c0abe43e12eadab22369c591d84",
+      "vuln_status": "unknown",
+      "analysis": "The reported code in `FileSecurityUtils.java` provides a utility method `isFileOutsideDir` that checks if a file is outside a given base directory by comparing canonical paths. The method itself does not sanitize or normalize the input paths before creating `File` objects and calling `getCanonicalPath()`. However, `getCanonicalPath()` resolves symbolic links, relative path components (such as `..`), and returns the canonical pathname string, which is generally considered a robust defense against simple path traversal attacks. \n\nThe vulnerability claim is for a partial path traversal due to insufficient guard. The method does not use normalization or explicit checks for path traversal patterns, but by using `getCanonicalPath()`, it mitigates most traversal attempts. The only potential bypass would be if there are race conditions or specific filesystem quirks, but there is no evidence of such issues in the code provided. \n\nThere is no evidence of how this method is used or whether attacker-controlled input reaches it in a dangerous context. As a library utility, its safety depends on correct usage, but the implementation itself is not trivially vulnerable to path traversal due to the use of canonical paths.\n\nGiven the evidence, there is insufficient proof of a reachable, impactful vulnerability in this code alone.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to java/partial-path-traversal, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "CodeQL",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 23675,
+        "completion_tokens": 555,
+        "total_tokens": 24230
+      }
+    },
+    {
+      "fingerprint": "c712fea0d7b3540bff5a7364f1615cb1c3ed37e1964e2bca9818049e71b03c97",
+      "vuln_status": "unknown",
+      "analysis": "The method escapeForbiddenCharacters in Encoder.java implements a character allowlist sanitizer, replacing forbidden characters with a safe replacement as specified in a properties file. The implementation is sound for its intended purpose, but the scanner and review found no evidence of production usage or attacker-controlled input within the repository. The only known usages are in test code with hardcoded properties files. As a library, the public API could be used in unsafe ways by external consumers, but this cannot be established or disproven from the local codebase alone. There is no evidence of a vulnerability or exploitability within the repository itself, nor proof of safety for all external usages. Therefore, the evidence is insufficient to confirm or deny a vulnerability, and the status remains unresolved.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unresolved-library-evidence, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vEcho-unresolved",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 27596,
+        "completion_tokens": 588,
+        "total_tokens": 28184
+      }
+    },
+    {
+      "fingerprint": "e682b9ddd8afb11086ebbde803446763a10c8d736ccc892c13219cce54d23197",
+      "vuln_status": "unknown",
+      "analysis": "The function isFileOutsideDir in FileSecurityUtils.java implements a directory containment check by comparing canonical paths. The scanner report correctly notes that this function is only used in test code (FileSecurityUtilsTests.java) and is not referenced in any production code within the repository. There is no evidence of its use as a guard for dangerous file operations or as a security control in any production context. As per the library-v1 evidence policy, the absence of production callers means the effectiveness or exploitability of this function cannot be confirmed or rejected. The API contract is clear, but without evidence of its use or output context, the security impact is unresolved.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unresolved-library-evidence, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vEcho-unresolved",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 20493,
+        "completion_tokens": 423,
+        "total_tokens": 20916
+      }
+    },
+    {
+      "fingerprint": "5676f6d26c0d8ca9322785e546c96ee03743c9c1a8521ddbca109d635c388495",
+      "vuln_status": "unknown",
+      "analysis": "The report concerns deserialization of AllowListProperties from a string using ObjectMapper.readValue at line 60 in Encoder.java. The code reads a properties file from resources, converts it to a string, and deserializes it into an AllowListProperties object. The vulnerability hypothesis is unresolved because the tracked value is only used in test code, not production, and no evidence was found of attacker-controlled input or a reachable, impactful sink. According to the library evidence policy, absence of production callers or only test usages does not establish safety or vulnerability. The public API contract and exploitability cannot be established from the available evidence. Therefore, the evidence is insufficient to confirm or deny a vulnerability.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unresolved-library-evidence, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vEcho-unresolved",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 30670,
+        "completion_tokens": 511,
+        "total_tokens": 31181
+      }
+    },
+    {
+      "fingerprint": "848ebab4d58bb6627ac770955ca5a6514c5aa24873bc3f34994dd6d3c8c3e1bf",
+      "vuln_status": "unknown",
+      "analysis": "The report concerns the use of AllowListProperties in the Encoder.escapeForbiddenCharacters method, specifically at line 35 where it is passed to replaceForbiddenCharsWithSafeChar. The scanner flagged this as unresolved due to missing evidence about the definition and influence of AllowListProperties. Upon inspection, the AllowListProperties class is defined as a private static inner class within Encoder, with two fields: safeCharReplacement (String) and allowList (List<String>). The properties object is populated via Jackson deserialization from a file or string, and its values are used to construct a regex for character replacement.\n\nHowever, the report's concern is whether untrusted input can influence the allow list or safe character replacement in a way that undermines security. The code does not show any constraints or validation on the contents of the properties file, nor does it restrict the source of the file. The actual impact depends on how the properties file is controlled and whether attacker-controlled values can be injected. Since the scanner's limitation is noted (\"Missing AllowListProperties definition prevents tracing source and determining influence of untrusted input\"), and the code does not provide evidence about the provenance or validation of the properties file, it is not possible to confirm or refute the vulnerability without further context about file sourcing and usage.\n\nTherefore, based on the available code evidence, the verdict is unknown: insufficient evidence to confirm or deny the security impact.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unresolved-library-evidence, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vEcho-unresolved",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 33532,
+        "completion_tokens": 736,
+        "total_tokens": 34268
+      }
+    },
+    {
+      "fingerprint": "92bb4bec44633939ce4c55e4b3f7daa89e22eba4c1edadefa2f1cadd887c01c4",
+      "vuln_status": "unknown",
+      "analysis": "The SecureObjectInputStream class is a custom wrapper for ObjectInputStream that enforces a whitelist of allowed classes and packages during deserialization, throwing InvalidClassException if a class is not authorized. The only usages found are in test code (SecureDeserializationTests.java), with no evidence of production usage or exposure to attacker-controlled input. The library boundary contract is not established: there is no proof that this class is used in a way that could be exploited or that it is exposed to untrusted data in a production context. Therefore, based on the available code evidence, exploitability and safety cannot be confirmed or denied. The unresolved status is appropriate.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unresolved-library-evidence, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vEcho-unresolved",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 23217,
+        "completion_tokens": 405,
+        "total_tokens": 23622
+      }
+    },
+    {
+      "fingerprint": "b911796a16f98dae6cd2298982ca964d69246c7034b7931b4a02291bc4e9416e",
+      "vuln_status": "true",
+      "analysis": "The reported unsafe deserialization flow is as follows: (1) An AllowListProperties object is deserialized from a file (line 34), (2) it is passed to replaceForbiddenCharsWithSafeChar (line 35), and (3) its allowList field is used to construct a regex for String.replaceAll (line 72). Code evidence confirms:\n\n- The deserialization occurs via ObjectMapper.readValue, which can accept attacker-controlled input if the file is untrusted.\n- The AllowListProperties class exposes getAllowList(), which returns a List<String> used directly in regex construction (lines 69-72).\n- No sanitization or validation of the allowList field is performed before its use in regex construction.\n- The constructed regex is used in String.replaceAll, a security-relevant sink, allowing regex injection if allowList contains malicious values.\n\nThe source is attacker-controllable if the properties file is untrusted, and the sink is impactful due to regex injection risk. No evidence of guards or sanitization is present in the relevant code.\n\nVerdict: true. The evidence supports a reachable, impactful source-to-sink path for unsafe deserialization and regex injection.\n\n# Re-Scan Guidance\nLook for any deserialization of user-controlled or file-based objects whose fields are used in security-relevant operations (e.g., regex, eval, file paths) without validation. Pay special attention to ObjectMapper.readValue and downstream usages of deserialized fields.",
+      "re_scan_guidance": "Look for any deserialization of user-controlled or file-based objects whose fields are used in security-relevant operations (e.g., regex, eval, file paths) without validation. Pay special attention to ObjectMapper.readValue and downstream usages of deserialized fields.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vecho_rescan",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 29676,
+        "completion_tokens": 765,
+        "total_tokens": 30441
+      }
+    },
+    {
+      "fingerprint": "c4fae07242a1d45f81f3ed18d39e9992d33c5e417252efa3d54f5c72d85d4c71",
+      "vuln_status": "unknown",
+      "analysis": "The reported issue concerns the normalize() method in FileSecurityUtils.java, which wraps FilenameUtils.normalize for path normalization. The scanner notes that there are no production usages of normalize() in the repository, and no source-to-sink tainted data flow is provided. Inspection of the code confirms that normalize() is a static utility method, and its contract is to return a normalized path string. There is no evidence of attacker-controllable input, nor any indication of how its output is used in a security-sensitive context. The absence of production callers or output context means that exploitability and impact cannot be established. Per library evidence policy, without proof of contract, caller control, or output context, the verdict must be unknown.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unresolved-library-evidence, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vEcho-unresolved",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 18191,
+        "completion_tokens": 432,
+        "total_tokens": 18623
+      }
+    },
+    {
+      "fingerprint": "077a09e2f907c526d326e487f10eda0e09884e6d72c5fcd52e12c9aef1dc1470",
+      "vuln_status": "true",
+      "analysis": "The code in Encoder.java deserializes an AllowListProperties object from a caller-supplied file (line 34), making its fields attacker-controlled. These fields (allowList and safeCharReplacement) are then used directly to construct a regex and replacement string in replaceAll (line 69), with no validation or sanitization. This creates a clear, evidence-backed source-to-sink path for unsafe deserialization leading to regex injection or replacement string abuse. The API is public and the deserialization is reachable. No guards or sanitizers are present. The vulnerability is confirmed.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unsafe_deserialization, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vecho_rescan",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 14028,
+        "completion_tokens": 1033,
+        "total_tokens": 15061
+      }
+    },
+    {
+      "fingerprint": "14ecee4483c52d3aeed702dd3f0a3321d334e8cdd9e7a1b493471d73e85e9464",
+      "vuln_status": "true",
+      "analysis": "The reported vulnerability concerns unsafe deserialization and regex injection in Encoder.java. The evidence shows:\n\n- At line 34, the code deserializes an AllowListProperties object from a user-supplied file using Jackson's ObjectMapper (objectMapper.readValue(pathToPropertiesFiles, AllowListProperties.class)). This is a classic unsafe deserialization source, as the file contents are attacker-controlled.\n- The AllowListProperties class contains a List<String> allowList field, with a getter getAllowList().\n- At line 69, replaceForbiddenCharsWithSafeChar iterates over properties.getAllowList() and appends each string directly to a regex pattern (regex.append(expression)).\n- At line 72, this regex is used in a call to String.replaceAll, which interprets the pattern as a regular expression. There is no escaping or validation of the allowList contents, so an attacker can inject arbitrary regex metacharacters.\n\nThis creates a direct, attacker-controllable path from deserialization to regex injection, with no sanitization or validation. The impact is meaningful: an attacker can cause denial of service (via catastrophic backtracking), information disclosure, or other regex-based attacks.\n\nNo evidence of a guard, sanitizer, or validation was found in the relevant code. The vulnerability is confirmed.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unsafe_deserialization, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vecho_rescan",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 34187,
+        "completion_tokens": 724,
+        "total_tokens": 34911
+      }
+    },
+    {
+      "fingerprint": "5f26673df12dd875fb66ae6ea92ec017b4c9bfc26620e1fd6a478135c5906d19",
+      "vuln_status": "unknown",
+      "analysis": "The reported method isFileOutsideDir in FileSecurityUtils.java checks whether a file is outside a given directory using canonical paths. The vulnerability record states that this method is only used in test code and not in production code, and no source-to-sink path exists in this repository. Upon inspection, there is no evidence of this method being used in a way that exposes a vulnerability or creates a security impact in the current codebase. The method itself is a utility function and does not perform any dangerous operation unless misused by a caller, but no such usage is present. Therefore, there is insufficient evidence to confirm a vulnerability or prove safety for all possible usages, as this is a library utility. The verdict is unknown due to lack of exploitability evidence in the current repository context.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unresolved-library-evidence, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vEcho-unresolved",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 19434,
+        "completion_tokens": 465,
+        "total_tokens": 19899
+      }
+    },
+    {
+      "fingerprint": "b556f87729a0e2a13e5e24cf006af4014747de5bc15f59fa6d752f1836bbb199",
+      "vuln_status": "unknown",
+      "analysis": "The SecureObjectInputStream class implements a deserialization guard by requiring a caller-supplied whitelist of class names and/or package names. The enforcement occurs in the overridden resolveClass method, which only allows deserialization if the class name is explicitly whitelisted or belongs to a whitelisted package (via isSubpackage). However, the effectiveness of this guard depends entirely on how strictly the whitelist is constructed by the caller. The implementation itself does not enforce any strictness or provide a default safe policy; it trusts the caller to supply safe values. There is no evidence in the local codebase regarding how this class is used, what values are passed to the whitelist, or whether unsafe gadget classes could be whitelisted. Therefore, the security impact cannot be confirmed or denied based solely on the library code. The unresolved status is appropriate: the evidence is insufficient to determine exploitability or safety without caller context.",
+      "re_scan_guidance": "Review sibling code paths in src for patterns similar to unresolved-library-evidence, validating source controllability, sink impact, propagation reachability, and sanitizer effectiveness.",
+      "knowledge_refs": [],
+      "judge_metadata": {
+        "verdict_protocol": "explicit final-turn save_result; original turn limit; unknown allowed",
+        "model": "gpt-4.1",
+        "repo_root": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/library-two-20261019/run/projects/sample_0032/stages/snapshot/attempt-0001/source",
+        "input_origin": "vEcho-unresolved",
+        "project_name": "sample_0032",
+        "saved_knowledge_count": 0,
+        "memory_errors": []
+      },
+      "usage": {
+        "prompt_tokens": 31899,
+        "completion_tokens": 579,
+        "total_tokens": 32478
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "new_candidates": 6,
+      "accepted_total": 1,
+      "judged_total": 6
+    },
+    {
+      "round": 1,
+      "new_candidates": 5,
+      "accepted_total": 2,
+      "judged_total": 11
+    },
+    {
+      "round": 2,
+      "new_candidates": 4,
+      "accepted_total": 4,
+      "judged_total": 15
+    }
+  ],
+  "stop_reason": "max_rescans",
+  "unknown_verdicts": 11
+}

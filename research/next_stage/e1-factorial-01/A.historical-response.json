@@ -1,0 +1,14 @@
+{
+  "content": "{\n  \"candidates\": [],\n  \"requests\": [],\n  \"leads\": [],\n  \"disposition\": \"No new grounded CWE-79 candidate can be established from the supplied evidence. In bsrc-eae566f9b179eeda932a0cd2, line 415 delegates non-null input to Encode.forJavaScriptSource(source); the encoder implementation and its handling of HTML script delimiters are unavailable. In bsrc-c28cbd1ee0e99c733a64d22c, line 229 checks matching surrounding quotes, line 230 extracts the literal, and line 231 reconstructs a quoted token using encodeForJSString(literal). This branch permits arbitrary literal content to reach the encoder, but does not demonstrate that a closing-script sequence survives encoding. The identifier branch at lines 232–233 excludes angle brackets and slashes. Retrieved callers show only this wrapper and tests, with no supplied inline HTML script rendering sink. Establishing the proposed context mismatch requires encoder behavior for script delimiters and a caller embedding attacker-controlled output into inline HTML script content. Neither unsafe delimiter preservation nor an end-to-end exploit was demonstrated; this is not a finding that the encoder is safe for that context. The existing unvalidated-fallback candidate is separate and is not duplicated here. Finalized this focus with no additional requests.\"\n}",
+  "usage": {
+    "completion_tokens": 405,
+    "completion_tokens_details": {
+      "reasoning_tokens": 123
+    },
+    "prompt_tokens": 12693,
+    "prompt_tokens_details": {
+      "cached_tokens": 4096
+    },
+    "total_tokens": 13098
+  }
+}

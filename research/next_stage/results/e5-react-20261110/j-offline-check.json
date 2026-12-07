@@ -1,0 +1,33 @@
+{
+  "actual_model_tokens": 0,
+  "actual_requests": 0,
+  "graph_census": {
+    "CODEQL_CALL": 794,
+    "CODEQL_CALL_TARGET": 4159,
+    "CODEQL_CFG": 35784,
+    "CODEQL_CONSTANT_ARGUMENT": 1173,
+    "CODEQL_DIRECT_CALL": 810,
+    "CODEQL_FIELD_STATE": 1151,
+    "CODEQL_LOCAL_FLOW": 5090,
+    "CODEQL_RETURN_SITE": 588,
+    "CODEQL_VIRTUAL_DISPATCH": 130
+  },
+  "indexed_java_files": 130,
+  "indexed_methods": 725,
+  "mode": "DIRECT_OFFLINE_TOOL_CHECK",
+  "plan_sha256": "704c9a185926cff01dc7f94eeeb9b862f2d67d00da42be26d1025f62938c3f8e",
+  "query_matches": 9,
+  "request_bytes": 4241,
+  "resources": 53,
+  "source_window_status": "supported",
+  "startup_allowlist_keys": [
+    "inventory",
+    "observations",
+    "tools",
+    "tools_remaining",
+    "turn"
+  ],
+  "template_binding_status": "unknown",
+  "template_window_status": "supported",
+  "templates": 14
+}

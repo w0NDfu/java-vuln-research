@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "profile": "ablation",
+  "artifact_commit": "68da10388878f8626f0a1d124e500c979ac1e82d",
+  "samples": [
+    32,
+    78
+  ],
+  "replicate": 1,
+  "scanner": {
+    "concurrency": 1,
+    "turns_per_block": 8,
+    "steps_per_case": 8,
+    "turns_per_step": 6,
+    "tools_per_case": 30,
+    "timeout_seconds": 600
+  },
+  "judge": {
+    "max_turns": 10,
+    "final_save_adapter": true
+  },
+  "loop": {
+    "max_rescans": 2,
+    "patience": 1,
+    "max_new_candidates": 1000
+  },
+  "memory": {
+    "policy": "auto_index",
+    "scope": "project",
+    "seed": null
+  },
+  "anonymization": {
+    "enabled": true,
+    "tokens": [],
+    "redact_dependency_coordinates": true
+  },
+  "static_sources": [
+    {
+      "tool": "CodeQL",
+      "version": "2.26.4",
+      "queries": "codeql/java-queries@1.11.9:java-security-extended",
+      "format": "canonical",
+      "path": "static/sample_{id}/codeql.canonical.json",
+      "source_root": "",
+      "required": true,
+      "query_files": [
+        "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/codeql-suites/java-security-extended.qls",
+        "/home/dcj/java_vuln_work1/experiment-output/tools/codeql-v2.26.4/codeql/qlpacks/codeql/java-queries/1.11.9/qlpack.yml"
+      ]
+    }
+  ],
+  "require_static": true,
+  "budget": {
+    "limit_usd": 15,
+    "opening_spend_usd": 7.000212,
+    "max_requests": 900
+  },
+  "assumptions": [
+    "Unpublished historical sampling and termination settings are reconstructed.",
+    "This configuration is not a claim of exact paper reproduction.",
+    "GPT-4.1 matches arXiv v2 model family; exact API snapshot is not known. Not a verified model claim for SSRN CSV.",
+    "Sampling 0.1, 600s timeout and 2 rescan limit are declared reconstruction choices, not historical values.",
+    "Prices are placeholders; live execution rejects zero prices. Budget stays zero; set cumulative opening spend before any run.",
+    "Auto-index admission and fixed-order campaign knowledge reconstruct the paper learning loop; the authors historical admission/order are unknown. Empty initial KB is declared.",
+    "Context reservation bounds are conservative example values, not a declaration of historical model limits; verify actual provider bounds and pricing before execute.",
+    "User authorized omission of Coverity for this two-project pilot; this is not the full paper input condition.",
+    "Pre-existing CodeQL 2.26.4 and Java query pack 1.11.9 security-extended; no-build extraction. Historical versions unknown.",
+    "Separate empty knowledge per project so one failed sample cannot prevent attempting the other.",
+    "Concurrency one avoids exhausting simultaneous full-context budget reservations on this small pilot.",
+    "Opening spend is provider cumulative usage of the existing experiment token; token quota and account quota are unchanged.",
+    "Prices conservatively use highest advertised enabled-group multiplier; relay model snapshot identity remains unverified.",
+    "Separate reliability variant after both native first-pass attempts finished. Original evidence remains unchanged.",
+    "Final-turn save_result adapter enabled within original 10-turn judge cap; unknown permitted, no forced true verdict.",
+    "Previously completed source/static/scan stages reused byte-for-byte; failed scan cases resumed from preserved checkpoints.",
+    "Cumulative opening spend carries the maximum of prior conservative ledger total and current provider token usage.",
+    "Budget uses previously authorized USD 15 cumulative ceiling; provider token/account quotas unchanged."
+  ],
+  "artifact": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/reconstruction-framework-20261019/upstream-clean",
+  "dataset": "/home/dcj/java_vuln_work1/vecho-reproduction/dataset",
+  "workspace": "/home/dcj/java_vuln_work1/vecho-reproduction/experiments/small-two-recovery-20261019/run",
+  "models": {
+    "scan": {
+      "model": "gpt-4.1",
+      "base_url": "https://api.openlux.ai/v1",
+      "key_env": "OPENLUX_API_KEY",
+      "context_tokens": 1100000,
+      "input_usd_per_million": 1.4706,
+      "output_usd_per_million": 5.8824,
+      "max_output_tokens": 4096,
+      "sampling": {
+        "temperature": 0.1
+      }
+    },
+    "judge": {
+      "model": "gpt-4.1",
+      "base_url": "https://api.openlux.ai/v1",
+      "key_env": "OPENLUX_API_KEY",
+      "context_tokens": 1100000,
+      "input_usd_per_million": 1.4706,
+      "output_usd_per_million": 5.8824,
+      "max_output_tokens": 4096,
+      "sampling": {
+        "temperature": 0.1
+      }
+    },
+    "memory": {
+      "model": "gpt-3.5-turbo",
+      "base_url": "https://api.openlux.ai/v1",
+      "key_env": "OPENLUX_API_KEY",
+      "context_tokens": 32768,
+      "input_usd_per_million": 0.3,
+      "output_usd_per_million": 0.8999999999999999,
+      "max_output_tokens": 2000,
+      "sampling": {
+        "temperature": 0.7
+      }
+    },
+    "embedding": {
+      "model": "text-embedding-ada-002",
+      "base_url": "https://api.openlux.ai/v1",
+      "key_env": "OPENLUX_API_KEY",
+      "context_tokens": 8192,
+      "input_usd_per_million": 0.07353,
+      "output_usd_per_million": 0
+    }
+  }
+}

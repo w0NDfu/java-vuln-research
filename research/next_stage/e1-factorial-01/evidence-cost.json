@@ -1,0 +1,46 @@
+{
+  "prefix": {
+    "requests": 17,
+    "tokens": 163311,
+    "provider_seconds": 251.332
+  },
+  "branch_estimates": {
+    "A": {
+      "o200k_estimate": 8468,
+      "admission_reserve_estimate": 18482
+    },
+    "B": {
+      "o200k_estimate": 8623,
+      "admission_reserve_estimate": 18668
+    },
+    "C": {
+      "o200k_estimate": 9678,
+      "admission_reserve_estimate": 19934
+    },
+    "D": {
+      "o200k_estimate": 9832,
+      "admission_reserve_estimate": 20119
+    }
+  },
+  "component_estimates": {
+    "source_new": 3934,
+    "static_new": 6324,
+    "source_repeat": 8404,
+    "reported_tool_results": 35,
+    "repeated_reported_tool_actions": 3,
+    "static_repeat": 31837,
+    "history_new": 4215,
+    "history_repeat": 20815,
+    "tool_error_tokens": 2482,
+    "candidate_draft_tokens_estimated": 2951,
+    "malformed_reasoning_response_tokens_reported": 529,
+    "feedback_and_recovery_prompt_tokens": 42,
+    "no_new_source_focus_turns": 21,
+    "all_focus_turns": 24,
+    "retrieval_failed_events": 4
+  },
+  "unit": "o200k estimated component tokens unless explicitly reported by provider",
+  "new_model_requests": 0,
+  "new_model_tokens": 0,
+  "historical_A_response_duration_s": 16.749
+}

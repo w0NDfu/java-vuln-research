@@ -1,0 +1,94 @@
+{
+  "models": [
+    {
+      "framework": "JDK IO",
+      "artifact": "java.io",
+      "version_range": "only observed validated JDK version",
+      "validated_versions": [
+        "21.0.11"
+      ],
+      "source_hash": "14cc938d1923d00039a436d9c8361f6d9de6b5e9bdd51a19d910687b174f8935",
+      "semantics": "Typed external-effect/interpretation boundary classification only; no new taint summary, barrier, or runtime claim",
+      "evidence_source": {
+        "archive": "/home/dcj/java_vuln_work1/fasttrack-open-world-20261120/toolchain/java/oracle-21.0.11/jdk-21.0.11/lib/src.zip",
+        "member": "java.base/java/io/InputStream.java",
+        "sha256": "b09907d4fb0db1572c927c47aded9215a82f797d04d100eec830eaa4acbc7400",
+        "version": "21.0.11"
+      },
+      "positive_fixture": "effect / lifecycle",
+      "negative_fixture": "noEffect",
+      "state": "REPOSITORY_VALIDATED",
+      "static_verified": true,
+      "human_verified": false,
+      "model_hash": "3e217921fbf3ac54064dd94e16f35e67c6ce1d34cd3e1e5f99765a4765306ec1"
+    },
+    {
+      "framework": "JDK networking",
+      "artifact": "java.net",
+      "version_range": "only observed validated JDK version",
+      "validated_versions": [
+        "21.0.11"
+      ],
+      "source_hash": "14cc938d1923d00039a436d9c8361f6d9de6b5e9bdd51a19d910687b174f8935",
+      "semantics": "Typed external-effect/interpretation boundary classification only; no new taint summary, barrier, or runtime claim",
+      "evidence_source": {
+        "archive": "/home/dcj/java_vuln_work1/fasttrack-open-world-20261120/toolchain/java/oracle-21.0.11/jdk-21.0.11/lib/src.zip",
+        "member": "java.base/java/net/URL.java",
+        "sha256": "eb74949a97c847abae3c7bebd019bb372f96ada5b2a79ce82af018969da773fe",
+        "version": "21.0.11"
+      },
+      "positive_fixture": "network",
+      "negative_fixture": "networkFixed",
+      "state": "REPOSITORY_VALIDATED",
+      "static_verified": true,
+      "human_verified": false,
+      "model_hash": "86358a92b7394adb73b506660fdfad4e3b0051df051806913f9f71bf5438d49d"
+    },
+    {
+      "framework": "JDK concurrency",
+      "artifact": "java.util.concurrent",
+      "version_range": "only observed validated JDK version",
+      "validated_versions": [
+        "21.0.11"
+      ],
+      "source_hash": "14cc938d1923d00039a436d9c8361f6d9de6b5e9bdd51a19d910687b174f8935",
+      "semantics": "Typed external-effect/interpretation boundary classification only; no new taint summary, barrier, or runtime claim",
+      "evidence_source": {
+        "archive": "/home/dcj/java_vuln_work1/fasttrack-open-world-20261120/toolchain/java/oracle-21.0.11/jdk-21.0.11/lib/src.zip",
+        "member": "java.base/java/util/concurrent/Executor.java",
+        "sha256": "b71f29bf8780a294e2e8c2aa2a1efdf26730c20a2b01305c2cbc1ee7190c650e",
+        "version": "21.0.11"
+      },
+      "positive_fixture": "async",
+      "negative_fixture": "sync",
+      "state": "REPOSITORY_VALIDATED",
+      "static_verified": true,
+      "human_verified": false,
+      "model_hash": "74da3bb4bed4618a3c1200cb47905ab7ec7c78039e3adb4612edcbaa4547080e"
+    },
+    {
+      "framework": "Java Serialization",
+      "artifact": "java.io.ObjectInputStream",
+      "version_range": "only observed validated JDK version",
+      "validated_versions": [
+        "21.0.11"
+      ],
+      "source_hash": "14cc938d1923d00039a436d9c8361f6d9de6b5e9bdd51a19d910687b174f8935",
+      "semantics": "Typed external-effect/interpretation boundary classification only; no new taint summary, barrier, or runtime claim",
+      "evidence_source": {
+        "archive": "/home/dcj/java_vuln_work1/fasttrack-open-world-20261120/toolchain/java/oracle-21.0.11/jdk-21.0.11/lib/src.zip",
+        "member": "java.base/java/io/ObjectInputStream.java",
+        "sha256": "1452af136f3dc5646e00da6357be8bbd512a1499aabcd3523aff9573bbb04ecb",
+        "version": "21.0.11"
+      },
+      "positive_fixture": "parse",
+      "negative_fixture": "parseFixed",
+      "state": "REPOSITORY_VALIDATED",
+      "static_verified": true,
+      "human_verified": false,
+      "model_hash": "4f860f7bed23df4f8988160969ddb61d5ed1ba748b1c9e71f8e0daaed078e47d"
+    }
+  ],
+  "unobserved_framework_models": [],
+  "proposals_default": "PROPOSED_UNVERIFIED_EXCLUDED"
+}
